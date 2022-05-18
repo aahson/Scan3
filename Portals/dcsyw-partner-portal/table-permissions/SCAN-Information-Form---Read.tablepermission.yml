@@ -1,0 +1,16 @@
+adx_append: true
+adx_appendto: true
+adx_create: false
+adx_delete: false
+adx_entitylogicalname: hs_informationrecord
+adx_entityname: SCAN Information Form - Read
+adx_entitypermission_webrole:
+- 27eb6619-8f69-ea11-a811-000d3ad1972a
+- ac431d41-8f69-ea11-a811-000d3ad1972a
+- 0ed2fc47-8f69-ea11-a811-000d3ad1972a
+- 86633a54-8f69-ea11-a811-000d3ad1972a
+- 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+adx_entitypermissionid: 680ef194-5d6f-ea11-a811-000d3ad1972a
+adx_read: true
+adx_scope: 756150000
+adx_write: false

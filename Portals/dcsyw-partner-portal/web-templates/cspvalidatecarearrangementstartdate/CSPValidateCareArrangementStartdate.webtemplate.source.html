@@ -1,0 +1,27 @@
+{% fetchxml feed %}
+<fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+  <entity name="hs_carearrangement">
+    <attribute name="hs_carearrangementid" />
+    <attribute name="hs_name" />
+    <attribute name="createdon" />
+    <attribute name="hs_startdate" />
+    <attribute name="hs_culturalenddate" />
+    <attribute name="hs_enddate" />
+    <order attribute="hs_name" descending="false" />
+    <filter type="and">
+      <condition attribute="hs_carearrangementid" operator="eq" uitype="hs_carearrangement" value="{{request.params['id']}}" />
+    </filter>
+  </entity>
+</fetch>
+
+{% endfetchxml %} {
+    "results" : [
+        {% for item in feed.results.entities %}
+        {
+            "Id":"{{ item.hs_carearrangementid }}",
+            "Name" : "{{ item.hs_name }}",
+            "StartDate" : "{{ item.hs_startdate }}"
+        } {% unless forloop.last %},{% endunless %}
+        {% endfor -%}
+    ]
+}

@@ -1,0 +1,14 @@
+adx_append: true
+adx_appendto: true
+adx_create: true
+adx_delete: true
+adx_entitylogicalname: hs_careagreement
+adx_entityname: CS Current Intervention
+adx_entitypermission_webrole:
+- 0e180cbc-bbe0-ea11-a813-000d3a6a0b70
+- 50ff498c-7a26-e611-80d6-00155db46a72
+- 844598bc-d0cb-410a-b2de-b6f2c4dbc487
+adx_entitypermissionid: ff043cde-a4eb-ea11-a815-000d3a6a0b70
+adx_read: true
+adx_scope: 756150000
+adx_write: true

@@ -1,0 +1,72 @@
+# Build solution pipeline for Unify SCAN solution
+
+variables:
+  System.Debug: True
+  solutionName: 'UnifySCAN'
+  solutionPath: 'Solutions'
+  dataPath: 'Data'
+
+trigger:
+- none
+
+pool:
+  vmImage: 'windows-2019'
+
+stages:
+- stage: Build
+  displayName: Build Solution
+  jobs:
+  - job: Build
+    displayName: Build Solution
+    steps:
+    - powershell: |
+        echo "Building Unify SCAN solution"
+        $xml = [xml](Get-Content "$(solutionPath)\$(solutionName)\Other\Solution.xml")
+        $solutionVersion = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version/text()').Value
+        $solutionVersionFormatted = $solutionVersion.Replace('.', '_')
+        $buildNumber = "DYN-SCAN-$solutionVersion-$(Build.BuildNumber)"
+        echo "Build $buildNumber"
+        Write-Host "##vso[task.setvariable variable=solutionVersionZip;]$solutionVersionFormatted"
+        Write-Host "##vso[build.updatebuildnumber]$buildNumber"
+
+    - task: PowerPlatformToolInstaller@0
+      inputs:
+        DefaultVersion: true
+
+    - task: PowerPlatformPackSolution@0
+      displayName: Pack Unmanaged Solution
+      inputs:
+        SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
+        SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_$(solutionVersionZip)_unmanaged.zip'
+        SolutionType: Unmanaged
+
+    - task: PowerPlatformPackSolution@0
+      displayName: Pack Managed Solution
+      inputs:
+        SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
+        SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_managed.zip'
+        SolutionType: Managed
+
+    - task: ArchiveFiles@2
+      displayName: 'Create Team Data Package'
+      inputs:
+       rootFolderOrFile: '$(dataPath)/SCAN-TeamData' 
+       includeRootFolder: false
+       archiveType: 'zip'
+       archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-TeamData.zip' 
+       replaceExistingArchive: true
+
+    - task: ArchiveFiles@2
+      displayName: 'Create Reference Data Package'
+      inputs:
+       rootFolderOrFile: '$(dataPath)/SCAN-ReferenceData' 
+       includeRootFolder: false
+       archiveType: 'zip'
+       archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-ReferenceData.zip' 
+       replaceExistingArchive: true
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Solution Files'
+      inputs:
+        pathToPublish: '$(Build.ArtifactStagingDirectory)'
+        artifactName: 'artifacts'

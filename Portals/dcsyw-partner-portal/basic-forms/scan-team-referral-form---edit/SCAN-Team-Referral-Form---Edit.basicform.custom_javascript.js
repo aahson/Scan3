@@ -1,0 +1,789 @@
+var Xrm = Xrm || {};
+
+Xrm.Portal = {
+  User: {
+    getAsync: async function () {
+      var t = await Xrm.Portal.Utility.Auth.get();
+      return (Xrm.Portal.Utility.Auth.decode(t));
+    }
+  },
+  Utility: {
+    Auth: {
+      /*authorize: function() {
+      },*/
+      decode: function (token) {
+        if (token !== "") {
+          var base64Url = token.split('.')[1];
+          var base64 = decodeURIComponent(atob(base64Url).split('').map(function (c) {
+            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+          }).join(''));
+
+          return JSON.parse(base64);
+        }
+        throw "No login user is detected.";
+      },
+      get: function () {
+        return $.get("/_services/auth/token");
+      }
+    },
+    hasPage_Validators: function () {
+      return typeof (Page_Validators) !== typeof (undefined);
+    },
+    Selector: {
+      appendSelector: function (id) {
+        return "#" + id;
+      },
+      appendLabel: function (id) {
+        return id + "_label";
+      },
+      getByControlId: function (id) {
+        return $(this.appendSelector(id));
+      },
+      getTextLabel: function (id) {
+        return $(this.appendSelector(id) + "_label");
+      },
+      getLookupName: function (id) {
+        return $(this.appendSelector(id) + "_name");
+      },
+      getLookupEntity: function (id) {
+        return $(this.appendSelector(id) + "_entityname");
+      },
+      getByDataName: function (id) {
+        return $("[data-name=" + id + "]");
+      }
+    },
+    Validation: {
+      postFix: "_Xrm_Client_Validation",
+      required: function (control) {
+        console.log("Validation.required -> id: " + control);
+        var value = control.getValue();
+        if (value == null || value == "" || (value.hasOwnProperty("id") && (value.id == "" || value.id == null))) {
+          return false;
+        } else {
+          return true;
+        }
+      },
+      removeValidation: function (groupObj, control) {
+        $(groupObj).attr("class", "info");
+        var l = Xrm.Portal.Utility.Selector.appendLabel(control.id);
+        var vid = l + this.postFix;
+        if (Xrm.Portal.Utility.hasPage_Validators()) {
+          Page_Validators = $.grep(Page_Validators,
+            function (e) {
+              return $(e).prop('controltovalidate') != "" && $(e).prop('id') != vid;
+            }
+          );
+        }
+      },
+      setValidation: function (groupObj, control, isRequired, validationGroup, validationFunction, customMessage) {
+        var id = control.id;
+        var l = Xrm.Portal.Utility.Selector.appendLabel(id);
+        var vid = l + this.postFix;
+        var g = groupObj;
+        var c = Xrm.Portal.Utility.Selector.getByControlId(id);
+
+        isRequired && $(g).attr("class", "info required");
+        if (Xrm.Portal.Utility.hasPage_Validators()) {
+          Page_Validators = $.grep(Page_Validators,
+            function (e) {
+              return $(e).prop('controltovalidate') != "" && $(e).prop('id') != vid;
+            }
+          );
+
+          validationGroup = (validationGroup == null || validationGroup == "") && Page_Validators.length > 0 ? Page_Validators[0].validationGroup : validationGroup;
+
+          var vF = validationFunction == null && isRequired ? function () {
+            return Xrm.Portal.Utility.Validation.required(control)
+          } : validationFunction;
+
+          //retrive lable if there is no custom message
+          var m = customMessage == null ? $(g).children("label").html() + " is a required field." : customMessage;
+          // Create new validator
+          var nv = document.createElement('span');
+          nv.style.display = "none";
+          nv.id = vid;
+          nv.controltovalidate = id;
+          nv.errormessage = "<a href='#" + l + "'>" + m + "</a>";
+          nv.validationGroup = validationGroup;
+          nv.initialvalue = "";
+          nv.evaluationfunction = vF;
+
+          // Add the new validator to the page validators array:
+          Page_Validators.push(nv);
+
+          // Wire-up the click event handler of the validation summary link
+          $("a[href='#" + l + "']").on("click", function () {
+            scrollToAndFocus("'" + l + "'", "'" + id + "'");
+          });
+        }
+      },
+    },
+    Event: {
+      wireUp: function (events) {
+        console.log("Event.wireUp -> events: " + events);
+        for (var i in events) {
+          var e = events[i];
+          if (e.hasOwnProperty("t") && e.hasOwnProperty("f")) {
+            console.log("Event wireup -> c: " + e.c + ", t: " + e.t + ", f: " + e.f);
+            var c = Xrm.Portal.Utility.Selector.getByControlId(e.c); //CHECK
+            switch (e.t) {
+              case Xrm.Portal.EventType.OnChange:
+                this.attachOnChange(c, e.f);
+                break;
+              case Xrm.Portal.EventType.OnClick:
+                alert("OnClick is not implemented");
+                break;
+              default:
+                break;
+            }
+          }
+        }
+      },
+      attachOnChange: function (control, callback) {
+        console.log("attachOnChange -> control: " + control);
+        control.change(callback);
+        control.trigger("change");
+      },
+      removeOnChange: function (control) {
+        console.log("attachOnChange -> control: " + control);
+        control.off("change");
+      }
+    }
+  },
+  Ui: {
+    get: function (id) {
+      var c = Xrm.Portal.Utility.Selector.getByDataName(id);
+      var ct = this.getControlType(c);
+    },
+    getControlType: function (c) {
+      console.log("getControlType -> c: " + c);
+      if (c.length > 0) {
+        if (c.attr("class").startsWith("tab")) {
+          return this.controlType.Tab;
+        } else if (c.attr("class").startsWith("section")) {
+          return this.controlType.Section;
+        }
+      }
+    },
+    controlType: {
+      Tab: 1,
+      Section: 2
+    }
+  },
+  Form: {
+    Validation: {
+      assertRegex: function (cid, exp, message, isRequired) {
+        Xrm.Portal.Form.get(cid).setRequired(isRequired, function () {
+          if (!isRequired && Xrm.Portal.Form.get(cid).getValue() == "") return true;
+          else return exp.test(Xrm.Portal.Form.get(cid).getValue());
+        }, message);
+      },
+      denyPastDate: function (cid, message, isRequired) {
+        Xrm.Portal.Form.get(cid).setRequired(isRequired, function () {
+          if (!isRequired && Xrm.Portal.Form.get(cid).getValue() == "") return true;
+          else return new Date() <= new Date(Xrm.Portal.Form.get(cid).getValue());
+        }, message);
+      },
+      denyFutureDate: function (cid, message, isRequired) {
+        Xrm.Portal.Form.get(cid).setRequired(isRequired, function () {
+          if (!isRequired && Xrm.Portal.Form.get(cid).getValue() == "") return true;
+          else return new Date() >= new Date(Xrm.Portal.Form.get(cid).getValue());
+        }, message);
+      },
+      compareDates: function (mainid, subid, message, isRequired) {
+        Xrm.Portal.Form.get(mainid).setRequired(isRequired, function () {
+          if (!isRequired && Xrm.Portal.Form.get(mainid).getValue() == "") return true;
+          else return new Date(Xrm.Portal.Form.get(mainid).getValue()) > new Date(Xrm.Portal.Form.get(subid).getValue())
+        }, message);
+      },
+      setNumberRange: function (cid, min, max, message, isRequired) {
+        Xrm.Portal.Form.get(cid).setRequired(isRequired, function () {
+          var isMin = true, isMax = true;
+          if (min != undefined) {
+            isMin = Xrm.Portal.Form.get(cid).getValue() >= min;
+          }
+          if (max != undefined) {
+            isMax = Xrm.Portal.Form.get(cid).getValue() <= max;
+          }
+          if (!isRequired && Xrm.Portal.Form.get(cid).getValue() == "") return true;
+          else return isMin && isMax;
+        }, message);
+      }
+    },
+    get: function (id) {
+      var c = Xrm.Portal.Utility.Selector.getByControlId(id);
+      var ct, v;
+
+      if (c != undefined && c.length > 0) {
+        ct = this.getControlType(c);
+      } else {
+        c = Xrm.Portal.Utility.Selector.getByDataName(id);
+        ct = this.getUiControlType(c);
+      }
+
+      switch (ct) {
+        case this.controlType.DatetimePicker:
+          v = new Xrm.Portal.Control.DatetimePicker(c);
+          break;
+        case this.controlType.Radio:
+          v = new Xrm.Portal.Control.Radio(c);
+          break;
+        case this.controlType.Checkbox:
+          v = new Xrm.Portal.Control.Checkbox(c);
+          break;
+        case this.controlType.Lookup:
+          v = new Xrm.Portal.Control.Lookup(c);
+          break;
+        case this.controlType.Tab:
+          v = new Xrm.Portal.Control.Tab(c);
+          break;
+        case this.controlType.Section:
+          v = new Xrm.Portal.Control.Section(c);
+          break;
+        default:
+          v = new Xrm.Portal.Control.Generic(c);
+          break;
+      }
+      return v;
+    },
+    getUiControlType: function (c) {
+      console.log("getUiControlType: -> c: " + c);
+      if (c.length > 0) {
+        if (c.attr("class").startsWith("tab")) {
+          return this.controlType.Tab;
+        } else if (c.attr("class").startsWith("section")) {
+          return this.controlType.Section;
+        }
+      }
+    },
+    getControlType: function (c) {
+      console.log("getControlType -> c: " + c);
+      if (c.length > 0) {
+        if (c.attr("data-ui") == "datetimepicker") {
+          return this.controlType.DatetimePicker;
+        } else if (c.attr("type") == "checkbox") {
+          return this.controlType.Checkbox;
+        } else if (c.attr("type") == "hidden") {
+          return this.controlType.Lookup;
+        } else if (c.attr("class") != null && (c.attr("class").indexOf("boolean-radio") > -1 || c.attr("class").indexOf("picklist horizontal")  > -1 || c.attr("class").indexOf("picklist vertical") > -1)) {
+          return this.controlType.Radio;
+        } else {
+          return this.controlType.Control;
+        }
+      }
+    },
+    controlType: {
+      Control: 1,
+      Lookup: 2,
+      DatetimePicker: 3,
+      Radio: 4,
+      Checkbox: 5,
+      Tab: 100,
+      Section: 101
+    }
+  },
+  Control: {
+    Tab: function (c) {
+      this.s = Xrm.Portal.Utility.Selector;
+      this.id = $(c).prop("id");
+
+      this.c = c;
+
+      this.getValue = function () {
+        throw "not implemented";
+      };
+      this.setValue = function (value) {
+        throw "not implemented";
+      };
+      this.setVisible = function (isVisible, isMandatory) {
+        var g = this.c;
+        //this.setRequired(isVisible && isMandatory);
+        isVisible ? g.parent().show() : g.parent().hide();
+      };
+      this.setDisable = function (isDisabled) {
+        throw "not implemented";
+      };
+      this.setRequired = function (isRequired, customFunction, customMessage) {
+        throw "not implemented";
+        c.children().each(function () {
+          Xrm.Portal.Form.get(this.id).setRequired(isRequired, customFunction, customMessage);
+        });
+      };
+    },
+    Section: function (c) {
+      this.s = Xrm.Portal.Utility.Selector;
+      this.id = $(c).prop("id");
+
+      this.c = c;
+
+      this.getValue = function () {
+        throw "not implemented";
+      };
+      this.setValue = function (value) {
+        throw "not implemented";
+      };
+      this.setVisible = function (isVisible, isMandatory) {
+        var g = this.c;
+        //this.setRequired(isVisible && isMandatory);
+        isVisible ? g.parent().show() : g.parent().hide();
+      };
+      this.setDisable = function (isDisabled) {
+        throw "not implemented";
+      };
+      this.setRequired = function (isRequired, customFunction, customMessage) {
+        throw "not implemented";
+        c.children().each(function () {
+          Xrm.Portal.Form.get(this.id).setRequired(isRequired, customFunction, customMessage);
+        });
+      };
+    },
+    Generic: function (c) {
+      this.s = Xrm.Portal.Utility.Selector;
+      this.id = $(c).prop("id");
+
+      this.cc = document.getElementById(this.id + '_cc');
+      this.c = c;
+      this.vg = "";
+
+      this.getValue = function () {
+        return this.c.val();
+      };
+      this.setValue = function (value) {
+        this.c.val(value);
+        if (this.cc != null) this.cc.updateView();
+        return this;
+      };
+      this.setVisible = function (isVisible, isMandatory) {
+        var g = this.c.parent().parent();
+        this.setRequired(isMandatory);
+        isVisible ? g.show() : g.hide();
+        return this;
+      };
+      this.setDisable = function (isDisabled) {
+        this.c.prop('disabled', isDisabled);
+        return this;
+      };
+      this.setRequired = function (isRequired, customFunction, customMessage) {
+        var g = c.parent().siblings(".info");
+        isRequired || customFunction != undefined ?
+          Xrm.Portal.Utility.Validation.setValidation(g, this, isRequired, this.vg, customFunction, customMessage) :
+          Xrm.Portal.Utility.Validation.removeValidation(g, this);
+        return this;
+      };
+      this.attachOnChange = function (callback) {
+        Xrm.Portal.Utility.Event.attachOnChange(this.c, callback);
+        return this;
+      };
+      this.removeOnChange = function () {
+        Xrm.Portal.Utility.Event.removeOnChange(this.c);
+        return this;
+      };
+      this.setValidationGroup = function (g) {
+        this.vg = g;
+        return this;
+      };
+      this.transformToCanvas = function () {
+        this.c.hide();
+        if (this.c.parent().children().last()[0].tagName !== "CANVAS") {
+          var canvasId = this.id + "Canvas";
+          this.c.parent().append("<canvas id=" + canvasId + "></canvas>");
+          Xrm.Portal.Control.Canvas(this.id);
+        }
+      }
+    },
+    Lookup: function (c) {
+      this.s = Xrm.Portal.Utility.Selector;
+      this.id = $(c).prop("id");
+
+      this.cL = c;
+      this.cN = this.s.getLookupName(this.id);
+      this.cE = this.s.getLookupEntity(this.id);
+      this.vg = "";
+
+      this.getValue = function () {
+        return {
+          "id": this.cL.val(),
+          "name": this.cN.val(),
+          "logicalname": this.cE.val()
+        };
+      };
+      this.setValue = function (value, name, logicalName) {
+        if (value != null && value.hasOwnProperty('id') && value.hasOwnProperty('name') && value.hasOwnProperty('logicalname')) {
+          this.cL.val(value.id);
+          this.cN.val(value.name);
+          this.cE.val(value.logicalname);
+        } else {
+          this.cL.val(value);
+          this.cN.val(name);
+          this.cE.val(logicalName);
+        }
+        return this;
+      };
+      this.setVisible = function (isVisible, isMandatory) {
+        this.setRequired(isMandatory);
+        var g = this.cL.parent().parent().parent();
+        isVisible ? g.show() : g.hide();
+        return this;
+      };
+      this.setDisable = function (isDisabled) {
+        this.cN.prop('disabled', isDisabled);
+        this.cN.siblings('div.input-group-btn').toggle(!isDisabled);
+        return this;
+      };
+      this.setRequired = function (isRequired, customFunction, customMessage) {
+        var g = this.cL.parent().parent().siblings(".info");
+        isRequired || customFunction != undefined ?
+          Xrm.Portal.Utility.Validation.setValidation(g, this, isRequired, this.vg, customFunction, customMessage) :
+          Xrm.Portal.Utility.Validation.removeValidation(g, this);
+        return this;
+      };
+      this.attachOnChange = function (callback) {
+        Xrm.Portal.Utility.Event.attachOnChange(this.cL, callback);
+        return this;
+      };
+      this.removeOnChange = function () {
+        Xrm.Portal.Utility.Event.removeOnChange(this.cL);
+        return this;
+      };
+      this.setValidationGroup = function (g) {
+        this.vg = g;
+        return this;
+      };
+    },
+    Checkbox: function (c) {
+      this.s = Xrm.Portal.Utility.Selector;
+      this.id = $(c).prop("id");
+
+      this.c = c;
+      this.vg = "";
+
+      this.getValue = function () {
+        return this.c.prop("checked");
+      };
+      this.setValue = function (value) {
+        this.c.prop("checked", value);
+        return this;
+      };
+      this.setVisible = function (isVisible, isMandatory) {
+        var g = this.c.parent().parent().parent();
+        this.setRequired(isMandatory);
+        isVisible ? g.show() : g.hide();
+        return this;
+      };
+      this.setDisable = function (isDisabled) {
+        this.c.prop('disabled', isDisabled);
+        return this;
+      };
+      this.setRequired = function (isRequired, customFunction, customMessage) {
+        var g = c.parent().parent().siblings(".info");
+        isRequired || customFunction != undefined ?
+          Xrm.Portal.Utility.Validation.setValidation(g, this, isRequired, this.vg, customFunction, customMessage) :
+          Xrm.Portal.Utility.Validation.removeValidation(g, this);
+        return this;
+      };
+      this.attachOnChange = function (callback) {
+        Xrm.Portal.Utility.Event.attachOnChange(this.c, callback);
+        return this;
+      };
+      this.removeOnChange = function () {
+        Xrm.Portal.Utility.Event.removeOnChange(this.c);
+        return this;
+      };
+      this.setValidationGroup = function (g) {
+        this.vg = g;
+        return this;
+      };
+    },
+    Radio: function (c) {
+      this.s = Xrm.Portal.Utility.Selector;
+      this.id = $(c).prop("id");
+
+      this.c = c;
+      this.vg = "";
+
+      this.getValue = function () {
+        return this.c.find("input:checked").val();
+      };
+      this.setValue = function (value) {
+        this.c.children("[value*=" + value + "]").attr("checked", true);
+        return this;
+      };
+      this.setVisible = function (isVisible, isMandatory) {
+        var g = this.c.parent().parent();
+        this.setRequired(isMandatory);
+        isVisible ? g.show() : g.hide();
+        return this;
+      };
+      this.setDisable = function (isDisabled) {
+        this.c.children().prop("disabled", isDisabled);
+        return this;
+      };
+      this.setRequired = function (isRequired, customFunction, customMessage) {
+        var g = c.parent().siblings(".info");
+        isRequired || customFunction != undefined ?
+          Xrm.Portal.Utility.Validation.setValidation(g, this, isRequired, this.vg, customFunction, customMessage) :
+          Xrm.Portal.Utility.Validation.removeValidation(g, this);
+        return this;
+      };
+      this.attachOnChange = function (callback) {
+        Xrm.Portal.Utility.Event.attachOnChange(this.c, callback);
+        return this;
+      };
+      this.removeOnChange = function () {
+        Xrm.Portal.Utility.Event.removeOnChange(this.c);
+        return this;
+      };
+      this.setValidationGroup = function (g) {
+        this.vg = g;
+        return this;
+      };
+    },
+    DatetimePicker: function (c) {
+      this.s = Xrm.Portal.Utility.Selector;
+      this.id = $(c).prop("id");
+
+      this.c = c;
+      this.vg = "";
+
+      this.getValue = function () {
+        return this.c.val();
+      };
+      this.setValue = function (value) {
+        this.c.val(value);
+        return this;
+      };
+      this.setVisible = function (isVisible, isMandatory) {
+        var g = this.c.parent().parent();
+        this.setRequired(isMandatory);
+        isVisible ? g.show() : g.hide();
+        return this;
+      };
+      this.setDisable = function (isDisabled) {
+        this.s.getTextLabel(this.id).prop('disabled', isDisabled);
+        return this;
+      };
+      this.setRequired = function (isRequired, customFunction, customMessage) {
+        var g = c.parent().siblings(".info");
+        isRequired || customFunction != undefined ?
+          Xrm.Portal.Utility.Validation.setValidation(g, this, isRequired, this.vg, customFunction, customMessage) :
+          Xrm.Portal.Utility.Validation.removeValidation(g, this);
+        return this;
+      };
+      this.attachOnChange = function (callback) {
+        Xrm.Portal.Utility.Event.attachOnChange(this.c, callback);
+        return this;
+      };
+      this.removeOnChange = function () {
+        Xrm.Portal.Utility.Event.removeOnChange(this.c);
+        return this;
+      };
+      this.setValidationGroup = function (g) {
+        this.vg = g;
+        return this;
+      };
+    },
+    Canvas: function (id) {
+      var canvas, context, tool;
+
+      function init(id) {
+        // Find the canvas element.
+        canvas = document.getElementById(id + "Canvas");
+        if (!canvas) {
+          alert('Error: I cannot find the canvas element!');
+          return;
+        }
+
+        if (!canvas.getContext) {
+          alert('Error: no canvas.getContext!');
+          return;
+        }
+
+        // Get the 2D canvas context.
+        context = canvas.getContext('2d');
+        if (!context) {
+          alert('Error: failed to getContext!');
+          return;
+        }
+
+        // Pencil tool instance.
+        tool = new tool_pencil(id, canvas.id);
+
+        // Attach the mousedown, mousemove and mouseup event listeners.
+        canvas.addEventListener('mousedown', ev_canvas, false);
+        canvas.addEventListener('mousemove', ev_canvas, false);
+        canvas.addEventListener('mouseup', ev_canvas, false);
+      }
+
+      // This painting tool works like a drawing pencil which tracks the mouse 
+      // movements.
+      function tool_pencil(id, canvasId) {
+        var id = id;
+        var canvasId = canvasId;
+        var tool = this;
+        this.started = false;
+
+        // This is called when you start holding down the mouse button.
+        // This starts the pencil drawing.
+        this.mousedown = function (ev) {
+          context.beginPath();
+          context.moveTo(ev._x, ev._y);
+          tool.started = true;
+        };
+
+        // This function is called every time you move the mouse. Obviously, it only 
+        // draws if the tool.started state is set to true (when you are holding down 
+        // the mouse button).
+        this.mousemove = function (ev) {
+          if (tool.started) {
+            context.lineTo(ev._x, ev._y);
+            context.stroke();
+          }
+        };
+
+        // This is called when you release the mouse button.
+        this.mouseup = function (ev) {
+          if (tool.started) {
+            tool.mousemove(ev);
+            tool.started = false;
+          }
+          Xrm.Portal.Form.get(id).setValue(document.getElementById(canvasId).toDataURL());
+        };
+      }
+
+      // The general-purpose event handler. This function just determines the mouse 
+      // position relative to the canvas element.
+      function ev_canvas(ev) {
+        if (ev.layerX || ev.layerX == 0) { // Firefox
+          ev._x = ev.layerX;
+          ev._y = ev.layerY;
+        } else if (ev.offsetX || ev.offsetX == 0) { // Opera
+          ev._x = ev.offsetX;
+          ev._y = ev.offsetY;
+        }
+
+        // Call the event handler of the tool.
+        var func = tool[ev.type];
+        if (func) {
+          func(ev);
+        }
+      }
+
+      init(id);
+    }
+  },
+  EventType: {
+    OnChange: 1,
+    OnClick: 2
+  }
+};
+
+$(document).ready(function () {
+    {% assign is_core = user | has_role: 'SCAN Core Members' %}
+    {% assign is_approver = user | has_role: 'SCAN Approvers' %}
+    {% if is_core %}
+        $(".section[data-name='Approver_Section']").closest("fieldset").show();
+        $(".section[data-name='ReviewSection2']").closest("fieldset").show();
+    {% elseif is_approver %}
+        $(".section[data-name='Approver_Section']").closest("fieldset").show();
+        $(".section[data-name='ReviewSection2']").closest("fieldset").show();
+    {% else %}
+        $(".section[data-name='Approver_Section']").closest("fieldset").hide();
+        $(".section[data-name='ReviewSection2']").closest("fieldset").hide();
+    {% endif %}
+
+    $('textarea').attr("rows","7");    
+    $("legend.section-title").css("font-weight","bold");
+    $("legend.section-title").click(function(){ $(this).parent().children('table.section').toggle();});
+    $("h2.tab-title").append("<svg style='float:right;padding-right:20px; width='1em' height='1em' viewBox='0 0 16 16' class='bi bi-caret-down-fill' fill='currentColor' xmlns='http://www.w3.org/2000/svg'><path d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>");
+    $("h2.tab-title svg").click(function(){
+        $(this).parent().next().toggle();
+
+        if( $(this).parent().next().is(":hidden"))
+        {
+            $(this).removeClass('bi bi-caret-down-fill').addClass('bi bi-caret-up-fill');
+            $(this).find("path").attr("d", "M7.247 4.86l-4.796 5.481c-.566.647-.106 1.659.753 1.659h9.592a1 1 0 0 0 .753-1.659l-4.796-5.48a1 1 0 0 0-1.506 0z");
+        }
+        else{
+            $(this).removeClass('bi bi-caret-up-fill').addClass('bi bi-caret-down-fill');
+            $(this).find("path").attr("d", "M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z");
+           
+        }
+        
+    });
+    $("#hs_culturalprompttext").css("padding-bottom", "0px");
+    $("#hs_culturalprompttext").attr("rows", "6");
+    $("#hs_culturalprompttext").parent().parent().css("padding-bottom", "0px");
+    $("#hs_referralsummaryprompttext").attr("rows", "1");
+    $("#hs_referralsummaryprompttext").css("padding-bottom", "0px");
+    $("#hs_referralsummaryprompttext").parent().parent().css("padding-bottom", "0px");
+    $("#hs_stakeholderprompttext").attr("rows", "3");
+    $("#hs_stakeholderprompttext").css("padding-bottom", "0px");
+    $("#hs_stakeholderprompttext").parent().parent().css("padding-bottom", "0px");
+    $("#hs_keyissueforconsiderationprompttext").attr("rows", "1");
+    $("#hs_keyissueforconsiderationprompttext").css("padding-bottom", "0px");
+    $("#hs_keyissueforconsiderationprompttext").parent().parent().css("padding-bottom", "0px");
+
+    var criteria = $("#hs_referralcriteria").val();
+    if(criteria == 717710003)
+    {
+        $(".section[data-name='Section_CCR']").closest("fieldset").show();   
+    }
+    else{
+        $(".section[data-name='Section_CCR']").closest("fieldset").hide();        
+    }
+    $("#hs_referralcriteria").change(onCriteriaChange);
+
+    setApproverValidation($("#hs_submitforapproval :input:checked").val());
+    $("#hs_submitforapproval :input").change(onSubmitForApprovalChange);
+    $("#hs_emergencyscanteammeetingrequested").change(onCriteriaChange1);
+    $("#hs_emergencyscanmeetingrationale").change(onCriteriaChange1);
+});
+
+function onCriteriaChange()
+{
+    var criteria = $("#hs_referralcriteria").val();
+    if(criteria == 717710003)
+    {
+        $(".section[data-name='Section_CCR']").closest("fieldset").show();   
+    }
+    else{
+        $(".section[data-name='Section_CCR']").closest("fieldset").hide();        
+    }
+}
+
+function onSubmitForApprovalChange()
+{
+    setApproverValidation($(this).val());
+}
+
+function setApproverValidation(submitVal)
+{
+    if (submitVal)
+    {
+        var myVal = $('#RequiredFieldValidatorhs_approvingperson');
+        if (submitVal == '0')
+        {
+            ValidatorEnable(myVal[0], false);
+            $('#hs_approvingperson_label').parent().removeClass('required'); 
+            $('#UpdateButton').prop('value', 'Save');
+        }
+        else{
+            ValidatorEnable(myVal[0], true);
+            $('#hs_approvingperson_label').parent().addClass('required'); 
+            $('#UpdateButton').prop('value', 'Submit');
+        }
+    }
+
+}
+function onCriteriaChange1()
+{
+var isOption0Checked = $("#hs_emergencyscanteammeetingrequested_0").is(":checked");
+var isOption1Checked = $("#hs_emergencyscanteammeetingrequested_1").is(":checked");
+    if(isOption1Checked)
+    {
+        Xrm.Portal.Form.get('hs_emergencyscanmeetingrationale').setRequired(true);
+    }
+    else{
+        Xrm.Portal.Form.get('hs_emergencyscanmeetingrationale').setRequired(false);    
+    }
+}

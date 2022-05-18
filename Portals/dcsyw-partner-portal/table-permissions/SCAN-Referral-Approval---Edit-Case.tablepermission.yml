@@ -1,0 +1,14 @@
+adx_append: true
+adx_appendto: true
+adx_contactrelationship: hs_Incident_ApprovingPerson_Contact
+adx_create: false
+adx_delete: false
+adx_entitylogicalname: incident
+adx_entityname: SCAN Referral Approval - Edit Case
+adx_entitypermission_webrole:
+- 0ed2fc47-8f69-ea11-a811-000d3ad1972a
+- 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+adx_entitypermissionid: 952ce0eb-5b6f-ea11-a811-000d3ad1972a
+adx_read: true
+adx_scope: 756150001
+adx_write: true

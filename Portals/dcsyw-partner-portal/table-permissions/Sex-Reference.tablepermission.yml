@@ -1,0 +1,11 @@
+adx_append: true
+adx_appendto: true
+adx_create: true
+adx_delete: true
+adx_entitylogicalname: hs_genderreference
+adx_entityname: Sex Reference
+adx_entitypermission_webrole: []
+adx_entitypermissionid: 44852147-46bf-ea11-a812-000d3a6a0b70
+adx_read: true
+adx_scope: 756150000
+adx_write: true

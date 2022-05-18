@@ -1,0 +1,13 @@
+adx_append: true
+adx_appendto: true
+adx_contactrelationship: hs_contact_hs_attendance_Person
+adx_create: false
+adx_delete: false
+adx_entitylogicalname: hs_attendance
+adx_entityname: SCAN Attendance - Edit
+adx_entitypermission_webrole:
+- 86633a54-8f69-ea11-a811-000d3ad1972a
+adx_entitypermissionid: f7a15d91-a572-ea11-a811-000d3acacf4a
+adx_read: true
+adx_scope: 756150001
+adx_write: true

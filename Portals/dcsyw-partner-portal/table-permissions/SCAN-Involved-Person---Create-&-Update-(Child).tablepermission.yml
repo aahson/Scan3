@@ -1,0 +1,13 @@
+adx_append: true
+adx_appendto: true
+adx_create: true
+adx_delete: false
+adx_entitylogicalname: hs_involvedperson
+adx_entityname: SCAN Involved Person - Create & Update (Child)
+adx_entitypermission_webrole: []
+adx_entitypermissionid: 526cf136-5d6f-ea11-a811-000d3ad1972a
+adx_parententitypermission: 741c64b0-5b6f-ea11-a811-000d3ad1972a
+adx_parentrelationship: hs_incident_hs_involvedperson_Case
+adx_read: true
+adx_scope: 756150003
+adx_write: true

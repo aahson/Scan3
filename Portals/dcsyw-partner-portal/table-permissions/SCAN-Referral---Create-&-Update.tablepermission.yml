@@ -1,0 +1,17 @@
+adx_append: true
+adx_appendto: true
+adx_contactrelationship: hs_Incident_ReferringUser_Contact
+adx_create: true
+adx_delete: false
+adx_entitylogicalname: incident
+adx_entityname: SCAN Referral - Create & Update
+adx_entitypermission_webrole:
+- 27eb6619-8f69-ea11-a811-000d3ad1972a
+- 7a55e133-8f69-ea11-a811-000d3ad1972a
+- 0ed2fc47-8f69-ea11-a811-000d3ad1972a
+- 86633a54-8f69-ea11-a811-000d3ad1972a
+- 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+adx_entitypermissionid: 741c64b0-5b6f-ea11-a811-000d3ad1972a
+adx_read: true
+adx_scope: 756150001
+adx_write: true
