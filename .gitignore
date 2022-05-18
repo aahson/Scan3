@@ -1,0 +1,7 @@
+**/packages
+**/localtools
+nuget.exe
+**/bin
+**/obj
+.vs
+.suo
