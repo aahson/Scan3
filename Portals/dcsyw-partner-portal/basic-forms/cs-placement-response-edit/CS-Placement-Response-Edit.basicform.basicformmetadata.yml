@@ -1,0 +1,15 @@
+- adx_adddescription: false
+  adx_attributelogicalname: hs_serviceproviderusername
+  adx_entityform: 2f871f74-dee3-ea11-a813-000d3a6a0b70
+  adx_entityformforcreate: 2f871f74-dee3-ea11-a813-000d3a6a0b70
+  adx_entityformmetadataid: 0adab2ff-c0e6-ea11-a817-000d3acacf4a
+  adx_fieldisrequired: false
+  adx_ignoredefaultvalue: false
+  adx_onsavefromattribute: fullname
+  adx_onsavetype: 100000002
+  adx_prepopulatefromattribute: fullname
+  adx_prepopulatetype: 100000002
+  adx_randomizeoptionsetvalues: false
+  adx_setvalueonsave: true
+  adx_type: 100000000
+  adx_useattributedescriptionproperty: true

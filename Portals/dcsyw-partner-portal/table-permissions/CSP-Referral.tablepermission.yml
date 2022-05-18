@@ -1,0 +1,13 @@
+adx_append: true
+adx_appendto: true
+adx_contactrelationship: hs_hs_carearrangement_contact
+adx_create: true
+adx_delete: true
+adx_entitylogicalname: hs_carearrangement
+adx_entityname: CSP Referral
+adx_entitypermission_webrole:
+- 0e180cbc-bbe0-ea11-a813-000d3a6a0b70
+adx_entitypermissionid: fc6ffadc-9c45-eb11-a812-000d3acacf4a
+adx_read: true
+adx_scope: 756150001
+adx_write: true

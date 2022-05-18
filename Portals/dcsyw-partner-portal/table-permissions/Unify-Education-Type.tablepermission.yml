@@ -1,0 +1,17 @@
+adx_append: true
+adx_appendto: true
+adx_create: false
+adx_delete: false
+adx_entitylogicalname: hs_educationtype
+adx_entityname: Unify Education Type
+adx_entitypermission_webrole:
+- 27eb6619-8f69-ea11-a811-000d3ad1972a
+- 7a55e133-8f69-ea11-a811-000d3ad1972a
+- ac431d41-8f69-ea11-a811-000d3ad1972a
+- 0ed2fc47-8f69-ea11-a811-000d3ad1972a
+- 86633a54-8f69-ea11-a811-000d3ad1972a
+- 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+adx_entitypermissionid: 639d197b-e289-ea11-a811-000d3ad1972a
+adx_read: true
+adx_scope: 756150000
+adx_write: false

@@ -1,0 +1,114 @@
+- adx_name: SCANMeeting-SCANTeamOnly
+  adx_right: 2
+  adx_webpageaccesscontrolrule_webrole:
+  - 27eb6619-8f69-ea11-a811-000d3ad1972a
+  - 86633a54-8f69-ea11-a811-000d3ad1972a
+  - 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+  adx_webpageaccesscontrolruleid: 1b26f2c6-988e-ea11-a811-000d3acacf4a
+  adx_webpageid: 22955ac9-3f37-ea11-a813-000d3a795fc7
+- adx_name: SCANSchedule-SCANTeamOnly
+  adx_right: 2
+  adx_webpageaccesscontrolrule_webrole:
+  - 27eb6619-8f69-ea11-a811-000d3ad1972a
+  - 86633a54-8f69-ea11-a811-000d3ad1972a
+  - 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+  adx_webpageaccesscontrolruleid: 3755f3da-988e-ea11-a811-000d3acacf4a
+  adx_webpageid: 4ab65e2c-0a6d-ea11-a811-000d3acacf4a
+- adx_name: Grant Change to Administrators
+  adx_right: 1
+  adx_webpageaccesscontrolrule_webrole:
+  - 6f2449bf-9988-4db2-b4b7-42a52c931cc5
+  adx_webpageaccesscontrolruleid: 4e2039de-d4d5-4a0a-b1f8-b805fdbaf25b
+  adx_webpageid: de90d43b-1ff4-45f2-8de2-32eeb03c8878
+- adx_description: Referrers cannot access the Edit form for a Submitted Referral, Read Only
+  adx_name: Submitted Referral - Restrict Access to Edit
+  adx_right: 2
+  adx_webpageaccesscontrolrule_webrole:
+  - 27eb6619-8f69-ea11-a811-000d3ad1972a
+  - 0ed2fc47-8f69-ea11-a811-000d3ad1972a
+  - 86633a54-8f69-ea11-a811-000d3ad1972a
+  - 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+  adx_webpageaccesscontrolruleid: 5be1fb11-ca98-ea11-a812-000d3ad1972a
+  adx_webpageid: 68fbb77b-8c71-ea11-a811-000d3ad1972a
+- adx_description: Only users who are signed in to the Portal may access any page.
+  adx_name: Portal-SignedInUsersOnly
+  adx_right: 2
+  adx_scope: 2
+  adx_webpageaccesscontrolrule_webrole:
+  - 844598bc-d0cb-410a-b2de-b6f2c4dbc487
+  adx_webpageaccesscontrolruleid: 5e384f4f-7287-ea11-a811-000d3acacf4a
+  adx_webpageid: de90d43b-1ff4-45f2-8de2-32eeb03c8878
+- adx_name: SCAN Navigation Access Control
+  adx_right: 2
+  adx_webpageaccesscontrolrule_webrole:
+  - 27eb6619-8f69-ea11-a811-000d3ad1972a
+  - 7a55e133-8f69-ea11-a811-000d3ad1972a
+  - ac431d41-8f69-ea11-a811-000d3ad1972a
+  - 0ed2fc47-8f69-ea11-a811-000d3ad1972a
+  - 86633a54-8f69-ea11-a811-000d3ad1972a
+  - 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+  - 6f2449bf-9988-4db2-b4b7-42a52c931cc5
+  adx_webpageaccesscontrolruleid: 7f8d3d20-dd3a-ec11-8c62-002248110adb
+  adx_webpageid: 529060f4-067e-ea11-a811-000d3acacf4a
+- adx_name: Restrict Read on CSP Home Page
+  adx_right: 2
+  adx_webpageaccesscontrolrule_webrole: []
+  adx_webpageaccesscontrolruleid: 87b13f7b-3c77-eb11-a812-000d3acb59b5
+  adx_webpageid: c2715173-c145-eb11-a812-000d3acacf4a
+  statecode: 1
+  statuscode: 2
+- adx_name: SCANAbsence-SCANTeamOnly
+  adx_right: 2
+  adx_webpageaccesscontrolrule_webrole:
+  - 27eb6619-8f69-ea11-a811-000d3ad1972a
+  - 86633a54-8f69-ea11-a811-000d3ad1972a
+  - 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+  adx_webpageaccesscontrolruleid: 96d7b900-998e-ea11-a811-000d3acacf4a
+  adx_webpageid: 5c397f40-a672-ea11-a811-000d3acacf4a
+- adx_name: SCANInformation-SCANTeamOnly
+  adx_right: 2
+  adx_webpageaccesscontrolrule_webrole:
+  - 27eb6619-8f69-ea11-a811-000d3ad1972a
+  - ac431d41-8f69-ea11-a811-000d3ad1972a
+  - 0ed2fc47-8f69-ea11-a811-000d3ad1972a
+  - 86633a54-8f69-ea11-a811-000d3ad1972a
+  - 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+  adx_webpageaccesscontrolruleid: 9ccf857f-988e-ea11-a811-000d3acacf4a
+  adx_webpageid: 5f64106d-f36c-ea11-a811-000d3acacf4a
+- adx_name: SCANAgenda-SCANTeamOnly
+  adx_right: 2
+  adx_webpageaccesscontrolrule_webrole:
+  - 27eb6619-8f69-ea11-a811-000d3ad1972a
+  - 86633a54-8f69-ea11-a811-000d3ad1972a
+  - 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+  adx_webpageaccesscontrolruleid: a1b5b6b8-988e-ea11-a811-000d3acacf4a
+  adx_webpageid: ccd843e9-4837-ea11-a813-000d3a795fc7
+- adx_name: SCANCaseList-SCANTeamOnly
+  adx_right: 2
+  adx_webpageaccesscontrolrule_webrole:
+  - 27eb6619-8f69-ea11-a811-000d3ad1972a
+  - ac431d41-8f69-ea11-a811-000d3ad1972a
+  - 86633a54-8f69-ea11-a811-000d3ad1972a
+  - 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+  adx_webpageaccesscontrolruleid: d31a961b-988e-ea11-a811-000d3acacf4a
+  adx_webpageid: 6ec08605-f36c-ea11-a811-000d3acacf4a
+- adx_name: Grant Change to Content
+  adx_right: 1
+  adx_webpageaccesscontrolrule_webrole: []
+  adx_webpageaccesscontrolruleid: e058d930-56a1-41d0-86d5-8a096e76c779
+  adx_webpageid: 986692dd-ec74-44aa-89b1-b273c9567b11
+- adx_name: SCANAttendance-SCANTeamOnly
+  adx_right: 2
+  adx_webpageaccesscontrolrule_webrole:
+  - 27eb6619-8f69-ea11-a811-000d3ad1972a
+  - 86633a54-8f69-ea11-a811-000d3ad1972a
+  - 87d35ef6-7c6f-ea11-a811-000d3ad1972a
+  adx_webpageaccesscontrolruleid: f373f7f3-988e-ea11-a811-000d3acacf4a
+  adx_webpageid: 1948f447-0773-ea11-a811-000d3acacf4a
+- adx_name: CSP Navigation Access Control
+  adx_right: 2
+  adx_webpageaccesscontrolrule_webrole:
+  - 0e180cbc-bbe0-ea11-a813-000d3a6a0b70
+  - 6f2449bf-9988-4db2-b4b7-42a52c931cc5
+  adx_webpageaccesscontrolruleid: f570f22a-cb45-eb11-a812-000d3a6a0b70
+  adx_webpageid: fc24ac04-c945-eb11-a812-000d3a6a0b70

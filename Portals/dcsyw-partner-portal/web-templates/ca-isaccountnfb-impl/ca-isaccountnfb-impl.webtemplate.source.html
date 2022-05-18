@@ -1,0 +1,28 @@
+{% fetchxml feed %}
+<fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+  <entity name="account">
+    <attribute name="name" />
+    <attribute name="primarycontactid" />
+    <attribute name="telephone1" />
+    <attribute name="accountid" />
+    <order attribute="name" descending="false" />
+    <filter type="and">
+     
+      <condition attribute="hs_group" operator="eq" value="717710001" />
+      <condition attribute="accountid" value="{{request.params['id']}}" uitype="account" operator="eq"/>
+    </filter>
+  </entity>
+</fetch>
+
+{% endfetchxml %} {
+
+    "results" : [
+        {% for item in feed.results.entities %}
+        {           
+          
+            "serviceoutletname" : "{{ item.name}}"
+            
+        } {% unless forloop.last %},{% endunless %}
+        {% endfor -%}
+    ]
+}
