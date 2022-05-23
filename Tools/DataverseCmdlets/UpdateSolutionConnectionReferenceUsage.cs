@@ -22,7 +22,10 @@ namespace DataverseCmdlets
 		[Parameter(Mandatory = true)]
 		public ConnectionReferenceToUse[] ConnectionReferencesToUse { get; set; }
 
-        protected override void CustomLogic()
+		[Parameter(Mandatory = false)]
+		public bool ImpersonateOwner { get; set; } = false;
+
+		protected override void CustomLogic()
         {
 			var fetchWorkFlows = new FetchExpression($@"<fetch>
 				<entity name='workflow' >
@@ -95,17 +98,11 @@ namespace DataverseCmdlets
 
 				if (tobeupdated)
 				{
-                    //get the owner and then the aad object;
-                    service.OrganizationWebProxyClient.CallerId = (cloudFlow["ownerid"] as EntityReference).Id;
-
-     //               var newOwnerID = Guid.Parse("1c04f9ce-5bc7-ec11-a7b5-0022481800c1");
-     //               if (cloudFlowOwnerId != newOwnerID)
-     //               {
-					//	var ar = new AssignRequest();
-					//	ar.Assignee = new EntityReference("systemuser", newOwnerID);
-					//	ar.Target = new EntityReference("workflow", cloudFlow.Id);
-					//	service.Execute(ar);
-					//}
+					if (ImpersonateOwner)
+					{
+						//get the owner and then the aad object;
+						service.OrganizationWebProxyClient.CallerId = (cloudFlow["ownerid"] as EntityReference).Id;
+					}
 
 					var updatedClientData = JsonConvert.SerializeObject(clientdata, Formatting.Indented);
 					

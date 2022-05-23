@@ -5,21 +5,20 @@ $CoreToolsPath = ".\packages\Microsoft.CrmSdk.CoreTools.9.1.0.111\content\bin\co
 $clientId =     '2ad88395-b77d-4561-9441-d0e40824f9bc'; # Default Client Id which is setup against Dynamics 365 Online instances.
 $oAuthUrl =     "https://login.microsoftonline.com/common/oauth2/token";
 $env =          "unify-dev08";
+$solutionName = "UnifySCAN"
 
+if(-Not $credential )
+{
+    $credential = Get-Credential -Message "Enter credentials for connecting to $url"
+}
 
-# if(-Not $credential )
-# {
-    # $credential = Get-Credential -Message "Enter credentials for connecting to $url"
-# }
-
-# $connectionString =  "AuthType=OAuth;Url=https://$($env).crm6.dynamics.com;ClientId=$($clientId);UserName=$($credential.UserName);Password=$($credential.GetNetworkCredential().password);ReplyUrl=app://5d3e90d6-aa8e-48a8-8f2c-58b45cc67315"  
+$connectionString =  "AuthType=OAuth;Url=https://$($env).crm6.dynamics.com;ClientId=$($clientId);UserName=$($credential.UserName);Password=$($credential.GetNetworkCredential().password);ReplyUrl=app://5d3e90d6-aa8e-48a8-8f2c-58b45cc67315"  
 
  . .\packages\XrmCIFramework.9.1.0.5\tools\ExportSolution.ps1 `
 -CrmConnectionString  $connectionString `
--SolutionName UnifySCAN `
+-SolutionName $solutionName `
 -ExportSolutionOutputPath $env:TEMP `
 -ExportUnmanaged $true `
--ExportManaged $true `
 -ExportGeneralSettings $true `
 -ExportAsync $true `
 -ExportAutoNumberingSettings $true `
@@ -37,9 +36,8 @@ $env =          "unify-dev08";
 -Timeout 600 `
 -Verbose
 
-
 . .\packages\XrmCIFramework.9.1.0.5\tools\ExtractSolution.ps1 `
 -PackageType Both `
--solutionFile "$env:TEMP\UnifySCAN.zip" `
--UnpackedFilesFolder "$PSScriptRoot\..\Solutions\UnifySCAN\" `
+-solutionFile "$env:TEMP\$($solutionName).zip" `
+-UnpackedFilesFolder "$PSScriptRoot\..\Solutions\$($solutionName)\" `
 -CoreToolsPath $CoreToolsPath
