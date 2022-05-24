@@ -12,6 +12,18 @@ if(-Not $credential )
     $credential = Get-Credential -Message "Enter credentials for connecting to $url"
 }
 
+$umsln = "$env:TEMP\$($solutionName).zip"
+$msln ="$env:TEMP\$($solutionName)_managed.zip"
+if(Test-Path $umsln)
+{
+	Remove-Item -Path $umsln
+}
+if(Test-Path $msln)	
+{
+	Remove-Item -Path $msln 
+}
+
+
 $connectionString =  "AuthType=OAuth;Url=https://$($env).crm6.dynamics.com;ClientId=$($clientId);UserName=$($credential.UserName);Password=$($credential.GetNetworkCredential().password);ReplyUrl=app://5d3e90d6-aa8e-48a8-8f2c-58b45cc67315"  
 
  . .\packages\XrmCIFramework.9.1.0.5\tools\ExportSolution.ps1 `
@@ -19,6 +31,7 @@ $connectionString =  "AuthType=OAuth;Url=https://$($env).crm6.dynamics.com;Clien
 -SolutionName $solutionName `
 -ExportSolutionOutputPath $env:TEMP `
 -ExportUnmanaged $true `
+-ExportManaged $true `
 -ExportGeneralSettings $true `
 -ExportAsync $true `
 -ExportAutoNumberingSettings $true `
