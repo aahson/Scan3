@@ -25,6 +25,8 @@ Import-Module $cmdlets  -Verbose
 $connectionReferencesToUse = @(
 	@{ForConnectionType='shared_commondataserviceforapps';ConnectionReferenceName='hs_sharedcommondataserviceforapps_53ef3'}
 	@{ForConnectionType='shared_commondataservice';ConnectionReferenceName='hs_sharedcommondataservice_5a5a0'}
+	@{ForConnectionType='shared_sharepointonline';ConnectionReferenceName='hs_sharedsharepointonline_ff935'}
+	@{ForConnectionType='shared_onedriveforbusiness';ConnectionReferenceName='hs_onedriveforbusinesscr'}
 );
 
 Update-SolutionConnectionReferenceUsage  -ConnectionString $connectionString -SolutionName UnifySCAN -ConnectionReferencesToUse $connectionReferencesToUse  -Verbose

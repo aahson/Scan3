@@ -5,3 +5,5 @@ nuget.exe
 **/obj
 .vs
 .suo
+*.user
+node_modules
