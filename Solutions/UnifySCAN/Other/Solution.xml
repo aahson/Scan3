@@ -82,6 +82,7 @@
     <RootComponents>
       <RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
       <RootComponent type="29" id="{52bfe8e1-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{891f12e3-f07f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{b663de03-f57f-ea11-a811-000d3ad1972a}" behavior="0" />
 	  <RootComponent type="29" id="{61a712c1-fc7f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="62" schemaName="hs_SCAN" behavior="0" />
@@ -91,7 +92,7 @@
       <MissingDependency>
         <Required type="62" schemaName="hs_SCAN" solution="HumanServices (1.2.0.1)" />
         <Dependent type="62" schemaName="hs_SCAN" />
-      </MissingDependency>
-    </MissingDependencies>
-  </SolutionManifest>
+	  </MissingDependency>
+  </MissingDependencies>
+</SolutionManifest>
 </ImportExportXml>
