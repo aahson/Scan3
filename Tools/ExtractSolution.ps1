@@ -12,26 +12,24 @@ if(-Not $credential )
     $credential = Get-Credential -Message "Enter credentials for connecting to $url"
 }
 
-$umsln = "$env:TEMP\$($solutionName).zip"
-$msln ="$env:TEMP\$($solutionName)_managed.zip"
-if(Test-Path $umsln)
+$tempFolder = "$PSScriptRoot\temp\"
+if((Test-Path $tempFolder) -eq $true)
 {
-	Remove-Item -Path $umsln
+	Remove-Item -Path $tempFolder -Recurse
 }
-if(Test-Path $msln)	
-{
-	Remove-Item -Path $msln 
-}
+New-Item -Path "$PSScriptRoot" -Name "temp" -ItemType "directory"
 
+
+Write-Host "Exporting solution $($solutionName) from $env" -ForegroundColor Magenta
 
 $connectionString =  "AuthType=OAuth;Url=https://$($env).crm6.dynamics.com;ClientId=$($clientId);UserName=$($credential.UserName);Password=$($credential.GetNetworkCredential().password);ReplyUrl=app://5d3e90d6-aa8e-48a8-8f2c-58b45cc67315"  
 
  . .\packages\XrmCIFramework.9.1.0.5\tools\ExportSolution.ps1 `
 -CrmConnectionString  $connectionString `
 -SolutionName $solutionName `
--ExportSolutionOutputPath $env:TEMP `
+-ExportSolutionOutputPath $tempFolder `
 -ExportUnmanaged $true `
--ExportManaged $true `
+-ExportManaged $false `
 -ExportGeneralSettings $true `
 -ExportAsync $true `
 -ExportAutoNumberingSettings $true `
@@ -49,8 +47,10 @@ $connectionString =  "AuthType=OAuth;Url=https://$($env).crm6.dynamics.com;Clien
 -Timeout 600 `
 -Verbose
 
-. .\packages\XrmCIFramework.9.1.0.5\tools\ExtractSolution.ps1 `
--PackageType Both `
--solutionFile "$env:TEMP\$($solutionName).zip" `
--UnpackedFilesFolder "$PSScriptRoot\..\Solutions\$($solutionName)\" `
--CoreToolsPath $CoreToolsPath
+Write-Host "Extracting the solution zip from $tempFolder\$($solutionName).zip into $PSScriptRoot\..\Solutions\$($solutionName)\" -ForegroundColor Magenta
+
+packages\Microsoft.CrmSdk.CoreTools.9.1.0.111\content\bin\coretools\SolutionPackager.exe /a:Extract /p:Unmanaged /z:"$tempFolder\$($solutionName).zip" /f:"$PSScriptRoot\..\Solutions\$($solutionName)\" /ad:Yes /aw:Yes
+
+Write-Host "Making sure solution.xml is updated so that <Managed> element is "2" (for ""both"")" -ForegroundColor Magenta
+$solutionXmlName = "$PSScriptRoot\..\Solutions\$($solutionName)\Other\Solution.xml"
+(Get-Content $solutionXmlName) -Replace '<Managed>0</Managed>', '<Managed>2</Managed>' | Set-Content $solutionXmlName

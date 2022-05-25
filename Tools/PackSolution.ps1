@@ -2,18 +2,18 @@
 
 $CoreToolsPath = ".\packages\Microsoft.CrmSdk.CoreTools.9.1.0.111\content\bin\coretools";
 
-. .\packages\XrmCIFramework.9.1.0.5\tools\PackSolution.ps1 `
--CoreToolsPath $CoreToolsPath `
--UnpackedFilesFolder "$PSScriptRoot\..\Solutions\UnifySCAN\" `
--IncludeVersionInSolutionFile  $true `
--OutputPath "$PSScriptRoot\obj" `
--LogsDirectory "$PSScriptRoot\obj" `
--PackageType Unmanaged 
 
-. .\packages\XrmCIFramework.9.1.0.5\tools\PackSolution.ps1 `
--CoreToolsPath $CoreToolsPath `
--UnpackedFilesFolder "$PSScriptRoot\..\Solutions\UnifySCAN\" `
--IncludeVersionInSolutionFile  $true `
--OutputPath "$PSScriptRoot\obj" `
--LogsDirectory "$PSScriptRoot\obj" `
--PackageType Managed 
+$tempFolder = "$PSScriptRoot\temp\"
+if((Test-Path $tempFolder) -eq $true)
+{
+	Remove-Item -Path $tempFolder -Recurse
+}
+New-Item -Path "$PSScriptRoot" -Name "temp" -ItemType "directory"
+
+packages\Microsoft.CrmSdk.CoreTools.9.1.0.111\content\bin\coretools\SolutionPackager.exe `
+/a:Pack `
+/p:Both `
+/f:"$PSScriptRoot\..\Solutions\UnifySCAN\" `
+/z:"$tempFolder\unmanaged.zip" `
+/l:"$tempFolder\" `
+/e:Verbose
