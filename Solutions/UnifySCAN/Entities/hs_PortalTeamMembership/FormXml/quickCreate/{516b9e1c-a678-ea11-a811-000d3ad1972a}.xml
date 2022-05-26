@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{516b9e1c-a678-ea11-a811-000d3ad1972a}</formid>
+    <IntroducedVersion>0.0.1.18</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form maxWidth="1920" solutionaction="Modified">
+      <formLibraries solutionaction="Added">
+        <Library name="hs_TeamMemberships" libraryUniqueId="{64d9e893-8b2a-7e16-259d-8817c8074776}" />
+      </formLibraries>
+      <events solutionaction="Added">
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="hideRoles" libraryName="hs_TeamMemberships" handlerUniqueId="{61d259ad-47d2-bb3a-e118-77e4922b3981}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description=" Quick Create form" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>
