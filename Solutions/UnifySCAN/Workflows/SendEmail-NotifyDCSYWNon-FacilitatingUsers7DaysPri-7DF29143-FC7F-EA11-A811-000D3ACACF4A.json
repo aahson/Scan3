@@ -1,0 +1,285 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataservice": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+        },
+        "api": {
+          "name": "shared_commondataservice"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "E. Australia Standard Time",
+            "schedule": {
+              "hours": [
+                "6"
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "879b7178-5204-4c89-87e1-51a04e18f5fb"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "Get_Agenda_Items": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "c6854071-2f13-422e-b98d-b21eee048910"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataservice",
+              "operationId": "GetItems_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+            },
+            "parameters": {
+              "dataset": "default.cds",
+              "table": "hs_agendaitems",
+              "$filter": "hs_starttime ge @{addDays(utcNow(),7)} and hs_starttime le @{addDays(utcNow(),8)} and hs_agendatype ne 717710006 and hs_agendatype ne 717710005"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('Get_Agenda_Items')?['body/value']",
+              "actions": {
+                "Get_Attendance": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "a632363c-35de-46fc-8025-d4729d5e7113"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataservice",
+                      "operationId": "GetItems_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                    },
+                    "parameters": {
+                      "dataset": "default.cds",
+                      "table": "hs_attendances",
+                      "$filter": "_hs_agendaitem_value eq @{items('Apply_to_each')?['hs_agendaitemid']} and hs_attendancerole ne 717710000 and hs_attendancerole ne 717710001"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Get_Team": {
+                  "runAfter": {
+                    "Get_Attendance": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "71190a81-b87f-409e-aa97-139c2efc3b81"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataservice",
+                      "operationId": "GetItem_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                    },
+                    "parameters": {
+                      "dataset": "default.cds",
+                      "table": "teams",
+                      "id": "@items('Apply_to_each')?['_hs_team_value']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Apply_to_each_2": {
+                  "foreach": "@outputs('Get_Attendance')?['body/value']",
+                  "actions": {
+                    "Condition_2": {
+                      "actions": {
+                        "Create_a_new_record_2": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "b461920e-6eaa-467e-a809-887326c4e8d0"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "CreateRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "emails",
+                              "item/activitypointer_activity_parties": [
+                                {
+                                  "participationtypemask": 1,
+                                  "partyid@odata.bind": "queues(@{outputs('Get_Team')?['body/_queueid_value']})"
+                                },
+                                {
+                                  "participationtypemask": 2,
+                                  "partyid@odata.bind": "systemusers(@{items('Apply_to_each_2')?['_hs_attendinguser_value']})"
+                                }
+                              ],
+                              "item/hs_createdbyflow": true,
+                              "item/description": "An agenda item you are attending is within a week:<br>\nSCAN Team: @{outputs('Get_Team')?['body/name']}<br>\nCase Title: @{outputs('Get_Case')?['body/title']}<br>\nAgenda Item Time: @{formatDateTime(items('Apply_to_each')?['hs_starttime'], 'dd/MM/yyyy ')}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. \n",
+                              "item/deliveryattempts": 0,
+                              "item/statuscode": 1,
+                              "item/subject": "A SCAN Agenda Item For Your Attendance Is Within A Week"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "Perform_a_bound_action": {
+                          "runAfter": {
+                            "Create_a_new_record_2": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "2a07ecd3-e224-4574-927f-0edf6e9b9a69"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "PerformBoundAction",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "emails",
+                              "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                              "recordId": "@outputs('Create_a_new_record_2')?['body/activityid']",
+                              "item/IssueSend": true
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "expression": {
+                        "not": {
+                          "equals": [
+                            "@items('Apply_to_each_2')?['_hs_attendinguser_value']",
+                            "@null"
+                          ]
+                        }
+                      },
+                      "metadata": {
+                        "operationMetadataId": "d2debb7f-789c-4a0b-9a04-63839747c2f4"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {
+                    "Get_Case": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "58644a34-1a1a-41f2-ad12-3a61eda39053"
+                  },
+                  "type": "Foreach"
+                },
+                "Get_Case": {
+                  "runAfter": {
+                    "Get_Team": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "0ab3e2fb-237b-426c-bfad-7ab14fedef8e"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataservice",
+                      "operationId": "GetItem_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                    },
+                    "parameters": {
+                      "dataset": "default.cds",
+                      "table": "incidents",
+                      "id": "@items('Apply_to_each')?['_hs_case_value']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "2b8745ab-afb3-4a28-a8e0-a9ac92bb5b5f"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "Get_Agenda_Items": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "16c661ae-0575-4923-91f8-9be80e077a8f"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@empty(outputs('Get_Agenda_Items')?['body'])",
+                "@true"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "f5b16df2-ab0a-454f-8763-8457d3f7322f"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}
