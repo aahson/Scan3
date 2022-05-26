@@ -8,7 +8,7 @@
     <Descriptions>
       <Description description="Solution containing SCAN product components." languagecode="1033" />
     </Descriptions>
-    <Version>1.0.0.2</Version>
+    <Version>1.0.0.4</Version>
     <Managed>2</Managed>
     <Publisher>
       <UniqueName>humanservices</UniqueName>
@@ -81,6 +81,8 @@
     </Publisher>
     <RootComponents>
       <RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
+      <RootComponent type="20" id="{b8a54985-5d5f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="20" id="{c6ff40f3-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{52bfe8e1-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{891f12e3-f07f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{b663de03-f57f-ea11-a811-000d3ad1972a}" behavior="0" />
