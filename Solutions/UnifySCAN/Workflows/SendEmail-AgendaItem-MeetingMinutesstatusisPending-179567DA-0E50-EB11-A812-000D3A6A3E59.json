@@ -1,0 +1,185 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Agenda_item_meeting_minutes_status_is_Pending_Completed": {
+          "metadata": {
+            "operationMetadataId": "2ec3efdc-cbca-43ba-a4f5-b330224ad963"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hs_agendaitem",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_meetingminutesstatus",
+              "subscriptionRequest/filterexpression": "hs_meetingminutesstatus eq 717710003"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Active_Attendance_Coordinators": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "b6dd9829-c628-4942-9bc1-091f0cba9487"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_attendances",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_attendance\">\n    <attribute name=\"hs_attendanceid\" />\n    <attribute name=\"hs_name\" />\n    <attribute name=\"createdon\" />\n    <attribute name=\"hs_attendinguser\" />\n    <order attribute=\"hs_name\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_agendaitem\" operator=\"eq\" value=\"@{triggerOutputs()?['body/hs_agendaitemid']}\" />\n      <condition attribute=\"hs_attendancerole\" operator=\"eq\" value=\"717710000\" />\n      <condition attribute=\"hs_attendinguser\" operator=\"not-null\" />\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n    </filter>\n  </entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Get_Agenda_Scan_Team": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "cbd78447-3f51-4498-bca6-709d58d3130e"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "teams",
+                  "recordId": "@triggerOutputs()?['body/_hs_team_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_to_each": {
+              "foreach": "@outputs('Get_Active_Attendance_Coordinators')?['body/value']",
+              "actions": {
+                "Create_Email": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "b0067c8f-4d95-401a-8ddd-0d7c918b023f"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "emails",
+                      "item/activitypointer_activity_parties": [
+                        {
+                          "participationtypemask": 1,
+                          "partyid@odata.bind": "queues(@{outputs('Get_Agenda_Scan_Team')?['body/_queueid_value']})"
+                        },
+                        {
+                          "participationtypemask": 2,
+                          "partyid@odata.bind": "systemusers(@{items('Apply_to_each')?['_hs_attendinguser_value']})"
+                        }
+                      ],
+                      "item/hs_createdbyflow": true,
+                      "item/description": "Minutes for a SCAN Meeting are available for Coordinator review: <br>\nMinutes Status : Pending Complete <br>\nSCAN Team: @{outputs('Get_Agenda_Scan_Team')?['body/name']} <br>\nAgenda Item: @{triggerOutputs()?['body/hs_name']}<br>\nAgenda Item Date: @{formatDateTime(triggerOutputs()?['body/hs_starttime'],'dd/MM/yyyy')}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
+                      "item/deliveryattempts": 0,
+                      "item/statuscode": 1,
+                      "item/subject": "Minutes for a SCAN Meeting are available for Coordinator review"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Perform_a_bound_action": {
+                  "runAfter": {
+                    "Create_Email": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "0a17fd8f-47b7-4d41-a32a-25cf6e073e68"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "PerformBoundAction",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "emails",
+                      "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                      "recordId": "@outputs('Create_Email')?['body/activityid']",
+                      "item/IssueSend": true
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Agenda_Scan_Team": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "fcab7d0f-adcc-4e8a-b3a0-0d927d47ff24"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "Get_Active_Attendance_Coordinators": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@empty(outputs('Get_Active_Attendance_Coordinators')?['body'])",
+              "@false"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "429afaf1-f4a3-470a-a104-13317ded1661"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

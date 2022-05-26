@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.22043.144" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <SolutionManifest>
+<ImportExportXml version="9.2.22051.136" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SolutionManifest>
     <UniqueName>UnifySCAN</UniqueName>
     <LocalizedNames>
       <LocalizedName description="Unify SCAN" languagecode="1033" />
@@ -83,6 +83,7 @@
       <RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
       <RootComponent type="20" id="{b8a54985-5d5f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="20" id="{c6ff40f3-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{179567da-0e50-eb11-a812-000d3a6a3e59}" behavior="0" />
       <RootComponent type="29" id="{52bfe8e1-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{891f12e3-f07f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{b663de03-f57f-ea11-a811-000d3ad1972a}" behavior="0" />
@@ -93,7 +94,7 @@
     </RootComponents>
     <MissingDependencies>
       <MissingDependency>
-        <Required type="62" schemaName="hs_SCAN" solution="HumanServices (1.2.0.1)" />
+            <Required type="62" schemaName="hs_SCAN" solution="HumanServices (1.2.0.1)" />
         <Dependent type="62" schemaName="hs_SCAN" />
       </MissingDependency>
     </MissingDependencies>
