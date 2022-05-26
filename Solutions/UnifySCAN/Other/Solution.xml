@@ -82,6 +82,7 @@
     <RootComponents>
       <RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
       <RootComponent type="1" schemaName="hs_portalteammembership" behavior="1" />
+      <RootComponent type="1" schemaName="incident" behavior="2" />
       <RootComponent type="9" schemaName="hs_meetingminutesstatus" behavior="0" />
       <RootComponent type="20" id="{b8a54985-5d5f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="20" id="{c6ff40f3-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
