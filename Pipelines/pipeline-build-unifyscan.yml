@@ -28,7 +28,7 @@ stages:
         echo "Build $buildNumber"
         Write-Host "##vso[task.setvariable variable=solutionVersionZip;]$solutionVersionFormatted"
         Write-Host "##vso[build.updatebuildnumber]$buildNumber"
-
+       
     - task: PowerPlatformToolInstaller@0
       inputs:
         DefaultVersion: true
@@ -64,6 +64,31 @@ stages:
        archiveType: 'zip'
        archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-ReferenceData.zip' 
        replaceExistingArchive: true
+
+    - task: NuGetToolInstaller@1
+      displayName: 'INIT: Install NuGet'
+
+    - task: NuGetCommand@2
+      displayName: 'INIT: NuGet restore DataverseCmdlets'
+      inputs:
+        command: restore
+        restoreSolution: '$(System.DefaultWorkingDirectory)/Tools/DataverseCmdlets.sln'
+        
+    - task: MSBuild@1
+      displayName: 'BUILD: DataverseCmdlets'
+      inputs:
+        solution: '$(System.DefaultWorkingDirectory)/Tools/DataverseCmdlets.sln'
+        clean: true
+        createLogFile: true
+        logFileVerbosity: diagnostic
+        configuration: release
+        
+    - task: CopyFiles@2
+      displayName: 'COPY: DataverseCmdlets dll to ArtifactStagingDirectory'
+      inputs:
+        SourceFolder: '$(Build.SourcesDirectory)\Tools\DataverseCmdlets\bin\Release'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)\DataverseCmdlets'
+
 
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Solution Files'

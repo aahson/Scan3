@@ -30,6 +30,3 @@ $connectionReferencesToUse = @(
 );
 
 Update-SolutionConnectionReferenceUsage  -ConnectionString $connectionString -SolutionName UnifySCAN -ConnectionReferencesToUse $connectionReferencesToUse  -Verbose
-
-
-#Enable-CloudFlowsInSolution  -ConnectionString $connectionString -SolutionName UnifySCAN
