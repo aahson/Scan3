@@ -132,7 +132,7 @@
                               "item/description": "A new SCAN Referral has been submitted for your approval:<br>\nSCAN Team: @{outputs('Get_Team')?['body/name']}<br>\nCase Title: <A HREF=\"@{variables('PortalCaseURL')}@{triggerOutputs()?['body/incidentid']}\">@{triggerOutputs()?['body/title']}  </A><br>\nSubmitted By: @{outputs('Get_referrer')?['body/fullname']}<br>\nReferring Agency: @{outputs('Get_Agency')?['body/name']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
                               "item/deliveryattempts": 0,
                               "item/statuscode": 1,
-                              "item/subject": "A New SCAN Referral Has Been Submitted For Your Approval"
+                              "item/subject": "REFERRAL SUBMITTED - A new SCAN referral has been submitted for your approval"
                             },
                             "authentication": "@parameters('$authentication')"
                           }
@@ -196,7 +196,7 @@
                             "item/description": "A new SCAN Referral has been submitted for your approval:<br>\nSCAN Team: @{outputs('Get_Team')?['body/name']}<br>\nCase Title: <A HREF=\"@{variables('PortalCaseURL')}@{triggerOutputs()?['body/incidentid']}\">@{triggerOutputs()?['body/title']}  </A><br>\nSubmitted By: @{outputs('Get_referrer')?['body/fullname']}<br>\nReferring Agency:  @{outputs('Get_Agency')?['body/name']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
                             "item/deliveryattempts": 0,
                             "item/statuscode": 1,
-                            "item/subject": "A New SCAN Referral Has Been Submitted For Your Approval"
+                            "item/subject": "REFERRAL SUBMITTED - A new SCAN referral has been submitted for your approval"
                           },
                           "authentication": "@parameters('$authentication')"
                         }
@@ -353,7 +353,7 @@
                         "item/description": "A new SCAN Referral has been submitted for your approval:<br>\nSCAN Team: @{outputs('Get_Team')?['body/name']}<br>\nCase Title: <A HREF=\"@{variables('CrmCaseURL')}@{triggerOutputs()?['body/incidentid']}\">@{triggerOutputs()?['body/title']}  </A><br>\nSubmitted By: @{outputs('Get_DCSYW_Referrer')?['body/fullname']}<br>\nReferring Agency: @{outputs('Get_Agency')?['body/name']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
                         "item/deliveryattempts": 0,
                         "item/statuscode": 1,
-                        "item/subject": "A New SCAN Referral Has Been Submitted For Your Approval"
+                        "item/subject": "REFERRAL SUBMITTED - A new SCAN referral has been submitted for your approval"
                       },
                       "authentication": "@parameters('$authentication')"
                     }

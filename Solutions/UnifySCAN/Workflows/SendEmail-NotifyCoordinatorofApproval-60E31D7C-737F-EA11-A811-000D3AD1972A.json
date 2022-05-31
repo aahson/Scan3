@@ -87,7 +87,7 @@
                           "item/description": "A new SCAN Referral has been approved by an Agency:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nCase Title: @{triggerOutputs()?['body/title']}<br>\nApproved By: @{outputs('Get_record_3')?['body/fullname']}@{outputs('Get_record_4')?['body/fullname']}<br>\nReferring Agency: @{outputs('Get_record_5')?['body/name']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
                           "item/deliveryattempts": 0,
                           "item/statuscode": 1,
-                          "item/subject": "A New SCAN Referral Has Been Approved For Submission"
+                          "item/subject": "REFERRAL APPROVED - A new SCAN referral has been approved for submission"
                         },
                         "authentication": "@parameters('$authentication')"
                       }

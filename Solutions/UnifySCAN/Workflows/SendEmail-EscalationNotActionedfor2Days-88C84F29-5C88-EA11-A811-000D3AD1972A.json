@@ -193,7 +193,7 @@
                                             "item/description": "Meeting minutes for a SCAN case have been finalised:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nAgenda Item: @{triggerOutputs()?['body/hs_name']}<br>\nMeeting Type: @{items('Apply_to_each')?['_hs_agendaitem_type']}<br>\nAgenda Item Date: @{triggerOutputs()?['body/hs_starttime']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. \n\n",
                                             "item/deliveryattempts": 0,
                                             "item/statuscode": 1,
-                                            "item/subject": "Meeting Minutes For A SCAN Case Have Been Finalised"
+                                            "item/subject": "MINUTES FINALISED - Meeting minutes for a SCAN case have been finalised"
                                           },
                                           "authentication": "@parameters('$authentication')"
                                         }

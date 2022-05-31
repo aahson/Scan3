@@ -85,7 +85,7 @@
                           "item/description": "Meeting minutes for a completed agenda item have not been finalised for 5 days:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nAgenda Item: @{triggerOutputs()?['body/hs_name']} <br>\n",
                           "item/deliveryattempts": 0,
                           "item/statuscode": 1,
-                          "item/subject": "A SCAN Case Has Been Accepted For 10 Days Without Being On A Meeting"
+                          "item/subject": "ALERT - A SCAN case has been accepted for 2 days without being on a meeting"
                         },
                         "authentication": "@parameters('$authentication')"
                       }
