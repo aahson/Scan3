@@ -36,9 +36,21 @@ adx_settings: >-
 
       {
 
-        "Type": "DeleteAction",
+        "Type": "SubmitAction",
 
-        "ShowModal": 1,
+        "ButtonBusyLabel": [
+
+          {
+
+            "Type": "LanguageResources",
+
+            "LCID": 1033,
+
+            "Value": ""
+
+          }
+
+        ],
 
         "SuccessMessage": [
 
@@ -53,12 +65,6 @@ adx_settings: >-
           }
 
         ],
-
-        "OnComplete": 0,
-
-        "RedirectWebpageId": "",
-
-        "RedirectUrl": "",
 
         "ButtonLabel": [
 
@@ -95,6 +101,8 @@ adx_settings: >-
         "ActionButtonPlacement": 0,
 
         "ActionButtonAlignment": 0,
+
+        "ShowModal": 0,
 
         "Confirmation": [
 

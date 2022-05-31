@@ -1,3 +1,7 @@
+- adx_description: To configure the file size to a maximum of 50 MB by using the site setting SharePoint/MaxUploadSize
+  adx_name: SharePoint/MaxUploadSize
+  adx_sitesettingid: 03f96c61-f208-eb11-a813-000d3a6a398b
+  adx_value: 5120
 - adx_description: Denies use of the portal to minors. By default, it is set to false.
   adx_name: Authentication/Registration/DenyMinors
   adx_sitesettingid: 0f61a2f2-39a9-e711-80c7-000d3afd3574
@@ -6,19 +10,46 @@
   adx_name: Authentication/Registration/LocalLoginDeprecated
   adx_sitesettingid: 1cdd92e9-7bad-e711-80c7-000d3afd1882
   adx_value: False
+- adx_name: Authentication/OpenIdConnect/OpenId_1/RedirectUri
+  adx_sitesettingid: 272ada3e-1ca1-ec11-b400-00224892e26b
+  adx_value: https://unifydev8partnerportal.powerappsportals.com/signin-openid_1
+- adx_name: Authentication/OpenIdConnect/OpenId_1/Authority
+  adx_sitesettingid: 282ada3e-1ca1-ec11-b400-00224892e26b
+  adx_value: https://uat.auth.qld.gov.au/auth/realms/tell-us-once/
+- adx_name: Authentication/OpenIdConnect/OpenId_1/ClientSecret
+  adx_sitesettingid: 3430de3e-1ca1-ec11-b400-00224892ef83
+  adx_value: 8dc009fd-700a-4c12-8295-3ef786f222fd
 - adx_description: Set whether the header web template is output cached.
   adx_name: Header/OutputCache/Enabled
   adx_sitesettingid: 39331662-ca04-44cf-b333-6d66b0209336
   adx_value: True
+- adx_name: Authentication/OpenIdConnect/OpenId_1/PostLogoutRedirectUri
+  adx_sitesettingid: 3d8c113a-1ca1-ec11-b400-00224892e133
+  adx_value: https://auth.qld.gov.au/auth/realms/tell-us-once/protocol/openid-connect/logout?redirect_uri=https%3A%2F%2Funifyportal.cyjma.qld.gov.au
+- adx_name: Authentication/OpenIdConnect/OpenId_1/ResponseType
+  adx_sitesettingid: 3e8c113a-1ca1-ec11-b400-00224892e133
+  adx_value: code
+- adx_name: Authentication/OpenIdConnect/OpenId_1/Scope
+  adx_sitesettingid: 3f8c113a-1ca1-ec11-b400-00224892e133
+  adx_value: openid
 - adx_name: Profile/ShowMarketingOptionsPanel
   adx_sitesettingid: 40aef340-7441-4494-b493-2f0d97d87efe
   adx_value: True
 - adx_name: Profile/ForceSignUp
   adx_sitesettingid: 479cf4df-a582-e211-a2ad-00155d036906
   adx_value: False
+- adx_name: Authentication/OpenIdConnect/OpenId_1/RegistrationClaimsMapping
+  adx_sitesettingid: 5041b9df-b8d1-ec11-a7b6-0022481800c1
+  adx_value: hs_serviceproviderclaim=acr
+- adx_name: Authentication/OpenIdConnect/OpenId_1/ValidateAudience
+  adx_sitesettingid: 50c0723d-1ca1-ec11-b400-00224892e46d
+  adx_value: false
 - adx_name: HTTP/X-Frame-Options
   adx_sitesettingid: 51138c9f-eb33-46ea-817a-442931cb540a
   adx_value: SAMEORIGIN
+- adx_name: Authentication/OpenIdConnect/OpenId_1/ClientId
+  adx_sitesettingid: 51c0723d-1ca1-ec11-b400-00224892e46d
+  adx_value: cyjma-unify-4583299
 - adx_description: Setting controls whether attachments will be displayed on Knowledge articles
   adx_name: KnowledgeManagement/DisplayNotes
   adx_sitesettingid: 5457ee60-5a25-472f-a733-dd4969268fa7
@@ -27,25 +58,16 @@
   adx_name: search/query
   adx_sitesettingid: 5d1e8f94-6b66-e211-9d9e-00155d03a715
   adx_value: +(@Query) _title:(@Query) _logicalname:knowledgearticle~0.9^0.3 _logicalname:annotation~0.9^0.25 _logicalname:adx_webpage~0.9^0.2 -_logicalname:adx_webfile~0.9 adx_partialurl:(@Query) _logicalname:adx_blogpost~0.9^0.1 -_logicalname:adx_communityforumthread~0.9
+- adx_name: Authentication/OpenIdConnect/OpenId_1/ExternalLogoutEnabled
+  adx_sitesettingid: 66edcc3c-1ca1-ec11-b400-00224892e243
+  adx_value: true
+- adx_name: Authentication/OpenIdConnect/OpenId_1/ResponseMode
+  adx_sitesettingid: 6bc3dc3e-1ca1-ec11-b400-00224892e652
+  adx_value: query
 - adx_description: Enabling this setting will show all customer activity on the portal timeline.
   adx_name: CustomerSupport/DisplayAllUserActivitiesOnTimeline
   adx_sitesettingid: 6c25f2f8-6090-4f9e-bc3a-dae06cfee206
   adx_value: false
-- adx_name: Authentication/OpenIdConnect/OpenId_1/MetadataAddress
-  adx_sitesettingid: 70b2f818-20c8-eb11-bacc-0022480fefa6
-  adx_value: https://uat.auth.qld.gov.au/auth/realms/tell-us-once/.well-known/openid-configuration
-- adx_name: Authentication/OpenIdConnect/OpenId_1/ResponseType
-  adx_sitesettingid: 71b2f818-20c8-eb11-bacc-0022480fefa6
-  adx_value: code
-- adx_name: Authentication/OpenIdConnect/OpenId_1/ValidateAudience
-  adx_sitesettingid: 72b2f818-20c8-eb11-bacc-0022480fefa6
-  adx_value: false
-- adx_name: Authentication/OpenIdConnect/OpenId_1/ValidateIssuer
-  adx_sitesettingid: 73b2f818-20c8-eb11-bacc-0022480fefa6
-  adx_value: false
-- adx_name: Authentication/OpenIdConnect/OpenId_1/ClientId
-  adx_sitesettingid: 74b2f818-20c8-eb11-bacc-0022480fefa6
-  adx_value: Cyjma-Unify-serviceprovider-traindelivery
 - adx_description: Used to group a set of entities under an entry in the record type facet view.
   adx_name: Search/RecordTypeFacetsEntities
   adx_sitesettingid: 768d104b-e732-4460-824f-e40f38f87da5
@@ -54,10 +76,6 @@
   adx_name: Authentication/LoginThrottling/MaxInvaildAttemptsFromIPAddress
   adx_sitesettingid: 7ce4de7f-b1fa-e511-80d3-00155db754a9
   adx_value: 1000
-- adx_description: To configure the file size to a maximum of 50 MB by using the site setting SharePoint/MaxUploadSize
-  adx_name: SharePoint/MaxUploadSize
-  adx_sitesettingid: 81cf393b-9e0d-eb11-a813-000d3a6a9d75
-  adx_value: 5120
 - adx_name: Authentication/Registration/Enabled
   adx_sitesettingid: 898cd4cc-976c-e211-9d9e-00155d03a715
   adx_value: true
@@ -106,6 +124,9 @@
 - adx_name: Site/EnableCustomPluginError
   adx_sitesettingid: 942a4f76-e989-ea11-a811-000d3acacf4a
   adx_value: true
+- adx_name: Authentication/OpenIdConnect/OpenId_1/LoginClaimsMapping
+  adx_sitesettingid: 94e9ee5b-b8d1-ec11-a7b6-0022481800c1
+  adx_value: hs_serviceproviderclaim=acr
 - adx_description: Sets whether or not the portal can redirect the user to the profile page after successful sign-in. By default, it is set to true.
   adx_name: Authentication/Registration/ProfileRedirectEnabled
   adx_sitesettingid: 95a18fc1-622b-e711-80df-00155dfcea14
@@ -114,6 +135,10 @@
 - adx_name: Authentication/OpenAuth/Twitter/ConsumerKey
   adx_sitesettingid: 998cd4cc-976c-e211-9d9e-00155d03a715
   importsequencenumber: 5
+- adx_description: To configure the file size to a maximum of 50 MB by using the site setting SharePoint/MaxUploadSize
+  adx_name: SharePoint/MaxUploadSize
+  adx_sitesettingid: 9a0a72ef-0f0a-eb11-a813-000d3acb4d13
+  adx_value: 5120
 - adx_description: 'The amount of time the IP address will have to wait if Authentication/LoginThrottling/MaxInvaildAttemptsFromIPAddress occur within Authentication/LoginThrottling/MaxAttemptsTimeLimitTimeSpan amount of time. Default: 00:10:00 (10 mins)'
   adx_name: Authentication/LoginThrottling/IpAddressTimeoutTimeSpan
   adx_sitesettingid: 9d833015-b1fa-e511-80d3-00155db754a9
@@ -139,6 +164,15 @@
 - adx_name: Authentication/OpenAuth/Facebook/AppId
   adx_sitesettingid: b98cd4cc-976c-e211-9d9e-00155d03a715
   importsequencenumber: 5
+- adx_name: Authentication/OpenIdConnect/OpenId_1/MetadataAddress
+  adx_sitesettingid: c170293c-1ca1-ec11-b400-00224892e8c5
+  adx_value: https://uat.auth.qld.gov.au/auth/realms/tell-us-once/.well-known/openid-configuration
+- adx_name: Authentication/OpenIdConnect/OpenId_1/AllowContactMappingWithEmail
+  adx_sitesettingid: c270293c-1ca1-ec11-b400-00224892e8c5
+  adx_value: true
+- adx_name: Authentication/OpenIdConnect/OpenId_1/Caption
+  adx_sitesettingid: c370293c-1ca1-ec11-b400-00224892e8c5
+  adx_value: Service Provider
 - adx_description: 'The amount of time the Authentication/LoginThrottling/MaxInvaildAttemptsFromIPAddress are to be within before the IP address has to wait Authentication/LoginThrottling/IpAddressTimeoutTimeSpan. Default: 00:03:00 (3 mins)'
   adx_name: Authentication/LoginThrottling/MaxAttemptsTimeLimitTimeSpan
   adx_sitesettingid: c529ce6a-b1fa-e511-80d3-00155db754a9
@@ -164,6 +198,9 @@
   adx_name: Authentication/ApplicationCookie/LoginPath
   adx_sitesettingid: d0f0423e-357a-ea11-a811-000d3acacf4a
   adx_value: /SignIn
+- adx_name: Authentication/OpenIdConnect/OpenId_1/UseTokenLifetime
+  adx_sitesettingid: d392c13b-1ca1-ec11-b400-00224892e28d
+  adx_value: false
 - adx_name: Authentication/OpenAuth/Microsoft/ClientId
   adx_sitesettingid: d98cd4cc-976c-e211-9d9e-00155d03a715
   importsequencenumber: 5
@@ -171,18 +208,9 @@
   adx_name: Authentication/Registration/TermsAgreementEnabled
   adx_sitesettingid: db5c49f3-c788-4479-9182-2cf8d5d4c7b1
   adx_value: false
-- adx_name: Authentication/OpenIdConnect/OpenId_1/RedirectUri
-  adx_sitesettingid: e0fc5315-20c8-eb11-bacc-0022480feca7
-  adx_value: https://unifytraindeliveryportal.powerappsportals.com/signin-openid_1
-- adx_name: Authentication/OpenIdConnect/OpenId_1/Caption
-  adx_sitesettingid: e1fc5315-20c8-eb11-bacc-0022480feca7
-  adx_value: Service Provider
-- adx_name: Authentication/OpenIdConnect/OpenId_1/ExternalLogoutEnabled
-  adx_sitesettingid: e2fc5315-20c8-eb11-bacc-0022480feca7
+- adx_name: Authentication/OpenIdConnect/OpenId_1/ValidateIssuer
+  adx_sitesettingid: e84b2a3f-1ca1-ec11-b400-00224892e71d
   adx_value: false
-- adx_name: Authentication/OpenIdConnect/OpenId_1/Authority
-  adx_sitesettingid: e3fc5315-20c8-eb11-bacc-0022480feca7
-  adx_value: https://uat.auth.qld.gov.au/auth/realms/tell-us-once/
 - adx_name: Authentication/OpenAuth/Microsoft/ClientSecret
   adx_sitesettingid: e98cd4cc-976c-e211-9d9e-00155d03a715
   importsequencenumber: 5
@@ -197,27 +225,12 @@
   adx_name: Search/FacetedView
   adx_sitesettingid: ee0eb540-4c85-4dc6-8f79-9d5e33f2b1fb
   adx_value: True
-- adx_name: Authentication/OpenIdConnect/OpenId_1/ClientSecret
-  adx_sitesettingid: eefc5315-20c8-eb11-bacc-0022480feca7
-  adx_value: 16ff5470-5ccf-4f3b-949a-3451c6832bda
-- adx_name: Authentication/OpenIdConnect/OpenId_1/ResponseMode
-  adx_sitesettingid: effc5315-20c8-eb11-bacc-0022480feca7
-  adx_value: query
-- adx_name: Authentication/OpenIdConnect/OpenId_1/Scope
-  adx_sitesettingid: f0fc5315-20c8-eb11-bacc-0022480feca7
-  adx_value: openid
-- adx_name: Authentication/OpenIdConnect/OpenId_1/AllowContactMappingWithEmail
-  adx_sitesettingid: f2fc5315-20c8-eb11-bacc-0022480feca7
-  adx_value: true
-- adx_name: Authentication/OpenIdConnect/OpenId_1/RPInitiatedLogout
-  adx_sitesettingid: f3fc5315-20c8-eb11-bacc-0022480feca7
-  adx_value: false
 - adx_description: Modifies the Date/Time Format of the Portal
   adx_name: DateTime/DateFormat
   adx_sitesettingid: f3ff457d-4673-ea11-a811-000d3acacf4a
   adx_value: dd/MM/yyyy
-- adx_name: Authentication/OpenIdConnect/OpenId_1/UseTokenLifetime
-  adx_sitesettingid: f4fc5315-20c8-eb11-bacc-0022480feca7
+- adx_name: Authentication/OpenIdConnect/OpenId_1/RPInitiatedLogout
+  adx_sitesettingid: f53fd63e-1ca1-ec11-b400-00224892e0f4
   adx_value: false
 - adx_name: Search/IndexQueryName
   adx_sitesettingid: f7f02105-7496-e211-be45-00155d03a500

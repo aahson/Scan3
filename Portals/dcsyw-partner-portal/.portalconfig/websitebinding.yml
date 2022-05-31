@@ -1,12 +1,15 @@
-- adx_name: 'Binding: unifytrainingeliverypart.powerappsportals.com'
-  adx_sitename: unifytrainingeliverypart.powerappsportals.com
-  adx_websitebindingid: 2bd45dda-d089-ea11-a811-000d3a6a999a
-- adx_name: 'Binding: unifytraindeliveryportal.powerappsportals.com'
-  adx_sitename: unifytraindeliveryportal.powerappsportals.com
-  adx_websitebindingid: 4d9be0ef-bed2-ea11-a813-000d3acb08cf
-- adx_name: 'Binding: unifytrainportal.cyjma.qld.gov.au'
-  adx_sitename: unifytrainportal.cyjma.qld.gov.au
-  adx_websitebindingid: b497448d-2f32-ec11-b6e6-00224810e06d
+- adx_name: 'Binding: unifysolmodellingportal.powerappsportals.com'
+  adx_sitename: unifysolmodellingportal.powerappsportals.com
+  adx_websitebindingid: 33f5560a-9eba-ea11-a812-000d3acb08cf
+- adx_name: 'Binding: unifypartnerportal.powerappsportals.com'
+  adx_sitename: unifypartnerportal.powerappsportals.com
+  adx_websitebindingid: 465465bd-1dd6-ea11-a813-000d3acb4d13
+- adx_name: 'Binding: unifydev8partnerportal.powerappsportals.com'
+  adx_sitename: unifydev8partnerportal.powerappsportals.com
+  adx_websitebindingid: 69d0f376-a9d1-ec11-a7b6-002248180fcf
+- adx_name: 'Binding: unifyportal.cyjma.qld.gov.au'
+  adx_sitename: unifyportal.cyjma.qld.gov.au
+  adx_websitebindingid: a1c78f47-674e-ec11-8f8e-00224811cf45
 - adx_name: 'Binding: unifydevpartnerportal.powerappsportals.com'
   adx_sitename: unifydevpartnerportal.powerappsportals.com
   adx_websitebindingid: e756dda4-4c5c-ea11-a811-000d3acacf4a

@@ -1465,17 +1465,25 @@
 
       "ViewFormats": [],
 
-      "ViewActions": [],
-
-      "ExtendedViewActions": [],
-
-      "ItemActions": [
+      "ViewActions": [
 
         {
 
-          "Type": "CrmEntityFormView-DetailsAction",
+          "Type": "CrmEntityFormView-CreateAction",
 
-          "RecordIdQueryStringParameterName": "id",
+          "SuccessMessage": [
+
+            {
+
+              "Type": "LanguageResources",
+
+              "LCID": 1033,
+
+              "Value": "The record has been saved."
+
+            }
+
+          ],
 
           "TargetType": 0,
 
@@ -1485,25 +1493,11 @@
 
           "RedirectUrl": "",
 
-          "EntityFormId": "f1cdeb67-fe16-ec11-b6e6-000d3a6a1b94",
+          "EntityFormId": "b0e47e16-f711-eb11-a813-000d3acacf4a",
 
           "ShowModal": 0,
 
           "Confirmation": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "SuccessMessage": [
 
             {
 
@@ -1525,7 +1519,7 @@
 
               "LCID": 1033,
 
-              "Value": "View Details"
+              "Value": ""
 
             }
 
@@ -1552,6 +1546,10 @@
         }
 
       ],
+
+      "ExtendedViewActions": [],
+
+      "ItemActions": [],
 
       "ExtendedItemActions": [],
 

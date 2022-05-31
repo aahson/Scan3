@@ -2768,7 +2768,21 @@
 
         {
 
-          "Type": "CrmEntityFormView-DetailsAction",
+          "Type": "CrmEntityFormView-EditAction",
+
+          "SuccessMessage": [
+
+            {
+
+              "Type": "LanguageResources",
+
+              "LCID": 1033,
+
+              "Value": "The record has been saved."
+
+            }
+
+          ],
 
           "RecordIdQueryStringParameterName": "id",
 
@@ -2793,20 +2807,6 @@
               "LCID": 1033,
 
               "Value": ""
-
-            }
-
-          ],
-
-          "SuccessMessage": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": "The record has been saved."
 
             }
 
@@ -2928,23 +2928,39 @@
 
         {
 
-          "Type": "CrmEntityFormView-DetailsAction",
+          "Type": "CrmEntityFormView-WorkflowAction",
 
-          "RecordIdQueryStringParameterName": "id",
+          "WorkflowId": "4bfffa09-b132-45a4-b04f-e8fbc3f56324",
 
-          "TargetType": 0,
+          "WorkflowDialogTitle": [
 
-          "OnComplete": 0,
+            {
 
-          "RedirectWebpageId": "",
+              "Type": "LanguageResources",
 
-          "RedirectUrl": "",
+              "LCID": 1033,
 
-          "EntityFormId": "",
+              "Value": ""
 
-          "ShowModal": 0,
+            }
 
-          "Confirmation": [
+          ],
+
+          "WorkflowDialogPrimaryButtonText": [
+
+            {
+
+              "Type": "LanguageResources",
+
+              "LCID": 1033,
+
+              "Value": ""
+
+            }
+
+          ],
+
+          "WorkflowDialogCloseButtonText": [
 
             {
 
@@ -2971,6 +2987,12 @@
             }
 
           ],
+
+          "OnComplete": 0,
+
+          "RedirectWebpageId": "",
+
+          "RedirectUrl": "",
 
           "ButtonLabel": [
 
@@ -3002,567 +3024,23 @@
 
           "ActionIndex": 2,
 
+          "ShowModal": 0,
+
+          "Confirmation": [
+
+            {
+
+              "Type": "LanguageResources",
+
+              "LCID": 1033,
+
+              "Value": ""
+
+            }
+
+          ],
+
           "FilterCriteria": "<?xml version='1.0'?>\n<fetch distinct='false' mapping='logical' output-format='xml-platform' version='1.0'>\n<entity name='hs_involvedperson'>\n<attribute name='hs_involvedpersonid'/>\n<attribute name='hs_name'/>\n<attribute name='createdon'/>\n<order descending='false' attribute='hs_name'/>\n<link-entity name='incident' alias='aa' link-type='inner' to='hs_case' from='incidentid'>\n<filter type='and'>\n<condition attribute='statuscode' operator='in'>\n<value>717710012</value>\n<value>2</value>\n<value>3</value>\n</condition>\n</filter>\n</link-entity>\n</entity>\n</fetch>"
-
-        },
-
-        {
-
-          "Type": "CrmEntityFormView-DetailsAction",
-
-          "RecordIdQueryStringParameterName": "id",
-
-          "TargetType": 0,
-
-          "OnComplete": 0,
-
-          "RedirectWebpageId": "",
-
-          "RedirectUrl": "",
-
-          "EntityFormId": "",
-
-          "ShowModal": 0,
-
-          "Confirmation": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "SuccessMessage": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": "The workflow has been initiated."
-
-            }
-
-          ],
-
-          "ButtonLabel": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ButtonTooltip": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ActionIndex": 3,
-
-          "FilterCriteria": ""
-
-        },
-
-        {
-
-          "Type": "CrmEntityFormView-DetailsAction",
-
-          "RecordIdQueryStringParameterName": "id",
-
-          "TargetType": 0,
-
-          "OnComplete": 0,
-
-          "RedirectWebpageId": "",
-
-          "RedirectUrl": "",
-
-          "EntityFormId": "",
-
-          "ShowModal": 0,
-
-          "Confirmation": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "SuccessMessage": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": "The workflow has been initiated."
-
-            }
-
-          ],
-
-          "ButtonLabel": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ButtonTooltip": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ActionIndex": 4,
-
-          "FilterCriteria": ""
-
-        },
-
-        {
-
-          "Type": "CrmEntityFormView-DetailsAction",
-
-          "RecordIdQueryStringParameterName": "id",
-
-          "TargetType": 0,
-
-          "OnComplete": 0,
-
-          "RedirectWebpageId": "",
-
-          "RedirectUrl": "",
-
-          "EntityFormId": "",
-
-          "ShowModal": 0,
-
-          "Confirmation": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "SuccessMessage": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": "The workflow has been initiated."
-
-            }
-
-          ],
-
-          "ButtonLabel": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ButtonTooltip": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ActionIndex": 5,
-
-          "FilterCriteria": ""
-
-        },
-
-        {
-
-          "Type": "CrmEntityFormView-DetailsAction",
-
-          "RecordIdQueryStringParameterName": "id",
-
-          "TargetType": 0,
-
-          "OnComplete": 0,
-
-          "RedirectWebpageId": "",
-
-          "RedirectUrl": "",
-
-          "EntityFormId": "",
-
-          "ShowModal": 0,
-
-          "Confirmation": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "SuccessMessage": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": "The workflow has been initiated."
-
-            }
-
-          ],
-
-          "ButtonLabel": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ButtonTooltip": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ActionIndex": 6,
-
-          "FilterCriteria": ""
-
-        },
-
-        {
-
-          "Type": "CrmEntityFormView-DetailsAction",
-
-          "RecordIdQueryStringParameterName": "id",
-
-          "TargetType": 0,
-
-          "OnComplete": 0,
-
-          "RedirectWebpageId": "",
-
-          "RedirectUrl": "",
-
-          "EntityFormId": "",
-
-          "ShowModal": 0,
-
-          "Confirmation": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "SuccessMessage": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": "The workflow has been initiated."
-
-            }
-
-          ],
-
-          "ButtonLabel": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ButtonTooltip": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ActionIndex": 7,
-
-          "FilterCriteria": ""
-
-        },
-
-        {
-
-          "Type": "CrmEntityFormView-DetailsAction",
-
-          "RecordIdQueryStringParameterName": "id",
-
-          "TargetType": 0,
-
-          "OnComplete": 0,
-
-          "RedirectWebpageId": "",
-
-          "RedirectUrl": "",
-
-          "EntityFormId": "",
-
-          "ShowModal": 0,
-
-          "Confirmation": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "SuccessMessage": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": "The workflow has been initiated."
-
-            }
-
-          ],
-
-          "ButtonLabel": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ButtonTooltip": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ActionIndex": 8,
-
-          "FilterCriteria": ""
-
-        },
-
-        {
-
-          "Type": "CrmEntityFormView-DetailsAction",
-
-          "RecordIdQueryStringParameterName": "id",
-
-          "TargetType": 0,
-
-          "OnComplete": 0,
-
-          "RedirectWebpageId": "",
-
-          "RedirectUrl": "",
-
-          "EntityFormId": "",
-
-          "ShowModal": 0,
-
-          "Confirmation": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "SuccessMessage": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": "The workflow has been initiated."
-
-            }
-
-          ],
-
-          "ButtonLabel": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ButtonTooltip": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ActionIndex": 9,
-
-          "FilterCriteria": ""
 
         }
 

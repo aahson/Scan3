@@ -4,8 +4,17 @@ var OrgId = null;
 
 // custom submit button on offer form
 $(document).ready(function () {
-    console.log("Document ready called for offer edit")
-    $('#hs_offerstatus').closest('td').hide();  
+    console.log("Document ready called for offer edit");
+    /*
+    Care arrangement support is hidden for release 1.2
+    Bug 38130: CART - R1.2 - (UAT Only) - Portal Offer - Care Arrangement Supports - When viewing or editing a Care Arrangement Support an error is returned
+    Bug 38518: Pre Prod - Portal Offer - No Care Arrangement Support Categories are displayed to select in an Offer on the Portal
+    */
+    hideCareArrangementSupport();
+    addInterventionDateValidator("StartDateValidator", "hs_carearrangementstartdate", "Start date must be within current intervention dates");
+    addInterventionDateValidator("EndDateValidator", "hs_carearragementenddate", "End date must be within current intervention dates");
+
+    $('#hs_offerstatus').closest('td').hide();
     $("#hs_serviceoutletreferredlookupforportal").change(function () {
         offerText = $("#hs_name").val();
         if (offerText.startsWith("_Offer")) {
@@ -37,10 +46,11 @@ $(document).ready(function () {
     $("#UpdateButton").click(function () {
 
     });
-    
+
     $("#hs_serviceoutletreferredlookupforportal").change(onPrimaryChange);
     $("#hs_serviceoutletreferredlookupforportal").change(); // This is calling the change handler not sure why? Is this redundant?
-    var ids = $("#hs_referral").val();  
+
+    var ids = $("#hs_referral").val();
     retreiveAccountforgroup(); // Not sure why this method is called. Is this redundant.
 
     // Calculating care arrangement duration initially and then register this function for any changes to these fields.
@@ -52,7 +62,7 @@ $(document).ready(function () {
     var enddpcontrol = $('div.control')[7];// care start date
     $(enddpcontrol).on("dp.change", careArrangementDuration);
 
-  
+
 
     // on change of hs_fostercarerorcareservicenameorganisation
     $("#hs_fostercarerorcareservicenameorganisation").change(retreiveAccount);
@@ -74,16 +84,16 @@ $(document).ready(function () {
     $(dpcontrol).on("dp.change", function (e) {
         //var _date = e.date;
         //alert("carecheckdatestd1");
-        checkcurrentin(ids, e.date);
-		onStartDateChange(e.date);
+        //checkcurrentin(ids, e.date);
+        onStartDateChange(e.date);
 
     });
     //on change of care end date 
     var dpcontrol = $('div.control')[7]; // care end date
     $(dpcontrol).on("dp.change", function (e) {
-        var _date = e.date;
+        //var _date = e.date;
         //alert("carecheckdateend1");
-        checkcurrentin(ids, e.date);
+        //checkcurrentin(ids, e.date);
 
         //carecheckdate
     });
@@ -132,8 +142,15 @@ $(document).ready(function () {
 
     });
 
-   
+
 });
+
+function hideCareArrangementSupport() {
+
+    $("div[data-name='Care Arrangement Supports']").hide();
+    $("div[data-name='Care Arrangement Supports']").prevAll("h2").first().hide();
+
+}
 
 
 function careArrangementDuration() {
@@ -202,13 +219,13 @@ function diffMonths(dt2, dt1) {
 
             function retreiveAccount() {
             var spName = $("#hs_fostercarerorcareservicenameorganisation_name").val();
-            console.log("spName = "+ spName)
+            console.log("spName = " + spName)
             if (spName == "") {
             return;
             }
 
             var response;
-            var registerUrl = "https://prod-27.australiasoutheast.logic.azure.com:443/workflows/ae9d6dd9480d46bf96cf70873442649e/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=T7Mbq-Iu8PXVjkkR7F_aUVCcxxBJgzkafefLwUPGWmw";
+            var registerUrl = "https://prod-14.australiasoutheast.logic.azure.com:443/workflows/77b0cf410aaf48aab3a754ebf58d61ba/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=DGP-aDGX3ctJgw62aEWVOiu99XisI4mspBYFPVPPeVI";
             $.ajax({
             url: registerUrl,
             type: 'POST',
@@ -251,7 +268,7 @@ function diffMonths(dt2, dt1) {
             function checkcurrentin(refferalid, comparedate) {
             debugger;
             var settings = {
-            "url": "https://prod-05.australiasoutheast.logic.azure.com:443/workflows/9bae129b13764f6098112a28e9f392c1/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=PW_gV9iMswBkXjm1lqILQWzftJGcCiR_loTcchmuOa4",
+            "url": "https://prod-24.australiasoutheast.logic.azure.com:443/workflows/f593eeea33bc48ae8ce7252ed20498e6/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=1Z5mKc8MpVXEipQ1GyJ0c1hTvU5ueRrb9i2t-mr4oLc",
             "method": "POST",
             "timeout": 0,
             "headers": {
@@ -283,21 +300,21 @@ function diffMonths(dt2, dt1) {
             else {
                 alert("please provide the dates within the intervention dates")
 
-             
+
                 var $submitField = $("#" + "hs_carearragementenddate");
                 var $displayField = $submitField.nextAll(".datetimepicker").children("input");
                 var dateFormat = $displayField.attr("data-date-format");
                 $submitField.val("");
                 $displayField.val("");
 
-              
+
                 var $submitField2 = $("#" + "hs_carearrangementstartdate");
                 var $displayField2 = $submitField2.nextAll(".datetimepicker").children("input");
                 var dateFormat2 = $displayField2.attr("data-date-format");
                 $submitField2.val("");
                 $displayField2.val("");
             }
-           
+
 
 
         } else { checktodaydate1(); }
@@ -609,8 +626,8 @@ function collapsetabs() {
             $('#expandIdCac').hide();
             $("div[data-name='Care Arrangement Supports']").fadeOut();
             });
-            $("span.glyphicon").on('keypress',function(e) {
-            if(e.which == 13||e.which == 32) {
+            $("span.glyphicon").on('keypress', function (e) {
+            if (e.which == 13 || e.which == 32) {
             $(this).click();
             }
             });
@@ -627,7 +644,7 @@ function collapsetabs() {
             return;
             }
             var settings = {
-            "url": "https://prod-21.australiasoutheast.logic.azure.com:443/workflows/0526c3eb09ed4a6797aa7c736df4d629/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=0W_PX66xFL8792qTpodRMdpzDV0Nzlydek3Pj8ydB50",
+            "url": "https://prod-04.australiasoutheast.logic.azure.com:443/workflows/ec3e031caf3a41a196aca6f7d83a9ad2/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IJUK5N7yehSBdXKxxtmX81uSIxzjjJSbNz8Pb6G8dpU",
             "method": "POST",
             "timeout": 0,
             "headers": {
@@ -680,12 +697,12 @@ function collapsetabs() {
                 if (aboValue == 717710004 || aboValue == 717710000 || aboValue == 717710001) {
                     var ck1 = "hs_fromorcompatiblewithcommunity";
                     var ck2 = "hs_dotheymeetthechildplacementprinciple";
-                 
+
                     $("#hs_fromorcompatiblewithcommunity").closest("td").show();
                     $("#hs_dotheymeetthechildplacementprinciple").closest("td").show();
                     MakeRequired(ck1);
                     MakeRequired(ck2);
-                    
+
                     var des = "hs_childplacementprincipledescription";
                     MakeRequired(des);
 
@@ -991,7 +1008,7 @@ function checktodaydate1() {
     //alert(today);
     if (std1 < today) {
         alert("A care arrangement cannot be in the past");
-      //  setDateTimeFieldValue("hs_carearrangementstartdate", today);
+        //  setDateTimeFieldValue("hs_carearrangementstartdate", today);
         setDateTimeFieldValue("hs_carearrangementstartdate", null);
     }
 }
@@ -1007,7 +1024,7 @@ function onLoadToFilterCareservice() {
     var getContacts_FilteredOut = "/_odata/ContactSet/?$filter=parentcustomerid/Id ne (guid'" + loggedInUserAccountGUID + "')";
     //GetContacts();
     var response = callCRMAPI(getContacts_FilteredOut);
-   
+
 }
 
 
@@ -1028,7 +1045,7 @@ function onPrimaryChange() {
         }
     });
 
-    if(sessionStorage["OrgId"] == null){
+    if (sessionStorage["OrgId"] == null) {
         console.log("OrgId not found");
         return; // come out 
     }
@@ -1046,84 +1063,74 @@ function onPrimaryChange() {
         var isAccountNFB_api_webtemplate = "/ca-isaccountnfb/?id=" + sessionStorage["OrgId"];
         var isAccountNFB_api_response = callCRMAPI(isAccountNFB_api_webtemplate);
         var isNFBAccountSelected = false;
-        if(isAccountNFB_api_response !=null && isAccountNFB_api_response.results.length > 0)
+        if (isAccountNFB_api_response != null && isAccountNFB_api_response.results.length > 0)
             isNFBAccountSelected = true;
 
-        if(isNFBAccountSelected)
-        {
+        if (isNFBAccountSelected) {
             // No results were found. Assuming this to be NFB, so populating the results with NFB org ID.
             var data1 = "{\"results\":[{\"Id\":\"" + sessionStorage["OrgId"] + "\",\"Name\":\"" + primaryValueName + "\"}]}";
             carerOrganisationNFB.push(JSON.parse(data1));
-                // Set name of the service provider if it is NFB
+            // Set name of the service provider if it is NFB
             debugger;
             console.log("Setting the values automatically");
-                $("#hs_fostercarerorcareservicenameorganisation").val(sessionStorage["OrgId"]);
-                $("#hs_fostercarerorcareservicenameorganisation_name").val(primaryValueName);
-                $("#hs_fostercarerorcareservicenameorganisation_entityname").val("account");
-                retreiveAccount();
-                retreiveAccountforgroup();
+            $("#hs_fostercarerorcareservicenameorganisation").val(sessionStorage["OrgId"]);
+            $("#hs_fostercarerorcareservicenameorganisation_name").val(primaryValueName);
+            $("#hs_fostercarerorcareservicenameorganisation_entityname").val("account");
+            retreiveAccount();
+            retreiveAccountforgroup();
 
         }
-        else if(data != null  && data.results.length > 0){
+        else if (data != null && data.results.length > 0) {
             carerOrganisation = data.results;
         }
-        else{ 
+        else {
             console.log("The selected service provider does not have any affiliated carer entities");
             //alert("The selected family based service provider does not have any affiliated carer entities");
         }
-            
-        
+
+
 
     }
 }
 
-function onStartDateChange(stDate)
-{
-	  debugger;
-	   
-	  var careArrangments = [];
-	  var referalId=$('#hs_referral').val();
-	   var webTemplateURL = "/validatecarearrangementstartdate/?id=" + referalId;
-	   if(referalId!=null && referalId!="")
-	   {
-		   var data = callCRMAPI(webTemplateURL);
+function onStartDateChange(stDate) {
+    debugger;
+
+    var careArrangments = [];
+    var referalId = $('#hs_referral').val();
+    var webTemplateURL = "/validatecarearrangementstartdate/?id=" + referalId;
+    if (referalId != null && referalId != "") {
+        var data = callCRMAPI(webTemplateURL);
         //alert("Response data : " + data);
         if (data != null) {
             if (data.results.length > 0) {
                 careArrangments = data.results;
-				if(careArrangments[0]!=null && (careArrangments[0].StartDate!=null ||careArrangments[0].StartDate!=""))
-				{
-					var std1 = new Date(stDate);
-					var refStartDate=careArrangments[0].StartDate;
-					var refStartDateFormatted=new Date(refStartDate);
-					var std1FOrmated=std1.clearTime();
-					refStartDateFormatted=refStartDateFormatted.addDays(1).clearTime();
-					if(+std1FOrmated!= +refStartDateFormatted)
-					{
-						if($('#hs_carearrangementstartdatediffersfromrequ_0')!=null && $('#hs_carearrangementstartdatediffersfromrequ_1')[0]!=null)
-						{
-							if($('#hs_carearrangementstartdatediffersfromrequ_0')[0]!=null && $('#hs_carearrangementstartdatediffersfromrequ_1')[0]!=null)
-						{
-						$('#hs_carearrangementstartdatediffersfromrequ_0')[0].checked=false;
-						$('#hs_carearrangementstartdatediffersfromrequ_1')[0].checked=true;
-						}
-					}
-					}
-					else
-					{
-						if($('#hs_carearrangementstartdatediffersfromrequ_0')!=null && $('#hs_carearrangementstartdatediffersfromrequ_1')[0]!=null)
-						{
-							if($('#hs_carearrangementstartdatediffersfromrequ_0')[0]!=null && $('#hs_carearrangementstartdatediffersfromrequ_1')[0]!=null)
-						{
-						$('#hs_carearrangementstartdatediffersfromrequ_0')[0].checked=true;
-						$('#hs_carearrangementstartdatediffersfromrequ_1')[0].checked=false;
-						}
-					}
-					}
-				}
+                if (careArrangments[0] != null && (careArrangments[0].StartDate != null || careArrangments[0].StartDate != "")) {
+                    var std1 = new Date(stDate);
+                    var refStartDate = careArrangments[0].StartDate;
+                    var refStartDateFormatted = new Date(refStartDate);
+                    var std1FOrmated = std1.clearTime();
+                    refStartDateFormatted = refStartDateFormatted.addDays(1).clearTime();
+                    if (+std1FOrmated != +refStartDateFormatted) {
+                        if ($('#hs_carearrangementstartdatediffersfromrequ_0') != null && $('#hs_carearrangementstartdatediffersfromrequ_1')[0] != null) {
+                            if ($('#hs_carearrangementstartdatediffersfromrequ_0')[0] != null && $('#hs_carearrangementstartdatediffersfromrequ_1')[0] != null) {
+                                $('#hs_carearrangementstartdatediffersfromrequ_0')[0].checked = false;
+                                $('#hs_carearrangementstartdatediffersfromrequ_1')[0].checked = true;
+                            }
+                        }
+                    }
+                    else {
+                        if ($('#hs_carearrangementstartdatediffersfromrequ_0') != null && $('#hs_carearrangementstartdatediffersfromrequ_1')[0] != null) {
+                            if ($('#hs_carearrangementstartdatediffersfromrequ_0')[0] != null && $('#hs_carearrangementstartdatediffersfromrequ_1')[0] != null) {
+                                $('#hs_carearrangementstartdatediffersfromrequ_0')[0].checked = true;
+                                $('#hs_carearrangementstartdatediffersfromrequ_1')[0].checked = false;
+                            }
+                        }
+                    }
+                }
             }
-	   }
-}
+        }
+    }
 }
 
 
@@ -1137,31 +1144,40 @@ function modalDialog() {
         var viewName = $('#filterDropdownId')[0].innerText;
         // carerOrganisationNFB = sessionStorage["carerOrganisationNFB"];
         // alert(carerOrganisationNFB);
+        if (primaryValue == null || primaryValue == "") {
+            $(".table.table-fluid.table-hover")[1].children[1].remove();
+            $(".view-empty.message")[1].style = "display: contents;";
+            $(".jquery-bootstrap-pagination").hide();
+
+            $(".table.table-fluid.table-hover")[0].children[1].remove();
+            $(".view-empty.message")[0].style = "display: contents;";
+            $(".jquery-bootstrap-pagination").hide();
+        }
         if (primaryValue != null && primaryValue != "" && carerOrganisationNFB.length == 0) {// && viewName == " Foster and Kinship Carers") {
             if (carerOrganisation.length > 0) {
                 var objServiceCode = carerOrganisation;
                 if (objServiceCode.length > 0) {
- 
+
 
                     var popupdiv = $('div.view-grid')[1]; //added for 33516
                     var objTbody = $(popupdiv).find('tbody')[0];
                     if (objTbody) {
-                 console.log(objTbody)
-                    var i; var j; var isTrreq;
-                    for (i = 0; i < objTbody.children.length; i += 1) {
-                        console.log(i)
-                        isTrreq = false;
-                        for (j = 0; j < objServiceCode.length; j += 1) {
-                            if (objServiceCode[j].Id === objTbody.children[i].dataset.id) {
-                                isTrreq = true;
+                        console.log(objTbody)
+                        var i; var j; var isTrreq;
+                        for (i = 0; i < objTbody.children.length; i += 1) {
+                            console.log(i)
+                            isTrreq = false;
+                            for (j = 0; j < objServiceCode.length; j += 1) {
+                                if (objServiceCode[j].Id === objTbody.children[i].dataset.id) {
+                                    isTrreq = true;
+                                }
+                            }
+                            if (!isTrreq) {
+                                console.log("Removing data 1 - " + objTbody.children[i])
+                                objTbody.children[i].remove();
+                                i = -1;
                             }
                         }
-                        if (!isTrreq) {
-                            console.log("Removing data 1 - "+objTbody.children[i])
-                            objTbody.children[i].remove();
-                            i = -1;
-                        }
-                    }
                     }
                 } else {
                     $(".table.table-fluid.table-hover")[1].children[1].remove();
@@ -1179,23 +1195,23 @@ function modalDialog() {
                 var objServiceCode = carerOrganisationNFB;
                 if (objServiceCode.length > 0) {
 
-                var popupdiv = $('div.view-grid')[1]; //added for 33516
-                var objTbody= $(popupdiv).find('tbody')[0];
-                   if(objTbody){
-                    var i; var j; var isTrreq;
-                    for (i = 0; i < objTbody.children.length; i += 1) {
-                        isTrreq = false;
-                        for (j = 0; j < objServiceCode.length; j += 1) {
-                            if (objServiceCode[j].results[0].Id === objTbody.children[i].dataset.id) {
-                                isTrreq = true;
-                            }
-                            if (!isTrreq) {
-                                console.log("Removing data 2 - "+objTbody.children[i])
-                                objTbody.children[i].remove();
-                                i = -1;
+                    var popupdiv = $('div.view-grid')[1]; //added for 33516
+                    var objTbody = $(popupdiv).find('tbody')[0];
+                    if (objTbody) {
+                        var i; var j; var isTrreq;
+                        for (i = 0; i < objTbody.children.length; i += 1) {
+                            isTrreq = false;
+                            for (j = 0; j < objServiceCode.length; j += 1) {
+                                if (objServiceCode[j].results[0].Id === objTbody.children[i].dataset.id) {
+                                    isTrreq = true;
+                                }
+                                if (!isTrreq) {
+                                    console.log("Removing data 2 - " + objTbody.children[i])
+                                    objTbody.children[i].remove();
+                                    i = -1;
+                                }
                             }
                         }
-                    }
                     }
 
                 } else {
@@ -1214,5 +1230,85 @@ function modalDialog() {
     });
 }
 
-//Function to execute ajax request
+function addInterventionDateValidator(id, elementId, errorMessage, evaluationFunction) {
+    debugger;
+    if (typeof (Page_Validators) == 'undefined') return;
+
+    // my custom validator
+    var newValidator = document.createElement('span');
+    newValidator.style.display = "none";
+    newValidator.id = id;
+    newValidator.controltovalidate = elementId + "_datepicker_description";
+    newValidator.errormessage = "<a href='#" + elementId + "_datepicker_description'>" + errorMessage + "</a>";
+    newValidator.validationGroup = ""; // Set this if you have set ValidationGroup on the form
+    newValidator.initialvalue = "";
+    newValidator.evaluationfunction = function () {
+        console.log("Started validation of " + elementId);
+
+        var currentValue = new Date($("#" + elementId).val());
+        if ($("#" + elementId).val().length == 0)
+            return true;
+
+        var interventionDates_api_webtemplate = "/getReferralInterventionDates/?id=" + $("#hs_referral").val();
+        var interventionDates_api_response = callCRMAPI(interventionDates_api_webtemplate);
+
+        if (interventionDates_api_response.results.length == 0)
+            return true;
+
+        var interventionDatesEmpty = true;
+        var isValid = false;
+
+
+
+
+        for (let i = 0; i < interventionDates_api_response.results.length; i++) {
+            var startDate = (interventionDates_api_response.results[i].startDate == "" || interventionDates_api_response.results[i].startDate == null) ? null : interventionDates_api_response.results[i].startDate;
+            var endDate = (interventionDates_api_response.results[i].endDate == "" || interventionDates_api_response.results[i].endDate == null) ? null : interventionDates_api_response.results[i].endDate;
+
+            //only intervention start date defined
+            if ((startDate != null) && (endDate == null)) {
+                var utcCorrectedinterventionStartDate = new Date(startDate).addDays(1).clearTime();
+
+                interventionDatesEmpty = false;
+                if (utcCorrectedinterventionStartDate <= currentValue)
+                    isValid = true;
+            }
+            //only intervention end date set
+            else if ((startDate == null) && (endDate != null)) {
+                var utcCorrectedinterventionEndDate = new Date(endDate).addDays(1).clearTime();
+
+                interventionDatesEmpty = false;
+                if (utcCorrectedinterventionEndDate >= currentValue)
+                    isValid = true;
+            }
+            //both dates set
+            else if ((startDate != null) && (endDate != null)) {
+              var utcCorrectedinterventionEndDate = new Date(endDate).addDays(1).clearTime();
+              var utcCorrectedinterventionStartDate = new Date(startDate).addDays(1).clearTime();
+
+                interventionDatesEmpty = false;
+                if (utcCorrectedinterventionStartDate <= currentValue &&
+                    utcCorrectedinterventionEndDate >= currentValue)
+                    isValid = true;
+            }
+            //both dates not set
+            else if ((startDate == null) && (endDate == null)) {
+                interventionDatesEmpty = true;
+
+            }
+            if (isValid || interventionDatesEmpty) // Exit when first valid intervention type is identified.
+                return true;
+        }
+        return false;
+
+        //return (isValid || interventionDatesEmpty);
+
+    };
+
+    Page_Validators.push(newValidator);
+
+    // Wire-up the click event handler of the validation summary link
+    $("a[href='#" + elementId + "_datepicker_description']").on("click", function () { scrollToAndFocus(elementId + "_datepicker_description", elementId + "_datepicker_description"); });
+
+}
 

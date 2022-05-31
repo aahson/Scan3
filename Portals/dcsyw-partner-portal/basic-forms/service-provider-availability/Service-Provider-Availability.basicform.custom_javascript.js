@@ -3,6 +3,7 @@ $(document).ready(function () {
     //$('#hs_group').val('717710001');
     $("#hs_type option[value='3']").hide();
     $("#hs_type option[value='5']").hide();
+    $("#hs_reason option[value='3']").hide();
     
     HideFieldsOnLoad();
 
@@ -398,7 +399,7 @@ $(document).ready(function () {
             return;
             }
             var response;
-            var registerUrl = "https://prod-27.australiasoutheast.logic.azure.com:443/workflows/ae9d6dd9480d46bf96cf70873442649e/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=T7Mbq-Iu8PXVjkkR7F_aUVCcxxBJgzkafefLwUPGWmw";
+            var registerUrl = "https://prod-14.australiasoutheast.logic.azure.com:443/workflows/77b0cf410aaf48aab3a754ebf58d61ba/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=DGP-aDGX3ctJgw62aEWVOiu99XisI4mspBYFPVPPeVI";
 
             $.ajax({
             url: registerUrl,
@@ -433,7 +434,7 @@ $(document).ready(function () {
             return;
             }
             var response;
-            var registerUrl = "https://prod-27.australiasoutheast.logic.azure.com:443/workflows/ae9d6dd9480d46bf96cf70873442649e/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=T7Mbq-Iu8PXVjkkR7F_aUVCcxxBJgzkafefLwUPGWmw";
+            var registerUrl = "https://prod-14.australiasoutheast.logic.azure.com:443/workflows/77b0cf410aaf48aab3a754ebf58d61ba/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=DGP-aDGX3ctJgw62aEWVOiu99XisI4mspBYFPVPPeVI";
 
             $.ajax({
             url: registerUrl,
