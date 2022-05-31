@@ -280,7 +280,7 @@
           "type": "Wait",
           "inputs": {
             "until": {
-              "timestamp": "@{addSeconds(utcNow(),2)}"
+              "timestamp": "@{addHours(utcNow(),48)}"
             }
           }
         }

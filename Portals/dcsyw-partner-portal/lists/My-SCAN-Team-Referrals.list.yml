@@ -1193,7 +1193,7 @@ adx_settings: >-
     }
 
   }
-adx_view: 5dcdaefa-5b96-ea11-a812-000d3acacf4a,ab6e8667-a089-ea11-a811-000d3acacf4a,3594fac0-0bc2-ea11-a812-000d3ad1972a,b9153bd4-0ac2-ea11-a812-000d3ad1972a
+adx_view: 5dcdaefa-5b96-ea11-a812-000d3acacf4a,ab6e8667-a089-ea11-a811-000d3acacf4a,3594fac0-0bc2-ea11-a812-000d3ad1972a,b9153bd4-0ac2-ea11-a812-000d3ad1972a,199bdef2-65dd-ec11-bb3d-0022481800c1
 adx_views: >-
   {
 
@@ -1282,6 +1282,28 @@ adx_views: >-
             "LCID": 1033,
 
             "Value": "My Cancelled Referrals"
+
+          }
+
+        ]
+
+      },
+
+      {
+
+        "Type": "View",
+
+        "ViewId": "199bdef2-65dd-ec11-bb3d-0022481800c1",
+
+        "DisplayName": [
+
+          {
+
+            "Type": "LanguageResources",
+
+            "LCID": 1033,
+
+            "Value": "Referrals Submitted for My Approval"
 
           }
 
