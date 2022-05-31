@@ -1,0 +1,597 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataservice": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+        },
+        "api": {
+          "name": "shared_commondataservice"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_record_is_created,_updated_or_deleted": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statuscode",
+              "subscriptionRequest/filterexpression": "statuscode eq 3",
+              "subscriptionRequest/runas": 3
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Get_Person": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataservice",
+                  "operationId": "GetItem_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                },
+                "parameters": {
+                  "dataset": "default.cds",
+                  "table": "contacts",
+                  "id": "@triggerOutputs()?['body/_hs_approvingperson_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_4": {
+              "actions": {
+                "Get_Shared_Mailbox": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataservice",
+                      "operationId": "GetItems_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                    },
+                    "parameters": {
+                      "dataset": "default.cds",
+                      "table": "hs_sharedmailboxlinks",
+                      "$filter": "_hs_person_value eq @{outputs('Get_Person')?['body/contactid']} and statecode eq 0"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Condition_2": {
+                  "actions": {
+                    "Apply_to_each": {
+                      "foreach": "@outputs('Get_Shared_Mailbox')?['body/value']",
+                      "actions": {
+                        "Create_a_new_record_3": {
+                          "runAfter": {},
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "CreateRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "emails",
+                              "item/activitypointer_activity_parties": [
+                                {
+                                  "participationtypemask": 1,
+                                  "partyid@odata.bind": "queues(@{outputs('Get_Team')?['body/_queueid_value']})"
+                                },
+                                {
+                                  "participationtypemask": 2,
+                                  "partyid@odata.bind": "queues(@{items('Apply_to_each')?['_hs_queue_value']})"
+                                }
+                              ],
+                              "item/hs_createdbyflow": true,
+                              "item/description": "A new SCAN Referral has been submitted for your approval:<br>\nSCAN Team: @{outputs('Get_Team')?['body/name']}<br>\nCase Title: <A HREF=\"@{variables('PortalCaseURL')}@{triggerOutputs()?['body/incidentid']}\">@{triggerOutputs()?['body/title']}  </A><br>\nSubmitted By: @{outputs('Get_referrer')?['body/fullname']}<br>\nReferring Agency: @{outputs('Get_Agency')?['body/name']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
+                              "item/deliveryattempts": 0,
+                              "item/statuscode": 1,
+                              "item/subject": "REFERRAL SUBMITTED - A new SCAN referral has been submitted for your approval"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "Perform_a_bound_action": {
+                          "runAfter": {
+                            "Create_a_new_record_3": [
+                              "Succeeded"
+                            ]
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "PerformBoundAction",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "emails",
+                              "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                              "recordId": "@outputs('Create_a_new_record_3')?['body/activityid']",
+                              "item/IssueSend": true
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "type": "Foreach"
+                    }
+                  },
+                  "runAfter": {
+                    "Get_Shared_Mailbox": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {
+                      "Create_a_new_record_2": {
+                        "runAfter": {},
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "CreateRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "emails",
+                            "item/activitypointer_activity_parties": [
+                              {
+                                "participationtypemask": 1,
+                                "partyid@odata.bind": "queues(@{outputs('Get_Team')?['body/_queueid_value']})"
+                              },
+                              {
+                                "participationtypemask": 2,
+                                "partyid@odata.bind": "contacts(@{triggerOutputs()?['body/_hs_approvingperson_value']})"
+                              }
+                            ],
+                            "item/hs_createdbyflow": true,
+                            "item/description": "A new SCAN Referral has been submitted for your approval:<br>\nSCAN Team: @{outputs('Get_Team')?['body/name']}<br>\nCase Title: <A HREF=\"@{variables('PortalCaseURL')}@{triggerOutputs()?['body/incidentid']}\">@{triggerOutputs()?['body/title']}  </A><br>\nSubmitted By: @{outputs('Get_referrer')?['body/fullname']}<br>\nReferring Agency:  @{outputs('Get_Agency')?['body/name']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
+                            "item/deliveryattempts": 0,
+                            "item/statuscode": 1,
+                            "item/subject": "REFERRAL SUBMITTED - A new SCAN referral has been submitted for your approval"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "Perform_a_bound_action_2": {
+                        "runAfter": {
+                          "Create_a_new_record_2": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "PerformBoundAction",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "emails",
+                            "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                            "recordId": "@outputs('Create_a_new_record_2')?['body/activityid']",
+                            "item/IssueSend": true
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('Get_Shared_Mailbox')?['body/value'])",
+                        "@true"
+                      ]
+                    }
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "Condition_6": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_Person')?['body/hs_optoutreferralsubmission']",
+                    "@true"
+                  ]
+                }
+              },
+              "type": "If"
+            },
+            "Condition_6": {
+              "actions": {
+                "Get_referrer": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataservice",
+                      "operationId": "GetItem_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                    },
+                    "parameters": {
+                      "dataset": "default.cds",
+                      "table": "contacts",
+                      "id": "@triggerOutputs()?['body/_hs_referringuser_value']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Person": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Terminate_3": {
+                    "runAfter": {},
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Cancelled"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_hs_referringuser_value']",
+                    "@null"
+                  ]
+                }
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Get_Agency": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Condition_3": {
+                "actions": {
+                  "Get_DCSYW_Referrer": {
+                    "runAfter": {},
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataservice",
+                        "operationId": "GetItem_V2",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                      },
+                      "parameters": {
+                        "dataset": "default.cds",
+                        "table": "systemusers",
+                        "id": "@triggerOutputs()?['body/_hs_referringinternaluser_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Create_a_new_record": {
+                    "runAfter": {
+                      "Get_DCSYW_Referrer": [
+                        "Succeeded"
+                      ]
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "CreateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "emails",
+                        "item/activitypointer_activity_parties": [
+                          {
+                            "participationtypemask": 1,
+                            "partyid@odata.bind": "queues(@{outputs('Get_Team')?['body/_queueid_value']})"
+                          },
+                          {
+                            "participationtypemask": 2,
+                            "partyid@odata.bind": "systemusers(@{triggerOutputs()?['body/_hs_approvingcorememberrepresentative_value']})"
+                          }
+                        ],
+                        "item/hs_createdbyflow": true,
+                        "item/description": "A new SCAN Referral has been submitted for your approval:<br>\nSCAN Team: @{outputs('Get_Team')?['body/name']}<br>\nCase Title: <A HREF=\"@{variables('CrmCaseURL')}@{triggerOutputs()?['body/incidentid']}\">@{triggerOutputs()?['body/title']}  </A><br>\nSubmitted By: @{outputs('Get_DCSYW_Referrer')?['body/fullname']}<br>\nReferring Agency: @{outputs('Get_Agency')?['body/name']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
+                        "item/deliveryattempts": 0,
+                        "item/statuscode": 1,
+                        "item/subject": "REFERRAL SUBMITTED - A new SCAN referral has been submitted for your approval"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Perform_a_bound_action_3": {
+                    "runAfter": {
+                      "Create_a_new_record": [
+                        "Succeeded"
+                      ]
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "PerformBoundAction",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "emails",
+                        "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                        "recordId": "@outputs('Create_a_new_record')?['body/activityid']",
+                        "item/IssueSend": true
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                },
+                "runAfter": {},
+                "else": {
+                  "actions": {
+                    "Terminate": {
+                      "runAfter": {},
+                      "type": "Terminate",
+                      "inputs": {
+                        "runStatus": "Cancelled"
+                      }
+                    }
+                  }
+                },
+                "expression": {
+                  "not": {
+                    "equals": [
+                      "@triggerOutputs()?['body/_hs_approvingcorememberrepresentative_value']",
+                      "@null"
+                    ]
+                  }
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_approvingperson_value']",
+                "@null"
+              ]
+            }
+          },
+          "type": "If"
+        },
+        "Get_Team": {
+          "runAfter": {
+            "Condition_5": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataservice",
+              "operationId": "GetItem_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+            },
+            "parameters": {
+              "dataset": "default.cds",
+              "table": "teams",
+              "id": "@triggerOutputs()?['body/_hs_team_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition_5": {
+          "actions": {},
+          "runAfter": {
+            "Apply_to_each_4": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate_2": {
+                "runAfter": {},
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/hs_casescope']",
+              717710000
+            ]
+          },
+          "type": "If"
+        },
+        "Get_Agency": {
+          "runAfter": {
+            "Get_Team": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataservice",
+              "operationId": "GetItem_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+            },
+            "parameters": {
+              "dataset": "default.cds",
+              "table": "accounts",
+              "id": "@triggerOutputs()?['body/_hs_referringagency_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Initialize_variable": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "PortalCaseURL",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_variable_2": {
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "CrmCaseURL",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "List_records_2": {
+          "runAfter": {
+            "Initialize_variable_2": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_configurations",
+              "$filter": "hs_key eq 'PortalCaseEditURL'"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each_3": {
+          "foreach": "@outputs('List_records_2')?['body/value']",
+          "actions": {
+            "Set_variable": {
+              "runAfter": {},
+              "type": "SetVariable",
+              "inputs": {
+                "name": "PortalCaseURL",
+                "value": "@items('Apply_to_each_3')?['hs_value']"
+              }
+            }
+          },
+          "runAfter": {
+            "List_records_2": [
+              "Succeeded"
+            ]
+          },
+          "type": "Foreach"
+        },
+        "List_records_3": {
+          "runAfter": {
+            "Apply_to_each_3": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_configurations",
+              "$filter": "hs_key eq 'CrmCaseURL'"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each_4": {
+          "foreach": "@outputs('List_records_3')?['body/value']",
+          "actions": {
+            "Set_variable_2": {
+              "runAfter": {},
+              "type": "SetVariable",
+              "inputs": {
+                "name": "CrmCaseURL",
+                "value": "@items('Apply_to_each_4')?['hs_value']"
+              }
+            }
+          },
+          "runAfter": {
+            "List_records_3": [
+              "Succeeded"
+            ]
+          },
+          "type": "Foreach"
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

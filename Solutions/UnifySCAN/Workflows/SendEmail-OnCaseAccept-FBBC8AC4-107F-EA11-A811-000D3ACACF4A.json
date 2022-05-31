@@ -154,7 +154,7 @@
                                   "item/description": "A new case has been accepted to SCAN:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nCase Title: <A HREF=\"@{variables('PortalCaseURL')}@{triggerOutputs()?['body/incidentid']}\"> @{triggerOutputs()?['body/title']} </A><br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. \n",
                                   "item/deliveryattempts": 0,
                                   "item/statuscode": 1,
-                                  "item/subject": "A new SCAN Case for your Team has been Accepted to SCAN"
+                                  "item/subject": "ACCEPTED - A new SCAN case for your team has been accepted to SCAN"
                                 },
                                 "authentication": "@parameters('$authentication')"
                               },
@@ -229,7 +229,7 @@
                                 "item/description": "A new case has been accepted to SCAN:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nCase Title: <A HREF=\"@{variables('PortalCaseURL')}@{triggerOutputs()?['body/incidentid']}\"> @{triggerOutputs()?['body/title']} </A><br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. \n",
                                 "item/deliveryattempts": 0,
                                 "item/statuscode": 1,
-                                "item/subject": "A new SCAN Case for your Team has been Accepted to SCAN"
+                                "item/subject": "ACCEPTED - A new SCAN case for your team has been accepted to SCAN"
                               },
                               "authentication": "@parameters('$authentication')"
                             },
@@ -310,7 +310,7 @@
                                 "item/description": "A new case has been accepted to SCAN:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nCase Title: <A HREF=\"@{variables('CrmCaseURL')}@{triggerOutputs()?['body/incidentid']}\"> @{triggerOutputs()?['body/title']} </A><br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. \n",
                                 "item/deliveryattempts": 0,
                                 "item/statuscode": 1,
-                                "item/subject": "A new SCAN Case for your Team has been Accepted to SCAN"
+                                "item/subject": "ACCEPTED - A new SCAN case for your team has been accepted to SCAN"
                               },
                               "authentication": "@parameters('$authentication')"
                             }

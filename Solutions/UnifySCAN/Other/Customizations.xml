@@ -33,11 +33,25 @@
     </customization>
   </OrganizationSettings>
   <optionsets />
+  <Dashboards />
   <WebResources />
   <CustomControls />
   <AppModuleSiteMaps />
   <AppModules />
   <EntityDataProviders />
+  <connectionreferences>
+    <connectionreference connectionreferencelogicalname="hs_onedriveforbusinesscr">
+      <connectionreferencedisplayname>One Drive For Business Connection Reference</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness</connectorid>
+      <description>Connection Reference for One Drive for Business</description>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedcommondataservice_5a5a0"></connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedcommondataserviceforapps_53ef3"></connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedsharepointonline_ff935"></connectionreference>
+  </connectionreferences>
   <Languages>
     <Language>1033</Language>
   </Languages>

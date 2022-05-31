@@ -157,7 +157,7 @@
                               "item/description": "An agenda item you are attending is within a week:<br>\nSCAN Team: @{outputs('Get_Team')?['body/name']}<br>\nCase Title: @{outputs('Get_Case')?['body/title']}<br>\nAgenda Item Time: @{formatDateTime(items('Apply_to_each')?['hs_starttime'], 'dd/MM/yyyy ')}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. \n",
                               "item/deliveryattempts": 0,
                               "item/statuscode": 1,
-                              "item/subject": "A SCAN Agenda Item For Your Attendance Is Within A Week"
+                              "item/subject": "UPCOMING SCAN MEETING - A SCAN agenda item for your attendance is within a week"
                             },
                             "authentication": "@parameters('$authentication')"
                           }
