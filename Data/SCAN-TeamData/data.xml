@@ -1,5 +1,5 @@
 
-<entities xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" timestamp="2022-05-31T01:35:31.6881919Z">
+<entities xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" timestamp="2022-05-31T04:54:49.4614104Z">
   <entity name="team" displayname="Team">
     <records>
       <record id="7f5888fa-796d-ea11-a811-000d3ad199c8">
@@ -8,7 +8,7 @@
         <field name="isdefault" value="False" />
         <field name="systemmanaged" value="False" />
         <field name="teamid" value="7f5888fa-796d-ea11-a811-000d3ad199c8" />
-        <field name="name" value="Ipswich Intake and Assessment Service Connect" />
+        <field name="name" value="Ipswich Intake, Assessment and Service Connect" />
         <field name="teamtype" value="0" />
       </record>
     </records>
