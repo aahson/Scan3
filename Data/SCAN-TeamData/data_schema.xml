@@ -3,11 +3,7 @@
     <fields>
       <field displayname="(Deprecated) Process Stage" name="stageid" type="guid" />
       <field displayname="(Deprecated) Traversed Path" name="traversedpath" type="string" />
-      <field displayname="Administrator" name="administratorid" type="entityreference" lookupType="systemuser" />
       <field displayname="Business Unit" name="businessunitid" type="entityreference" lookupType="businessunit" />
-      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
-      <field displayname="Created By (Delegate)" name="createdonbehalfby" type="entityreference" lookupType="systemuser" />
-      <field displayname="Created On" name="createdon" type="datetime" />
       <field displayname="Currency" name="transactioncurrencyid" type="entityreference" lookupType="transactioncurrency" />
       <field displayname="Current Meeting Schedule" name="hs_currentmeetingschedule" type="entityreference" lookupType="hs_teammeetingplan" customfield="true" />
       <field displayname="Default Queue" name="queueid" type="entityreference" lookupType="queue" />
@@ -17,9 +13,6 @@
       <field displayname="Import Sequence Number" name="importsequencenumber" type="number" />
       <field displayname="Is Default" name="isdefault" type="bool" />
       <field displayname="Is System Managed" name="systemmanaged" type="bool" />
-      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
-      <field displayname="Modified By (Delegate)" name="modifiedonbehalfby" type="entityreference" lookupType="systemuser" />
-      <field displayname="Modified On" name="modifiedon" type="datetime" />
       <field displayname="Process" name="processid" type="guid" />
       <field displayname="Record Created On" name="overriddencreatedon" type="datetime" />
       <field displayname="Team" name="teamid" type="guid" primaryKey="true" />
@@ -38,7 +31,7 @@
       <relationship name="hs_scanteammembership" manyToMany="true" isreflexive="false" relatedEntityName="hs_scanteammembership" m2mTargetEntity="contact" m2mTargetEntityPrimaryKey="contactid" />
     </relationships>
     <filter>  &lt;filter type="and"&gt;
-      &lt;condition attribute="teamtype" operator="eq" value="0" /&gt;
+      &lt;condition attribute="name" operator="like" value="%Ipswich intake%" /&gt;
       &lt;condition attribute="isdefault" operator="eq" value="0" /&gt;
     &lt;/filter&gt;</filter>
   </entity>
