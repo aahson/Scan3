@@ -86,6 +86,7 @@
       <RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
       <RootComponent type="1" schemaName="hs_portalteammembership" behavior="1" />
       <RootComponent type="1" schemaName="incident" behavior="2" />
+      <RootComponent type="1" schemaName="new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" behavior="0" />
       <RootComponent type="9" schemaName="hs_meetingminutesstatus" behavior="0" />
       <RootComponent type="20" id="{564dcd6b-575f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="20" id="{69e714e7-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
@@ -98,19 +99,21 @@
       <RootComponent type="29" id="{331dc6bd-fe7f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{4e421bca-877f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{52bfe8e1-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{5a92a9fe-d9a1-49a6-bf7c-478f2ce21854}" behavior="0" />
       <RootComponent type="29" id="{60e31d7c-737f-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{61a712c1-fc7f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{7df29143-fc7f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{8684f541-aa7f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{88c84f29-5c88-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{891f12e3-f07f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{b663de03-f57f-ea11-a811-000d3ad1972a}" behavior="0" />
-      <RootComponent type="29" id="{61a712c1-fc7f-ea11-a811-000d3ad1972a}" behavior="0" />
-      <RootComponent type="61" schemaName="hs_TeamMemberships" behavior="0" />
       <RootComponent type="29" id="{bc2415f6-c387-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{e02ce2bb-9d9f-41a9-a72f-a26ffda8d05f}" behavior="0" />
+      <RootComponent type="29" id="{e0cf76ec-5d14-eb11-a813-000d3a6a3e59}" behavior="0" />
       <RootComponent type="29" id="{fa26098f-997f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{fbbc8ac4-107f-ea11-a811-000d3acacf4a}" behavior="0" />
-      <RootComponent type="29" id="{e0cf76ec-5d14-eb11-a813-000d3a6a3e59}" behavior="0" />
+      <RootComponent type="61" schemaName="hs_case_scan.js" behavior="0" />
+      <RootComponent type="61" schemaName="hs_TeamMemberships" behavior="0" />
       <RootComponent type="60" id="{0a3d957b-d7c1-ea11-a812-000d3acacf4a}" behavior="0" />
       <RootComponent type="62" schemaName="hs_SCAN" behavior="0" />
       <RootComponent type="80" schemaName="hs_SCAN" behavior="0" />

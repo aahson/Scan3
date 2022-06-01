@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{6e132379-9c6e-ea11-a811-000d3acacf4a}</formid>
+    <IntroducedVersion>0.0.1.12</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form enablerelatedinformation="false" shownavigationbar="true" hasmargin="false" headerdensity="HighWithControls" relatedInformationCollapsed="false" showImage="false" maxWidth="1920">
+      <formLibraries>
+        <Library name="hs_case_scan.js" libraryUniqueId="{5f4df353-dbb8-4253-929c-73a72c230194}" solutionaction="Added" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="true" active="true">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.Case.OnLoad" libraryName="hs_case_scan.js" handlerUniqueId="{89b93421-4b37-4be4-8894-39148eaae11f}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="5" solutionaction="Added" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="header_statuscode" solutionaction="Removed" />
+      </events>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team Case Form - Unify" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="SCAN Case Form for Unify" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

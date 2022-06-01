@@ -48,6 +48,7 @@
     <Folder Include="images\" />
   </ItemGroup>
   <ItemGroup>
+    <TypeScriptCompile Include="script\case_scan.ts" />
     <TypeScriptCompile Include="script\hs_powerapps.ts" />
   </ItemGroup>
   <ItemGroup>
