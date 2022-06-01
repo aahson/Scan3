@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{8101e66e-b6db-ec11-bb3d-0022481800c1}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" preview="1" icon="1">
+        <row name="result" id="hs_informationrecordid">
+          <cell name="hs_name" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="hs_informationrecord">
+          <attribute name="hs_name" />
+          <order attribute="hs_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+            <condition attribute="hs_approve" operator="eq" value="1" />
+          </filter>
+          <link-entity name="hs_agendaitem" from="hs_agendaitemid" to="hs_agendaitem" alias="aa">
+            <filter type="and">
+              <condition attribute="statuscode" operator="eq" value="717710001" />
+            </filter>
+            <link-entity name="hs_attendance" from="hs_agendaitem" to="hs_agendaitemid" alias="ab">
+              <filter type="and">
+                <condition attribute="hs_attendinguser" operator="eq-userid" />
+              </filter>
+            </link-entity>
+          </link-entity>
+          <attribute name="hs_informationrecordid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.2</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Scheduled information forms submitted by core members" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

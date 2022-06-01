@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{7f948db1-c8c1-ea11-a812-000d3acacf4a}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="title" select="1" icon="1" preview="1">
+        <row name="result" id="incidentid">
+          <cell name="title" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_submitteddate" width="100" />
+          <cell name="hs_team" width="100" />
+          <cell name="statuscode" width="150" />
+          <cell name="hs_statusdetails" width="100" />
+          <cell name="hs_referringagency" width="100" />
+          <cell name="hs_emergencyscanteammeetingrequested" width="100" />
+          <cell name="ticketnumber" width="150" />
+          <cell name="createdby" width="100" />
+          <cell name="createdon" width="100" />
+          <cell name="modifiedon" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="incident">
+          <attribute name="ticketnumber" />
+          <attribute name="title" />
+          <attribute name="statuscode" />
+          <attribute name="hs_referringagency" />
+          <attribute name="hs_emergencyscanteammeetingrequested" />
+          <attribute name="hs_submitteddate" />
+          <attribute name="hs_team" />
+          <attribute name="hs_statusdetails" />
+          <attribute name="createdby" />
+          <attribute name="modifiedon" />
+          <attribute name="createdon" />
+          <order attribute="modifiedon" descending="true" />
+          <order attribute="statuscode" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="hs_casescope" operator="eq" value="717710000" />
+            <condition attribute="hs_approvingcorememberrepresentative" operator="eq-userid" />
+            <condition attribute="statuscode" operator="eq" value="3" />
+          </filter>
+          <attribute name="incidentid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.31</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team - Referrals submitted to me for my approval" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Referrals that a CSO within my team has created and has assigned to me for my approval." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{d3e567eb-2bdb-ec11-bb3d-0022481800c1}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" preview="1" icon="1">
+        <row name="result" id="hs_informationrecordid">
+          <cell name="hs_name" width="150" />
+          <cell name="statuscode" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="hs_informationrecord">
+          <attribute name="hs_name" />
+          <order attribute="hs_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="hs_approve" operator="eq" value="0" />
+            <condition attribute="hs_agency" operator="eq" uiname="Department of Child Safety, Youth and Women" uitype="account" value="{06EEDE36-785E-EA11-A811-000D3ACACF4A}" />
+          </filter>
+          <link-entity name="team" from="teamid" to="hs_team" alias="aa">
+            <link-entity name="hs_teammeetingplan" from="hs_teammeetingplanid" to="hs_currentmeetingschedule" alias="ab">
+              <link-entity name="hs_attendance" from="hs_teammeetingschedule" to="hs_teammeetingplanid" alias="ac">
+                <filter type="and">
+                  <condition attribute="hs_attendinguser" operator="eq-userid" />
+                </filter>
+              </link-entity>
+            </link-entity>
+          </link-entity>
+          <link-entity name="hs_agendaitem" from="hs_agendaitemid" to="hs_agendaitem" alias="ad">
+            <filter type="and">
+              <condition attribute="hs_starttime" operator="next-seven-days" />
+            </filter>
+          </link-entity>
+          <attribute name="statuscode" />
+          <attribute name="hs_informationrecordid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Unsubmitted CSYW information forms for my agenda items" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

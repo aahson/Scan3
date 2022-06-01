@@ -80,6 +80,8 @@
       </Addresses>
     </Publisher>
     <RootComponents>
+      <RootComponent type="1" schemaName="hs_agendaitem" behavior="1" />
+      <RootComponent type="1" schemaName="hs_informationrecord" behavior="1" />
       <RootComponent type="1" schemaName="hs_involvedperson" behavior="1" />
       <RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
       <RootComponent type="1" schemaName="hs_portalteammembership" behavior="1" />
@@ -109,6 +111,7 @@
       <RootComponent type="29" id="{fa26098f-997f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{fbbc8ac4-107f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{e0cf76ec-5d14-eb11-a813-000d3a6a3e59}" behavior="0" />
+      <RootComponent type="60" id="{0a3d957b-d7c1-ea11-a812-000d3acacf4a}" behavior="0" />
       <RootComponent type="62" schemaName="hs_SCAN" behavior="0" />
       <RootComponent type="80" schemaName="hs_SCAN" behavior="0" />
     </RootComponents>
