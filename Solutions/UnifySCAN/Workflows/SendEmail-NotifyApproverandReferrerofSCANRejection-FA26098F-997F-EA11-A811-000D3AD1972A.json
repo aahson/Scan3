@@ -2,7 +2,6 @@
   "properties": {
     "connectionReferences": {
       "shared_commondataserviceforapps": {
-        "impersonation": {},
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
@@ -12,7 +11,6 @@
         }
       },
       "shared_commondataserviceforapps_1": {
-        "impersonation": {},
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
@@ -45,13 +43,16 @@
         }
       },
       "triggers": {
-        "When_a_record_is_created,_updated_or_deleted": {
+        "When_Case_Acceptance_field_set_to_Rejected": {
+          "metadata": {
+            "operationMetadataId": "9aa60c79-7f74-42b3-9758-0b524c50c8b8"
+          },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
               "connectionName": "shared_commondataserviceforapps",
-              "operationId": "SubscribeWebhookTrigger"
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
             "parameters": {
               "subscriptionRequest/message": 3,
@@ -59,8 +60,7 @@
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "hs_caseacceptance",
               "subscriptionRequest/filterexpression": "hs_caseacceptance eq 717710001",
-              "subscriptionRequest/runas": 3,
-              "subscriptionRequest/name": "fa26098f-997f-ea11-a811-000d3ad1972a"
+              "subscriptionRequest/runas": 3
             },
             "authentication": "@parameters('$authentication')"
           }
@@ -75,12 +75,15 @@
                   "Succeeded"
                 ]
               },
+              "metadata": {
+                "operationMetadataId": "a390131e-e261-405d-afd7-4823295c0941"
+              },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                   "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "PerformBoundAction"
+                  "operationId": "PerformBoundAction",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
                 "parameters": {
                   "entityName": "emails",
@@ -93,12 +96,15 @@
             },
             "Get_Referring_Agency_name": {
               "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "114cc3f0-c351-4763-918a-d86256a83fe9"
+              },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                   "connectionName": "shared_commondataserviceforapps_1",
-                  "operationId": "GetItem"
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
                 "parameters": {
                   "entityName": "accounts",
@@ -113,12 +119,15 @@
                   "Succeeded"
                 ]
               },
+              "metadata": {
+                "operationMetadataId": "1d3c16ef-28d7-407e-b5a3-a2ea8bf6e9dd"
+              },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                   "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "CreateRecord"
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
                 "parameters": {
                   "entityName": "emails",
@@ -130,6 +139,10 @@
                     {
                       "participationtypemask": 2,
                       "partyid@odata.bind": "contacts(@{triggerOutputs()?['body/_hs_referringuser_value']})"
+                    },
+                    {
+                      "participationtypemask": 2,
+                      "partyid@odata.bind": "contacts(@{triggerOutputs()?['body/_hs_approvingperson_value']})"
                     }
                   ],
                   "item/hs_createdbyflow": true,
@@ -157,12 +170,15 @@
                         "Succeeded"
                       ]
                     },
+                    "metadata": {
+                      "operationMetadataId": "37400244-bf7f-45b7-86bc-2bb3809a5cd2"
+                    },
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                         "connectionName": "shared_commondataserviceforapps",
-                        "operationId": "PerformBoundAction"
+                        "operationId": "PerformBoundAction",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                       },
                       "parameters": {
                         "entityName": "emails",
@@ -175,12 +191,15 @@
                   },
                   "Get_Referring_Agency": {
                     "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "7798eab4-3326-4a22-92ac-ae9617b241f7"
+                    },
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                         "connectionName": "shared_commondataserviceforapps_1",
-                        "operationId": "GetItem"
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                       },
                       "parameters": {
                         "entityName": "accounts",
@@ -195,12 +214,15 @@
                         "Succeeded"
                       ]
                     },
+                    "metadata": {
+                      "operationMetadataId": "33921bf5-9e61-45aa-add1-c6f02f78ede7"
+                    },
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                         "connectionName": "shared_commondataserviceforapps",
-                        "operationId": "CreateRecord"
+                        "operationId": "CreateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                       },
                       "parameters": {
                         "entityName": "emails",
@@ -212,6 +234,10 @@
                           {
                             "participationtypemask": 2,
                             "partyid@odata.bind": "systemusers(@{triggerOutputs()?['body/_hs_referringinternaluser_value']})"
+                          },
+                          {
+                            "participationtypemask": 2,
+                            "partyid@odata.bind": "systemusers(@{triggerOutputs()?['body/_hs_approvingcorememberrepresentative_value']})"
                           }
                         ],
                         "item/hs_createdbyflow": true,
@@ -229,6 +255,9 @@
                   "actions": {
                     "Terminate": {
                       "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "d27dd801-f194-4d5f-83ea-d545846435c6"
+                      },
                       "type": "Terminate",
                       "inputs": {
                         "runStatus": "Cancelled"
@@ -244,6 +273,9 @@
                     ]
                   }
                 },
+                "metadata": {
+                  "operationMetadataId": "d21427db-0664-476a-a13e-52467ee39468"
+                },
                 "type": "If"
               }
             }
@@ -256,16 +288,22 @@
               ]
             }
           },
+          "metadata": {
+            "operationMetadataId": "f8ecd3f6-dc60-4718-93c8-6190ed4300ae"
+          },
           "type": "If"
         },
         "Get_record": {
           "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "f8c210b9-63f4-4c77-8c6a-720042d35bfa"
+          },
           "type": "OpenApiConnection",
           "inputs": {
             "host": {
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
               "connectionName": "shared_commondataservice",
-              "operationId": "GetItem_V2"
+              "operationId": "GetItem_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
             },
             "parameters": {
               "dataset": "default.cds",
