@@ -112,6 +112,7 @@
       <RootComponent type="29" id="{e0cf76ec-5d14-eb11-a813-000d3a6a3e59}" behavior="0" />
       <RootComponent type="29" id="{fa26098f-997f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{fbbc8ac4-107f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{969a97c9-f87d-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="61" schemaName="hs_case_scan.js" behavior="0" />
       <RootComponent type="61" schemaName="hs_TeamMemberships" behavior="0" />
       <RootComponent type="60" id="{0a3d957b-d7c1-ea11-a812-000d3acacf4a}" behavior="0" />
