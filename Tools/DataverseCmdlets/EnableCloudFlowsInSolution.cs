@@ -11,12 +11,14 @@ namespace DataverseCmdlets
 	[Cmdlet(VerbsLifecycle.Enable, "CloudFlowsInSolution")]
 	public class EnableCloudFlowsInSolution : CmdletWithCrmServiceClientBase
     {
-        
 		[Parameter(Mandatory = true)]
         public string SolutionName { get; set; }
 
 		[Parameter(Mandatory = false, HelpMessage ="If the name of the cloud flow contains this string, then it wil not be activated.")]
 		public string ExclusionPattern { get; set; }
+
+		[Parameter(Mandatory = false, HelpMessage = "If supplied, then this script will impersonate the systemuser when connecting to Dataverse. See https://www.develop1.net/public/post/2021/04/01/connection-references-with-alm-mind-the-gap")]
+		public Guid? ImpersonateUserId { get; set; } = null;
 
 		protected override void EndProcessing()
 		{
@@ -26,10 +28,12 @@ namespace DataverseCmdlets
 
         protected override void CustomLogic()
         {
-			//service.OrganizationWebProxyClient.CallerId = ConnectionOwnerId; //why do this? because: https://www.develop1.net/public/post/2021/04/01/connection-references-with-alm-mind-the-gap
+			if (ImpersonateUserId.HasValue)
+			{
+				service.OrganizationWebProxyClient.CallerId = ImpersonateUserId.Value; //why do this? because: https://www.develop1.net/public/post/2021/04/01/connection-references-with-alm-mind-the-gap
+			}
 
 			//Activate flows
-
 			var fetchCloudFlow = new FetchExpression($@"<fetch>
 			<entity name='workflow'>
 			<all-attributes />
