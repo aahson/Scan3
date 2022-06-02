@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Team Meeting Schedule" OriginalName="Team Meeting Schedule">hs_TeamMeetingPlan</Name>
+  <EntityInfo>
+    <entity Name="hs_TeamMeetingPlan" unmodified="1">
+      <attributes />
+    </entity>
+  </EntityInfo>
+  <FormXml />
+  <RibbonDiffXml />
+</Entity>
