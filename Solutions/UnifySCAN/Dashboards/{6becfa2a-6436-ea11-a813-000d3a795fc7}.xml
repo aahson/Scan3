@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <LocalizedNames>
+    <LocalizedName description="SCAN Team - Administrator Dashboard" languagecode="1033" />
+  </LocalizedNames>
+  <FormId>{6becfa2a-6436-ea11-a813-000d3a795fc7}</FormId>
+  <IsDefault>0</IsDefault>
+  <FormXml>
+    <forms type="dashboard">
+      <form>
+        <tabs>
+          <tab showlabel="false" verticallayout="true" id="{11c7ba72-eeb5-4e2b-a0ba-c2b21ef6bf3d}">
+            <labels>
+              <label description="Tab" languagecode="1033" />
+            </labels>
+            <columns>
+              <column width="100%">
+                <sections>
+                  <section showlabel="false" showbar="false" columns="111" id="{072a864c-c8a9-4f96-8210-b6bba5f737d8}">
+                    <labels>
+                      <label description="Section" languagecode="1033" />
+                    </labels>
+                    <rows>
+                      <row>
+                        <cell colspan="1" rowspan="12" showlabel="false" id="{bd9b9f13-4dcb-4daa-8183-b1bbada18466}" auto="false">
+                          <labels>
+                            <label description="Cases" languagecode="1033" />
+                          </labels>
+                          <control id="Component221c167" uniqueid="{d03ee1db-7961-982e-641d-b79c9733a421}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                            <parameters>
+                              <TargetEntityType>incident</TargetEntityType>
+                              <ChartGridMode>Chart</ChartGridMode>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <RecordsPerPage>12</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                              <ViewId>{8FA7217C-7272-EA11-A811-000D3AD1972A}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <ViewIds>{8FA7217C-7272-EA11-A811-000D3AD1972A}</ViewIds>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <VisualizationId>{458DF52A-AC99-E511-80DA-00155DC1B253}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RelationshipName />
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell colspan="1" rowspan="12" showlabel="false" id="{1d4f741d-e546-400b-8ef4-55a6daefdbaf}" auto="false">
+                          <labels>
+                            <label description="Cases" languagecode="1033" />
+                          </labels>
+                          <control id="Component7f0d5a1" uniqueid="{4eeebb9c-626c-7842-9546-6882d0461a63}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                            <parameters>
+                              <TargetEntityType>incident</TargetEntityType>
+                              <ChartGridMode>Chart</ChartGridMode>
+                              <EnableQuickFind>false</EnableQuickFind>
+                              <EnableViewPicker>false</EnableViewPicker>
+                              <EnableJumpBar>false</EnableJumpBar>
+                              <RecordsPerPage>12</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                              <ViewId>{E1C8D6E6-DE64-EA11-A811-000D3AD1972A}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <ViewIds>{8FA7217C-7272-EA11-A811-000D3AD1972A},{E1C8D6E6-DE64-EA11-A811-000D3AD1972A}</ViewIds>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <VisualizationId>{4143B74E-4A07-4D01-9FFE-2CDCAA4208FD}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RelationshipName />
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell colspan="1" rowspan="12" showlabel="false" id="{40f35623-6d86-446d-9461-475c1c4e9cbe}" auto="false">
+                          <labels>
+                            <label description="Cases" languagecode="1033" />
+                          </labels>
+                          <control id="Component6369d84" uniqueid="{ad613a81-de69-6c65-216a-0a510e2a2a4b}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                            <parameters>
+                              <TargetEntityType>incident</TargetEntityType>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <RecordsPerPage>8</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                              <ViewId>{E1C8D6E6-DE64-EA11-A811-000D3AD1972A}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <ViewIds>{E1C8D6E6-DE64-EA11-A811-000D3AD1972A}</ViewIds>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <VisualizationId>{4143B74E-4A07-4D01-9FFE-2CDCAA4208FD}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RelationshipName />
+                            </parameters>
+                          </control>
+                        </cell>
+                      </row>
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row>
+                        <cell id="{ba907052-b69c-bd50-543e-5c9629699e3c}" showlabel="false" colspan="1" auto="false" rowspan="12">
+                          <labels>
+                            <label description="Agenda Items" languagecode="1033" />
+                          </labels>
+                          <control id="Component5626346" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{16423022-1d3a-64eb-7257-b99a784191ec}">
+                            <parameters>
+                              <ViewId>{3D69158B-BE82-EA11-A811-000D3AD1972A}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <RelationshipName />
+                              <TargetEntityType>hs_agendaitem</TargetEntityType>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <ViewIds>{3D69158B-BE82-EA11-A811-000D3AD1972A}</ViewIds>
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <VisualizationId>{F689964D-BF82-EA11-A811-000D3ACACF4A}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RecordsPerPage>8</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell id="{da895095-2d3b-dad5-19a9-3644c31489ea}" showlabel="false" colspan="1" auto="false" rowspan="12">
+                          <labels>
+                            <label description="Agenda Items" languagecode="1033" />
+                          </labels>
+                          <control id="Component6740164" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{dd85c573-6e71-5290-aa99-b5d33630114c}">
+                            <parameters>
+                              <ViewId>{8371F8CF-FA64-EA11-A811-000D3ACACF4A}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <RelationshipName />
+                              <TargetEntityType>hs_agendaitem</TargetEntityType>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <ViewIds>{8371F8CF-FA64-EA11-A811-000D3ACACF4A}</ViewIds>
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <VisualizationId>{F689964D-BF82-EA11-A811-000D3ACACF4A}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RecordsPerPage>8</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell id="{41d63bd8-c4a5-58bc-71c0-84cc6da85e4e}" showlabel="false" colspan="1" auto="false" rowspan="12">
+                          <labels>
+                            <label description="Agenda Items" languagecode="1033" />
+                          </labels>
+                          <control id="Component2407858" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{32debeb0-79e4-3b26-453c-e49ee8eb8e7d}">
+                            <parameters>
+                              <ViewId>{22D1F3AB-FA64-EA11-A811-000D3ACACF4A}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <RelationshipName />
+                              <TargetEntityType>hs_agendaitem</TargetEntityType>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <ViewIds>{22D1F3AB-FA64-EA11-A811-000D3ACACF4A}</ViewIds>
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <VisualizationId>{F689964D-BF82-EA11-A811-000D3ACACF4A}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RecordsPerPage>8</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            </parameters>
+                          </control>
+                        </cell>
+                      </row>
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                    </rows>
+                  </section>
+                </sections>
+              </column>
+            </columns>
+          </tab>
+        </tabs>
+        <controlDescriptions />
+        <DisplayConditions FallbackForm="true">
+          <Role Id="{564DCD6B-575F-EA11-A811-000D3ACACF4A}" />
+          <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        </DisplayConditions>
+      </form>
+    </forms>
+  </FormXml>
+  <IntroducedVersion>0.0.1.1</IntroducedVersion>
+  <IsTabletEnabled>0</IsTabletEnabled>
+</Dashboard>
