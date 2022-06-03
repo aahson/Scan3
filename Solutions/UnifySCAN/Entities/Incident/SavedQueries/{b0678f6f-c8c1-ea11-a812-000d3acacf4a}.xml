@@ -48,7 +48,7 @@
     </fetchxml>
     <IntroducedVersion>0.0.1.31</IntroducedVersion>
     <LocalizedNames>
-      <LocalizedName description="SCAN Team - Referrals I created" languagecode="1033" />
+      <LocalizedName description="Referrals I created" languagecode="1033" />
     </LocalizedNames>
   </savedquery>
 </savedqueries>

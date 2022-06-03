@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <savedquery unmodified="1">
+  <savedquery>
     <isquickfindquery>0</isquickfindquery>
     <isprivate>0</isprivate>
     <isdefault>0</isdefault>
@@ -49,7 +49,7 @@
     </fetchxml>
     <IntroducedVersion>0.0.1.31</IntroducedVersion>
     <LocalizedNames>
-      <LocalizedName description="Active Agenda Items for Me" languagecode="1033" />
+      <LocalizedName description="Active agenda items for me" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
       <Description description="Agenda items that I am required to attend as I am listed as either a core member or agency stakeholder." languagecode="1033" />

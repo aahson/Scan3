@@ -51,7 +51,7 @@
     </fetchxml>
     <IntroducedVersion>0.0.1.31</IntroducedVersion>
     <LocalizedNames>
-      <LocalizedName description="SCAN Team - Referrals submitted to me for my approval" languagecode="1033" />
+      <LocalizedName description="Referrals submitted to me for approval" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
       <Description description="Referrals that a CSO within my team has created and has assigned to me for my approval." languagecode="1033" />

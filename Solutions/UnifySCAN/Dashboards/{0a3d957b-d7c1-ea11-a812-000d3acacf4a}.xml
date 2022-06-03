@@ -155,7 +155,7 @@
                             </parameters>
                           </control>
                         </cell>
-                        <cell id="{197a3dea-b47e-57d2-5e95-73178e156a1c}" showlabel="true" colspan="1" auto="false" rowspan="12">
+                        <cell id="{197a3dea-b47e-57d2-5e95-73178e156a1c}" showlabel="false" colspan="1" auto="false" rowspan="12">
                           <labels>
                             <label description="Agenda Items" languagecode="1033" />
                           </labels>
@@ -167,9 +167,9 @@
                               <TargetEntityType>hs_agendaitem</TargetEntityType>
                               <AutoExpand>Fixed</AutoExpand>
                               <EnableQuickFind>true</EnableQuickFind>
-                              <EnableViewPicker>false</EnableViewPicker>
-                              <ViewIds>{FADC5E55-DB88-444D-B1CC-70B669A3FAFC}</ViewIds>
-                              <EnableJumpBar>true</EnableJumpBar>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <ViewIds>{144AE3E3-B7DB-EC11-BB3D-0022481800C1}</ViewIds>
+                              <EnableJumpBar>false</EnableJumpBar>
                               <ChartGridMode>Grid</ChartGridMode>
                               <VisualizationId>{F689964D-BF82-EA11-A811-000D3ACACF4A}</VisualizationId>
                               <IsUserChart>false</IsUserChart>
