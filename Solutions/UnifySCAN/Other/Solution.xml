@@ -8,7 +8,7 @@
     <Descriptions>
       <Description description="Solution containing SCAN product components." languagecode="1033" />
     </Descriptions>
-    <Version>1.0.0.4</Version>
+    <Version>1.0.0.5</Version>
     <Managed>2</Managed>
     <Publisher>
       <UniqueName>humanservices</UniqueName>
@@ -115,6 +115,7 @@
       <RootComponent type="29" id="{fbbc8ac4-107f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{969a97c9-f87d-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="60" id="{2ebfb5e3-e3c7-ea11-a812-000d3acacf4a}" behavior="0" />
+      <RootComponent type="60" id="{55d83a91-2b6e-ea11-a811-000d3ad1cf6f}" behavior="0" />
       <RootComponent type="60" id="{689bc12a-6536-ea11-a813-000d3a795fc7}" behavior="0" />
       <RootComponent type="60" id="{6becfa2a-6436-ea11-a813-000d3a795fc7}" behavior="0" />
       <RootComponent type="61" schemaName="hs_case_scan.js" behavior="0" />
