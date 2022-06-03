@@ -339,7 +339,7 @@
                                   "item/_hs_agency_value": "@items('Apply_to_each_2')?['_hs_agency_value']",
                                   "item/_hs_user_value": "@items('Apply_to_each_2')?['_hs_user_value']",
                                   "item/_hs_team_value": "@items('Apply_to_each_2')?['_hs_team_value']",
-                                  "item/_hs_case_value": "@items('Apply_to_each_2')?['_hs_case_value']"
+                                  "item/_hs_case_value": "@triggerOutputs()?['body/incidentid']"
                                 },
                                 "authentication": "@parameters('$authentication')"
                               }
@@ -366,7 +366,7 @@
                                   "item/_hs_agency_value": "@items('Apply_to_each_2')?['_hs_agency_value']",
                                   "item/_hs_user_value": "@items('Apply_to_each_2')?['_hs_user_value']",
                                   "item/_hs_team_value": "@items('Apply_to_each_2')?['_hs_team_value']",
-                                  "item/_hs_case_value": "@items('Apply_to_each_2')?['_hs_case_value']"
+                                  "item/_hs_case_value": "@triggerOutputs()?['body/incidentid']"
                                 },
                                 "authentication": "@parameters('$authentication')"
                               }
@@ -518,7 +518,7 @@
                                     "item/_hs_agency_value": "@items('Apply_to_each_2')?['_hs_agency_value']",
                                     "item/_hs_person_value": "@items('Apply_to_each_2')?['_hs_person_value']",
                                     "item/_hs_team_value": "@items('Apply_to_each_2')?['_hs_team_value']",
-                                    "item/_hs_case_value": "@items('Apply_to_each_2')?['_hs_case_value']"
+                                    "item/_hs_case_value": "@triggerOutputs()?['body/incidentid']"
                                   },
                                   "authentication": "@parameters('$authentication')"
                                 }
@@ -545,7 +545,7 @@
                                     "item/_hs_agency_value": "@items('Apply_to_each_2')?['_hs_agency_value']",
                                     "item/_hs_person_value": "@items('Apply_to_each_2')?['_hs_person_value']",
                                     "item/_hs_team_value": "@items('Apply_to_each_2')?['_hs_team_value']",
-                                    "item/_hs_case_value": "@items('Apply_to_each_2')?['_hs_case_value']"
+                                    "item/_hs_case_value": "@triggerOutputs()?['body/incidentid']"
                                   },
                                   "authentication": "@parameters('$authentication')"
                                 }

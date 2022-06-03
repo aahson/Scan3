@@ -589,6 +589,64 @@
                             }
                           }
                         }
+                      },
+                      "Agency_Stakeholder_Proxy": {
+                        "case": 717710005,
+                        "actions": {
+                          "No_Case_-_Create_Agency_Stakeholder_Proxy": {
+                            "runAfter": {},
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataservice_1",
+                                "operationId": "PostItem_V2",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                              },
+                              "parameters": {
+                                "dataset": "default.cds",
+                                "table": "hs_attendances",
+                                "item/hs_attendancerole": 717710005,
+                                "item/_hs_person_value": "@items('Apply_to_each_7')?['_hs_person_value']",
+                                "item/_hs_agency_value": "@items('Apply_to_each_7')?['_hs_agency_value']",
+                                "item/hs_statusdetail": 717710000,
+                                "item/hs_sendinformationprivacydeed": false,
+                                "item/_hs_agendaitem_value": "@triggerOutputs()?['body/hs_agendaitemid']",
+                                "item/_ownerid_type": "",
+                                "item/_hs_team_value": "@items('Apply_to_each_7')?['_hs_team_value']"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
+                      },
+                      "Core_Member_Proxy": {
+                        "case": 717710003,
+                        "actions": {
+                          "No_Case_-_Create_Core_Member_Proxy": {
+                            "runAfter": {},
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataservice_1",
+                                "operationId": "PostItem_V2",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                              },
+                              "parameters": {
+                                "dataset": "default.cds",
+                                "table": "hs_attendances",
+                                "item/hs_attendancerole": 717710003,
+                                "item/_hs_person_value": "@items('Apply_to_each_7')?['_hs_person_value']",
+                                "item/_hs_agency_value": "@items('Apply_to_each_7')?['_hs_agency_value']",
+                                "item/hs_statusdetail": 717710000,
+                                "item/hs_sendinformationprivacydeed": false,
+                                "item/_hs_agendaitem_value": "@triggerOutputs()?['body/hs_agendaitemid']",
+                                "item/_ownerid_type": "",
+                                "item/_hs_team_value": "@items('Apply_to_each_7')?['_hs_team_value']"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        }
                       }
                     },
                     "default": {
