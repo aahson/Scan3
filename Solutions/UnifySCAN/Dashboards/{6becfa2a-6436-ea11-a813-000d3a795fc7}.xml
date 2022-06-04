@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Dashboard xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <LocalizedNames>
-    <LocalizedName description="SCAN Team - Administrator Dashboard" languagecode="1033" />
+    <LocalizedName description="zzSCAN Team - Administrator Dashboard" languagecode="1033" />
   </LocalizedNames>
   <FormId>{6becfa2a-6436-ea11-a813-000d3a795fc7}</FormId>
   <IsDefault>0</IsDefault>
@@ -200,7 +200,6 @@
         </tabs>
         <controlDescriptions />
         <DisplayConditions FallbackForm="true">
-          <Role Id="{564DCD6B-575F-EA11-A811-000D3ACACF4A}" />
           <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
         </DisplayConditions>
       </form>

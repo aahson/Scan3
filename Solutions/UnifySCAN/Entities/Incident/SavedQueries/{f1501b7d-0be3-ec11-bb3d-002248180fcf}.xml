@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{f1501b7d-0be3-ec11-bb3d-002248180fcf}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="title" select="1" preview="1" icon="1">
+        <row name="result" id="incidentid">
+          <cell name="title" width="150" />
+          <cell name="hs_team" width="100" />
+          <cell name="hs_caseaccepteddate" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="incident">
+          <attribute name="title" />
+          <attribute name="hs_team" />
+          <attribute name="hs_caseaccepteddate" />
+          <order attribute="hs_team" descending="false" />
+          <link-entity name="hs_agendaitem" from="hs_case" to="incidentid" alias="aa">
+            <link-entity name="hs_outcome" from="hs_agendaitem" to="hs_agendaitemid" alias="ab">
+              <filter type="and">
+                <condition attribute="hs_outcometype" operator="eq" uiname="Case to be closed" uitype="hs_outcometype" value="{48CDB96E-D25D-EA11-A811-000D3AD0702D}" />
+              </filter>
+            </link-entity>
+          </link-entity>
+          <attribute name="incidentid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.4</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Cases awaiting closure" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

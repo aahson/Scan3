@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{3d69158b-be82-ea11-a811-000d3ad1972a}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_agendaitemid">
+          <cell name="hs_starttime" width="125" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_name" width="266" />
+          <cell name="hs_team" width="100" />
+          <cell name="hs_meetingsession" width="100" />
+          <cell name="hs_duration" width="100" />
+          <cell name="a_25c5070698964bcf926e87f4dd09eed9.title" width="186" />
+          <cell name="hs_agendatype" width="157" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical" distinct="true">
+        <entity name="hs_agendaitem">
+          <attribute name="hs_agendatype" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="hs_agendatype" operator="ne" value="717710006" />
+            <condition attribute="ownerid" operator="eq-useroruserhierarchyandteams" />
+            <filter type="or">
+              <condition attribute="hs_starttime" operator="today" />
+              <condition attribute="hs_starttime" operator="next-x-weeks" value="6" />
+            </filter>
+          </filter>
+          <link-entity alias="a_25c5070698964bcf926e87f4dd09eed9" name="incident" to="hs_case" from="incidentid" link-type="outer" visible="false">
+            <attribute name="title" />
+          </link-entity>
+          <attribute name="hs_name" />
+          <attribute name="hs_meetingsession" />
+          <attribute name="hs_team" />
+          <attribute name="hs_starttime" />
+          <attribute name="hs_duration" />
+          <attribute name="hs_agendaitemid" />
+          <order attribute="hs_team" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.18</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Upcoming Agenda Items" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

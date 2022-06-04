@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Dashboard xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <LocalizedNames>
-    <LocalizedName description="SCAN Team - Coordinator Dashboard" languagecode="1033" />
+    <LocalizedName description="SCAN Team - Administrator and  Coordinator Dashboard" languagecode="1033" />
   </LocalizedNames>
   <FormId>{689bc12a-6536-ea11-a813-000d3a795fc7}</FormId>
   <IsDefault>0</IsDefault>
@@ -24,44 +24,20 @@
                       <row>
                         <cell colspan="1" rowspan="12" showlabel="true" id="{7950a28f-b2ad-4b50-9a86-e46006e4173d}" auto="false">
                           <labels>
-                            <label description="Active Agenda Items for my Team" languagecode="1033" />
+                            <label description="Cases awaiting acceptance" languagecode="1033" />
                           </labels>
                           <control id="Componentb8c03a2" uniqueid="{69b0be80-ea6d-eedd-33ae-a246589449a1}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                             <parameters>
-                              <TargetEntityType>hs_agendaitem</TargetEntityType>
+                              <TargetEntityType>incident</TargetEntityType>
                               <ChartGridMode>Grid</ChartGridMode>
                               <EnableQuickFind>true</EnableQuickFind>
                               <EnableViewPicker>false</EnableViewPicker>
                               <EnableJumpBar>true</EnableJumpBar>
                               <RecordsPerPage>8</RecordsPerPage>
                               <HeaderColorCode>#F3F3F3</HeaderColorCode>
-                              <ViewId>{18B02F34-7C7D-EA11-A811-000D3AD1972A}</ViewId>
-                              <IsUserView>false</IsUserView>
-                              <ViewIds>{FADC5E55-DB88-444D-B1CC-70B669A3FAFC},{18B02F34-7C7D-EA11-A811-000D3AD1972A}</ViewIds>
-                              <AutoExpand>Fixed</AutoExpand>
-                              <VisualizationId>{F689964D-BF82-EA11-A811-000D3ACACF4A}</VisualizationId>
-                              <IsUserChart>false</IsUserChart>
-                              <EnableChartPicker>false</EnableChartPicker>
-                              <RelationshipName />
-                            </parameters>
-                          </control>
-                        </cell>
-                        <cell colspan="1" rowspan="12" showlabel="true" id="{38be9332-7c9f-45f3-956c-c489b71b0161}" auto="false">
-                          <labels>
-                            <label description="SCAN - Cases Awaiting Acceptance for my Team" languagecode="1033" />
-                          </labels>
-                          <control id="Component6acda58" uniqueid="{2410e835-6d74-80de-aea6-437e3b96ed79}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
-                            <parameters>
-                              <TargetEntityType>incident</TargetEntityType>
-                              <ChartGridMode>Grid</ChartGridMode>
-                              <EnableQuickFind>true</EnableQuickFind>
-                              <EnableViewPicker>true</EnableViewPicker>
-                              <EnableJumpBar>true</EnableJumpBar>
-                              <RecordsPerPage>8</RecordsPerPage>
-                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
                               <ViewId>{60ECFB2B-F967-EA11-A811-000D3AD1972A}</ViewId>
                               <IsUserView>false</IsUserView>
-                              <ViewIds>{60ECFB2B-F967-EA11-A811-000D3AD1972A}</ViewIds>
+                              <ViewIds>{00000000-0000-0000-00AA-000010001032},{60ECFB2B-F967-EA11-A811-000D3AD1972A}</ViewIds>
                               <AutoExpand>Fixed</AutoExpand>
                               <VisualizationId>{4143B74E-4A07-4D01-9FFE-2CDCAA4208FD}</VisualizationId>
                               <IsUserChart>false</IsUserChart>
@@ -72,14 +48,14 @@
                         </cell>
                         <cell colspan="1" rowspan="12" showlabel="true" id="{295cf0e5-b713-4d5c-8820-7b3ca3aef52f}" auto="false">
                           <labels>
-                            <label description="Accepted SCAN Cases that are not on an Agenda" languagecode="1033" />
+                            <label description="Accepted cases not on an agenda" languagecode="1033" />
                           </labels>
                           <control id="Component01e9b9e" uniqueid="{d80b4e9a-b25d-8e8c-2be0-05eb9db8bd66}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                             <parameters>
                               <TargetEntityType>hs_agendaitem</TargetEntityType>
                               <ChartGridMode>Grid</ChartGridMode>
                               <EnableQuickFind>true</EnableQuickFind>
-                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableViewPicker>false</EnableViewPicker>
                               <EnableJumpBar>true</EnableJumpBar>
                               <RecordsPerPage>8</RecordsPerPage>
                               <HeaderColorCode>#F3F3F3</HeaderColorCode>
@@ -94,6 +70,30 @@
                             </parameters>
                           </control>
                         </cell>
+                        <cell colspan="1" rowspan="12" showlabel="false" id="{38be9332-7c9f-45f3-956c-c489b71b0161}" auto="false">
+                          <labels>
+                            <label description="Agenda items with no outcome" languagecode="1033" />
+                          </labels>
+                          <control id="Component6acda58" uniqueid="{2410e835-6d74-80de-aea6-437e3b96ed79}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                            <parameters>
+                              <TargetEntityType>hs_agendaitem</TargetEntityType>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <RecordsPerPage>8</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                              <ViewId>{03B09DF2-13E3-EC11-BB3D-0022481800C1}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <ViewIds>{03B09DF2-13E3-EC11-BB3D-0022481800C1},{5D07823E-03E3-EC11-BB3D-002248180FCF},{5DEF83A7-02E3-EC11-BB3D-002248180FCF}</ViewIds>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <VisualizationId>{F689964D-BF82-EA11-A811-000D3ACACF4A}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RelationshipName />
+                            </parameters>
+                          </control>
+                        </cell>
                       </row>
                       <row />
                       <row />
@@ -107,35 +107,11 @@
                       <row />
                       <row />
                       <row>
-                        <cell colspan="1" rowspan="12" showlabel="false" id="{aa9508c6-a103-4458-a06a-d50a0d5cbe62}" auto="false">
+                        <cell id="{30303c10-ee26-57b1-dc16-eec1533e6e5e}" showlabel="false" colspan="1" auto="false" rowspan="12">
                           <labels>
-                            <label description="Case" languagecode="1033" />
+                            <label description="Upcoming Agenda items" languagecode="1033" />
                           </labels>
-                          <control id="Componentbbe6bcf" uniqueid="{7558546d-e0e3-d897-6156-43dedb26a073}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
-                            <parameters>
-                              <TargetEntityType>incident</TargetEntityType>
-                              <ChartGridMode>Chart</ChartGridMode>
-                              <EnableQuickFind>false</EnableQuickFind>
-                              <EnableViewPicker>false</EnableViewPicker>
-                              <EnableJumpBar>false</EnableJumpBar>
-                              <RecordsPerPage>12</RecordsPerPage>
-                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
-                              <ViewId>{E1C8D6E6-DE64-EA11-A811-000D3AD1972A}</ViewId>
-                              <IsUserView>false</IsUserView>
-                              <ViewIds>{00000000-0000-0000-00AA-000010001032},{E1C8D6E6-DE64-EA11-A811-000D3AD1972A}</ViewIds>
-                              <AutoExpand>Fixed</AutoExpand>
-                              <VisualizationId>{458DF52A-AC99-E511-80DA-00155DC1B253}</VisualizationId>
-                              <IsUserChart>false</IsUserChart>
-                              <EnableChartPicker>false</EnableChartPicker>
-                              <RelationshipName />
-                            </parameters>
-                          </control>
-                        </cell>
-                        <cell id="{d0dc4ac7-9b7a-5922-0121-7c97688995ac}" showlabel="false" colspan="1" auto="false" rowspan="12">
-                          <labels>
-                            <label description="Upcoming Agenda Items" languagecode="1033" />
-                          </labels>
-                          <control id="Component1122298" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{d373934d-c8b1-5437-0cb0-b999ee0a6258}">
+                          <control id="Component5342323" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{7476d397-2688-dcec-12c3-04a029c30c78}">
                             <parameters>
                               <ViewId>{3D69158B-BE82-EA11-A811-000D3AD1972A}</ViewId>
                               <IsUserView>false</IsUserView>
@@ -144,7 +120,7 @@
                               <AutoExpand>Fixed</AutoExpand>
                               <EnableQuickFind>true</EnableQuickFind>
                               <EnableViewPicker>true</EnableViewPicker>
-                              <ViewIds>{3D69158B-BE82-EA11-A811-000D3AD1972A}</ViewIds>
+                              <ViewIds>{6BDA67B0-10E3-EC11-BB3D-0022481800C1},{3D69158B-BE82-EA11-A811-000D3AD1972A}</ViewIds>
                               <EnableJumpBar>true</EnableJumpBar>
                               <ChartGridMode>Grid</ChartGridMode>
                               <VisualizationId>{F689964D-BF82-EA11-A811-000D3ACACF4A}</VisualizationId>
@@ -155,89 +131,66 @@
                             </parameters>
                           </control>
                         </cell>
-                        <cell id="{dd662621-1662-8bb0-7c1b-ca126658ecd7}" showlabel="false">
+                        <cell id="{d0dc4ac7-9b7a-5922-0121-7c97688995ac}" showlabel="false" colspan="1" auto="false" rowspan="12">
                           <labels>
-                            <label description="" languagecode="1033" />
+                            <label description="Incoming cases awaiting transfer acceptance" languagecode="1033" />
                           </labels>
+                          <control id="Component1122298" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{d373934d-c8b1-5437-0cb0-b999ee0a6258}">
+                            <parameters>
+                              <ViewId>{2880FD12-0AE3-EC11-BB3D-002248180FCF}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <RelationshipName />
+                              <TargetEntityType>hs_outcome</TargetEntityType>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <ViewIds>{2880FD12-0AE3-EC11-BB3D-002248180FCF},{36329833-0AE3-EC11-BB3D-002248180FCF}</ViewIds>
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <VisualizationId />
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RecordsPerPage>8</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell id="{0141aea8-940b-e748-0761-59c322a63cad}" showlabel="true" colspan="1" auto="false" rowspan="12">
+                          <labels>
+                            <label description="Cases awaiting closure" languagecode="1033" />
+                          </labels>
+                          <control id="Component5778469" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{576694eb-01b1-7093-b025-457dba61d715}">
+                            <parameters>
+                              <ViewId>{F1501B7D-0BE3-EC11-BB3D-002248180FCF}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <RelationshipName />
+                              <TargetEntityType>incident</TargetEntityType>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>false</EnableViewPicker>
+                              <ViewIds />
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <VisualizationId>{4143B74E-4A07-4D01-9FFE-2CDCAA4208FD}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RecordsPerPage>8</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            </parameters>
+                          </control>
                         </cell>
                       </row>
-                      <row>
-                        <cell id="{7a0ac4d0-e3e2-4919-c43d-7a9018a673cb}" showlabel="false">
-                          <labels>
-                            <label description="" languagecode="1033" />
-                          </labels>
-                        </cell>
-                      </row>
-                      <row>
-                        <cell id="{91c8ad86-3891-549e-60b7-d56c28448a6a}" showlabel="false">
-                          <labels>
-                            <label description="" languagecode="1033" />
-                          </labels>
-                        </cell>
-                      </row>
-                      <row>
-                        <cell id="{706e62bd-244e-6914-d9b2-8a344708bcab}" showlabel="false">
-                          <labels>
-                            <label description="" languagecode="1033" />
-                          </labels>
-                        </cell>
-                      </row>
-                      <row>
-                        <cell id="{0d28b6d3-a298-d2eb-b60a-b972466e1ec0}" showlabel="false">
-                          <labels>
-                            <label description="" languagecode="1033" />
-                          </labels>
-                        </cell>
-                      </row>
-                      <row>
-                        <cell id="{80c6ce8e-554c-5a7b-a633-3c2948b06ad3}" showlabel="false">
-                          <labels>
-                            <label description="" languagecode="1033" />
-                          </labels>
-                        </cell>
-                      </row>
-                      <row>
-                        <cell id="{ad9aa3d4-b517-d8e1-2a23-31077dd55878}" showlabel="false">
-                          <labels>
-                            <label description="" languagecode="1033" />
-                          </labels>
-                        </cell>
-                      </row>
-                      <row>
-                        <cell id="{2ac63d02-2de5-c038-8ad8-8abec27c5ede}" showlabel="false">
-                          <labels>
-                            <label description="" languagecode="1033" />
-                          </labels>
-                        </cell>
-                      </row>
-                      <row>
-                        <cell id="{04bc97d2-dcce-e81b-dda8-a207e8ba4a55}" showlabel="false">
-                          <labels>
-                            <label description="" languagecode="1033" />
-                          </labels>
-                        </cell>
-                      </row>
-                      <row>
-                        <cell id="{0de292e3-04c3-8194-a4ee-a58d37c2780a}" showlabel="false">
-                          <labels>
-                            <label description="" languagecode="1033" />
-                          </labels>
-                        </cell>
-                      </row>
-                      <row>
-                        <cell id="{c9bd0a1a-5321-c389-1b34-726ed008c133}" showlabel="false">
-                          <labels>
-                            <label description="" languagecode="1033" />
-                          </labels>
-                        </cell>
-                      </row>
-                      <row>
-                        <cell id="{98d2aa17-c6b7-892b-7446-b81903296a24}" showlabel="false">
-                          <labels>
-                            <label description="" languagecode="1033" />
-                          </labels>
-                        </cell>
-                      </row>
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
                     </rows>
                   </section>
                 </sections>
@@ -247,6 +200,7 @@
         </tabs>
         <controlDescriptions />
         <DisplayConditions FallbackForm="true">
+          <Role Id="{564DCD6B-575F-EA11-A811-000D3ACACF4A}" />
           <Role Id="{69E714E7-5C5F-EA11-A811-000D3ACACF4A}" />
           <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
         </DisplayConditions>
