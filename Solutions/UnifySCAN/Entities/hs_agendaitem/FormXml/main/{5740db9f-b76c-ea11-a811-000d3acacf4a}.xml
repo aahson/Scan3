@@ -55,6 +55,56 @@
             </column>
           </columns>
         </tab>
+        <tab name="meeting_minutes" id="8d843ca6-32aa-430e-8a87-1264ad3f518a" IsUserDefined="0" locklevel="0" showlabel="true" labelid="{9dd334fb-28e9-4460-b395-d6608d59c3fa}" ordinalvalue="1">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="tab_2_section_9" id="0bb4f3f2-1229-47c8-aaf4-4d63bbf7787c" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{08d72896-998b-4688-a8a2-39877f004afb}" ordinalvalue="4" solutionaction="Removed" />
+                <section name="RecommendationSection" id="93526109-43dd-4a6f-9c6a-819cf38aeea0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ebcdb687-a61b-44e8-96ad-3eac8af52b44}" ordinalvalue="4" solutionaction="Modified" />
+                <section name="DepartureSection" id="1ee7d2a0-5238-4d9f-840e-56c05196b267" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{b546dd37-d5a8-45db-8451-4d208b7ffc8e}" ordinalvalue="5" solutionaction="Modified" />
+                <section name="ContactParentSection" id="c003d52e-8c05-421b-bf10-575ef46889dd" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{9f5f0124-756c-4bb9-a6e8-c4bc29d03870}" ordinalvalue="6" solutionaction="Modified" />
+                <section name="OutcomeSection" id="731d36e7-99ae-4ff6-9ba7-82684e3e7a84" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{487b4a45-e569-488b-baa1-9a207fda74c0}" ordinalvalue="7" solutionaction="Modified" />
+                <section name="tab_2_section_10" id="040e4f56-f90d-44b2-a1af-177a3a7d2e52" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{dadff94d-b104-4edf-86b5-b47d6ed288bb}" visible="false" ordinalvalue="8" solutionaction="Modified" />
+                <section name="meeting_minutes_section_13" id="40ce0b41-f784-4eaa-a856-8b5bfb1ac5f6" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="9" solutionaction="Modified" />
+                <section name="AgencyResponseSection" id="f6230021-5743-4a83-afd7-4834d407232d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{31ce3576-b4c5-454c-9ed3-942902077488}" ordinalvalue="10" solutionaction="Modified" />
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_information_forms" id="41210fbd-724d-4d3f-9837-2b1dce1a3df7" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="3" solutionaction="Added">
+          <labels>
+            <label description="Information Forms" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="tab_information_forms_section_information_forms" id="ec8436e2-6b8a-4b8b-bfe9-0b9260463484" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="Information Forms" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{65c6743c-e06a-4fc7-a7f9-8c6221bd7437}" rowspan="1" colspan="1" labelid="{0782dbf8-f666-4a1f-a967-f98e6aac5713}" ordinalvalue="10000">
+                        <labels>
+                          <label description="New SG control 1583719826851" languagecode="1033" />
+                        </labels>
+                        <control id="InformationGrid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <TargetEntityType>hs_informationrecord</TargetEntityType>
+                            <ViewId>{DCD3CA84-705E-EA11-A811-000D3AD1972A}</ViewId>
+                            <ViewIds>{D3601620-9E69-4AEC-826A-9C342B412D0C},{DCD3CA84-705E-EA11-A811-000D3AD1972A}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_hs_informationrecord_hs_AgendaItem_hs_</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
       </tabs>
       <controlDescriptions>
         <controlDescription forControl="{b9e5e19d-ab47-32d8-438b-07e8763739c5}" solutionaction="Modified">

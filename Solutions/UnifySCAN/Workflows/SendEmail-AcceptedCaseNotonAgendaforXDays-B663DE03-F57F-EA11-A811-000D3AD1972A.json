@@ -243,7 +243,7 @@
             "parameters": {
               "dataset": "default.cds",
               "table": "hs_portalteammemberships",
-              "$filter": "(_hs_teammeetingschedule_value eq @{outputs('Get_Team_record')?['body/_hs_currentmeetingschedule_value']} and hs_role eq 717710000)"
+              "$filter": "(_hs_teammeetingschedule_value eq @{outputs('Get_Team_record')?['body/_hs_currentmeetingschedule_value']} and (hs_role eq 717710000 or hs_role eq 717710001))"
             },
             "authentication": "@parameters('$authentication')"
           }
