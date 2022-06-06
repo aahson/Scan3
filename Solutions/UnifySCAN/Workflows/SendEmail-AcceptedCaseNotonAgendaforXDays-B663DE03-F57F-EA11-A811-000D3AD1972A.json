@@ -96,7 +96,7 @@
                               "item/deliveryattempts": 0,
                               "item/regardingobjectid_hs_agendaitem_email@odata.bind": "hs_agendaitems(@{items('For_each_Agenda_Item')?['hs_agendaitemid']})",
                               "item/statuscode": 1,
-                              "item/subject": "A SCAN Case Has Been Accepted For 2 Days Without Being On A Meeting"
+                              "item/subject": "ALERT - A SCAN case has been accepted for 2 days without being on a meeting"
                             },
                             "authentication": "@parameters('$authentication')"
                           }
