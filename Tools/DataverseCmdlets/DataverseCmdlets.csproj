@@ -123,6 +123,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DisableProcessesInSolution.cs" />
     <Compile Include="LocaleEnum.cs" />
     <Compile Include="RemoveOptionSetValue.cs" />
     <Compile Include="StatusEnum.cs" />
