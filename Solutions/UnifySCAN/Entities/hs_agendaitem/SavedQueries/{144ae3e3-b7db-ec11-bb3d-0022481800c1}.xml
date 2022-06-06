@@ -30,21 +30,15 @@
               <condition attribute="hs_starttime" operator="next-x-weeks" value="6" />
               <condition attribute="hs_starttime" operator="today" />
             </filter>
+            <condition attribute="ownerid" operator="eq-userteams" />
           </filter>
-          <link-entity name="incident" from="incidentid" to="hs_case" alias="aa">
-            <link-entity name="team" from="teamid" to="hs_managingcssc" alias="ab">
-              <filter type="and">
-                <condition attribute="businessunitid" operator="eq-businessid" />
-              </filter>
-            </link-entity>
-          </link-entity>
           <attribute name="hs_agendaitemid" />
         </entity>
       </fetch>
     </fetchxml>
     <IntroducedVersion>1.0</IntroducedVersion>
     <LocalizedNames>
-      <LocalizedName description="Upcoming agenda items in my CSSC" languagecode="1033" />
+      <LocalizedName description="Upcoming agenda items in my teams" languagecode="1033" />
     </LocalizedNames>
   </savedquery>
 </savedqueries>
