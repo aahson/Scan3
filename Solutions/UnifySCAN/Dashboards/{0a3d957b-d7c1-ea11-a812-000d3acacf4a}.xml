@@ -22,16 +22,16 @@
                     </labels>
                     <rows>
                       <row>
-                        <cell colspan="1" rowspan="12" showlabel="false" id="{4b61f188-51ad-46da-b41f-e0235f5f53dc}" auto="false">
+                        <cell colspan="1" rowspan="12" showlabel="true" id="{4b61f188-51ad-46da-b41f-e0235f5f53dc}" auto="false">
                           <labels>
-                            <label description="Cases" languagecode="1033" />
+                            <label description="Referrals I created" languagecode="1033" />
                           </labels>
                           <control id="Component4a7c1ea" uniqueid="{a2ad126b-eb6c-b4de-db49-bb8595271341}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                             <parameters>
                               <TargetEntityType>incident</TargetEntityType>
                               <ChartGridMode>Grid</ChartGridMode>
                               <EnableQuickFind>true</EnableQuickFind>
-                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableViewPicker>false</EnableViewPicker>
                               <EnableJumpBar>false</EnableJumpBar>
                               <RecordsPerPage>8</RecordsPerPage>
                               <HeaderColorCode>#F3F3F3</HeaderColorCode>
@@ -46,16 +46,16 @@
                             </parameters>
                           </control>
                         </cell>
-                        <cell colspan="1" rowspan="12" showlabel="false" id="{f96fc1b4-b27c-4e00-b09b-27734c6a83b3}" auto="false">
+                        <cell colspan="1" rowspan="12" showlabel="true" id="{f96fc1b4-b27c-4e00-b09b-27734c6a83b3}" auto="false">
                           <labels>
-                            <label description="Cases" languagecode="1033" />
+                            <label description="Referrals submitted to me for approval" languagecode="1033" />
                           </labels>
                           <control id="Componentac28aa9" uniqueid="{9d33066c-3aa2-a639-3290-d8ee14c87937}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                             <parameters>
                               <TargetEntityType>incident</TargetEntityType>
                               <ChartGridMode>Grid</ChartGridMode>
                               <EnableQuickFind>true</EnableQuickFind>
-                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableViewPicker>false</EnableViewPicker>
                               <EnableJumpBar>false</EnableJumpBar>
                               <RecordsPerPage>8</RecordsPerPage>
                               <HeaderColorCode>#F3F3F3</HeaderColorCode>
@@ -70,9 +70,9 @@
                             </parameters>
                           </control>
                         </cell>
-                        <cell id="{00b08c70-6b9e-ca04-d7c8-7960119d1543}" showlabel="false" colspan="1" auto="false" rowspan="12">
+                        <cell id="{00b08c70-6b9e-ca04-d7c8-7960119d1543}" showlabel="true" colspan="1" auto="false" rowspan="12">
                           <labels>
-                            <label description="Information Forms" languagecode="1033" />
+                            <label description="Info. forms submitted to me for approval" languagecode="1033" />
                           </labels>
                           <control id="Component6798410" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{64a1bc71-7d42-c487-951b-e3e419a936ad}">
                             <parameters>
@@ -82,7 +82,7 @@
                               <TargetEntityType>hs_informationrecord</TargetEntityType>
                               <AutoExpand>Fixed</AutoExpand>
                               <EnableQuickFind>true</EnableQuickFind>
-                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableViewPicker>false</EnableViewPicker>
                               <ViewIds>{D3601620-9E69-4AEC-826A-9C342B412D0C},{0F825350-A16E-EC11-8943-00224812EFCB}</ViewIds>
                               <EnableJumpBar>false</EnableJumpBar>
                               <ChartGridMode>Grid</ChartGridMode>
@@ -131,16 +131,16 @@
                             </parameters>
                           </control>
                         </cell>
-                        <cell colspan="1" rowspan="12" showlabel="false" id="{75400be9-0db8-4037-9c3c-3c8271ab787d}" auto="false">
+                        <cell colspan="1" rowspan="12" showlabel="true" id="{75400be9-0db8-4037-9c3c-3c8271ab787d}" auto="false">
                           <labels>
-                            <label description="Agenda Items" languagecode="1033" />
+                            <label description="Active agenda items for me" languagecode="1033" />
                           </labels>
                           <control id="Component9a95daa" uniqueid="{06761007-e3cd-97c2-409c-ee581a02537d}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                             <parameters>
                               <TargetEntityType>hs_agendaitem</TargetEntityType>
                               <ChartGridMode>Grid</ChartGridMode>
                               <EnableQuickFind>true</EnableQuickFind>
-                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableViewPicker>false</EnableViewPicker>
                               <EnableJumpBar>false</EnableJumpBar>
                               <RecordsPerPage>8</RecordsPerPage>
                               <HeaderColorCode>#F3F3F3</HeaderColorCode>
@@ -155,9 +155,9 @@
                             </parameters>
                           </control>
                         </cell>
-                        <cell id="{197a3dea-b47e-57d2-5e95-73178e156a1c}" showlabel="false" colspan="1" auto="false" rowspan="12">
+                        <cell id="{197a3dea-b47e-57d2-5e95-73178e156a1c}" showlabel="true" colspan="1" auto="false" rowspan="12">
                           <labels>
-                            <label description="Agenda Items" languagecode="1033" />
+                            <label description="Upcoming agenda items for my teams" languagecode="1033" />
                           </labels>
                           <control id="Component2601021" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{36ceae9a-de23-03e6-3526-80a905c4d823}">
                             <parameters>
@@ -167,7 +167,7 @@
                               <TargetEntityType>hs_agendaitem</TargetEntityType>
                               <AutoExpand>Fixed</AutoExpand>
                               <EnableQuickFind>true</EnableQuickFind>
-                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableViewPicker>false</EnableViewPicker>
                               <ViewIds>{144AE3E3-B7DB-EC11-BB3D-0022481800C1}</ViewIds>
                               <EnableJumpBar>false</EnableJumpBar>
                               <ChartGridMode>Grid</ChartGridMode>

@@ -38,7 +38,7 @@
     </fetchxml>
     <IntroducedVersion>1.0</IntroducedVersion>
     <LocalizedNames>
-      <LocalizedName description="Upcoming agenda items in my teams" languagecode="1033" />
+      <LocalizedName description="Upcoming agenda items for my teams" languagecode="1033" />
     </LocalizedNames>
   </savedquery>
 </savedqueries>
