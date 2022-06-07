@@ -63,11 +63,13 @@ namespace DataverseCmdlets
 					WriteObject($"Turning off process {processName} {f.Id}");
 					var update = new Entity(f.LogicalName, f.Id);
 					update["statecode"] = new OptionSetValue(0);
+					update["statuscode"] = new OptionSetValue(1);
 					service.Update(update);
 				}
 				catch (Exception ex)
 				{
-					WriteError(new ErrorRecord(ex, $"ERROR TURNING OFF THE PROCESS", default(ErrorCategory), null));
+					WriteWarning($"ERROR TURNING OFF THE PROCESS {ex.Message}");
+					//WriteError(new ErrorRecord(ex, $"ERROR TURNING OFF THE PROCESS", default(ErrorCategory), null));
 				}
 			}
 		}
