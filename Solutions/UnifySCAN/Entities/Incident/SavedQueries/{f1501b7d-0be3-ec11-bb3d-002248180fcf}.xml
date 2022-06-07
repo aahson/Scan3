@@ -24,6 +24,9 @@
           <attribute name="hs_team" />
           <attribute name="hs_caseaccepteddate" />
           <order attribute="hs_team" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
           <link-entity name="hs_agendaitem" from="hs_case" to="incidentid" alias="aa">
             <link-entity name="hs_outcome" from="hs_agendaitem" to="hs_agendaitemid" alias="ab">
               <filter type="and">
