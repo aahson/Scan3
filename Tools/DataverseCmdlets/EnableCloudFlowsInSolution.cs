@@ -86,7 +86,8 @@ namespace DataverseCmdlets
 				}
 				catch (Exception ex)
 				{
-					WriteError(new ErrorRecord(ex, $"ERROR TURNING {onOff} THE CLOUD FLOW", default(ErrorCategory), null));
+					WriteWarning($"ERROR TURNING {onOff} THE CLOUD FLOW {ex.Message}");
+					//WriteError(new ErrorRecord(ex, $"ERROR TURNING {onOff} THE CLOUD FLOW", default(ErrorCategory), null));
 				}
 			}
 		}
