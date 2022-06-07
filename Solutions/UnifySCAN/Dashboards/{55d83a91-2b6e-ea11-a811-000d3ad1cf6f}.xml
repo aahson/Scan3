@@ -109,7 +109,7 @@
                       <row>
                         <cell colspan="1" rowspan="12" showlabel="true" id="{4c8415df-d6e1-46d1-89fd-9a08105c2734}" auto="false">
                           <labels>
-                            <label description="Unsubmitted information forms for my agenda items" languagecode="1033" />
+                            <label description="My agenda items unsubmitted info forms" languagecode="1033" />
                           </labels>
                           <control id="Component4a01bac" uniqueid="{49572b63-0c53-d185-c53b-73b25ae2c53c}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                             <parameters>
@@ -133,7 +133,7 @@
                         </cell>
                         <cell colspan="1" rowspan="12" showlabel="true" id="{fc75d72d-ca69-4de9-8ae4-55839a43a7af}" auto="false">
                           <labels>
-                            <label description="Submitted information forms by other core members" languagecode="1033" />
+                            <label description="Submitted info forms by other agencies" languagecode="1033" />
                           </labels>
                           <control id="Componentd35dd40" uniqueid="{b77e0e0a-e974-5424-7b3d-55c2c4dc1bcb}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                             <parameters>
