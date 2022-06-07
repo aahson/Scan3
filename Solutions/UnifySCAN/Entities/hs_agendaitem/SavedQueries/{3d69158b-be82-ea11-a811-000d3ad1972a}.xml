@@ -40,14 +40,14 @@
           <attribute name="hs_team" />
           <attribute name="hs_starttime" />
           <attribute name="hs_duration" />
-          <attribute name="hs_agendaitemid" />
           <order attribute="hs_team" descending="false" />
+          <attribute name="hs_agendaitemid" />
         </entity>
       </fetch>
     </fetchxml>
     <IntroducedVersion>0.0.1.18</IntroducedVersion>
     <LocalizedNames>
-      <LocalizedName description="Upcoming Agenda Items" languagecode="1033" />
+      <LocalizedName description="Upcoming agenda items" languagecode="1033" />
     </LocalizedNames>
   </savedquery>
 </savedqueries>

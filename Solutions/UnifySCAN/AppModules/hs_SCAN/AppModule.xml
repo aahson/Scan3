@@ -13,10 +13,10 @@
     <AppModuleComponent type="62" schemaName="hs_SCAN" />
     <AppModuleComponent type="29" id="{5a92a9fe-d9a1-49a6-bf7c-478f2ce21854}" />
     <AppModuleComponent type="60" id="{2ebfb5e3-e3c7-ea11-a812-000d3acacf4a}" />
-    <AppModuleComponent type="60" id="{6becfa2a-6436-ea11-a813-000d3a795fc7}" />
-    <AppModuleComponent type="60" id="{55d83a91-2b6e-ea11-a811-000d3ad1cf6f}" />
     <AppModuleComponent type="60" id="{689bc12a-6536-ea11-a813-000d3a795fc7}" />
+    <AppModuleComponent type="60" id="{55d83a91-2b6e-ea11-a811-000d3ad1cf6f}" />
     <AppModuleComponent type="60" id="{0a3d957b-d7c1-ea11-a812-000d3acacf4a}" />
+    <AppModuleComponent type="60" id="{6becfa2a-6436-ea11-a813-000d3a795fc7}" />
     <AppModuleComponent type="1" schemaName="activitypointer" />
     <AppModuleComponent type="26" id="{00000000-0000-0000-00aa-000010001902}" />
     <AppModuleComponent type="26" id="{1eaeeb4d-21ef-e911-a812-000d3a794392}" />
@@ -44,6 +44,9 @@
     <AppModuleComponent type="60" id="{7f468b03-a96e-ea11-a811-000d3acacf4a}" />
     <AppModuleComponent type="60" id="{8e10b902-0b3e-441c-8b12-88e6c1793848}" />
     <AppModuleComponent type="60" id="{0a78ef36-765e-ea11-a811-000d3ad1972a}" />
+    <AppModuleComponent type="26" id="{f1501b7d-0be3-ec11-bb3d-002248180fcf}" />
+    <AppModuleComponent type="26" id="{b0678f6f-c8c1-ea11-a812-000d3acacf4a}" />
+    <AppModuleComponent type="26" id="{7f948db1-c8c1-ea11-a812-000d3acacf4a}" />
     <AppModuleComponent type="26" id="{87bdeffd-e264-ea11-a811-000d3acacf4a}" />
     <AppModuleComponent type="26" id="{8fa7217c-7272-ea11-a811-000d3ad1972a}" />
     <AppModuleComponent type="26" id="{60ecfb2b-f967-ea11-a811-000d3ad1972a}" />
@@ -51,10 +54,8 @@
     <AppModuleComponent type="26" id="{5565bfa9-bbc5-ea11-a812-000d3ad1972a}" />
     <AppModuleComponent type="26" id="{296a69ab-9c71-ea11-a811-000d3ad1972a}" />
     <AppModuleComponent type="26" id="{e1c8d6e6-de64-ea11-a811-000d3ad1972a}" />
-    <AppModuleComponent type="26" id="{7f948db1-c8c1-ea11-a812-000d3acacf4a}" />
     <AppModuleComponent type="26" id="{6916cb06-0fc2-ea11-a812-000d3acacf4a}" />
     <AppModuleComponent type="26" id="{ca245115-ff6c-ea11-a811-000d3acacf4a}" />
-    <AppModuleComponent type="26" id="{b0678f6f-c8c1-ea11-a812-000d3acacf4a}" />
     <AppModuleComponent type="26" id="{743b1e8a-d8c1-ea11-a812-000d3acacf4a}" />
     <AppModuleComponent type="26" id="{984d0bcb-026d-ea11-a811-000d3acacf4a}" />
     <AppModuleComponent type="1" schemaName="hs_conditionsaddressed" />
@@ -62,10 +63,6 @@
     <AppModuleComponent type="1" schemaName="hs_informationrecord" />
     <AppModuleComponent type="60" id="{33d2f8b7-2e9e-404d-9cc7-4055e0a94725}" />
     <AppModuleComponent type="60" id="{c1f5f62a-c56c-ea11-a811-000d3acacf4a}" />
-    <AppModuleComponent type="1" schemaName="hs_involvedperson" />
-    <AppModuleComponent type="60" id="{9ce3923d-641f-47bb-846b-d0cd07b5094f}" />
-    <AppModuleComponent type="60" id="{38ca3ee0-b401-4196-a865-b1ea69ed7162}" />
-    <AppModuleComponent type="60" id="{7a5809c8-83dc-462b-bf6f-95b4159e8406}" />
     <AppModuleComponent type="1" schemaName="mailbox" />
     <AppModuleComponent type="1" schemaName="hs_meetingsession" />
     <AppModuleComponent type="60" id="{d673431a-8e1c-4317-8372-7d422fbef9b4}" />
@@ -78,7 +75,6 @@
     <AppModuleComponent type="26" id="{17414f02-82d3-e911-a812-000d3a793530}" />
     <AppModuleComponent type="26" id="{00000000-0000-0000-00aa-000010001001}" />
     <AppModuleComponent type="26" id="{00000000-0000-0000-00aa-000000666000}" />
-    <AppModuleComponent type="26" id="{a9af0ab8-861d-4cfa-92a5-c6281fed7fab}" />
     <AppModuleComponent type="26" id="{512f6768-7257-ea11-a811-000d3a795150}" />
     <AppModuleComponent type="26" id="{0f928982-20d3-e811-815b-000d3afd1036}" />
     <AppModuleComponent type="1" schemaName="hs_outcome" />
@@ -102,6 +98,10 @@
     <AppModuleComponent type="60" id="{e590c9a9-07ea-491e-bad6-9c2e504c0d74}" />
     <AppModuleComponent type="60" id="{e2fa0723-5c57-ea11-a811-000d3a795150}" />
     <AppModuleComponent type="60" id="{fe874a27-459e-485f-a2b9-e2676ac862e5}" />
+    <AppModuleComponent type="1" schemaName="hs_involvedperson" />
+    <AppModuleComponent type="60" id="{9ce3923d-641f-47bb-846b-d0cd07b5094f}" />
+    <AppModuleComponent type="60" id="{38ca3ee0-b401-4196-a865-b1ea69ed7162}" />
+    <AppModuleComponent type="60" id="{7a5809c8-83dc-462b-bf6f-95b4159e8406}" />
     <AppModuleComponent type="1" schemaName="new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" />
     <AppModuleComponent type="1" schemaName="hs_sharedmailboxlink" />
     <AppModuleComponent type="60" id="{c11e72ec-f25a-4b92-8418-8503d126e015}" />

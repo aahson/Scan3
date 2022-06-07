@@ -9,6 +9,7 @@
       <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
         <row name="result" id="hs_informationrecordid">
           <cell name="a_c452da1748fb4db788d572a3a6023180.hs_organisationabbreviation" width="265" />
+          <cell name="hs_informationtoprovide" width="125" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="statecode" width="100" />
           <cell name="hs_approveddate" width="135" />
           <cell name="hs_actionstaken" width="300" />
@@ -34,11 +35,12 @@
           <link-entity name="account" from="accountid" to="hs_agency" visible="false" link-type="outer" alias="a_c452da1748fb4db788d572a3a6023180">
             <attribute name="hs_organisationabbreviation" />
           </link-entity>
-          <attribute name="hs_informationrecordid" />
           <link-entity alias="a_f35b98602e4546d68485177a5358a3cb" name="hs_agendaitem" to="hs_agendaitem" from="hs_agendaitemid" link-type="outer" visible="false">
             <attribute name="hs_meetingsessiondate" />
           </link-entity>
           <order attribute="statecode" descending="false" />
+          <attribute name="hs_informationtoprovide" />
+          <attribute name="hs_informationrecordid" />
         </entity>
       </fetch>
     </fetchxml>
