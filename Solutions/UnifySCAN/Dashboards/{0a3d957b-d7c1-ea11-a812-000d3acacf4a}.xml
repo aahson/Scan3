@@ -72,7 +72,7 @@
                         </cell>
                         <cell id="{00b08c70-6b9e-ca04-d7c8-7960119d1543}" showlabel="true" colspan="1" auto="false" rowspan="12">
                           <labels>
-                            <label description="Info. forms submitted to me for approval" languagecode="1033" />
+                            <label description="Info forms submitted to me for approval" languagecode="1033" />
                           </labels>
                           <control id="Component6798410" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{64a1bc71-7d42-c487-951b-e3e419a936ad}">
                             <parameters>
