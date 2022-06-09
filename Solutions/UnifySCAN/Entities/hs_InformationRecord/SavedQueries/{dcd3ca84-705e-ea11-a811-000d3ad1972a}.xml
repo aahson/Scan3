@@ -38,9 +38,9 @@
           <link-entity alias="a_f35b98602e4546d68485177a5358a3cb" name="hs_agendaitem" to="hs_agendaitem" from="hs_agendaitemid" link-type="outer" visible="false">
             <attribute name="hs_meetingsessiondate" />
           </link-entity>
-          <order attribute="statecode" descending="false" />
           <attribute name="hs_informationtoprovide" />
           <attribute name="hs_informationrecordid" />
+          <order attribute="hs_approveddate" descending="true" />
         </entity>
       </fetch>
     </fetchxml>
