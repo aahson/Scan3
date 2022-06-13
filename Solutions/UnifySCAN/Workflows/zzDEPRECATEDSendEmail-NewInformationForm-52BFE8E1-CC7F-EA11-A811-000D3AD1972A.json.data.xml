@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{52bfe8e1-cc7f-ea11-a811-000d3ad1972a}" Name="Send Email - New Information Form DEPRECATED - DO NOT TURN ON" Description="#40271 we want this removed, but we can't remove it because it exists in lower solution layers, so we have to deactivate it.  Our pipeline will not activate any flows that contain the string &quot;DEPRECATED&quot;&#xA;Bug 22942 - HumanServicesR6MS - 1.2.9.5 - Jan 15,2021&#xA;Bug 26119 - HumanServicesR9MS - 1.3.3.0 - 26/02/2021" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <JsonFileName>/Workflows/SendEmail-NewInformationFormDEPRECATED-DONOTTURNON-52BFE8E1-CC7F-EA11-A811-000D3AD1972A.json</JsonFileName>
+<Workflow WorkflowId="{52bfe8e1-cc7f-ea11-a811-000d3ad1972a}" Name="zz DEPRECATED Send Email - New Information Form" Description="#40271 we want this removed, but we can't remove it because it exists in lower solution layers, so we have to deactivate it.  Our pipeline will not activate any flows that contain the string &quot;DEPRECATED&quot;&#xA;Bug 22942 - HumanServicesR6MS - 1.2.9.5 - Jan 15,2021&#xA;Bug 26119 - HumanServicesR9MS - 1.3.3.0 - 26/02/2021" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/zzDEPRECATEDSendEmail-NewInformationForm-52BFE8E1-CC7F-EA11-A811-000D3AD1972A.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>5</Category>
@@ -19,7 +19,7 @@
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>none</PrimaryEntity>
   <LocalizedNames>
-    <LocalizedName languagecode="1033" description="Send Email - New Information Form DEPRECATED - DO NOT TURN ON" />
+    <LocalizedName languagecode="1033" description="zz DEPRECATED Send Email - New Information Form" />
   </LocalizedNames>
   <Descriptions>
     <Description languagecode="1033" description="#40271 we want this removed, but we can't remove it because it exists in lower solution layers, so we have to deactivate it.  Our pipeline will not activate any flows that contain the string &quot;DEPRECATED&quot;&#xA;Bug 22942 - HumanServicesR6MS - 1.2.9.5 - Jan 15,2021&#xA;Bug 26119 - HumanServicesR9MS - 1.3.3.0 - 26/02/2021" />
