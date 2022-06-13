@@ -1,7 +1,7 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataservice_1": {
+      "shared_commondataservice": {
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
@@ -26,13 +26,10 @@
       },
       "triggers": {
         "When_a_record_is_created": {
-          "metadata": {
-            "operationMetadataId": "bdde6d20-ad73-4ff2-b76d-0f890a3abf73"
-          },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataservice_1",
+              "connectionName": "shared_commondataservice",
               "operationId": "SubscribeOnNewItems",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
             },
@@ -53,9 +50,6 @@
             "actions": {
               "Terminate": {
                 "runAfter": {},
-                "metadata": {
-                  "operationMetadataId": "ef0769f3-6ed4-41e0-8be9-0136f6da28f5"
-                },
                 "type": "Terminate",
                 "inputs": {
                   "runStatus": "Cancelled"
@@ -70,9 +64,6 @@
                 717710006
               ]
             }
-          },
-          "metadata": {
-            "operationMetadataId": "6db38c70-a9ea-4627-86d9-4355c3bc6b71"
           },
           "type": "If"
         },
@@ -92,7 +83,7 @@
                           "type": "OpenApiConnection",
                           "inputs": {
                             "host": {
-                              "connectionName": "shared_commondataservice_1",
+                              "connectionName": "shared_commondataservice",
                               "operationId": "PostItem_V2",
                               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                             },
@@ -122,7 +113,7 @@
                           "type": "OpenApiConnection",
                           "inputs": {
                             "host": {
-                              "connectionName": "shared_commondataservice_1",
+                              "connectionName": "shared_commondataservice",
                               "operationId": "PostItem_V2",
                               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                             },
@@ -152,7 +143,7 @@
                           "type": "OpenApiConnection",
                           "inputs": {
                             "host": {
-                              "connectionName": "shared_commondataservice_1",
+                              "connectionName": "shared_commondataservice",
                               "operationId": "PostItem_V2",
                               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                             },
@@ -183,7 +174,7 @@
                           "type": "OpenApiConnection",
                           "inputs": {
                             "host": {
-                              "connectionName": "shared_commondataservice_1",
+                              "connectionName": "shared_commondataservice",
                               "operationId": "PostItem_V2",
                               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                             },
@@ -205,77 +196,12 @@
                           }
                         }
                       }
-                    },
-                    "Core_Member_Proxy": {
-                      "case": 717710003,
-                      "actions": {
-                        "Create_Core_Member_Proxy_Attendance": {
-                          "runAfter": {},
-                          "type": "OpenApiConnection",
-                          "inputs": {
-                            "host": {
-                              "connectionName": "shared_commondataservice_1",
-                              "operationId": "PostItem_V2",
-                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-                            },
-                            "parameters": {
-                              "dataset": "default.cds",
-                              "table": "hs_attendances",
-                              "item/hs_attendancerole": 717710003,
-                              "item/_hs_attendinguser_value": "@items('Apply_to_each_5')?['_hs_user_value']",
-                              "item/_hs_person_value": "@items('Apply_to_each_5')?['_hs_person_value']",
-                              "item/_hs_agency_value": "@items('Apply_to_each_5')?['_hs_agency_value']",
-                              "item/hs_addedtoappointment": false,
-                              "item/hs_statusdetail": 717710000,
-                              "item/hs_sendinformationprivacydeed": false,
-                              "item/_hs_agendaitem_value": "@triggerOutputs()?['body/hs_agendaitemid']",
-                              "item/_ownerid_type": "",
-                              "item/_hs_team_value": "@triggerOutputs()?['body/_hs_team_value']"
-                            },
-                            "authentication": "@parameters('$authentication')"
-                          }
-                        }
-                      }
-                    },
-                    "Agency_Stakeholder_Proxy": {
-                      "case": 717710005,
-                      "actions": {
-                        "Add_a_new_row": {
-                          "runAfter": {},
-                          "type": "OpenApiConnection",
-                          "inputs": {
-                            "host": {
-                              "connectionName": "shared_commondataservice_1",
-                              "operationId": "PostItem_V2",
-                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-                            },
-                            "parameters": {
-                              "dataset": "default.cds",
-                              "table": "hs_attendances",
-                              "item/hs_attendancerole": 717710005,
-                              "item/_hs_attendinguser_value": "@items('Apply_to_each_5')?['_hs_user_value']",
-                              "item/_hs_person_value": "@items('Apply_to_each_5')?['_hs_person_value']",
-                              "item/_hs_agency_value": "@items('Apply_to_each_5')?['_hs_agency_value']",
-                              "item/hs_addedtoappointment": false,
-                              "item/hs_statusdetail": 717710000,
-                              "item/hs_sendinformationprivacydeed": false,
-                              "item/_hs_agendaitem_value": "@triggerOutputs()?['body/hs_agendaitemid']",
-                              "item/_ownerid_type": "",
-                              "item/_hs_team_value": "@triggerOutputs()?['body/_hs_team_value']"
-                            },
-                            "authentication": "@parameters('$authentication')"
-                          }
-                        }
-                      }
                     }
                   },
                   "default": {
                     "actions": {}
                   },
                   "expression": "@items('Apply_to_each_5')?['hs_role']",
-                  "metadata": {
-                    "operationMetadataId": "0c4afd96-d3eb-4b8f-ab2e-5c1fa0f6c237"
-                  },
                   "type": "Switch"
                 }
               },
@@ -284,20 +210,14 @@
                   "Succeeded"
                 ]
               },
-              "metadata": {
-                "operationMetadataId": "25062088-5ba0-4d2d-bf37-95f1b96b7dbd"
-              },
               "type": "Foreach"
             },
             "List_Team_Members": {
               "runAfter": {},
-              "metadata": {
-                "operationMetadataId": "6227dd55-a32b-4c3b-8eec-0a305058ca45"
-              },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataservice_1",
+                  "connectionName": "shared_commondataservice",
                   "operationId": "GetItems_V2",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                 },
@@ -315,13 +235,10 @@
                   "Succeeded"
                 ]
               },
-              "metadata": {
-                "operationMetadataId": "e091c075-3100-4180-9077-d653befc035e"
-              },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataservice_1",
+                  "connectionName": "shared_commondataservice",
                   "operationId": "GetItems_V2",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                 },
@@ -340,13 +257,10 @@
                   "actions": {
                     "Create_Invited_Stakeholder_Attendance": {
                       "runAfter": {},
-                      "metadata": {
-                        "operationMetadataId": "68900740-73e2-4c83-b95b-1a63f1a66704"
-                      },
                       "type": "OpenApiConnection",
                       "inputs": {
                         "host": {
-                          "connectionName": "shared_commondataservice_1",
+                          "connectionName": "shared_commondataservice",
                           "operationId": "PostItem_V2",
                           "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                         },
@@ -375,9 +289,6 @@
                       "@null"
                     ]
                   },
-                  "metadata": {
-                    "operationMetadataId": "f9dfc431-359f-472d-8e07-d05f6360c0b4"
-                  },
                   "type": "If"
                 }
               },
@@ -385,9 +296,6 @@
                 "List_Case_Stakeholders": [
                   "Succeeded"
                 ]
-              },
-              "metadata": {
-                "operationMetadataId": "c404718b-dcb6-415f-8025-5179071d28ec"
               },
               "type": "Foreach"
             }
@@ -401,13 +309,10 @@
             "actions": {
               "Get_Team": {
                 "runAfter": {},
-                "metadata": {
-                  "operationMetadataId": "c2544926-9f07-4036-bfff-21fc97dde813"
-                },
                 "type": "OpenApiConnection",
                 "inputs": {
                   "host": {
-                    "connectionName": "shared_commondataservice_1",
+                    "connectionName": "shared_commondataservice",
                     "operationId": "GetItem_V2",
                     "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                   },
@@ -425,13 +330,10 @@
                     "Succeeded"
                   ]
                 },
-                "metadata": {
-                  "operationMetadataId": "7c739d13-79eb-4f04-ac1e-eb895bce6210"
-                },
                 "type": "OpenApiConnection",
                 "inputs": {
                   "host": {
-                    "connectionName": "shared_commondataservice_1",
+                    "connectionName": "shared_commondataservice",
                     "operationId": "GetItem_V2",
                     "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                   },
@@ -449,13 +351,10 @@
                     "Succeeded"
                   ]
                 },
-                "metadata": {
-                  "operationMetadataId": "e29c2c7d-6af2-4960-a851-fdd0903c376b"
-                },
                 "type": "OpenApiConnection",
                 "inputs": {
                   "host": {
-                    "connectionName": "shared_commondataservice_1",
+                    "connectionName": "shared_commondataservice",
                     "operationId": "GetItems_V2",
                     "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                   },
@@ -481,7 +380,7 @@
                             "type": "OpenApiConnection",
                             "inputs": {
                               "host": {
-                                "connectionName": "shared_commondataservice_1",
+                                "connectionName": "shared_commondataservice",
                                 "operationId": "PostItem_V2",
                                 "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                               },
@@ -510,7 +409,7 @@
                             "type": "OpenApiConnection",
                             "inputs": {
                               "host": {
-                                "connectionName": "shared_commondataservice_1",
+                                "connectionName": "shared_commondataservice",
                                 "operationId": "PostItem_V2",
                                 "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                               },
@@ -539,7 +438,7 @@
                             "type": "OpenApiConnection",
                             "inputs": {
                               "host": {
-                                "connectionName": "shared_commondataservice_1",
+                                "connectionName": "shared_commondataservice",
                                 "operationId": "PostItem_V2",
                                 "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                               },
@@ -569,7 +468,7 @@
                             "type": "OpenApiConnection",
                             "inputs": {
                               "host": {
-                                "connectionName": "shared_commondataservice_1",
+                                "connectionName": "shared_commondataservice",
                                 "operationId": "PostItem_V2",
                                 "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                               },
@@ -589,73 +488,12 @@
                             }
                           }
                         }
-                      },
-                      "Agency_Stakeholder_Proxy": {
-                        "case": 717710005,
-                        "actions": {
-                          "No_Case_-_Create_Agency_Stakeholder_Proxy": {
-                            "runAfter": {},
-                            "type": "OpenApiConnection",
-                            "inputs": {
-                              "host": {
-                                "connectionName": "shared_commondataservice_1",
-                                "operationId": "PostItem_V2",
-                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-                              },
-                              "parameters": {
-                                "dataset": "default.cds",
-                                "table": "hs_attendances",
-                                "item/hs_attendancerole": 717710005,
-                                "item/_hs_person_value": "@items('Apply_to_each_7')?['_hs_person_value']",
-                                "item/_hs_agency_value": "@items('Apply_to_each_7')?['_hs_agency_value']",
-                                "item/hs_statusdetail": 717710000,
-                                "item/hs_sendinformationprivacydeed": false,
-                                "item/_hs_agendaitem_value": "@triggerOutputs()?['body/hs_agendaitemid']",
-                                "item/_ownerid_type": "",
-                                "item/_hs_team_value": "@items('Apply_to_each_7')?['_hs_team_value']"
-                              },
-                              "authentication": "@parameters('$authentication')"
-                            }
-                          }
-                        }
-                      },
-                      "Core_Member_Proxy": {
-                        "case": 717710003,
-                        "actions": {
-                          "No_Case_-_Create_Core_Member_Proxy": {
-                            "runAfter": {},
-                            "type": "OpenApiConnection",
-                            "inputs": {
-                              "host": {
-                                "connectionName": "shared_commondataservice_1",
-                                "operationId": "PostItem_V2",
-                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-                              },
-                              "parameters": {
-                                "dataset": "default.cds",
-                                "table": "hs_attendances",
-                                "item/hs_attendancerole": 717710003,
-                                "item/_hs_person_value": "@items('Apply_to_each_7')?['_hs_person_value']",
-                                "item/_hs_agency_value": "@items('Apply_to_each_7')?['_hs_agency_value']",
-                                "item/hs_statusdetail": 717710000,
-                                "item/hs_sendinformationprivacydeed": false,
-                                "item/_hs_agendaitem_value": "@triggerOutputs()?['body/hs_agendaitemid']",
-                                "item/_ownerid_type": "",
-                                "item/_hs_team_value": "@items('Apply_to_each_7')?['_hs_team_value']"
-                              },
-                              "authentication": "@parameters('$authentication')"
-                            }
-                          }
-                        }
                       }
                     },
                     "default": {
                       "actions": {}
                     },
                     "expression": "@items('Apply_to_each_7')?['hs_role']",
-                    "metadata": {
-                      "operationMetadataId": "68f49182-9055-472a-9a06-9fbd2b539ecc"
-                    },
                     "type": "Switch"
                   }
                 },
@@ -663,9 +501,6 @@
                   "Get_Team_Members": [
                     "Succeeded"
                   ]
-                },
-                "metadata": {
-                  "operationMetadataId": "64498f0b-906c-4193-a671-a0abeada913f"
                 },
                 "type": "Foreach"
               }
@@ -690,9 +525,6 @@
                 }
               }
             ]
-          },
-          "metadata": {
-            "operationMetadataId": "f8187b0e-3d88-448c-8fef-ebc2a8590f1a"
           },
           "type": "If"
         }
