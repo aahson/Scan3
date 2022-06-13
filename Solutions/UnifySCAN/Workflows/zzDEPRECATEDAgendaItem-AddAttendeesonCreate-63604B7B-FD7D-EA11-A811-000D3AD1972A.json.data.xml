@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{63604b7b-fd7d-ea11-a811-000d3ad1972a}" Name="Agenda Item - Add Attendees on Create" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <JsonFileName>/Workflows/AgendaItem-AddAttendeesonCreate-63604B7B-FD7D-EA11-A811-000D3AD1972A.json</JsonFileName>
+<Workflow WorkflowId="{63604b7b-fd7d-ea11-a811-000d3ad1972a}" Name="zz DEPRECATED Agenda Item - Add Attendees on Create" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/zzDEPRECATEDAgendaItem-AddAttendeesonCreate-63604B7B-FD7D-EA11-A811-000D3AD1972A.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>5</Category>
@@ -19,6 +19,6 @@
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>none</PrimaryEntity>
   <LocalizedNames>
-    <LocalizedName languagecode="1033" description="Agenda Item - Add Attendees on Create" />
+    <LocalizedName languagecode="1033" description="zz DEPRECATED Agenda Item - Add Attendees on Create" />
   </LocalizedNames>
 </Workflow>
