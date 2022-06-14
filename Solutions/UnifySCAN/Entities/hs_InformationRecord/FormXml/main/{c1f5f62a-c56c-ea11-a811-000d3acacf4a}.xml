@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{c1f5f62a-c56c-ea11-a811-000d3acacf4a}</formid>
+    <IntroducedVersion>0.0.1.11</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" shownavigationbar="true" showImage="false" maxWidth="1920">
+      <tabs>
+        <tab verticallayout="true" id="{015a0f4a-663c-4439-a481-55d849bd3bc9}" IsUserDefined="1" labelid="{acb5c6a9-6dd2-422b-bd77-ef6ddc4aa2e2}" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="null_section_6" id="5197bc92-0447-4949-8b92-a1cc5e0851f3" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5429cebe-e834-4959-b2de-84315d5aded2}" ordinalvalue="3">
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{7d39caee-0e32-4f7f-af1f-6fc76da1d8f5}" rowspan="1" colspan="1" ordinalvalue="10001">
+                        <control id="StakeholderGrid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true" solutionaction="Removed" />
+                        <control id="subgrid_contributing_stakeholders" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true" solutionaction="Added">
+                          <parameters>
+                            <TargetEntityType>hs_attendance</TargetEntityType>
+                            <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
+                            <ViewIds>{1EABE5F5-C071-EA11-A811-000D3AD1972A},{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_attendance_InformationForm_hs_Informat</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team Information Form" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Team Information Form for contribution to a SCAN Case" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -42,9 +42,24 @@
                     </row>
                     <row>
                       <cell showlabel="true" locklevel="0" id="{9856e9a1-9192-40cb-9785-43a028ebfad5}" rowspan="23" colspan="1" auto="false" ordinalvalue="40003" solutionaction="Modified">
-                        <control id="Subgrid_3" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{a8e1d12a-c810-8463-a517-2204debeebb4}">
+                        <control id="Subgrid_3" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{a8e1d12a-c810-8463-a517-2204debeebb4}" solutionaction="Removed" />
+                        <control id="subgrid_invited_stakeholders" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{a8e1d12a-c810-8463-a517-2204debeebb4}" solutionaction="Added">
                           <parameters>
-                            <RecordsPerPage solutionaction="Modified">20</RecordsPerPage>
+                            <TargetEntityType>hs_attendance</TargetEntityType>
+                            <ViewId>{890465AC-EB94-EA11-A812-000D3AD1972A}</ViewId>
+                            <ViewIds>{890465AC-EB94-EA11-A812-000D3AD1972A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                            <RecordsPerPage>20</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
                           </parameters>
                         </control>
                       </cell>

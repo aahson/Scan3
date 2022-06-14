@@ -6,6 +6,44 @@
     <FormPresentation>1</FormPresentation>
     <FormActivationState>1</FormActivationState>
     <form enablerelatedinformation="false" shownavigationbar="true" hasmargin="false" headerdensity="HighWithControls" relatedInformationCollapsed="false" showImage="false" maxWidth="1920">
+      <tabs showlabels="true">
+        <tab name="general" verticallayout="true" id="{564b9a08-4626-46f5-8bd8-3d31e17a8873}" IsUserDefined="0" labelid="{d2a8c7e8-056a-407c-9991-bcc676ccc499}" expanded="true" ordinalvalue="0">
+          <columns>
+            <column width="50%" id="1">
+              <sections>
+                <section name="Case_Stakeholders" id="0475ae7c-20da-46ba-92ca-3c2ffee64f57" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{1dbe04bf-658a-425c-bf43-3d12f0fce627}" ordinalvalue="2">
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{786d8f0e-cb85-4e39-a832-bbd396c6660e}" rowspan="6" colspan="1" labelid="{3e693387-444f-4e12-b7f8-7d67bb5d8fd0}" auto="false" ordinalvalue="10001">
+                        <control id="Subgrid_3" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{24674b8a-5459-8340-e006-36980306b180}" solutionaction="Removed" />
+                        <control id="subgrid_invited_stakeholders" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{24674b8a-5459-8340-e006-36980306b180}" solutionaction="Added">
+                          <parameters>
+                            <TargetEntityType>hs_attendance</TargetEntityType>
+                            <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
+                            <ViewIds>{91DCFF41-DA31-485D-9BB8-8A2F081AF339},{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_Case_Stakeholders</RelationshipName>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
       <formLibraries>
         <Library name="hs_case_scan.js" libraryUniqueId="{5f4df353-dbb8-4253-929c-73a72c230194}" solutionaction="Added" />
       </formLibraries>
