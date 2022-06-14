@@ -34,7 +34,7 @@
         }
       },
       "triggers": {
-        "When_a_Case_record_Status_is_updated": {
+        "When_a_Case_record_Status_is_updated_[ST-MSG-01]": {
           "metadata": {
             "operationMetadataId": "7f156155-1df5-48cb-be1d-52b875e71291"
           },
@@ -57,20 +57,40 @@
         }
       },
       "actions": {
-        "Check_Coordinators_and_Agenda_Items_not_empty": {
+        "Check_Coordinators_and_Agenda_Items_not_empty_[XORGW-01]": {
           "actions": {
-            "For_each_Agenda_Item": {
-              "foreach": "@outputs('Get_Active_Agenda_Items')?['body/value']",
+            "For_each_Active_Agenda_Item_[LOOP-01]": {
+              "foreach": "@outputs('Get_Active_Agenda_Items_[TASK-02]')?['body/value']",
               "actions": {
-                "For_each_Coordinator": {
-                  "foreach": "@outputs('Get_Coordinators_from_Team_Memberships')?['body/value']",
+                "Get_Coordinators_and_Administrators_from_Agenda_Item_[TASK-03]": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "b816a6fc-e0ee-4ab6-abfe-7e609db87cf5"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataservice",
+                      "operationId": "GetItems_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                    },
+                    "parameters": {
+                      "dataset": "default.cds",
+                      "table": "hs_attendances",
+                      "$filter": "(hs_attendancerole eq 717710000 or hs_attendancerole eq 717710001) and _hs_agendaitem_value eq @{items('For_each_Active_Agenda_Item_[LOOP-01]')?['hs_agendaitemid']} "
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "For_Each_Coordinator_and_Administrators_from_Each_Active_Agenda_Item_[LOOP-02]": {
+                  "foreach": "@outputs('Get_Coordinators_and_Administrators_from_Agenda_Item_[TASK-03]')?['body/value']",
                   "actions": {
-                    "Check_User_is_not_null": {
+                    "Check_Attending_User_has_User_Identifier_[XORGW-02]": {
                       "actions": {
-                        "Create_a_new_email_record": {
+                        "Create_a_new_Email_record_in_Dataverse_[TASK-04]": {
                           "runAfter": {},
                           "metadata": {
-                            "operationMetadataId": "13d76315-a535-4845-90de-f24c3a860918"
+                            "operationMetadataId": "c8af07a9-4eae-4a8f-aa95-6266a58de8c3"
                           },
                           "type": "OpenApiConnection",
                           "inputs": {
@@ -84,31 +104,31 @@
                               "item/activitypointer_activity_parties": [
                                 {
                                   "participationtypemask": 1,
-                                  "partyid@odata.bind": "queues(@{outputs('Get_Team_record')?['body/_queueid_value']})"
+                                  "partyid@odata.bind": "queues(@{outputs('Get_Team_record_[TASK-01]')?['body/_queueid_value']})"
                                 },
                                 {
                                   "participationtypemask": 2,
-                                  "partyid@odata.bind": "systemusers(@{items('For_each_Coordinator')?['_hs_user_value']})"
+                                  "partyid@odata.bind": "systemusers(@{items('For_Each_Coordinator_and_Administrators_from_Each_Active_Agenda_Item_[LOOP-02]')?['_hs_attendinguser_value']})"
                                 }
                               ],
                               "item/hs_createdbyflow": true,
-                              "item/description": "A case accepted to SCAN has not been added to a meeting for 2 days:<br>\nSCAN Team: @{outputs('Get_Team_record')?['body/name']}<br>\nCase Title: @{triggerOutputs()?['body/title']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. \n",
+                              "item/description": "A case accepted to SCAN has not been added to a meeting for 2 days:<br>\nSCAN Team: @{outputs('Get_Team_record_[TASK-01]')?['body/name']}<br>\nCase Title: @{triggerOutputs()?['body/title']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. \n",
                               "item/deliveryattempts": 0,
-                              "item/regardingobjectid_hs_agendaitem_email@odata.bind": "hs_agendaitems(@{items('For_each_Agenda_Item')?['hs_agendaitemid']})",
+                              "item/regardingobjectid_hs_agendaitem_email@odata.bind": "hs_agendaitems(@{items('For_each_Active_Agenda_Item_[LOOP-01]')?['hs_agendaitemid']})",
                               "item/statuscode": 1,
                               "item/subject": "ALERT - A SCAN case has been accepted for 2 days without being on a meeting"
                             },
                             "authentication": "@parameters('$authentication')"
                           }
                         },
-                        "Send_Email": {
+                        "Send_Email_[TASK-05]": {
                           "runAfter": {
-                            "Create_a_new_email_record": [
+                            "Create_a_new_Email_record_in_Dataverse_[TASK-04]": [
                               "Succeeded"
                             ]
                           },
                           "metadata": {
-                            "operationMetadataId": "c8eaa3da-c7b8-42d3-841c-088611f7673c"
+                            "operationMetadataId": "2940f153-5576-473f-9e1e-094fd908abf2"
                           },
                           "type": "OpenApiConnection",
                           "inputs": {
@@ -120,7 +140,7 @@
                             "parameters": {
                               "entityName": "emails",
                               "actionName": "Microsoft.Dynamics.CRM.SendEmail",
-                              "recordId": "@outputs('Create_a_new_email_record')?['body/activityid']",
+                              "recordId": "@outputs('Create_a_new_Email_record_in_Dataverse_[TASK-04]')?['body/activityid']",
                               "item/IssueSend": true
                             },
                             "authentication": "@parameters('$authentication')"
@@ -131,20 +151,24 @@
                       "expression": {
                         "not": {
                           "equals": [
-                            "@items('For_each_Coordinator')?['_hs_user_value']",
+                            "",
                             "@null"
                           ]
                         }
                       },
                       "metadata": {
-                        "operationMetadataId": "594fcf03-a66d-423a-a581-0b5920015d5b"
+                        "operationMetadataId": "40ee7761-16f4-4350-b0c9-0de6e7bf8741"
                       },
                       "type": "If"
                     }
                   },
-                  "runAfter": {},
+                  "runAfter": {
+                    "Get_Coordinators_and_Administrators_from_Agenda_Item_[TASK-03]": [
+                      "Succeeded"
+                    ]
+                  },
                   "metadata": {
-                    "operationMetadataId": "a6539225-b108-4d94-9844-074d1dd0f244"
+                    "operationMetadataId": "9d0fe9ac-5749-4881-be14-8513ad151398"
                   },
                   "type": "Foreach"
                 }
@@ -157,13 +181,13 @@
             }
           },
           "runAfter": {
-            "Get_Active_Agenda_Items": [
+            "Get_Active_Agenda_Items_[TASK-02]": [
               "Succeeded"
             ]
           },
           "else": {
             "actions": {
-              "Terminate": {
+              "Terminate_[TER-01]": {
                 "runAfter": {},
                 "metadata": {
                   "operationMetadataId": "0332236c-2600-464e-bb0f-0294f914a9a3"
@@ -176,33 +200,21 @@
             }
           },
           "expression": {
-            "and": [
-              {
-                "not": {
-                  "equals": [
-                    "@empty(outputs('Get_Coordinators_from_Team_Memberships')?['body'])",
-                    "@true"
-                  ]
-                }
-              },
-              {
-                "not": {
-                  "equals": [
-                    "@empty(outputs('Get_Active_Agenda_Items')?['body'])",
-                    "@true"
-                  ]
-                }
-              }
-            ]
+            "not": {
+              "equals": [
+                "@empty(outputs('Get_Team_record_[TASK-01]')?['body'])",
+                "@true"
+              ]
+            }
           },
           "metadata": {
             "operationMetadataId": "97376a50-651b-460c-a1cd-51d0a8efbd2b"
           },
           "type": "If"
         },
-        "Get_Team_record": {
+        "Get_Team_record_[TASK-01]": {
           "runAfter": {
-            "Delay_until_2_days": [
+            "Delay_until_2_days_[TM-01]": [
               "Succeeded"
             ]
           },
@@ -224,33 +236,9 @@
             "authentication": "@parameters('$authentication')"
           }
         },
-        "Get_Coordinators_from_Team_Memberships": {
+        "Get_Active_Agenda_Items_[TASK-02]": {
           "runAfter": {
-            "Get_Team_record": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "6045fa91-a364-47c7-a1e7-b1e947848997"
-          },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataservice",
-              "operationId": "GetItems_V2",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-            },
-            "parameters": {
-              "dataset": "default.cds",
-              "table": "hs_portalteammemberships",
-              "$filter": "(_hs_teammeetingschedule_value eq @{outputs('Get_Team_record')?['body/_hs_currentmeetingschedule_value']} and (hs_role eq 717710000 or hs_role eq 717710001))"
-            },
-            "authentication": "@parameters('$authentication')"
-          }
-        },
-        "Get_Active_Agenda_Items": {
-          "runAfter": {
-            "Get_Coordinators_from_Team_Memberships": [
+            "Get_Team_record_[TASK-01]": [
               "Succeeded"
             ]
           },
@@ -272,7 +260,7 @@
             "authentication": "@parameters('$authentication')"
           }
         },
-        "Delay_until_2_days": {
+        "Delay_until_2_days_[TM-01]": {
           "runAfter": {},
           "metadata": {
             "operationMetadataId": "6cd773a7-34eb-4e04-8a68-e0d468789da6"
