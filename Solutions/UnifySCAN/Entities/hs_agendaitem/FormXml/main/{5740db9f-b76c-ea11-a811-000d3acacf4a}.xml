@@ -335,12 +335,12 @@
         </controlDescription>
       </controlDescriptions>
       <formLibraries>
-        <Library name="hs_agendaitem_scan.js" libraryUniqueId="{8dd9e87a-9c82-0711-beeb-043cdb41dd77}" solutionaction="Added" />
+        <Library name="hs_agendaitem.js" libraryUniqueId="{c5140d6e-e10b-cdb9-c3b8-dd83beae4d10}" solutionaction="Added" />
       </formLibraries>
       <events>
         <event name="onload" application="false" active="false">
           <Handlers>
-            <Handler functionName="Unify.SCAN.hsAgendaItem.OnLoad" libraryName="hs_agendaitem_scan.js" handlerUniqueId="{736d40ab-ba19-4bdc-abf5-26e6466a9c03}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="2" solutionaction="Added" />
+            <Handler functionName="Unify.SCAN.AgendaItem.OnLoad" libraryName="hs_agendaitem.js" handlerUniqueId="{c8c02d71-4155-5cec-bc4c-c090b253c940}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="2" solutionaction="Added" />
           </Handlers>
         </event>
       </events>
