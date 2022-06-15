@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{ee8f2e7b-cb52-ea11-a812-000d3a795150}</formid>
+    <IntroducedVersion>0.0.1.1</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" shownavigationbar="true" showImage="false" maxWidth="1920">
+      <tabs>
+        <tab verticallayout="true" id="{2e9f69e1-0191-4c6d-a361-445d201326a6}" IsUserDefined="1" name="{2e9f69e1-0191-4c6d-a361-445d201326a6}" locklevel="0" expanded="true" showlabel="false" labelid="{7a1e596d-82b3-4642-8183-6392eaf16ec0}" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="{2e9f69e1-0191-4c6d-a361-445d201326a6}_section_5" id="2db463fb-0942-4bcc-a84e-1eda95c4cfa1" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="4" solutionaction="Modified" />
+                <section name="tab_general_section_position" id="80f53994-ea3a-4450-9007-bab8a0f1cc15" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="3" solutionaction="Added">
+                  <labels>
+                    <label description="Position" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7abe1323-ce55-4e99-a6c2-7331cb5e5045}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Position" languagecode="1033" />
+                        </labels>
+                        <control id="hs_position" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_position" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team Attendance" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
