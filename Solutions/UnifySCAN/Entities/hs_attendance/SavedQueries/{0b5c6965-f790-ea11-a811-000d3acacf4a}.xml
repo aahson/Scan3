@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <savedquery unmodified="1">
+  <savedquery>
     <isquickfindquery>0</isquickfindquery>
     <isprivate>0</isprivate>
     <isdefault>0</isdefault>
@@ -12,7 +12,7 @@
           <cell name="hs_agency" width="206" />
           <cell name="hs_statusdetail" width="100" />
           <cell name="hs_attendancerole" width="166" />
-          <cell name="hs_internaluserproxy" width="180" />
+          <cell name="hs_position" width="100" />
           <cell name="hs_team" width="175" />
           <cell name="hs_agendaitem" width="188" />
         </row>
@@ -28,8 +28,6 @@
           <attribute name="hs_agendaitem" />
           <attribute name="hs_attendanceid" />
           <attribute name="hs_statusdetail" />
-          <order attribute="hs_statusdetail" descending="false" />
-          <attribute name="hs_internaluserproxy" />
           <attribute name="hs_attendinguser" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
@@ -39,6 +37,8 @@
               <value>717710001</value>
             </condition>
           </filter>
+          <attribute name="hs_position" />
+          <order attribute="hs_statusdetail" descending="false" />
         </entity>
       </fetch>
     </fetchxml>

@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <savedquery unmodified="1">
+  <savedquery>
     <isquickfindquery>0</isquickfindquery>
     <isprivate>0</isprivate>
     <isdefault>0</isdefault>
@@ -11,6 +11,7 @@
           <cell name="hs_person" width="243" />
           <cell name="hs_stakeholderfullname" width="204" />
           <cell name="hs_agency" width="206" />
+          <cell name="hs_position" width="100" />
           <cell name="hs_statusdetail" width="100" />
           <cell name="a_c43b61a0045dea11a811000d3ad1972a.hs_informationprivacydeedcompleted" width="200" disableSorting="1" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="a_c43b61a0045dea11a811000d3ad1972a.hs_informationprivacydeedexpiry" width="200" disableSorting="1" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
@@ -38,6 +39,7 @@
             <attribute name="hs_informationprivacydeedcompleted" />
           </link-entity>
           <attribute name="hs_attendanceid" />
+          <attribute name="hs_position" />
         </entity>
       </fetch>
     </fetchxml>
