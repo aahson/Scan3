@@ -11,6 +11,29 @@
           <columns>
             <column width="100%" id="0">
               <sections>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{c8f4d453-def3-4e83-813c-50ff92c08373}" name="Schedule" labelid="{9b900ad3-274f-419f-a3af-0b8c144af58c}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{6a0d5a33-9969-4a96-8fa6-2d8d376d484d}" showlabel="true" locklevel="0" labelid="{404ae88f-f412-494a-b87d-a0088c848112}" ordinalvalue="10004">
+                        <control id="hs_team" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_team" disabled="false" uniqueid="{4c83793b-e4e9-9956-05b5-bae243ddeace}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a229526b-8459-4b75-95f8-80d838657032}" showlabel="true" locklevel="0" labelid="{8e6e77e5-b22f-48ca-9e7a-4c035c1be21c}" ordinalvalue="10005">
+                        <control id="hs_meetingsession" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_meetingsession" disabled="false" uniqueid="{7d436b52-c5e6-e521-3dce-4199828bb80d}" solutionaction="Modified">
+                          <parameters>
+                            <DefaultViewId solutionaction="Modified">{CEA6B0C4-6983-EA11-A811-000D3ACACF4A}</DefaultViewId>
+                            <AvailableViewIds solutionaction="Modified">{7441C219-47D8-4B46-B39B-6B2DDAAD5DC4},{CEA6B0C4-6983-EA11-A811-000D3ACACF4A}</AvailableViewIds>
+                            <AutoResolve solutionaction="Added">true</AutoResolve>
+                            <DisableMru solutionaction="Added">false</DisableMru>
+                            <DisableQuickFind solutionaction="Added">false</DisableQuickFind>
+                            <AllowFilterOff solutionaction="Added">false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
                 <section name="{24d60563-4223-4555-b73f-ab13863c3a13}_section_6" id="06c72b07-9d82-40f9-b48a-0768cfd9134d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{a398ad7d-85b1-4c83-afa2-95ab4045fdc3}" ordinalvalue="3">
                   <rows>
                     <row>
@@ -311,6 +334,16 @@
           </customControl>
         </controlDescription>
       </controlDescriptions>
+      <formLibraries>
+        <Library name="hs_agendaitem_scan.js" libraryUniqueId="{8dd9e87a-9c82-0711-beeb-043cdb41dd77}" solutionaction="Added" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.hsAgendaItem.OnLoad" libraryName="hs_agendaitem_scan.js" handlerUniqueId="{736d40ab-ba19-4bdc-abf5-26e6466a9c03}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="2" solutionaction="Added" />
+          </Handlers>
+        </event>
+      </events>
     </form>
     <LocalizedNames>
       <LocalizedName description="SCAN Agenda Item Form" languagecode="1033" />
