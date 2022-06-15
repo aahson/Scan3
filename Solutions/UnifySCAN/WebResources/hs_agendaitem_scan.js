@@ -2,14 +2,14 @@ var Unify;
 (function (Unify) {
     var SCAN;
     (function (SCAN) {
-        var AgendaItem = /** @class */ (function () {
-            function AgendaItem() {
+        var hsAgendaItem = /** @class */ (function () {
+            function hsAgendaItem() {
             }
-            AgendaItem.OnLoad = function (executionContext) {
+            hsAgendaItem.OnLoad = function (executionContext) {
             };
-            return AgendaItem;
+            return hsAgendaItem;
         }());
-        SCAN.AgendaItem = AgendaItem;
+        SCAN.hsAgendaItem = hsAgendaItem;
     })(SCAN = Unify.SCAN || (Unify.SCAN = {}));
 })(Unify || (Unify = {}));
 //# sourceMappingURL=hs_agendaitem_scan.js.map

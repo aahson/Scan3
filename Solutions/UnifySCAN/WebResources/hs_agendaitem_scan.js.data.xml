@@ -3,7 +3,9 @@
   <WebResourceId>{5dd1d6be-e2ea-ec11-bb3d-002248180e41}</WebResourceId>
   <Name>hs_agendaitem_scan.js</Name>
   <DisplayName>hs_agendaitem_scan.js</DisplayName>
-  <Description>Common Agenda Item form customisations</Description>
+  <Description>Common Agenda Item form customisations.
+Any new customisations for the hs_agendaitem forms should go in this webresource.  The source is in the repository, in the Code\CSYW.Unify.SCAN\Webresources\script\hs_agendaitem_scan.ts typescript source file.</Description>
+  <LanguageCode>0</LanguageCode>
   <WebResourceType>3</WebResourceType>
   <IntroducedVersion>1.0.0.5</IntroducedVersion>
   <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
