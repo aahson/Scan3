@@ -6279,7 +6279,7 @@
 
           "RedirectUrl": "",
 
-          "EntityFormId": "9534d80d-cf37-ea11-a813-000d3a795fc7",
+          "EntityFormId": "44b4b912-6ac7-ea11-a812-000d3acacf4a",
 
           "ShowModal": 0,
 
@@ -6340,86 +6340,6 @@
           ],
 
           "ActionIndex": 0,
-
-          "FilterCriteria": ""
-
-        },
-
-        {
-
-          "Type": "CrmEntityFormView-DetailsAction",
-
-          "RecordIdQueryStringParameterName": "id",
-
-          "TargetType": 0,
-
-          "OnComplete": 0,
-
-          "RedirectWebpageId": "",
-
-          "RedirectUrl": "",
-
-          "EntityFormId": "",
-
-          "ShowModal": 0,
-
-          "Confirmation": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "SuccessMessage": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ButtonLabel": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ButtonTooltip": [
-
-            {
-
-              "Type": "LanguageResources",
-
-              "LCID": 1033,
-
-              "Value": ""
-
-            }
-
-          ],
-
-          "ActionIndex": 1,
 
           "FilterCriteria": ""
 
