@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects>$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>509fd3c7-7769-449d-a86e-565b0deb5a4b</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>EarlyBoundClasses</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="$(MSBuildThisFileDirectory)Actions\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\appaction_ClientType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_account_hs_ag.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_agendaitem_hs_ChangeConsensus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_agendaitem_StatusCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_AgendaType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_agreementreferral_hs_Allegedharmtype.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_agreementreferral_hs_multiAlledgedAbuseType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_AttendanceStatus1.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_attendance_hs_AttendanceFor.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_attendance_StatusCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_carearrangement_hs_AlledgedAbuseType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_carearrangement_hs_Category.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_carearrangement_hs_ReferralReason.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_CaseAcceptance.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_CaseScope.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csreport_hs_CSQuestion9.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csreport_hs_TypeofAbuseInportal.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_CulturalBackground.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_DOEReportStatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_ethnicity_hs_Relevance.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_Frequency.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_HarmType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_intakeharmnotification_hs_HarmType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_language_hs_LanguageUse.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_MeetingMinutesStatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_notifier_hs_TypeofAbuseInportal.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_policecontact_hs_rationaleforwhbailrefusal.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_policecontact_hs_Reasonforwatchhousebailrefusal.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_PortalTeamMembership_StatusCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_RecordType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_ReferralCriteria.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_referralresponse_hs_ReferralResponseReason.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_referral_hs_ChildSafetyResponseAttachment.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_referral_hs_RelevantState.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_requestforinformation_hs_relevant.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_ricrequest_hs_reasonforamendmentsyjsc.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_riskassessment_hs_youthassessment.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_Role.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_ScheduleUntil.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_screeningcriteria_hs_Neglect.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_screeningcriteria_hs_PhysicalHarm.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_screeningcriteria_hs_Policeoverrideto24hours.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_screeningcriteria_hs_SexualAbuse.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_screeningcriteria_hs_UnbornChild.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_spavailability_hs_Selectdays.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_SubjectChildConditions.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_supportplan_hs_crimneeds.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_supportplan_hs_Days.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_supportplan_hs_LinktoOrder.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_TeamMeetingPlan_StatusCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsattendances_hs_Status.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsreferral_hs_Coremodulesthatapplytothisreferral.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsreferral_hs_discretionarymodulesthatapplytothisreferr.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsreferral_hs_Domainsthatapplytothisreferral.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Incident_CaseOriginCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Incident_CaseTypeCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Incident_ContractServiceLevelCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Incident_CustomerSatisfactionCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Incident_FirstResponseSLAStatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Incident_IncidentStageCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Incident_PriorityCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Incident_ResolveBySLAStatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Incident_SeverityCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Incident_StatusCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\msdyn_forecastsettingsandsummary_msdyn_ForecastJobStatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\msdyn_knowledgemanagementsetting_msdyn_actionlist.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\msdyn_msdyn_requirementrelationship_msdyn_resourcegroupings.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\msdyn_Weekday.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\OptionSets.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\ServiceStage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\SocialActivity_PostMessageType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\CrmServiceContext.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_agendaitem.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_attendance.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_PortalTeamMembership.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_TeamMeetingPlan.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\Incident.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="$(MSBuildThisFileDirectory)EarlyBoundGenerator.Settings.xml" />
+  </ItemGroup>
+</Project>
