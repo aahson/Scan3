@@ -30,6 +30,37 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 	public partial class hs_PortalTeamMembership : Microsoft.Xrm.Sdk.Entity, System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
 	{
 		
+		public static class Fields
+		{
+			public const string CreatedBy = "createdby";
+			public const string CreatedOn = "createdon";
+			public const string CreatedOnBehalfBy = "createdonbehalfby";
+			public const string hs_Agency = "hs_agency";
+			public const string hs_Case = "hs_case";
+			public const string hs_Name = "hs_name";
+			public const string hs_Person = "hs_person";
+			public const string hs_PortalTeamMembershipId = "hs_portalteammembershipid";
+			public const string Id = "hs_portalteammembershipid";
+			public const string hs_Role = "hs_role";
+			public const string hs_Team = "hs_team";
+			public const string hs_TeamMeetingSchedule = "hs_teammeetingschedule";
+			public const string hs_User = "hs_user";
+			public const string ImportSequenceNumber = "importsequencenumber";
+			public const string ModifiedBy = "modifiedby";
+			public const string ModifiedOn = "modifiedon";
+			public const string ModifiedOnBehalfBy = "modifiedonbehalfby";
+			public const string OrganizationId = "organizationid";
+			public const string OverriddenCreatedOn = "overriddencreatedon";
+			public const string StateCode = "statecode";
+			public const string StatusCode = "statuscode";
+			public const string TimeZoneRuleVersionNumber = "timezoneruleversionnumber";
+			public const string UTCConversionTimeZoneCode = "utcconversiontimezonecode";
+			public const string VersionNumber = "versionnumber";
+			public const string hs_PortalTeamMembership_Case_Incident = "hs_PortalTeamMembership_Case_Incident";
+			public const string hs_PortalTeamMembership_Team_Team = "hs_PortalTeamMembership_Team_Team";
+			public const string hs_PortalTeamMembership_TeamMeetingSchedu = "hs_PortalTeamMembership_TeamMeetingSchedu";
+		}
+		
 		/// <summary>
 		/// Default Constructor.
 		/// </summary>
@@ -547,6 +578,27 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_PortalTeamMembership_Case_Incident");
 				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_PortalTeamMembership_Case_Incident", null, value);
 				this.OnPropertyChanged("hs_PortalTeamMembership_Case_Incident");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_PortalTeamMembership_Team_Team
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_team")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_PortalTeamMembership_Team_Team")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Team hs_PortalTeamMembership_Team_Team
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_PortalTeamMembership_Team_Team", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_PortalTeamMembership_Team_Team");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_PortalTeamMembership_Team_Team", null, value);
+				this.OnPropertyChanged("hs_PortalTeamMembership_Team_Team");
 			}
 		}
 		

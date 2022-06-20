@@ -31,7 +31,7 @@ namespace Plugins.Tables.hs_agendaitem
             //Entity preImage = (Entity)context.PreEntityImages["PreImage"];
             Entity target = context.InputParameters["Target"] as Entity;
             AgendaItemBusinessLogic AIBL = new AgendaItemBusinessLogic(svc, tracingService);
-            AIBL.AddAttendees(target.ToEntity<CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem>());
+            AIBL.AddAttendees(target.ToEntity<CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem>(), context.MessageName);
             
         }
     }

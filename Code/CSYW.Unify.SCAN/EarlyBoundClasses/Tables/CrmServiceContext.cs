@@ -88,6 +88,18 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>();
 			}
 		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.Team"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.Team> TeamSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.Team>();
+			}
+		}
 	}
 	
 	internal sealed class EntityOptionSetEnum

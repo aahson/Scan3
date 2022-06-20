@@ -24,12 +24,13 @@
 hs_attendance|
 hs_portalteammembership|
 hs_teammeetingplan|
-incident</EntitiesWhitelist>
+incident|
+team</EntitiesWhitelist>
     <EntityAttributeSpecifiedNames />
     <EntityPrefixesToSkip />
     <EntityPrefixesWhitelist />
     <GenerateActionAttributeNameConsts>false</GenerateActionAttributeNameConsts>
-    <GenerateAttributeNameConsts>false</GenerateAttributeNameConsts>
+    <GenerateAttributeNameConsts>true</GenerateAttributeNameConsts>
     <GenerateAnonymousTypeConstructor>true</GenerateAnonymousTypeConstructor>
     <GenerateConstructorsSansLogicalName>false</GenerateConstructorsSansLogicalName>
     <GenerateEntityRelationships>true</GenerateEntityRelationships>

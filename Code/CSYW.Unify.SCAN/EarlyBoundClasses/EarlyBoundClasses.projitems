@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <MSBuildAllProjects>$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
@@ -61,6 +61,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_supportplan_hs_crimneeds.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_supportplan_hs_Days.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_supportplan_hs_LinktoOrder.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_TeamCategory.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_TeamMeetingPlan_StatusCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsattendances_hs_Status.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsreferral_hs_Coremodulesthatapplytothisreferral.cs" />
@@ -83,12 +84,15 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\OptionSets.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\ServiceStage.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\SocialActivity_PostMessageType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Team_MembershipType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Team_TeamType.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\CrmServiceContext.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_agendaitem.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_attendance.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_PortalTeamMembership.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_TeamMeetingPlan.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\Incident.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\Team.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="$(MSBuildThisFileDirectory)EarlyBoundGenerator.Settings.xml" />

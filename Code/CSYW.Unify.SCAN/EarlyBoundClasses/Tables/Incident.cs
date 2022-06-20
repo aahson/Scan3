@@ -33,6 +33,236 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 	public partial class Incident : Microsoft.Xrm.Sdk.Entity, System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
 	{
 		
+		public static class Fields
+		{
+			public const string AccountId = "accountid";
+			public const string ActivitiesComplete = "activitiescomplete";
+			public const string ActualServiceUnits = "actualserviceunits";
+			public const string Adx_CreatedByIPAddress = "adx_createdbyipaddress";
+			public const string Adx_CreatedByUsername = "adx_createdbyusername";
+			public const string Adx_ModifiedByIPAddress = "adx_modifiedbyipaddress";
+			public const string Adx_ModifiedByUsername = "adx_modifiedbyusername";
+			public const string BilledServiceUnits = "billedserviceunits";
+			public const string BlockedProfile = "blockedprofile";
+			public const string CaseOriginCode = "caseorigincode";
+			public const string CaseTypeCode = "casetypecode";
+			public const string CheckEmail = "checkemail";
+			public const string ContactId = "contactid";
+			public const string ContractDetailId = "contractdetailid";
+			public const string ContractId = "contractid";
+			public const string ContractServiceLevelCode = "contractservicelevelcode";
+			public const string CreatedBy = "createdby";
+			public const string CreatedByExternalParty = "createdbyexternalparty";
+			public const string CreatedOn = "createdon";
+			public const string CreatedOnBehalfBy = "createdonbehalfby";
+			public const string CustomerContacted = "customercontacted";
+			public const string CustomerId = "customerid";
+			public const string CustomerSatisfactionCode = "customersatisfactioncode";
+			public const string DecrementEntitlementTerm = "decremententitlementterm";
+			public const string Description = "description";
+			public const string EmailAddress = "emailaddress";
+			public const string EntitlementId = "entitlementid";
+			public const string EntityImage = "entityimage";
+			public const string EntityImage_Timestamp = "entityimage_timestamp";
+			public const string EntityImage_URL = "entityimage_url";
+			public const string EntityImageId = "entityimageid";
+			public const string EscalatedOn = "escalatedon";
+			public const string ExchangeRate = "exchangerate";
+			public const string ExistingCase = "existingcase";
+			public const string FirstResponseByKPIId = "firstresponsebykpiid";
+			public const string FirstResponseSent = "firstresponsesent";
+			public const string FirstResponseSLAStatus = "firstresponseslastatus";
+			public const string FollowupBy = "followupby";
+			public const string FollowUpTaskCreated = "followuptaskcreated";
+			public const string hs_AboriginalandorTorresStraitIslanderPrompt = "hs_aboriginalandortorresstraitislanderprompt";
+			public const string hs_AcceptedDate = "hs_accepteddate";
+			public const string hs_AcceptedintoSCANBy = "hs_acceptedintoscanby";
+			public const string hs_AcceptedtoSCANBy = "hs_acceptedtoscanby";
+			public const string hs_AcceptedToSCANDate = "hs_acceptedtoscandate";
+			public const string hs_AgencyReferenceNumber = "hs_agencyreferencenumber";
+			public const string hs_ApprovalComments = "hs_approvalcomments";
+			public const string hs_ApprovalDate = "hs_approvaldate";
+			public const string hs_Approve = "hs_approve";
+			public const string hs_ApprovingCoreMemberRepresentative = "hs_approvingcorememberrepresentative";
+			public const string hs_ApprovingPerson = "hs_approvingperson";
+			public const string hs_BirthDate = "hs_birthdate";
+			public const string hs_CancelledReferralRationale = "hs_cancelledreferralrationale";
+			public const string hs_CancelReferral = "hs_cancelreferral";
+			public const string hs_CaseAcceptance = "hs_caseacceptance";
+			public const string hs_CaseAcceptanceDetails = "hs_caseacceptancedetails";
+			public const string hs_CaseAcceptedby = "hs_caseacceptedby";
+			public const string hs_CaseAcceptedDate = "hs_caseaccepteddate";
+			public const string hs_CaseCategory = "hs_casecategory";
+			public const string hs_CaseManager = "hs_casemanager";
+			public const string hs_CaseScope = "hs_casescope";
+			public const string hs_CCRConsultdiscussionwith = "hs_ccrconsultdiscussionwith";
+			public const string hs_CCRPrompt = "hs_ccrprompt";
+			public const string hs_CCRPromptText = "hs_ccrprompttext";
+			public const string hs_ChildFirstName = "hs_childfirstname";
+			public const string hs_ChildinCare = "hs_childincare";
+			public const string hs_ChildSurname = "hs_childsurname";
+			public const string hs_CloseCase = "hs_closecase";
+			public const string hs_ClosedDate = "hs_closeddate";
+			public const string hs_CompleteCase = "hs_completecase";
+			public const string hs_CompletedBy = "hs_completedby";
+			public const string hs_CompletedDate = "hs_completeddate";
+			public const string hs_CompletingAgency = "hs_completingagency";
+			public const string hs_ConcatenatedName = "hs_concatenatedname";
+			public const string hs_ConcernID = "hs_concernid";
+			public const string hs_CulturalBackground = "hs_culturalbackground";
+			public const string hs_CulturalDetails = "hs_culturaldetails";
+			public const string hs_CulturalInformation = "hs_culturalinformation";
+			public const string hs_CulturalInformationPrompt = "hs_culturalinformationprompt";
+			public const string hs_CulturalPromptText = "hs_culturalprompttext";
+			public const string hs_CurrentMeetingSchedule = "hs_currentmeetingschedule";
+			public const string hs_DateofBirthConfidence = "hs_dateofbirthconfidence";
+			public const string hs_DateOfNextScanMeeting = "hs_dateofnextscanmeeting";
+			public const string hs_DateReported = "hs_datereported";
+			public const string hs_DeactivateFromPortal = "hs_deactivatefromportal";
+			public const string hs_DOEReportStatus = "hs_doereportstatus";
+			public const string hs_EmergencySCANMeetingRationale = "hs_emergencyscanmeetingrationale";
+			public const string hs_EmergencySCANTeamMeetingRequested = "hs_emergencyscanteammeetingrequested";
+			public const string hs_EstimatedAge = "hs_estimatedage";
+			public const string hs_Ethnicity = "hs_ethnicity";
+			public const string hs_ExistingReferral = "hs_existingreferral";
+			public const string hs_FamilyName = "hs_familyname";
+			public const string hs_Gender = "hs_gender";
+			public const string hs_GenderReference = "hs_genderreference";
+			public const string hs_HarmType = "hs_harmtype";
+			public const string hs_IndigenousPromptText = "hs_indigenousprompttext";
+			public const string hs_IndigenousPromptURL = "hs_indigenousprompturl";
+			public const string hs_IndigenousStatus = "hs_indigenousstatus";
+			public const string hs_IntakeRecord = "hs_intakerecord";
+			public const string hs_InvitedStakeholderPrompt = "hs_invitedstakeholderprompt";
+			public const string hs_IsRecent = "hs_isrecent";
+			public const string hs_IssuesofConcert = "hs_issuesofconcert";
+			public const string hs_IsTeamMembersGenerated = "hs_isteammembersgenerated";
+			public const string hs_KeyIssueForConsiderationPrompt = "hs_keyissueforconsiderationprompt";
+			public const string hs_KeyIssueForConsiderationPromptText = "hs_keyissueforconsiderationprompttext";
+			public const string hs_KeyIssues = "hs_keyissues";
+			public const string hs_laststatuscode = "hs_laststatuscode";
+			public const string hs_laststatusreason = "hs_laststatusreason";
+			public const string hs_ManagingCSSC = "hs_managingcssc";
+			public const string hs_mostrecentcasecloseddate = "hs_mostrecentcasecloseddate";
+			public const string hs_mostrecentcasecloseteam = "hs_mostrecentcasecloseteam";
+			public const string hs_NotApprovedComments = "hs_notapprovedcomments";
+			public const string hs_Notification = "hs_notification";
+			public const string hs_NumberofSubjectCHildren = "hs_numberofsubjectchildren";
+			public const string hs_NumberofSubjectCHildren_Date = "hs_numberofsubjectchildren_date";
+			public const string hs_NumberofSubjectCHildren_State = "hs_numberofsubjectchildren_state";
+			public const string hs_Onbehalfof = "hs_onbehalfof";
+			public const string hs_OpenRecommendationCount = "hs_openrecommendationcount";
+			public const string hs_OutcometobeClosed = "hs_outcometobeclosed";
+			public const string hs_OutstandingRecommendation = "hs_outstandingrecommendation";
+			public const string hs_PersonID = "hs_personid";
+			public const string hs_Postcode = "hs_postcode";
+			public const string hs_PostCodeText = "hs_postcodetext";
+			public const string hs_PreCCRDiscussionDate = "hs_preccrdiscussiondate";
+			public const string hs_PreCCRDiscussionDetails = "hs_preccrdiscussiondetails";
+			public const string hs_PreCCRDiscussionsHeldWith = "hs_preccrdiscussionsheldwith";
+			public const string hs_PrimaryAddress = "hs_primaryaddress";
+			public const string hs_PrimaryLanguage = "hs_primarylanguage";
+			public const string hs_ReferralCriteria = "hs_referralcriteria";
+			public const string hs_ReferralPrompt = "hs_referralprompt";
+			public const string hs_ReferralPromptText = "hs_referralprompttext";
+			public const string hs_ReferralSummaryPrompt = "hs_referralsummaryprompt";
+			public const string hs_ReferralSummaryPromptText = "hs_referralsummaryprompttext";
+			public const string hs_ReferringAgency = "hs_referringagency";
+			public const string hs_ReferringInternalUser = "hs_referringinternaluser";
+			public const string hs_ReferringOfficer = "hs_referringofficer";
+			public const string hs_ReferringUser = "hs_referringuser";
+			public const string hs_ReturntoSubmitter = "hs_returntosubmitter";
+			public const string hs_SCAN_CCRConsult = "hs_scan_ccrconsult";
+			public const string hs_SCAN_ChildinCareMissing = "hs_scan_childincaremissing";
+			public const string hs_SCAN_NotificationExists = "hs_scan_notificationexists";
+			public const string hs_SCAN_OIExists = "hs_scan_oiexists";
+			public const string hs_SCANReview = "hs_scanreview";
+			public const string hs_SchoolorChildCareCentre = "hs_schoolorchildcarecentre";
+			public const string hs_Sex = "hs_sex";
+			public const string hs_StakeholderPromptText = "hs_stakeholderprompttext";
+			public const string hs_StatusDetails = "hs_statusdetails";
+			public const string hs_StreetAddress = "hs_streetaddress";
+			public const string hs_SubCategory = "hs_subcategory";
+			public const string hs_SubjectChild = "hs_subjectchild";
+			public const string hs_SubjectChildExists = "hs_subjectchildexists";
+			public const string hs_SubjectFullName = "hs_subjectfullname";
+			public const string hs_SubjectGroup = "hs_subjectgroup";
+			public const string hs_SubmitforApproval = "hs_submitforapproval";
+			public const string hs_SubmittedDate = "hs_submitteddate";
+			public const string hs_SuburbTown = "hs_suburbtown";
+			public const string hs_SupervisorAgency = "hs_supervisoragency";
+			public const string hs_Supervisorifrequired = "hs_supervisorifrequired";
+			public const string hs_Team = "hs_team";
+			public const string hs_TransferReceivingTeam = "hs_transferreceivingteam";
+			public const string ImportSequenceNumber = "importsequencenumber";
+			public const string IncidentId = "incidentid";
+			public const string Id = "incidentid";
+			public const string IncidentStageCode = "incidentstagecode";
+			public const string InfluenceScore = "influencescore";
+			public const string IsDecrementing = "isdecrementing";
+			public const string IsEscalated = "isescalated";
+			public const string KbArticleId = "kbarticleid";
+			public const string LastOnHoldTime = "lastonholdtime";
+			public const string MasterId = "masterid";
+			public const string Merged = "merged";
+			public const string MessageTypeCode = "messagetypecode";
+			public const string ModifiedBy = "modifiedby";
+			public const string ModifiedByExternalParty = "modifiedbyexternalparty";
+			public const string ModifiedOn = "modifiedon";
+			public const string ModifiedOnBehalfBy = "modifiedonbehalfby";
+			public const string msa_partnercontactid = "msa_partnercontactid";
+			public const string msa_partnerid = "msa_partnerid";
+			public const string msdyn_FunctionalLocation = "msdyn_functionallocation";
+			public const string msdyn_IncidentType = "msdyn_incidenttype";
+			public const string msdyn_iotalert = "msdyn_iotalert";
+			public const string new_AttachmentsGrid = "new_attachmentsgrid";
+			public const string NumberOfChildIncidents = "numberofchildincidents";
+			public const string OnHoldTime = "onholdtime";
+			public const string OverriddenCreatedOn = "overriddencreatedon";
+			public const string OwnerId = "ownerid";
+			public const string OwningBusinessUnit = "owningbusinessunit";
+			public const string OwningTeam = "owningteam";
+			public const string OwningUser = "owninguser";
+			public const string ParentCaseId = "parentcaseid";
+			public const string PrimaryContactId = "primarycontactid";
+			public const string PriorityCode = "prioritycode";
+			public const string ProcessId = "processid";
+			public const string ProductId = "productid";
+			public const string ProductSerialNumber = "productserialnumber";
+			public const string ResolveBy = "resolveby";
+			public const string ResolveByKPIId = "resolvebykpiid";
+			public const string ResolveBySLAStatus = "resolvebyslastatus";
+			public const string ResponseBy = "responseby";
+			public const string ResponsibleContactId = "responsiblecontactid";
+			public const string RouteCase = "routecase";
+			public const string SentimentValue = "sentimentvalue";
+			public const string ServiceStage = "servicestage";
+			public const string SeverityCode = "severitycode";
+			public const string SLAId = "slaid";
+			public const string SLAInvokedId = "slainvokedid";
+			public const string SocialProfileId = "socialprofileid";
+			public const string StageId = "stageid";
+			public const string StateCode = "statecode";
+			public const string StatusCode = "statuscode";
+			public const string SubjectId = "subjectid";
+			public const string TicketNumber = "ticketnumber";
+			public const string TimeZoneRuleVersionNumber = "timezoneruleversionnumber";
+			public const string Title = "title";
+			public const string TransactionCurrencyId = "transactioncurrencyid";
+			public const string TraversedPath = "traversedpath";
+			public const string UTCConversionTimeZoneCode = "utcconversiontimezonecode";
+			public const string VersionNumber = "versionnumber";
+			public const string hs_Incident_CurrentMeetingSchedule_hs_TeamMe = "hs_Incident_CurrentMeetingSchedule_hs_TeamMe";
+			public const string Referencinghs_Incident_ExistingReferral_Incident = "hs_Incident_ExistingReferral_Incident";
+			public const string hs_incident_hs_ManagingCSSC_team = "hs_incident_hs_ManagingCSSC_team";
+			public const string hs_incident_hs_Team_team = "hs_incident_hs_Team_team";
+			public const string hs_incident_hs_TransferReceivingTeam_team = "hs_incident_hs_TransferReceivingTeam_team";
+			public const string Referencingincident_existingcase = "incident_existingcase";
+			public const string Referencingincident_master_incident = "incident_master_incident";
+			public const string Referencingincident_parent_incident = "incident_parent_incident";
+			public const string team_incidents = "team_incidents";
+		}
+		
 		/// <summary>
 		/// Default Constructor.
 		/// </summary>
@@ -4470,6 +4700,69 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// N:1 hs_incident_hs_ManagingCSSC_team
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_managingcssc")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_incident_hs_ManagingCSSC_team")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Team hs_incident_hs_ManagingCSSC_team
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_incident_hs_ManagingCSSC_team", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_incident_hs_ManagingCSSC_team");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_incident_hs_ManagingCSSC_team", null, value);
+				this.OnPropertyChanged("hs_incident_hs_ManagingCSSC_team");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_incident_hs_Team_team
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_team")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_incident_hs_Team_team")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Team hs_incident_hs_Team_team
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_incident_hs_Team_team", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_incident_hs_Team_team");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_incident_hs_Team_team", null, value);
+				this.OnPropertyChanged("hs_incident_hs_Team_team");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_incident_hs_TransferReceivingTeam_team
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_transferreceivingteam")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_incident_hs_TransferReceivingTeam_team")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Team hs_incident_hs_TransferReceivingTeam_team
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_incident_hs_TransferReceivingTeam_team", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_incident_hs_TransferReceivingTeam_team");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_incident_hs_TransferReceivingTeam_team", null, value);
+				this.OnPropertyChanged("hs_incident_hs_TransferReceivingTeam_team");
+			}
+		}
+		
+		/// <summary>
 		/// N:1 incident_existingcase
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("existingcase")]
@@ -4529,6 +4822,20 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("Referencingincident_parent_incident");
 				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("incident_parent_incident", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
 				this.OnPropertyChanged("Referencingincident_parent_incident");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 team_incidents
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("owningteam")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("team_incidents")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Team team_incidents
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("team_incidents", null);
 			}
 		}
 		

@@ -30,6 +30,66 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 	public partial class hs_attendance : Microsoft.Xrm.Sdk.Entity, System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
 	{
 		
+		public static class Fields
+		{
+			public const string CreatedBy = "createdby";
+			public const string CreatedOn = "createdon";
+			public const string CreatedOnBehalfBy = "createdonbehalfby";
+			public const string hs_ActualEnd = "hs_actualend";
+			public const string hs_ActualStart = "hs_actualstart";
+			public const string hs_AddedtoAppointment = "hs_addedtoappointment";
+			public const string hs_Agency = "hs_agency";
+			public const string hs_AgendaAppointment = "hs_agendaappointment";
+			public const string hs_AgendaItem = "hs_agendaitem";
+			public const string hs_AttendanceFor = "hs_attendancefor";
+			public const string hs_attendanceId = "hs_attendanceid";
+			public const string Id = "hs_attendanceid";
+			public const string hs_AttendanceRole = "hs_attendancerole";
+			public const string hs_AttendingUser = "hs_attendinguser";
+			public const string hs_AutomaticallyCreated = "hs_automaticallycreated";
+			public const string hs_ContactPhone = "hs_contactphone";
+			public const string hs_EmailAddress = "hs_emailaddress";
+			public const string hs_EmailSent = "hs_emailsent";
+			public const string hs_Incident = "hs_incident";
+			public const string hs_InformationForm = "hs_informationform";
+			public const string hs_InternalUserProxy = "hs_internaluserproxy";
+			public const string hs_name = "hs_name";
+			public const string hs_OrganisationOther = "hs_organisationother";
+			public const string hs_Person = "hs_person";
+			public const string hs_position = "hs_position";
+			public const string hs_ProxiedBy = "hs_proxiedby";
+			public const string hs_RecordType = "hs_recordtype";
+			public const string hs_ScheduledEnd = "hs_scheduledend";
+			public const string hs_ScheduledStart = "hs_scheduledstart";
+			public const string hs_SendadhocConfidentialityAgreement = "hs_sendadhocconfidentialityagreement";
+			public const string hs_SendInformationPrivacyDeed = "hs_sendinformationprivacydeed";
+			public const string hs_ServiceActivity = "hs_serviceactivity";
+			public const string hs_ServiceAgreement = "hs_serviceagreement";
+			public const string hs_StakeholderFullName = "hs_stakeholderfullname";
+			public const string hs_StatusDetail = "hs_statusdetail";
+			public const string hs_Team = "hs_team";
+			public const string hs_TeamMeetingSchedule = "hs_teammeetingschedule";
+			public const string ImportSequenceNumber = "importsequencenumber";
+			public const string ModifiedBy = "modifiedby";
+			public const string ModifiedOn = "modifiedon";
+			public const string ModifiedOnBehalfBy = "modifiedonbehalfby";
+			public const string OverriddenCreatedOn = "overriddencreatedon";
+			public const string OwnerId = "ownerid";
+			public const string OwningBusinessUnit = "owningbusinessunit";
+			public const string OwningTeam = "owningteam";
+			public const string OwningUser = "owninguser";
+			public const string StateCode = "statecode";
+			public const string StatusCode = "statuscode";
+			public const string TimeZoneRuleVersionNumber = "timezoneruleversionnumber";
+			public const string UTCConversionTimeZoneCode = "utcconversiontimezonecode";
+			public const string VersionNumber = "versionnumber";
+			public const string hs_attendance_AgendaItem_hs_agendaitem = "hs_attendance_AgendaItem_hs_agendaitem";
+			public const string hs_attendance_Team_Team = "hs_attendance_Team_Team";
+			public const string hs_attendance_TeamMeetingSchedule_hs_Team = "hs_attendance_TeamMeetingSchedule_hs_Team";
+			public const string hs_Case_Stakeholders = "hs_Case_Stakeholders";
+			public const string team_hs_attendance = "team_hs_attendance";
+		}
+		
 		/// <summary>
 		/// Default Constructor.
 		/// </summary>
@@ -1077,6 +1137,27 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// N:1 hs_attendance_Team_Team
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_team")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_attendance_Team_Team")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Team hs_attendance_Team_Team
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_attendance_Team_Team", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_attendance_Team_Team");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_attendance_Team_Team", null, value);
+				this.OnPropertyChanged("hs_attendance_Team_Team");
+			}
+		}
+		
+		/// <summary>
 		/// N:1 hs_attendance_TeamMeetingSchedule_hs_Team
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_teammeetingschedule")]
@@ -1115,6 +1196,20 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_Case_Stakeholders");
 				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_Case_Stakeholders", null, value);
 				this.OnPropertyChanged("hs_Case_Stakeholders");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 team_hs_attendance
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("owningteam")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("team_hs_attendance")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Team team_hs_attendance
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("team_hs_attendance", null);
 			}
 		}
 		

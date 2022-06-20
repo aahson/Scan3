@@ -30,6 +30,60 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 	public partial class hs_TeamMeetingPlan : Microsoft.Xrm.Sdk.Entity, System.ComponentModel.INotifyPropertyChanging, System.ComponentModel.INotifyPropertyChanged
 	{
 		
+		public static class Fields
+		{
+			public const string CreatedBy = "createdby";
+			public const string CreatedOn = "createdon";
+			public const string CreatedOnBehalfBy = "createdonbehalfby";
+			public const string hs_Administrator = "hs_administrator";
+			public const string hs_AutocreateMeetings = "hs_autocreatemeetings";
+			public const string hs_AutocreationStatus = "hs_autocreationstatus";
+			public const string hs_Coordinator = "hs_coordinator";
+			public const string hs_DayofWeek = "hs_dayofweek";
+			public const string hs_DCSYWCoreMember = "hs_dcsywcoremember";
+			public const string hs_DoECoreMember = "hs_doecoremember";
+			public const string hs_Duration = "hs_duration";
+			public const string hs_EndDateTime = "hs_enddatetime";
+			public const string hs_EndHour = "hs_endhour";
+			public const string hs_EndMinute = "hs_endminute";
+			public const string hs_Frequency = "hs_frequency";
+			public const string hs_LastMeetingDate = "hs_lastmeetingdate";
+			public const string hs_LocationA = "hs_locationa";
+			public const string hs_LocationB = "hs_locationb";
+			public const string hs_MaximumEndTime = "hs_maximumendtime";
+			public const string hs_MinimumStartTime = "hs_minimumstarttime";
+			public const string hs_Name = "hs_name";
+			public const string hs_NewMeetingSchedule = "hs_newmeetingschedule";
+			public const string hs_OldMeetingSchedule = "hs_oldmeetingschedule";
+			public const string hs_QHealthCoreMember = "hs_qhealthcoremember";
+			public const string hs_QPSCoreMember = "hs_qpscoremember";
+			public const string hs_SCANTeam = "hs_scanteam";
+			public const string hs_ScheduleUntil = "hs_scheduleuntil";
+			public const string hs_StartDateTime = "hs_startdatetime";
+			public const string hs_StartHour = "hs_starthour";
+			public const string hs_StartMinute = "hs_startminute";
+			public const string hs_TeamMeetingPlanId = "hs_teammeetingplanid";
+			public const string Id = "hs_teammeetingplanid";
+			public const string ImportSequenceNumber = "importsequencenumber";
+			public const string ModifiedBy = "modifiedby";
+			public const string ModifiedOn = "modifiedon";
+			public const string ModifiedOnBehalfBy = "modifiedonbehalfby";
+			public const string OverriddenCreatedOn = "overriddencreatedon";
+			public const string OwnerId = "ownerid";
+			public const string OwningBusinessUnit = "owningbusinessunit";
+			public const string OwningTeam = "owningteam";
+			public const string OwningUser = "owninguser";
+			public const string StateCode = "statecode";
+			public const string StatusCode = "statuscode";
+			public const string TimeZoneRuleVersionNumber = "timezoneruleversionnumber";
+			public const string UTCConversionTimeZoneCode = "utcconversiontimezonecode";
+			public const string VersionNumber = "versionnumber";
+			public const string Referencinghs_TeamMeetingPlan_NewMeetingSchedule_hs_ = "hs_TeamMeetingPlan_NewMeetingSchedule_hs_";
+			public const string Referencinghs_TeamMeetingPlan_OldMeetingSchedule_hs_ = "hs_TeamMeetingPlan_OldMeetingSchedule_hs_";
+			public const string hs_TeamMeetingPlan_SCANTeam_Team = "hs_TeamMeetingPlan_SCANTeam_Team";
+			public const string team_hs_teammeetingplan = "team_hs_teammeetingplan";
+		}
+		
 		/// <summary>
 		/// Default Constructor.
 		/// </summary>
@@ -1029,6 +1083,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N hs_Team_CurrentMeetingSchedule_hs_TeamMeetin
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_Team_CurrentMeetingSchedule_hs_TeamMeetin")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.Team> hs_Team_CurrentMeetingSchedule_hs_TeamMeetin
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_Team_CurrentMeetingSchedule_hs_TeamMeetin", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_Team_CurrentMeetingSchedule_hs_TeamMeetin");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_Team_CurrentMeetingSchedule_hs_TeamMeetin", null, value);
+				this.OnPropertyChanged("hs_Team_CurrentMeetingSchedule_hs_TeamMeetin");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N hs_TeamMeetingPlan_NewMeetingSchedule_hs_
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_TeamMeetingPlan_NewMeetingSchedule_hs_", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
@@ -1107,6 +1181,41 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("Referencinghs_TeamMeetingPlan_OldMeetingSchedule_hs_");
 				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.hs_TeamMeetingPlan>("hs_TeamMeetingPlan_OldMeetingSchedule_hs_", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
 				this.OnPropertyChanged("Referencinghs_TeamMeetingPlan_OldMeetingSchedule_hs_");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_TeamMeetingPlan_SCANTeam_Team
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_scanteam")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_TeamMeetingPlan_SCANTeam_Team")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Team hs_TeamMeetingPlan_SCANTeam_Team
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_TeamMeetingPlan_SCANTeam_Team", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_TeamMeetingPlan_SCANTeam_Team");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_TeamMeetingPlan_SCANTeam_Team", null, value);
+				this.OnPropertyChanged("hs_TeamMeetingPlan_SCANTeam_Team");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 team_hs_teammeetingplan
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("owningteam")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("team_hs_teammeetingplan")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Team team_hs_teammeetingplan
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("team_hs_teammeetingplan", null);
 			}
 		}
 		
