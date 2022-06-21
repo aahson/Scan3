@@ -37,11 +37,6 @@
               <value>717710001</value>
               <value>717710006</value>
             </condition>
-            <filter type="or">
-              <condition attribute="hs_agency" operator="eq" value="{64caed15-785e-ea11-a811-000d3acacf4a}" uiname="Department of Education" uitype="account" />
-              <condition attribute="hs_agency" operator="eq" value="{6ba66448-d0d6-ea11-a813-000d3acb4d13}" uiname="Queensland Health" uitype="account" />
-              <condition attribute="hs_agency" operator="eq" value="{26e7daa7-db5d-ea11-a811-000d3acacf4a}" uiname="Queensland Police Service" uitype="account" />
-            </filter>
           </filter>
           <link-entity alias="a_f9c62efa79f1426891227770d77fb004" name="contact" to="hs_person" from="contactid" link-type="outer" visible="false">
             <attribute name="hs_informationprivacydeedexpiry" />
