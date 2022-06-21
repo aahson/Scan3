@@ -21,14 +21,15 @@
     </layoutxml>
     <querytype>0</querytype>
     <fetchxml>
-      <fetch version="1.0" mapping="logical">
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
         <entity name="hs_attendance">
           <attribute name="hs_attendancerole" />
           <attribute name="hs_agency" />
           <attribute name="hs_statusdetail" />
-          <order attribute="hs_statusdetail" descending="false" />
           <attribute name="hs_person" />
           <attribute name="hs_stakeholderfullname" />
+          <attribute name="hs_position" />
+          <order attribute="hs_statusdetail" descending="false" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
             <condition attribute="hs_person" operator="not-null" />
@@ -36,14 +37,14 @@
               <value>717710000</value>
               <value>717710001</value>
               <value>717710006</value>
+              <value>717710007</value>
             </condition>
           </filter>
-          <link-entity alias="a_f9c62efa79f1426891227770d77fb004" name="contact" to="hs_person" from="contactid" link-type="outer" visible="false">
+          <link-entity name="contact" from="contactid" to="hs_person" visible="false" link-type="outer" alias="a_f9c62efa79f1426891227770d77fb004">
             <attribute name="hs_informationprivacydeedexpiry" />
             <attribute name="hs_informationprivacydeedcompleted" />
           </link-entity>
           <attribute name="hs_attendanceid" />
-          <attribute name="hs_position" />
         </entity>
       </fetch>
     </fetchxml>
