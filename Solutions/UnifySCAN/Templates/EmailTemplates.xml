@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EmailTemplates xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
+    <templateid>{77170a20-f7e6-ec11-bb3d-0022481800c1}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>112</templatetypecode>
+    <body></body>
+    <title>Notify Approver and Referrer of SCAN Rejection</title>
+    <description>Called by the "Send Email - Notify Approver and Referrer of SCAN Rejection" SCAN cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+</EmailTemplates>
