@@ -20,16 +20,16 @@
     </layoutxml>
     <querytype>0</querytype>
     <fetchxml>
-      <fetch version="1.0" mapping="logical">
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
         <entity name="hs_attendance">
           <attribute name="hs_attendancerole" />
           <attribute name="hs_team" />
           <attribute name="hs_agency" />
           <attribute name="hs_agendaitem" />
-          <attribute name="hs_attendanceid" />
           <attribute name="hs_statusdetail" />
-          <order attribute="hs_statusdetail" descending="false" />
           <attribute name="hs_attendinguser" />
+          <attribute name="hs_position" />
+          <order attribute="hs_statusdetail" descending="false" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
             <condition attribute="hs_attendinguser" operator="not-null" />
@@ -38,7 +38,7 @@
               <value>717710001</value>
             </condition>
           </filter>
-          <attribute name="hs_position" />
+          <attribute name="hs_attendanceid" />
         </entity>
       </fetch>
     </fetchxml>
