@@ -40,7 +40,7 @@ namespace Plugins.Tables.hs_agendaitem
                     {
                         AddAttendeesFromTeamMembership(target);
                     }
-                    else 
+                    else
                     {
                         AddAttendeesFromTeamMeetingSchedule(target);
                     }
@@ -57,16 +57,34 @@ namespace Plugins.Tables.hs_agendaitem
 
             QueryExpression tmQuery = new QueryExpression(hs_PortalTeamMembership.EntityLogicalName);
             tmQuery.NoLock = true;
-            tmQuery.ColumnSet.AllColumns= true;
+            tmQuery.ColumnSet.AllColumns = true;
             tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.hs_TeamMeetingSchedule, ConditionOperator.Equal, teamRecord.hs_CurrentMeetingSchedule.Id);
-            tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.StateCode, ConditionOperator.Equal, hs_PortalTeamMembershipState.Active);
+            tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.StateCode, ConditionOperator.Equal, (int)hs_PortalTeamMembershipState.Active);
 
             var tmRecords = svc.RetrieveMultiple(tmQuery);
             if (tmRecords != null && tmRecords.Entities.Count > 0)
             {
                 foreach (var tm in tmRecords.Entities)
                 {
-                    //Create Attendee for Agenda Item
+                    var tmRecord = tm.ToEntity<hs_PortalTeamMembership>();
+                    hs_attendance newAttendance = new hs_attendance();
+                    newAttendance.Id = Guid.NewGuid();
+                    if (tmRecord.hs_User != null)
+                    {
+                        newAttendance.hs_AttendanceFor = hs_attendance_hs_AttendanceFor.DCSYWAttendee;
+                        newAttendance.hs_AttendingUser = tmRecord.hs_User;
+                    }
+                    else
+                    {
+                        newAttendance.hs_AttendanceFor = hs_attendance_hs_AttendanceFor.ExternalAttendee;
+                        newAttendance.hs_Person = tmRecord.hs_Person;
+                    }
+
+                    newAttendance.hs_AgendaItem = target.ToEntityReference();
+                    newAttendance.hs_Team = tmRecord.hs_Team;
+                    newAttendance.hs_Agency = tmRecord.hs_Agency;
+
+                    svc.Create(newAttendance);
                 }
             }
         }

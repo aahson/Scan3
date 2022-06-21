@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Plugins", "Plugins\Plugins.
 EndProject
 Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "EarlyBoundClasses", "EarlyBoundClasses\EarlyBoundClasses.shproj", "{509FD3C7-7769-449D-A86E-565B0DEB5A4B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Plugins.Tests", "Plugins.Tests\Plugins.Tests.csproj", "{8EA31CE7-9F4C-4BEE-B5C4-3FCA187C7B56}"
+EndProject
 Global
 	GlobalSection(SharedMSBuildProjectFiles) = preSolution
 		EarlyBoundClasses\EarlyBoundClasses.projitems*{509fd3c7-7769-449d-a86e-565b0deb5a4b}*SharedItemsImports = 13
@@ -27,6 +29,10 @@ Global
 		{DAA0DEDD-9F60-44CC-B308-DD908601A24F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DAA0DEDD-9F60-44CC-B308-DD908601A24F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DAA0DEDD-9F60-44CC-B308-DD908601A24F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8EA31CE7-9F4C-4BEE-B5C4-3FCA187C7B56}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8EA31CE7-9F4C-4BEE-B5C4-3FCA187C7B56}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8EA31CE7-9F4C-4BEE-B5C4-3FCA187C7B56}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8EA31CE7-9F4C-4BEE-B5C4-3FCA187C7B56}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
