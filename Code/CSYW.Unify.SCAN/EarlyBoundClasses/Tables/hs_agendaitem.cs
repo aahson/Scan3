@@ -75,6 +75,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string hs_RelatedMeetingSchedule = "hs_relatedmeetingschedule";
 			public const string hs_ReportingPeriodEnd = "hs_reportingperiodend";
 			public const string hs_ReportingPeriodStart = "hs_reportingperiodstart";
+			public const string hs_sourceagendaitemid = "hs_sourceagendaitemid";
 			public const string hs_StartDate = "hs_startdate";
 			public const string hs_StartTime = "hs_starttime";
 			public const string hs_StartTimeText = "hs_starttimetext";
@@ -104,6 +105,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string hs_agendaitem_PreviousReferralTeam_Team = "hs_agendaitem_PreviousReferralTeam_Team";
 			public const string hs_agendaitem_RelatedMeetingSchedule_hs_T = "hs_agendaitem_RelatedMeetingSchedule_hs_T";
 			public const string hs_agendaitem_Team_Team = "hs_agendaitem_Team_Team";
+			public const string Referencinghs_hs_agendaitem_sourceagendaitemid_hs_agend = "hs_hs_agendaitem_sourceagendaitemid_hs_agend";
 			public const string team_hs_agendaitem = "team_hs_agendaitem";
 		}
 		
@@ -1000,6 +1002,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// Source Agenda Item from where the current record created. This field will be set when Outcome Type is either Review or refer to CCR or Case to be escalated
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_sourceagendaitemid")]
+		public Microsoft.Xrm.Sdk.EntityReference hs_sourceagendaitemid
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("hs_sourceagendaitemid");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_sourceagendaitemid");
+				this.SetAttributeValue("hs_sourceagendaitemid", value);
+				this.OnPropertyChanged("hs_sourceagendaitemid");
+			}
+		}
+		
+		/// <summary>
 		/// 
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_startdate")]
@@ -1446,6 +1468,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N hs_hs_agendaitem_sourceagendaitemid_hs_agend
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_agendaitem_sourceagendaitemid_hs_agend", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem> Referencedhs_hs_agendaitem_sourceagendaitemid_hs_agend
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem>("hs_hs_agendaitem_sourceagendaitemid_hs_agend", Microsoft.Xrm.Sdk.EntityRole.Referenced);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("Referencedhs_hs_agendaitem_sourceagendaitemid_hs_agend");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem>("hs_hs_agendaitem_sourceagendaitemid_hs_agend", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
+				this.OnPropertyChanged("Referencedhs_hs_agendaitem_sourceagendaitemid_hs_agend");
+			}
+		}
+		
+		/// <summary>
 		/// N:1 hs_agendaitem_Case_Incident
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_case")]
@@ -1568,6 +1610,27 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_agendaitem_Team_Team");
 				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_agendaitem_Team_Team", null, value);
 				this.OnPropertyChanged("hs_agendaitem_Team_Team");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_hs_agendaitem_sourceagendaitemid_hs_agend
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_sourceagendaitemid")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_agendaitem_sourceagendaitemid_hs_agend", Microsoft.Xrm.Sdk.EntityRole.Referencing)]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem Referencinghs_hs_agendaitem_sourceagendaitemid_hs_agend
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem>("hs_hs_agendaitem_sourceagendaitemid_hs_agend", Microsoft.Xrm.Sdk.EntityRole.Referencing);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("Referencinghs_hs_agendaitem_sourceagendaitemid_hs_agend");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem>("hs_hs_agendaitem_sourceagendaitemid_hs_agend", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
+				this.OnPropertyChanged("Referencinghs_hs_agendaitem_sourceagendaitemid_hs_agend");
 			}
 		}
 		

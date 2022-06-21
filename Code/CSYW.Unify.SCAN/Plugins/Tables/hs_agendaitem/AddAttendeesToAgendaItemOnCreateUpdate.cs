@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Plugins.Tables.hs_agendaitem
+namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
 {
     public class AddAttendeesToAgendaItemOnCreateUpdate:IPlugin
     {
@@ -31,7 +31,7 @@ namespace Plugins.Tables.hs_agendaitem
             //Entity preImage = (Entity)context.PreEntityImages["PreImage"];
             Entity target = context.InputParameters["Target"] as Entity;
             AgendaItemBusinessLogic AIBL = new AgendaItemBusinessLogic(svc, tracingService);
-            AIBL.AddAttendees(target.ToEntity<CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem>(), context.MessageName);
+            AIBL.AddAttendees(target.ToEntity<EarlyBoundClasses.hs_agendaitem>());
             
         }
     }
