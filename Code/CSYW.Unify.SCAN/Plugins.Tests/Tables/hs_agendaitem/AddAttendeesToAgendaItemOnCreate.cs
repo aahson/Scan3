@@ -12,7 +12,7 @@ using CSYW.Unify.SCAN.EarlyBoundClasses;
 
 namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.hs_agendaitem
 {
-    public class AddAttendeesToAgendaItemOnCreateUpdate
+    public class AddAttendeesToAgendaItemOnCreate
     {
         IOrganizationService orgService;
         ITracingService trace;
@@ -26,7 +26,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.hs_agendaitem
         Guid tmpId = Guid.NewGuid();
         Guid agendaItemId = Guid.NewGuid();
 
-        public AddAttendeesToAgendaItemOnCreateUpdate()
+        public AddAttendeesToAgendaItemOnCreate()
         {
             context = new XrmFakedContext();
 

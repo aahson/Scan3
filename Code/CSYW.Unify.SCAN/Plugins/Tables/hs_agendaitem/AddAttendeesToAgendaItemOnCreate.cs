@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
 {
-    public class AddAttendeesToAgendaItemOnCreateUpdate:IPlugin
+    public class AddAttendeesToAgendaItemOnCreate:IPlugin
     {
         public void Execute(IServiceProvider serviceProvider)
         {
