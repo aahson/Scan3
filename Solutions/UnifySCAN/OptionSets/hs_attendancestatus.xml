@@ -10,6 +10,27 @@
     <Description description="" languagecode="1033" />
   </Descriptions>
   <options>
+    <option value="717710002">
+      <labels>
+        <label description="Attended" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="717710008">
+      <labels>
+        <label description="Apology" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="717710009">
+      <labels>
+        <label description="No response to invite" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
     <option value="717710000">
       <labels>
         <label description="Invited" languagecode="1033" />
@@ -18,11 +39,6 @@
     <option value="717710001">
       <labels>
         <label description="Partial Attendance" languagecode="1033" />
-      </labels>
-    </option>
-    <option value="717710002">
-      <labels>
-        <label description="Attended" languagecode="1033" />
       </labels>
     </option>
     <option value="717710003">
