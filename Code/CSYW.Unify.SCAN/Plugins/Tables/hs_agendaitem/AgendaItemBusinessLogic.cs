@@ -53,7 +53,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
             QueryExpression tmQuery = new QueryExpression(hs_PortalTeamMembership.EntityLogicalName);
             tmQuery.NoLock = true;
             tmQuery.ColumnSet = new ColumnSet(hs_PortalTeamMembership.Fields.hs_Person, hs_PortalTeamMembership.Fields.hs_Team,
-                hs_PortalTeamMembership.Fields.hs_Agency, hs_PortalTeamMembership.Fields.hs_User);
+                hs_PortalTeamMembership.Fields.hs_Agency, hs_PortalTeamMembership.Fields.hs_User, hs_PortalTeamMembership.Fields.hs_Role);
             tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.hs_TeamMeetingSchedule, ConditionOperator.Equal, teamRecord.hs_CurrentMeetingSchedule.Id);
             tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.StateCode, ConditionOperator.Equal, (int)hs_PortalTeamMembershipState.Active);
 
