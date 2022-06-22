@@ -27,6 +27,15 @@
         "api": {
           "name": "shared_commondataservice"
         }
+      },
+      "shared_commondataservice_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+        },
+        "api": {
+          "name": "shared_commondataservice"
+        }
       }
     },
     "definition": {
@@ -327,7 +336,7 @@
                               "type": "OpenApiConnection",
                               "inputs": {
                                 "host": {
-                                  "connectionName": "shared_commondataservice_1",
+                                  "connectionName": "shared_commondataservice_2",
                                   "operationId": "PostItem_V2",
                                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                                 },
@@ -354,7 +363,7 @@
                               "type": "OpenApiConnection",
                               "inputs": {
                                 "host": {
-                                  "connectionName": "shared_commondataservice_1",
+                                  "connectionName": "shared_commondataservice_2",
                                   "operationId": "PostItem_V2",
                                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                                 },
@@ -506,7 +515,7 @@
                                 "type": "OpenApiConnection",
                                 "inputs": {
                                   "host": {
-                                    "connectionName": "shared_commondataservice_1",
+                                    "connectionName": "shared_commondataservice_2",
                                     "operationId": "PostItem_V2",
                                     "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                                   },
@@ -533,7 +542,7 @@
                                 "type": "OpenApiConnection",
                                 "inputs": {
                                   "host": {
-                                    "connectionName": "shared_commondataservice_1",
+                                    "connectionName": "shared_commondataservice_2",
                                     "operationId": "PostItem_V2",
                                     "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                                   },

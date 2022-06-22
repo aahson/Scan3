@@ -40,8 +40,7 @@
               "subscriptionRequest/message": 4,
               "subscriptionRequest/entityname": "hs_agendaitem",
               "subscriptionRequest/scope": 4,
-              "subscriptionRequest/filteringattributes": "hs_isattendeescreated",
-              "subscriptionRequest/filterexpression": "hs_isattendeescreated eq true"
+              "subscriptionRequest/filteringattributes": "hs_isattendeescreated"
             },
             "authentication": "@parameters('$authentication')"
           }
