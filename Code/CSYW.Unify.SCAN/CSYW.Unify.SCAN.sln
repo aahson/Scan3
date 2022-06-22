@@ -5,7 +5,17 @@ VisualStudioVersion = 16.0.30611.23
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Webresources", "Webresources\Webresources.csproj", "{B6B6ED4A-90D5-407F-AB4F-F932D5966C89}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Plugins", "Plugins\Plugins.csproj", "{DAA0DEDD-9F60-44CC-B308-DD908601A24F}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "EarlyBoundClasses", "EarlyBoundClasses\EarlyBoundClasses.shproj", "{509FD3C7-7769-449D-A86E-565B0DEB5A4B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Plugins.Tests", "Plugins.Tests\Plugins.Tests.csproj", "{8EA31CE7-9F4C-4BEE-B5C4-3FCA187C7B56}"
+EndProject
 Global
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		EarlyBoundClasses\EarlyBoundClasses.projitems*{509fd3c7-7769-449d-a86e-565b0deb5a4b}*SharedItemsImports = 13
+		EarlyBoundClasses\EarlyBoundClasses.projitems*{daa0dedd-9f60-44cc-b308-dd908601a24f}*SharedItemsImports = 4
+	EndGlobalSection
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
@@ -15,6 +25,14 @@ Global
 		{B6B6ED4A-90D5-407F-AB4F-F932D5966C89}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B6B6ED4A-90D5-407F-AB4F-F932D5966C89}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B6B6ED4A-90D5-407F-AB4F-F932D5966C89}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DAA0DEDD-9F60-44CC-B308-DD908601A24F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DAA0DEDD-9F60-44CC-B308-DD908601A24F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DAA0DEDD-9F60-44CC-B308-DD908601A24F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DAA0DEDD-9F60-44CC-B308-DD908601A24F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8EA31CE7-9F4C-4BEE-B5C4-3FCA187C7B56}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8EA31CE7-9F4C-4BEE-B5C4-3FCA187C7B56}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8EA31CE7-9F4C-4BEE-B5C4-3FCA187C7B56}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8EA31CE7-9F4C-4BEE-B5C4-3FCA187C7B56}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

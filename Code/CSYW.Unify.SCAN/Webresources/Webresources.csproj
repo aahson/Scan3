@@ -49,7 +49,7 @@
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="script\case_scan.ts" />
-    <TypeScriptCompile Include="script\hs_agendaitem_scan.ts" />
+    <TypeScriptCompile Include="script\hs_agendaitem.ts" />
     <TypeScriptCompile Include="script\hs_attendance_quickcreate.ts" />
     <TypeScriptCompile Include="script\hs_powerapps.ts" />
   </ItemGroup>

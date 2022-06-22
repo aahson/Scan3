@@ -95,13 +95,16 @@
       <RootComponent type="20" id="{69e714e7-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="20" id="{b8a54985-5d5f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="20" id="{c6ff40f3-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{02103830-288d-47d6-93d7-2b5bca1088df}" behavior="0" />
       <RootComponent type="29" id="{08963ddb-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{17473872-4d99-431e-baeb-d14d9219f927}" behavior="0" />
       <RootComponent type="29" id="{179567da-0e50-eb11-a812-000d3a6a3e59}" behavior="0" />
       <RootComponent type="29" id="{193c3637-927f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{2229df1c-fb42-42a5-8f29-874a7e9be280}" behavior="0" />
       <RootComponent type="29" id="{2a8715c7-eb7f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{331dc6bd-fe7f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{3622645f-c1be-4e08-937a-e7d4784740a6}" behavior="0" />
+      <RootComponent type="29" id="{4124b18a-770e-41bc-b1c3-fdc213a05fe2}" behavior="0" />
       <RootComponent type="29" id="{4e421bca-877f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{4fad995e-2d46-4034-9275-d3bd3aa2f1af}" behavior="0" />
       <RootComponent type="29" id="{52bfe8e1-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
@@ -141,6 +144,8 @@
       <RootComponent type="61" schemaName="hs_TeamMemberships" behavior="0" />
       <RootComponent type="62" schemaName="hs_SCAN" behavior="0" />
       <RootComponent type="80" schemaName="hs_SCAN" behavior="0" />
+      <RootComponent type="91" id="{8e22a8d1-a3b6-4d31-b5db-fffecde35617}" schemaName="CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" behavior="0" />
+      <RootComponent type="92" id="{ef41500d-36f1-ec11-bb3d-002248180c0a}" behavior="0" />
     </RootComponents>
     <MissingDependencies>
       <MissingDependency>
