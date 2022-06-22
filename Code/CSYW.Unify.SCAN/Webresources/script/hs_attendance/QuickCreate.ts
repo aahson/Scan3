@@ -1,5 +1,6 @@
-﻿namespace Unify.SCAN {
-    export class Attendance {
+﻿namespace Unify.SCAN.Attendance {
+    /** Used on the quick create form for Attendance table */
+    export class QuickCreate {
         public static OnLoad(executionContext) {
             var formContext = executionContext.getFormContext();
             this.LockAttendanceRoleField(executionContext);

@@ -4,8 +4,8 @@
     "noEmitOnError": true,
     "removeComments": false,
     "sourceMap": true,
-    "target": "es5",
-    "outFile": "obj/unify.js"
+    "target": "ES5",
+    "outFile": "obj/scan.js"
   },
   "compileOnSave": true,
   "exclude": [

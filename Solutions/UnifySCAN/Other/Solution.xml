@@ -135,9 +135,7 @@
       <RootComponent type="60" id="{689bc12a-6536-ea11-a813-000d3a795fc7}" behavior="0" />
       <RootComponent type="60" id="{6becfa2a-6436-ea11-a813-000d3a795fc7}" behavior="0" />
       <RootComponent type="61" schemaName="hs_add_icon.svg" behavior="0" />
-      <RootComponent type="61" schemaName="hs_agendaitem.js" behavior="0" />
-      <RootComponent type="61" schemaName="hs_attendance_quickcreate.js" behavior="0" />
-      <RootComponent type="61" schemaName="hs_case_scan.js" behavior="0" />
+      <RootComponent type="61" schemaName="hs_scan.js" behavior="0" />
       <RootComponent type="61" schemaName="hs_TeamMemberships" behavior="0" />
       <RootComponent type="62" schemaName="hs_SCAN" behavior="0" />
       <RootComponent type="80" schemaName="hs_SCAN" behavior="0" />

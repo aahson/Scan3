@@ -32,6 +32,16 @@
           </columns>
         </tab>
       </tabs>
+      <formLibraries>
+        <Library name="hs_scan.js" libraryUniqueId="{e3dde337-95c5-7434-97e7-1cedd7096b6d}" solutionaction="Added" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false" solutionaction="Added">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.Attendance.Main.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{06105eb3-1476-3e47-68e4-c3c571865c68}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
     </form>
     <LocalizedNames>
       <LocalizedName description="SCAN Team Attendance" languagecode="1033" />

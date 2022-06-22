@@ -17,7 +17,7 @@
         <DisplayRule Id="hs.hs_attendance.ShowOnCaseAgendaItemInformationRecord" />
       </DisplayRules>
       <Actions>
-        <JavaScriptFunction FunctionName="Unify.SCAN.Attendance.OpenQuickCreateForm" Library="$webresource:hs_attendance_quickcreate.js">
+        <JavaScriptFunction FunctionName="Unify.SCAN.Attendance.QuickCreate.OpenQuickCreateForm" Library="$webresource:hs_scan.js">
           <CrmParameter Value="PrimaryControl" />
           <CrmParameter Value="SelectedControl" />
           <CrmParameter Value="PrimaryEntityTypeName" />

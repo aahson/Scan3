@@ -87,7 +87,8 @@
   <ItemGroup>
     <TypeScriptCompile Include="script\case_scan.ts" />
     <TypeScriptCompile Include="script\hs_agendaitem.ts" />
-    <TypeScriptCompile Include="script\hs_attendance_quickcreate.ts" />
+    <TypeScriptCompile Include="script\hs_attendance\Main.ts" />
+    <TypeScriptCompile Include="script\hs_attendance\QuickCreate.ts" />
     <TypeScriptCompile Include="script\hs_powerapps.ts" />
     <TypeScriptCompile Include="script\index.d.ts" />
   </ItemGroup>
