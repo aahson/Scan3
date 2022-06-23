@@ -8,7 +8,7 @@
     <Descriptions>
       <Description description="Solution containing SCAN product components." languagecode="1033" />
     </Descriptions>
-    <Version>1.0.0.5</Version>
+    <Version>1.0.0.6</Version>
     <Managed>2</Managed>
     <Publisher>
       <UniqueName>humanservices</UniqueName>
