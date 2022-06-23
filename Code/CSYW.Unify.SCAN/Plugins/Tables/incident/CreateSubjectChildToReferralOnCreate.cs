@@ -5,18 +5,17 @@ using Microsoft.Xrm.Sdk;
 
 namespace CSYW.Unify.SCAN.Plugins.Tables.incident
 {
-    // TODO: fix this properly mate
     /// <summary>
     /// This plugin has the following plugin steps:
     ///     PluginStepName              PrimaryObjectType       PrimaryObjectTypeName           Message	            ExecutionStage      FilteringAttributes                                 ExecutionOrder
-    ///     ... Create of hs_offer      hs_offer                Offer                           Create              Post-operation
+    ///     ... Create of incident      incident                Case                            Create              Post-operation
     /// </summary>
     public class CreateSubjectChildToReferralOnCreate : IPlugin
     {
         private const int INITIAL_CREATE = 1;
 
         /// <summary>
-        /// 
+        /// Creates a shell case encapsulating the original Subject Child within an existing Referral
         /// </summary>
         /// <param name="serviceProvider">service provider context for the plugin</param>
         public void Execute(IServiceProvider serviceProvider)
