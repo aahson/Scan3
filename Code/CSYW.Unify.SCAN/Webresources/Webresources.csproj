@@ -90,7 +90,7 @@
     <TypeScriptCompile Include="script\hs_attendance\Main.ts" />
     <TypeScriptCompile Include="script\hs_attendance\QuickCreate.ts" />
     <TypeScriptCompile Include="script\hs_powerapps.ts" />
-    <TypeScriptCompile Include="script\index.d.ts" />
+    <TypeScriptCompile Include="types\Xrm.ts" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />

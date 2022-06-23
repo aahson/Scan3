@@ -2,10 +2,10 @@
   "compilerOptions": {
     "noImplicitAny": false,
     "noEmitOnError": true,
-    "removeComments": false,
+    "removeComments": true,
     "sourceMap": true,
     "target": "ES5",
-    "outFile": "obj/scan.js"
+    "outFile": "obj/hs_scan.js"
   },
   "compileOnSave": true,
   "exclude": [

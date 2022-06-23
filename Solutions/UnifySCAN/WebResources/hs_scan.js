@@ -2,14 +2,16 @@ var Unify;
 (function (Unify) {
     var SCAN;
     (function (SCAN) {
-        class Case {
-            static OnLoad(executionContext) {
+        var Case = (function () {
+            function Case() {
+            }
+            Case.OnLoad = function (executionContext) {
                 var _a, _b;
                 var formContext = executionContext.getFormContext();
                 this.SetReferralRejectionVisibility(executionContext);
                 (_b = (_a = formContext === null || formContext === void 0 ? void 0 : formContext.getControl("header_process_hs_caseacceptance")) === null || _a === void 0 ? void 0 : _a.getAttribute()) === null || _b === void 0 ? void 0 : _b.addOnChange(this.SetReferralRejectionVisibility);
-            }
-            static SetReferralRejectionVisibility(executionContext) {
+            };
+            Case.SetReferralRejectionVisibility = function (executionContext) {
                 var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
                 var formContext = executionContext.getFormContext();
                 var REJECTED = 717710001;
@@ -23,8 +25,9 @@ var Unify;
                     (_j = (_h = formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _h === void 0 ? void 0 : _h.getAttribute()) === null || _j === void 0 ? void 0 : _j.setValue(null);
                     (_k = formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _k === void 0 ? void 0 : _k.setVisible(false);
                 }
-            }
-        }
+            };
+            return Case;
+        }());
         SCAN.Case = Case;
     })(SCAN = Unify.SCAN || (Unify.SCAN = {}));
 })(Unify || (Unify = {}));
@@ -32,36 +35,37 @@ var Unify;
 (function (Unify) {
     var SCAN;
     (function (SCAN) {
-        class AgendaItem {
-            static OnLoad(executionContext) {
-                let formContext = executionContext.getFormContext();
-                let hs_team = formContext.getAttribute("hs_team");
-                let hs_meetingsession = formContext.getControl("hs_meetingsession");
-                hs_meetingsession.addPreSearch((e) => AgendaItem.FilterMeetingSessionsBySelectedTeam(e));
-                hs_team.addOnChange((e) => this.FilterMeetingSessionsBySelectedTeam(e));
+        var AgendaItem = (function () {
+            function AgendaItem() {
             }
-            /**
-             * See Bug 25541: SCAN - Meeting session dropdown doesn't filter by SCAN team
-             * @param e
-             */
-            static FilterMeetingSessionsBySelectedTeam(e) {
-                let formContext = e.getFormContext();
-                let hs_team = formContext.getAttribute("hs_team");
-                let hs_meetingsession = formContext.getControl("hs_meetingsession");
+            AgendaItem.OnLoad = function (executionContext) {
+                var _this = this;
+                var formContext = executionContext.getFormContext();
+                var hs_team = formContext.getAttribute("hs_team");
+                var hs_meetingsession = formContext.getControl("hs_meetingsession");
+                hs_meetingsession.addPreSearch(function (e) { return AgendaItem.FilterMeetingSessionsBySelectedTeam(e); });
+                hs_team.addOnChange(function (e) { return _this.FilterMeetingSessionsBySelectedTeam(e); });
+            };
+            AgendaItem.FilterMeetingSessionsBySelectedTeam = function (e) {
+                var formContext = e.getFormContext();
+                var hs_team = formContext.getAttribute("hs_team");
+                var hs_meetingsession = formContext.getControl("hs_meetingsession");
                 hs_meetingsession.removePreSearch(AgendaItem.FilterMeetingSessionsBySelectedTeam);
                 if (hs_team.getValue() && hs_team.getValue().length != 0) {
-                    let teamid = hs_team.getValue()[0].id.replace("{", "").replace("}", "");
-                    let filter = `<filter type="and">
-                        <condition attribute="hs_team" operator="eq" value="${teamid}" />
-                     </filter>`;
+                    var teamid = hs_team.getValue()[0].id.replace("{", "").replace("}", "");
+                    var filter = "<filter type=\"and\">\n                        <condition attribute=\"hs_team\" operator=\"eq\" value=\"".concat(teamid, "\" />\n                     </filter>");
                     hs_meetingsession.addCustomFilter(filter);
                 }
-            }
-        }
+            };
+            AgendaItem.OnRecordSelectAttendance = function (executionContext) {
+                var formContext = executionContext.getFormContext();
+                var currentEntity = formContext.data.entity;
+            };
+            return AgendaItem;
+        }());
         SCAN.AgendaItem = AgendaItem;
     })(SCAN = Unify.SCAN || (Unify.SCAN = {}));
 })(Unify || (Unify = {}));
-//Person Search Power Apps
 function openPowerApps(primaryControl) {
     var formContext = primaryControl;
     var Name = (formContext.getAttribute("hs_subjectfullname") != null) ? formContext.getAttribute("hs_subjectfullname").getValue() : null;
@@ -73,7 +77,6 @@ function openPowerApps(primaryControl) {
     var PersonId = (formContext.getAttribute("hs_personid") != null) ? formContext.getAttribute("hs_personid").getValue() : null;
     var CRMID = formContext.data.entity.getId();
     var guid = CRMID.substr(1, 36);
-    //Gender = (Gender == true) ? "Male" : "Female";
     Xrm.WebApi.retrieveMultipleRecords("hs_parameter", "?$select=hs_value&$filter= (hs_name eq 'PersonSearch_CanvasApp_Id')").then(function success(result) {
         if (result.entities.length > 0) {
             var url = "https://apps.powerapps.com/play/" + result.entities[0].hs_value + "?tenantId=95b907c2-752b-4850-88ad-86939ce522f0&HideNavbar=true";
@@ -81,10 +84,8 @@ function openPowerApps(primaryControl) {
         }
     }, function (error) {
         console.log(error.message);
-        // handle error conditions
     });
 }
-//Case Details Power Apps
 function openCaseDetailsPowerApps(primaryControl) {
     var formContext = primaryControl;
     var PersonID = (formContext.getAttribute("hs_personid") != null) ? formContext.getAttribute("hs_personid").getValue() : null;
@@ -97,7 +98,6 @@ function openCaseDetailsPowerApps(primaryControl) {
         }
     }, function (error) {
         console.log(error.message);
-        // handle error conditions
     });
 }
 var Unify;
@@ -106,11 +106,34 @@ var Unify;
     (function (SCAN) {
         var Attendance;
         (function (Attendance) {
-            /**
-             * Used on the main form for attendance table
-            */
-            class Main {
-            }
+            var Main = (function () {
+                function Main() {
+                }
+                Main.OnLoad = function (executionContext) {
+                    var formContext = executionContext.getFormContext();
+                    Main.HideDeprecatedAttendanceStatusChoices(formContext);
+                };
+                Main.HideDeprecatedAttendanceStatusChoices = function (formContext) {
+                    var hs_statusdetail = formContext.getAttribute("hs_statusdetail");
+                    var currentValue = hs_statusdetail.getValue();
+                    var optionsToRemove = [
+                        717710001,
+                        717710003,
+                        717710004,
+                        717710005,
+                        717710006,
+                        717710007
+                    ];
+                    hs_statusdetail.controls.forEach(function (ctrl) {
+                        optionsToRemove.forEach(function (option) {
+                            if (option != currentValue) {
+                                ctrl.removeOption(option);
+                            }
+                        });
+                    });
+                };
+                return Main;
+            }());
             Attendance.Main = Main;
         })(Attendance = SCAN.Attendance || (SCAN.Attendance = {}));
     })(SCAN = Unify.SCAN || (Unify.SCAN = {}));
@@ -121,35 +144,34 @@ var Unify;
     (function (SCAN) {
         var Attendance;
         (function (Attendance) {
-            /** Used on the quick create form for Attendance table */
-            class QuickCreate {
-                static OnLoad(executionContext) {
+            var QuickCreate = (function () {
+                function QuickCreate() {
+                }
+                QuickCreate.OnLoad = function (executionContext) {
                     var _a, _b, _c, _d;
                     var formContext = executionContext.getFormContext();
                     this.LockAttendanceRoleField(executionContext);
                     (_b = (_a = formContext === null || formContext === void 0 ? void 0 : formContext.getControl("hs_attendancefor")) === null || _a === void 0 ? void 0 : _a.getAttribute()) === null || _b === void 0 ? void 0 : _b.addOnChange(this.SetAttendanceAgency);
                     (_d = (_c = formContext === null || formContext === void 0 ? void 0 : formContext.getControl("hs_person")) === null || _c === void 0 ? void 0 : _c.getAttribute()) === null || _d === void 0 ? void 0 : _d.addOnChange(this.SetAttendanceAgency);
-                }
-                static LockAttendanceRoleField(executionContext) {
+                };
+                QuickCreate.LockAttendanceRoleField = function (executionContext) {
                     var _a;
                     var formContext = executionContext.getFormContext();
                     var attendanceRoleControl = formContext === null || formContext === void 0 ? void 0 : formContext.getControl("hs_attendancerole");
                     if (((_a = attendanceRoleControl === null || attendanceRoleControl === void 0 ? void 0 : attendanceRoleControl.getAttribute()) === null || _a === void 0 ? void 0 : _a.getValue()) === 717710006) {
                         attendanceRoleControl.setDisabled(true);
                     }
-                }
-                static SetAttendanceAgency(executionContext) {
+                };
+                QuickCreate.SetAttendanceAgency = function (executionContext) {
                     var formContext = executionContext.getFormContext();
                     var attendanceFor = formContext.getAttribute("hs_attendancefor").getValue();
-                    //This need to be fixed
                     var dcsywid = new Array();
                     dcsywid[0] = new Object();
-                    dcsywid[0].id = "{06eede36-785e-ea11-a811-000d3acacf4a}"; // GUID of the lookup id
-                    dcsywid[0].name = "Department of Child Safety, Youth and Women"; // Name of the lookup
-                    dcsywid[0].entityType = "account"; //Entity Type of the lookup entity
+                    dcsywid[0].id = "{06eede36-785e-ea11-a811-000d3acacf4a}";
+                    dcsywid[0].name = "Department of Child Safety, Youth and Women";
+                    dcsywid[0].entityType = "account";
                     if (attendanceFor) {
                         formContext.getControl("hs_attendancefor").clearNotification(1001);
-                        //If Attendace For is DCSYW attendee, set Agency to DCSYW
                         if (attendanceFor === 717710001) {
                             formContext.getAttribute("hs_agency").setValue(dcsywid);
                         }
@@ -175,7 +197,6 @@ var Unify;
                                     formContext.getAttribute("hs_agency").setValue(agency);
                                 }, function (error) {
                                     console.log(error.message);
-                                    // handle error conditions
                                 });
                             }
                         }
@@ -183,14 +204,13 @@ var Unify;
                     else {
                         formContext.getControl("hs_attendancefor").setNotification("Attendance For Can't be Null", 1001);
                     }
-                }
-                static OpenQuickCreateForm(primaryControl, selectedControl, primaryEntityTypeName, firstPrimaryItemId) {
+                };
+                QuickCreate.OpenQuickCreateForm = function (primaryControl, selectedControl, primaryEntityTypeName, firstPrimaryItemId) {
                     var formContext = primaryControl;
                     var subGridName = selectedControl.getName();
                     var entityFormOptions = {};
                     entityFormOptions["entityName"] = "hs_attendance";
                     entityFormOptions["useQuickCreateForm"] = true;
-                    // Set default values
                     var formParameters = {};
                     if (subGridName === "subgrid_invited_stakeholders" || subGridName === "subgrid_contributing_stakeholders") {
                         formParameters["hs_attendancerole"] = 717710006;
@@ -207,16 +227,16 @@ var Unify;
                         formParameters["hs_informationform"] = firstPrimaryItemId;
                         formParameters["hs_informationformtype"] = primaryEntityTypeName;
                     }
-                    // Open the form.
                     Xrm.Navigation.openForm(entityFormOptions, formParameters).then(function (success) {
                         console.log(success);
                     }, function (error) {
                         console.log(error);
                     });
-                }
-            }
+                };
+                return QuickCreate;
+            }());
             Attendance.QuickCreate = QuickCreate;
         })(Attendance = SCAN.Attendance || (SCAN.Attendance = {}));
     })(SCAN = Unify.SCAN || (Unify.SCAN = {}));
 })(Unify || (Unify = {}));
-//# sourceMappingURL=scan.js.map
+//# sourceMappingURL=hs_scan.js.map

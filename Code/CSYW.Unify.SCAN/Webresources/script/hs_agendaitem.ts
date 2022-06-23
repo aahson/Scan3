@@ -31,5 +31,18 @@
                 hs_meetingsession.addCustomFilter(filter);
             }
         }
+        /**
+         * 
+         * @param formContext
+         */
+        public static OnRecordSelectAttendance(executionContext) {
+
+            let formContext: Xrm.FormContext = executionContext.getFormContext();
+            var currentEntity = formContext.data.entity;
+
+            //let hs_statusdetail = currentEntity.attributes.get(a => a.getName() == "hs_statusdetail");
+            //put logic in here
+            
+        }
     }
 }

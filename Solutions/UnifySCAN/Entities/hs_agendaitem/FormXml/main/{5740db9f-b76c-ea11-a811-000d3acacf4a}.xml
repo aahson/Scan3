@@ -343,6 +343,31 @@
             <Handler functionName="Unify.SCAN.AgendaItem.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{c8c02d71-4155-5cec-bc4c-c090b253c940}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="2" solutionaction="Added" />
           </Handlers>
         </event>
+        <event name="onrecordselect" application="false" active="false" relationship="" control="InternalAttendeeGrid" solutionaction="Added">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgendaItem.OnRecordSelectAttendance" libraryName="hs_scan.js" handlerUniqueId="{8c9e355b-cb41-a667-79ca-e77019c368ac}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+        <event name="onrecordselect" application="false" active="false" relationship="" control="ExternalAttendeeGrid" solutionaction="Added">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgendaItem.OnRecordSelectAttendance" libraryName="hs_scan.js" handlerUniqueId="{5132b919-c346-0ade-ae8a-ad72060e9e18}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+        <event name="onrecordselect" application="false" active="false" relationship="" control="AttendingAgencyGrid" solutionaction="Added">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgendaItem.OnRecordSelectAttendance" libraryName="hs_scan.js" handlerUniqueId="{71ace8a3-4ed5-e9c5-8622-2379d9d245eb}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+        <event name="onrecordselect" application="false" active="false" relationship="" control="subgrid_invited_stakeholders" solutionaction="Added">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgendaItem.OnRecordSelectAttendance" libraryName="hs_scan.js" handlerUniqueId="{b063b001-6be7-c309-77a7-a6bd5d61616c}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+        <event name="onrecordselect" application="false" active="false" relationship="" control="subgrid_invited_observers" solutionaction="Added">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgendaItem.OnRecordSelectAttendance" libraryName="hs_scan.js" handlerUniqueId="{c1d20cc7-78d7-b3e5-221b-ab4a01a910ac}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
       </events>
     </form>
     <LocalizedNames>
