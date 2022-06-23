@@ -19,16 +19,27 @@ stages:
   - job: Build
     displayName: Build Solution
     steps:
-    - powershell: |
-        echo "Building Unify SCAN solution"
-        $xml = [xml](Get-Content "$(solutionPath)\$(solutionName)\Other\Solution.xml")
-        $solutionVersion = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version/text()').Value
-        $solutionVersionFormatted = $solutionVersion.Replace('.', '_')
-        $buildNumber = "DYN-SCAN-$solutionVersion-$(Build.BuildNumber)"
-        echo "Build $buildNumber"
-        Write-Host "##vso[task.setvariable variable=solutionVersionZip;]$solutionVersionFormatted"
-        Write-Host "##vso[build.updatebuildnumber]$buildNumber"
+    # - powershell: |
+        # echo "Building Unify SCAN solution"
+        # $xml = [xml](Get-Content "$(solutionPath)\$(solutionName)\Other\Solution.xml")
+        # $solutionVersion = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version/text()').Value
+        # $solutionVersionFormatted = $solutionVersion.Replace('.', '_')
+        # $buildNumber = "DYN-SCAN-$solutionVersion-$(Build.BuildNumber)"
+        # echo "Build $buildNumber"
+        # Write-Host "##vso[task.setvariable variable=solutionVersionZip;]$solutionVersionFormatted"
+        # Write-Host "##vso[build.updatebuildnumber]$buildNumber"
        
+
+    - task: MSCRMToolInstaller@12
+      displayName: 'INIT: Power DevOps Tool Installer'
+
+    - task: MSCRMSetVersion@12
+      displayName: 'BUILD: Set solution version'
+      inputs:
+        target: 'xml'
+        unpackedFilesFolder: '$(solutionPath)/$(solutionName)'
+        versionNumber: '1.0.0.$(Build.BuildId)'
+
     - task: PowerPlatformToolInstaller@0
       inputs:
         DefaultVersion: true
