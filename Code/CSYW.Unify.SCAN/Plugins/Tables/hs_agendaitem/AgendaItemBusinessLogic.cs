@@ -1,0 +1,133 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Microsoft.Xrm.Sdk;
+using CSYW.Unify.SCAN.EarlyBoundClasses;
+using Microsoft.Xrm.Sdk.Query;
+
+namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
+{
+    public class AgendaItemBusinessLogic
+    {
+        private IOrganizationService svc;
+        private ITracingService tracer;
+
+        public AgendaItemBusinessLogic(IOrganizationService svc, ITracingService tracer)
+        {
+            this.svc = svc;
+            this.tracer = tracer;
+        }
+
+        public void AddAttendees(EarlyBoundClasses.hs_agendaitem target)
+        {
+            tracer.Trace("Plugin execution started for agenda item: " + target.Id);
+            tracer.Trace("Agenda Item: " + target.hs_AgendaType.ToString());
+            if (target.hs_AgendaType == hs_AgendaType.SCANCaseTransfer)
+            {                
+                AddAttendeesFromTeamMeetingSchedule(target);
+            }
+            else if (target.hs_AgendaType == hs_AgendaType.NewSCANReferral)
+            {
+                AddAttendeesFromTeamMeetingSchedule(target);
+                if (target.hs_Case != null)
+                {
+                    AddAttendeesFromAgendaItemorCase(target, true);
+                }
+            }
+            else if (target.hs_AgendaType == hs_AgendaType.SCANReview || target.hs_AgendaType == hs_AgendaType.SCANCaseEscalation)
+            {
+                AddAttendeesFromAgendaItemorCase(target, false);
+            }
+
+        }
+
+        private void AddAttendeesFromTeamMeetingSchedule(CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem target)
+        {
+            //Get current team meeting schedule from Team record
+            ColumnSet columnSet = new ColumnSet();
+            columnSet.AddColumn(Team.Fields.hs_CurrentMeetingSchedule);
+            var teamRecord = svc.Retrieve(Team.EntityLogicalName, target.hs_Team.Id, columnSet).ToEntity<Team>();
+
+            QueryExpression tmQuery = new QueryExpression(hs_PortalTeamMembership.EntityLogicalName);
+            tmQuery.NoLock = true;
+            tmQuery.ColumnSet = new ColumnSet(hs_PortalTeamMembership.Fields.hs_Person, hs_PortalTeamMembership.Fields.hs_Team,
+                hs_PortalTeamMembership.Fields.hs_Agency, hs_PortalTeamMembership.Fields.hs_User, hs_PortalTeamMembership.Fields.hs_Role);
+            tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.hs_TeamMeetingSchedule, ConditionOperator.Equal, teamRecord.hs_CurrentMeetingSchedule.Id);
+            tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.StateCode, ConditionOperator.Equal, (int)hs_PortalTeamMembershipState.Active);
+
+            var tmRecords = svc.RetrieveMultiple(tmQuery);
+            tracer.Trace("Team Membership records count: " + tmRecords.Entities.Count);
+            if (tmRecords != null && tmRecords.Entities.Count > 0)
+            {
+                foreach (var tm in tmRecords.Entities)
+                {
+                    var tmRecord = tm.ToEntity<hs_PortalTeamMembership>();
+                    hs_attendance newAttendance = new hs_attendance();
+                    newAttendance.Id = Guid.NewGuid();
+                    newAttendance.hs_AttendanceRole = tmRecord.hs_Role;                    
+                    if (tmRecord.hs_User != null)
+                    {
+                        newAttendance.hs_AttendanceFor = hs_attendance_hs_AttendanceFor.DCSYWAttendee;
+                        newAttendance.hs_AttendingUser = tmRecord.hs_User;
+                    }
+                    else
+                    {
+                        newAttendance.hs_AttendanceFor = hs_attendance_hs_AttendanceFor.ExternalAttendee;
+                        newAttendance.hs_Person = tmRecord.hs_Person;
+                    }
+                    newAttendance.hs_Agency = tmRecord.hs_Agency;
+                    newAttendance.hs_AddedtoAppointment = false;
+                    newAttendance.hs_AgendaItem = target.ToEntityReference();
+                    newAttendance.hs_StatusDetail = hs_AttendanceStatus1.Invited;
+                    newAttendance.hs_SendadhocConfidentialityAgreement = false;
+                    newAttendance.hs_Team = tmRecord.hs_Team;
+                    svc.Create(newAttendance);
+                }
+            }
+        }
+
+        private void AddAttendeesFromAgendaItemorCase(EarlyBoundClasses.hs_agendaitem target, bool isCase)
+        {
+            //Get Attendees from Agenda Item
+            QueryExpression attendeeQuery = new QueryExpression(hs_attendance.EntityLogicalName);
+            attendeeQuery.NoLock = true;
+            attendeeQuery.ColumnSet = new ColumnSet(hs_attendance.Fields.hs_Agency, hs_attendance.Fields.hs_AgendaItem, hs_attendance.Fields.hs_AttendanceFor,
+                hs_attendance.Fields.hs_AttendanceRole, hs_attendance.Fields.hs_AttendingUser, hs_attendance.Fields.hs_AutomaticallyCreated,
+                hs_attendance.Fields.hs_Incident, hs_attendance.Fields.hs_name, hs_attendance.Fields.hs_Person, hs_attendance.Fields.hs_position,
+                hs_attendance.Fields.hs_ScheduledEnd, hs_attendance.Fields.hs_ScheduledStart, hs_attendance.Fields.hs_SendadhocConfidentialityAgreement,
+                hs_attendance.Fields.hs_SendInformationPrivacyDeed, hs_attendance.Fields.hs_StakeholderFullName, hs_attendance.Fields.hs_StatusDetail,
+                hs_attendance.Fields.hs_Team, hs_attendance.Fields.hs_TeamMeetingSchedule, hs_attendance.Fields.hs_RecordType, hs_attendance.Fields.hs_ProxiedBy,
+                hs_attendance.Fields.hs_OrganisationOther, hs_attendance.Fields.hs_InternalUserProxy, hs_attendance.Fields.hs_AgendaAppointment, hs_attendance.Fields.hs_AddedtoAppointment,
+                hs_attendance.Fields.hs_ActualEnd, hs_attendance.Fields.hs_ActualStart);
+            if (isCase)
+            {
+                attendeeQuery.Criteria.AddCondition(hs_attendance.Fields.hs_Incident, ConditionOperator.Equal, target.hs_Case.Id);
+                attendeeQuery.Criteria.AddCondition(hs_attendance.Fields.hs_AgendaItem, ConditionOperator.Null);
+            }
+            else
+            {
+                attendeeQuery.Criteria.AddCondition(hs_attendance.Fields.hs_AgendaItem, ConditionOperator.Equal, target.hs_sourceagendaitemid.Id);
+            }
+            attendeeQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.StateCode, ConditionOperator.Equal, (int)hs_PortalTeamMembershipState.Active);
+            var attendeeRecords = svc.RetrieveMultiple(attendeeQuery);
+            tracer.Trace("Attendee records count: " + attendeeRecords.Entities.Count);
+            if (attendeeRecords != null && attendeeRecords.Entities.Count > 0)
+            {
+                foreach (var ar in attendeeRecords.Entities)
+                {
+                    var attendee = ar.ToEntity<hs_attendance>();
+                    //Only create invited stakeholder if they were not linked to an agenda item
+                    if (attendee.hs_AgendaItem == null)
+                    {
+                        attendee.Id = Guid.NewGuid();
+                        attendee.hs_AgendaItem = target.ToEntityReference();
+
+                        svc.Create(attendee);
+                    }
+                }
+            }
+        }
+    }
+}
