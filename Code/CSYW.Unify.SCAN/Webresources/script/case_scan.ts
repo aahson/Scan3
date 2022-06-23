@@ -1,23 +1,50 @@
+/// <reference path='../types/Xrm.ts' />
+
 namespace Unify.SCAN {
     export class Case {
         public static OnLoad(executionContext) {
-            var formContext = executionContext.getFormContext();
+            const formContext = executionContext.getFormContext();
             this.SetReferralRejectionVisibility(executionContext);
             formContext?.getControl("header_process_hs_caseacceptance")?.getAttribute()?.addOnChange(this.SetReferralRejectionVisibility);
+            this.SetPersonId(executionContext);
         }
 
         private static SetReferralRejectionVisibility(executionContext) {
-            var formContext = executionContext.getFormContext();
-            var REJECTED = 717710001;
-            var caseAcceptance = formContext?.getControl("header_process_hs_caseacceptance")?.getAttribute()?.getValue();
+            const formContext = executionContext.getFormContext();
+            const REJECTED = 717710001;
+            const caseAcceptance = formContext?.getControl("header_process_hs_caseacceptance")?.getAttribute()?.getValue();
             if (caseAcceptance === REJECTED) {
-                formContext.getControl("header_process_hs_caseacceptancedetails")?.setVisible(true);
-                formContext.getControl("header_process_hs_caseacceptancedetails")?.getAttribute()?.setRequiredLevel("required");
+                formContext?.getControl("header_process_hs_caseacceptancedetails")?.setVisible(true);
+                formContext?.getControl("header_process_hs_caseacceptancedetails")?.getAttribute()?.setRequiredLevel("required");
             } else {
-                formContext.getControl("header_process_hs_caseacceptancedetails")?.getAttribute()?.setRequiredLevel("none");
-                formContext.getControl("header_process_hs_caseacceptancedetails")?.getAttribute()?.setValue(null);
-                formContext.getControl("header_process_hs_caseacceptancedetails")?.setVisible(false);
+                formContext?.getControl("header_process_hs_caseacceptancedetails")?.getAttribute()?.setRequiredLevel("none");
+                formContext?.getControl("header_process_hs_caseacceptancedetails")?.getAttribute()?.setValue(null);
+                formContext?.getControl("header_process_hs_caseacceptancedetails")?.setVisible(false);
             }
         }
+
+        private static SetPersonId(_) {
+            const personDetailStringified = sessionStorage.getItem("personDetails");
+            
+            if (personDetailStringified !== null && personDetailStringified !== undefined) {
+                const personDetail = JSON.parse(personDetailStringified) as PersonDetail;
+                if (personDetail.names.length > 0) {
+                    Xrm.Page.getAttribute('hs_subjectfullname').setValue(personDetail.names[0].formattedName);
+                }
+
+                if (personDetail.personID !== null && personDetail.personID !== undefined) {
+                    Xrm.Page.getAttribute('hs_personid').setValue(personDetail.personID);
+                }
+            }
+        }
+    }
+
+    export class PersonDetail {
+        public personID: string;
+        public names: Array<PersonName>;
+    }
+
+    export class PersonName {
+        public formattedName: string;
     }
 }
