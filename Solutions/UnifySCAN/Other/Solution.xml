@@ -144,7 +144,9 @@
       <RootComponent type="62" schemaName="hs_SCAN" behavior="0" />
       <RootComponent type="80" schemaName="hs_SCAN" behavior="0" />
       <RootComponent type="91" id="{8e22a8d1-a3b6-4d31-b5db-fffecde35617}" schemaName="CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" behavior="0" />
-      <RootComponent type="92" id="{ef41500d-36f1-ec11-bb3d-002248180c0a}" behavior="0" />
+      <RootComponent type="92" id="{29315f53-fef2-ec11-bb3d-002248180176}" behavior="0" />
+      <RootComponent type="92" id="{84f3b659-b5f2-ec11-bb3d-002248180e3c}" behavior="0" />
+      <RootComponent type="92" id="{fe7cc186-87f3-ec11-bb3d-002248180422}" behavior="0" />
     </RootComponents>
     <MissingDependencies>
       <MissingDependency>

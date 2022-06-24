@@ -5,8 +5,14 @@
   <IntroducedVersion>1.0</IntroducedVersion>
   <FileName>/PluginAssemblies/CSYWUnifySCANPlugins-8E22A8D1-A3B6-4D31-B5DB-FFFECDE35617/CSYWUnifySCANPlugins.dll</FileName>
   <PluginTypes>
-    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="e2badf78-3aca-4ae8-bc44-94907b4a2e32" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate">
-      <FriendlyName>56b3a949-834d-4807-9dc6-8b3036879947</FriendlyName>
+    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="9605dc4c-fa05-4a34-ad4f-cb6698bd369d" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate">
+      <FriendlyName>5819e3b4-396e-44cb-a911-d7d571dacf1e</FriendlyName>
+    </PluginType>
+    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.incident.CreateSubjectChildToReferralOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="eaf1a5ea-60ee-4bde-b0f0-3faa25243753" Name="CSYW.Unify.SCAN.Plugins.Tables.incident.CreateSubjectChildToReferralOnCreate">
+      <FriendlyName>3faefcc0-4f49-440f-91f6-d4a9794e1c73</FriendlyName>
+    </PluginType>
+    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.incident.ReactivateSCANProcessOnCaseReactivation, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="58df036d-fae5-4882-97fc-f75ca95a9756" Name="CSYW.Unify.SCAN.Plugins.Tables.incident.ReactivateSCANProcessOnCaseReactivation">
+      <FriendlyName>40ef1ca4-b068-4a92-aa45-4118ff2c0bd2</FriendlyName>
     </PluginType>
   </PluginTypes>
 </PluginAssembly>
