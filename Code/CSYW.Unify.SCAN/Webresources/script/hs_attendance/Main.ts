@@ -23,7 +23,6 @@
             let optionsToRemove = [
                 717710001, //Partial Attendance
                 717710003, //Attended Remotely
-                717710004, //Pre - Arranged Absence
                 717710005, //Absent
                 717710006, //Substituted by Proxy
                 717710007  //Cancelled
