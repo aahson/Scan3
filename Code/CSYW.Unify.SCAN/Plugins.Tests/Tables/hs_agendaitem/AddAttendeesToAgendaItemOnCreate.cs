@@ -127,8 +127,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.hs_agendaitem
 
             //Assert
             var attendees = (from t in context.CreateQuery("hs_attendance").Cast<hs_attendance>()
-                            where t.hs_AgendaItem.Id == target.Id
-                            select t).ToList();            
+                             where t.hs_AgendaItem != null && t.hs_AgendaItem.Id == target.Id
+                             select t).ToList();            
             Assert.Equal(2, attendees.Count);
         }
 
@@ -147,10 +147,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.hs_agendaitem
             AIBL.AddAttendees(target);
 
             //Assert
-            var attendees = from t in context.CreateQuery("hs_attendance").Cast<hs_attendance>()
-                            where t.hs_AgendaItem.Id == target.Id
-                            select t;
-            Assert.Equal(4, attendees.Count());
+            var attendees = (from t in context.CreateQuery("hs_attendance").Cast<hs_attendance>()
+                             where t.hs_AgendaItem != null && t.hs_AgendaItem.Id == target.Id
+                             select t).ToList();
+            Assert.Equal(4, attendees.Count);
         }
 
         [Fact]
@@ -169,10 +169,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.hs_agendaitem
             AIBL.AddAttendees(target);
 
             //Assert
-            var attendees = from t in context.CreateQuery("hs_attendance").Cast<hs_attendance>()
-                            where t.hs_AgendaItem.Id == target.Id
-                            select t;
-            Assert.Equal(2, attendees.Count());
+            var attendees = (from t in context.CreateQuery("hs_attendance").Cast<hs_attendance>()
+                             where t.hs_AgendaItem != null && t.hs_AgendaItem.Id == target.Id
+                             select t).ToList();
+            Assert.Equal(2, attendees.Count);
         }
 
         [Fact]
@@ -191,10 +191,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.hs_agendaitem
             AIBL.AddAttendees(target);
 
             //Assert
-            var attendees = from t in context.CreateQuery("hs_attendance").Cast<hs_attendance>()
-                            where t.hs_AgendaItem.Id == target.Id
-                            select t;
-            Assert.Equal(2, attendees.Count());
+            var attendees = (from t in context.CreateQuery("hs_attendance").Cast<hs_attendance>()
+                             where t.hs_AgendaItem != null && t.hs_AgendaItem.Id == target.Id
+                             select t).ToList();
+            Assert.Equal(2, attendees.Count);
         }
     }
 }
