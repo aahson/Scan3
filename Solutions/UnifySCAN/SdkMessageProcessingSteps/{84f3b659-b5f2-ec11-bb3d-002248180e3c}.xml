@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<SdkMessageProcessingStep Name="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate: Create of hs_agendaitem" SdkMessageProcessingStepId="{ef41500d-36f1-ec11-bb3d-002248180c0a}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<SdkMessageProcessingStep Name="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate: Create of hs_agendaitem" SdkMessageProcessingStepId="{84f3b659-b5f2-ec11-bb3d-002248180e3c}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <SdkMessageId>9ebdbb1b-ea3e-db11-86a7-000a3a5473e8</SdkMessageId>
   <PluginTypeName>CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309</PluginTypeName>
-  <PluginTypeId>e2badf78-3aca-4ae8-bc44-94907b4a2e32</PluginTypeId>
+  <PluginTypeId>9605dc4c-fa05-4a34-ad4f-cb6698bd369d</PluginTypeId>
   <PrimaryEntity>hs_agendaitem</PrimaryEntity>
   <AsyncAutoDelete>1</AsyncAutoDelete>
   <Description>CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate: Create of hs_agendaitem</Description>
