@@ -25,7 +25,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
             tracer.Trace("Plugin execution started for agenda item: " + target.Id);
             tracer.Trace("Agenda Item: " + target.hs_AgendaType.ToString());
             if (target.hs_AgendaType == hs_AgendaType.SCANCaseTransfer)
-            {                
+            {
                 AddAttendeesFromTeamMeetingSchedule(target);
             }
             else if (target.hs_AgendaType == hs_AgendaType.NewSCANReferral)
@@ -66,7 +66,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
                     var tmRecord = tm.ToEntity<hs_PortalTeamMembership>();
                     hs_attendance newAttendance = new hs_attendance();
                     newAttendance.Id = Guid.NewGuid();
-                    newAttendance.hs_AttendanceRole = tmRecord.hs_Role;                    
+                    newAttendance.hs_AttendanceRole = tmRecord.hs_Role;
                     if (tmRecord.hs_User != null)
                     {
                         newAttendance.hs_AttendanceFor = hs_attendance_hs_AttendanceFor.DCSYWAttendee;
@@ -118,14 +118,12 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
                 foreach (var ar in attendeeRecords.Entities)
                 {
                     var attendee = ar.ToEntity<hs_attendance>();
-                    //Only create invited stakeholder if they were not linked to an agenda item
-                    if (attendee.hs_AgendaItem == null)
-                    {
-                        attendee.Id = Guid.NewGuid();
-                        attendee.hs_AgendaItem = target.ToEntityReference();
+                    attendee.Id = Guid.NewGuid();
+                    attendee.hs_AgendaItem = target.ToEntityReference();
+                    if (attendee.hs_AttendanceRole == hs_Role.InvitedStakeholder)
+                        attendee.hs_Incident = null;
 
-                        svc.Create(attendee);
-                    }
+                    svc.Create(attendee);
                 }
             }
         }
