@@ -26,7 +26,10 @@
   </LocalizedNames>
   <labels>
     <steplabels id="{003a53fb-d849-4cfb-968d-f5a47c8e09e0}">
-      <label languagecode="1033" description="You don't have permission to Re-activate this record." />
+      <label languagecode="1033" description="You don't have permission to Re-activate this cancelled record." />
+    </steplabels>
+    <steplabels id="{8f914002-900a-4e4c-a806-404265bbb77f}">
+      <label languagecode="1033" description="You don't have permission to Re-activate this closed record." />
     </steplabels>
   </labels>
 </Workflow>
