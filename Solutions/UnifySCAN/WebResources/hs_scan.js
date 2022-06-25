@@ -10,6 +10,7 @@ var Unify;
                 var formContext = executionContext.getFormContext();
                 this.SetReferralRejectionVisibility(executionContext);
                 (_b = (_a = formContext === null || formContext === void 0 ? void 0 : formContext.getControl("header_process_hs_caseacceptance")) === null || _a === void 0 ? void 0 : _a.getAttribute()) === null || _b === void 0 ? void 0 : _b.addOnChange(this.SetReferralRejectionVisibility);
+                this.SetPersonId(executionContext);
             };
             Case.SetReferralRejectionVisibility = function (executionContext) {
                 var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
@@ -17,18 +18,42 @@ var Unify;
                 var REJECTED = 717710001;
                 var caseAcceptance = (_b = (_a = formContext === null || formContext === void 0 ? void 0 : formContext.getControl("header_process_hs_caseacceptance")) === null || _a === void 0 ? void 0 : _a.getAttribute()) === null || _b === void 0 ? void 0 : _b.getValue();
                 if (caseAcceptance === REJECTED) {
-                    (_c = formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _c === void 0 ? void 0 : _c.setVisible(true);
-                    (_e = (_d = formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _d === void 0 ? void 0 : _d.getAttribute()) === null || _e === void 0 ? void 0 : _e.setRequiredLevel("required");
+                    (_c = formContext === null || formContext === void 0 ? void 0 : formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _c === void 0 ? void 0 : _c.setVisible(true);
+                    (_e = (_d = formContext === null || formContext === void 0 ? void 0 : formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _d === void 0 ? void 0 : _d.getAttribute()) === null || _e === void 0 ? void 0 : _e.setRequiredLevel("required");
                 }
                 else {
-                    (_g = (_f = formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _f === void 0 ? void 0 : _f.getAttribute()) === null || _g === void 0 ? void 0 : _g.setRequiredLevel("none");
-                    (_j = (_h = formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _h === void 0 ? void 0 : _h.getAttribute()) === null || _j === void 0 ? void 0 : _j.setValue(null);
-                    (_k = formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _k === void 0 ? void 0 : _k.setVisible(false);
+                    (_g = (_f = formContext === null || formContext === void 0 ? void 0 : formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _f === void 0 ? void 0 : _f.getAttribute()) === null || _g === void 0 ? void 0 : _g.setRequiredLevel("none");
+                    (_j = (_h = formContext === null || formContext === void 0 ? void 0 : formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _h === void 0 ? void 0 : _h.getAttribute()) === null || _j === void 0 ? void 0 : _j.setValue(null);
+                    (_k = formContext === null || formContext === void 0 ? void 0 : formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _k === void 0 ? void 0 : _k.setVisible(false);
+                }
+            };
+            Case.SetPersonId = function (_) {
+                var personDetailStringified = sessionStorage.getItem("personDetails");
+                if (personDetailStringified !== null && personDetailStringified !== undefined) {
+                    var personDetail = JSON.parse(personDetailStringified);
+                    if (personDetail.names.length > 0) {
+                        Xrm.Page.getAttribute('hs_subjectfullname').setValue(personDetail.names[0].formattedName);
+                    }
+                    if (personDetail.personID !== null && personDetail.personID !== undefined) {
+                        Xrm.Page.getAttribute('hs_personid').setValue(personDetail.personID);
+                    }
                 }
             };
             return Case;
         }());
         SCAN.Case = Case;
+        var PersonDetail = (function () {
+            function PersonDetail() {
+            }
+            return PersonDetail;
+        }());
+        SCAN.PersonDetail = PersonDetail;
+        var PersonName = (function () {
+            function PersonName() {
+            }
+            return PersonName;
+        }());
+        SCAN.PersonName = PersonName;
     })(SCAN = Unify.SCAN || (Unify.SCAN = {}));
 })(Unify || (Unify = {}));
 var Unify;
