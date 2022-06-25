@@ -7,3 +7,7 @@ nuget.exe
 .suo
 *.user
 node_modules
+
+# do not commit transcompiled JS and MAP files in Code repository, the transcompiled JS should be in the Solution\WebResources folder
+Code/**/Webresources/**/*.js
+Code/**/Webresources/**/*.map

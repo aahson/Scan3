@@ -1,39 +1,63 @@
 /// <reference path='../types/Xrm.ts' />
 
+import { ModelDrivenAppForm } from "./ModelDrivenAppForm";
+
 namespace Unify.SCAN {
-    export class Case {
-        public static OnLoad(executionContext) {
+   
+    /**
+     * Defines handlers for the Case / Referral form
+     */
+    export class Case extends ModelDrivenAppForm {
+
+        /**
+         * Handles the OnLoad event for the form
+         * @param executionContext the injected execution context
+         */
+        public OnLoad(executionContext: Xrm.Events.EventContext): void {
             const formContext = executionContext.getFormContext();
             this.SetReferralRejectionVisibility(executionContext);
-            formContext?.getControl("header_process_hs_caseacceptance")?.getAttribute()?.addOnChange(this.SetReferralRejectionVisibility);
+            formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptance")?.getAttribute()?.addOnChange(this.SetReferralRejectionVisibility);
             this.SetPersonId(executionContext);
         }
 
-        private static SetReferralRejectionVisibility(executionContext) {
+        public OnSave(_): void { }
+
+        /**
+         * Set visibility on 'Referral Rejection' field.
+         * @param executionContext the injected execution context
+         */
+        private SetReferralRejectionVisibility(executionContext: Xrm.Events.EventContext): void {
             const formContext = executionContext.getFormContext();
             const REJECTED = 717710001;
-            const caseAcceptance = formContext?.getControl("header_process_hs_caseacceptance")?.getAttribute()?.getValue();
+            const caseAcceptance = formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptance")?.getAttribute()?.getValue();
             if (caseAcceptance === REJECTED) {
-                formContext?.getControl("header_process_hs_caseacceptancedetails")?.setVisible(true);
-                formContext?.getControl("header_process_hs_caseacceptancedetails")?.getAttribute()?.setRequiredLevel("required");
+                formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptancedetails")?.setVisible(true);
+                formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptancedetails")?.getAttribute()?.setRequiredLevel("required");
             } else {
-                formContext?.getControl("header_process_hs_caseacceptancedetails")?.getAttribute()?.setRequiredLevel("none");
-                formContext?.getControl("header_process_hs_caseacceptancedetails")?.getAttribute()?.setValue(null);
-                formContext?.getControl("header_process_hs_caseacceptancedetails")?.setVisible(false);
+                formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptancedetails")?.getAttribute()?.setRequiredLevel("none");
+                formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptancedetails")?.getAttribute()?.setValue(null);
+                formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptancedetails")?.setVisible(false);
             }
         }
 
-        private static SetPersonId(_) {
+        /**
+         * Set the 'Person Identifier' in the entity to be handled by the Entity Plugin on Create
+         * Set the Subject Full Name on the read-only text input to give the user context as to which Subject Child the referral shall be created for
+         * @param executionContext the injected execution context
+         */
+        private SetPersonId(executionContext: Xrm.Events.EventContext): void {
             const personDetailStringified = sessionStorage.getItem("personDetails");
             
             if (personDetailStringified !== null && personDetailStringified !== undefined) {
                 const personDetail = JSON.parse(personDetailStringified) as PersonDetail;
+                const formContext = executionContext.getFormContext();
+
                 if (personDetail.names.length > 0) {
-                    Xrm.Page.getAttribute('hs_subjectfullname').setValue(personDetail.names[0].formattedName);
+                    formContext.getAttribute('hs_subjectfullname').setValue(personDetail.names[0].formattedName);
                 }
 
                 if (personDetail.personID !== null && personDetail.personID !== undefined) {
-                    Xrm.Page.getAttribute('hs_personid').setValue(personDetail.personID);
+                    formContext.getAttribute('hs_personid').setValue(personDetail.personID);
                 }
             }
         }
