@@ -43,7 +43,60 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_19" id="{abe06a3a-922b-4d2b-410d-8de55538a795}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" ordinalvalue="4" solutionaction="Added">
+          <labels>
+            <label description="Documents" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="tab_19_section_1" showlabel="false" showbar="false" locklevel="0" id="{1b358459-1079-6363-a9b2-2879e9657a05}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" ordinalvalue="0">
+                  <labels>
+                    <label description="Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6eed4982-36e6-6a48-82c7-5b5494dbc241}" showlabel="false" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="AttachmentsGrid" languagecode="1033" />
+                        </labels>
+                        <control id="new_attachmentsgrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="new_attachmentsgrid" disabled="false" uniqueid="{c1e8867e-abce-c6d9-da93-da383656d8a2}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
       </tabs>
+      <controlDescriptions>
+        <controlDescription forControl="{c1e8867e-abce-c6d9-da93-da383656d8a2}" solutionaction="Added">
+          <customControl id="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}">
+            <parameters>
+              <datafieldname>new_attachmentsgrid</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="hs_Unify.PCFControls.RelatedAttachmentsGrid">
+            <parameters>
+              <sampleProperty>new_attachmentsgrid</sampleProperty>
+              <incidentid type="SingleLine.Text">incidentid</incidentid>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="hs_Unify.PCFControls.RelatedAttachmentsGrid">
+            <parameters>
+              <sampleProperty>new_attachmentsgrid</sampleProperty>
+              <incidentid type="SingleLine.Text">incidentid</incidentid>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="hs_Unify.PCFControls.RelatedAttachmentsGrid">
+            <parameters>
+              <sampleProperty>new_attachmentsgrid</sampleProperty>
+              <incidentid type="SingleLine.Text">incidentid</incidentid>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
       <formLibraries>
         <Library name="hs_scan.js" libraryUniqueId="{eeba9add-7780-124d-845c-11bb4871beae}" solutionaction="Added" />
       </formLibraries>
