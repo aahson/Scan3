@@ -2,6 +2,9 @@
 <EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <EntityRelationship Name="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" />
   <EntityRelationship Name="hs_hs_agendaitem_sourceagendaitemid_hs_agend" />
+  <EntityRelationship Name="hs_incident_hs_attendance_linkedtoincidentid" />
+  <EntityRelationship Name="hs_incident_hs_involvedperson_linkedtoincidentid" />
+  <EntityRelationship Name="hs_incident_incident_linkedtoincidentid" />
   <EntityRelationship Name="lk_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854_activestageid" />
   <EntityRelationship Name="lk_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854_createdby" />
   <EntityRelationship Name="lk_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854_modifiedby" />
