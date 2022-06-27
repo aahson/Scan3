@@ -82,6 +82,7 @@
     <RootComponents>
       <RootComponent type="1" schemaName="hs_agendaitem" behavior="1" />
       <RootComponent type="1" schemaName="hs_attendance" behavior="1" />
+      <RootComponent type="1" schemaName="hs_conditionsaddressed" behavior="1" />
       <RootComponent type="1" schemaName="hs_informationrecord" behavior="1" />
       <RootComponent type="1" schemaName="hs_involvedperson" behavior="1" />
       <RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
@@ -127,12 +128,14 @@
       <RootComponent type="29" id="{b663de03-f57f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{bb4aeff7-e966-49cc-a9dd-25c155118757}" behavior="0" />
       <RootComponent type="29" id="{bc2415f6-c387-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{c0a7252e-4a80-4652-9731-5e5c1ad8988f}" behavior="0" />
       <RootComponent type="29" id="{c84df8cd-2733-40a4-8fae-6b0dc1cd417f}" behavior="0" />
       <RootComponent type="29" id="{d9e30500-57f9-4c4a-9042-9cbd641c9c41}" behavior="0" />
       <RootComponent type="29" id="{e02ce2bb-9d9f-41a9-a72f-a26ffda8d05f}" behavior="0" />
       <RootComponent type="29" id="{e0cf76ec-5d14-eb11-a813-000d3a6a3e59}" behavior="0" />
       <RootComponent type="29" id="{e5c9bd4a-a70d-4e7a-9790-9c7788a4eb0f}" behavior="0" />
       <RootComponent type="29" id="{f3edb4c0-a8b8-4f13-a549-109aebfccbe6}" behavior="0" />
+      <RootComponent type="29" id="{f820beb3-f9b6-4900-b28b-7a3a5b7ae2d2}" behavior="0" />
       <RootComponent type="29" id="{fa26098f-997f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{fbbc8ac4-107f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="36" id="{77170a20-f7e6-ec11-bb3d-0022481800c1}" behavior="0" />
