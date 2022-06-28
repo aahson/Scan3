@@ -62,11 +62,19 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.hs_agendaitem
             tm1.Id = Guid.NewGuid();
             tm1.hs_TeamMeetingSchedule = new EntityReference(hs_TeamMeetingPlan.EntityLogicalName, tmpId);
             tm1.hs_Team = new EntityReference(Team.EntityLogicalName, teamId);
+            tm1.hs_Role = hs_Role.CoreMember;
 
             hs_PortalTeamMembership tm2 = new hs_PortalTeamMembership();
             tm2.Id = Guid.NewGuid();
             tm2.hs_TeamMeetingSchedule = new EntityReference(hs_TeamMeetingPlan.EntityLogicalName, tmpId);
             tm2.hs_Team = new EntityReference(Team.EntityLogicalName, teamId);
+            tm2.hs_Role = hs_Role.Coordinator;
+
+            hs_PortalTeamMembership tm3 = new hs_PortalTeamMembership();
+            tm3.Id = Guid.NewGuid();
+            tm3.hs_TeamMeetingSchedule = new EntityReference(hs_TeamMeetingPlan.EntityLogicalName, tmpId);
+            tm3.hs_Team = new EntityReference(Team.EntityLogicalName, teamId);
+            tm3.hs_Role = hs_Role.NonAttendingTeamMember;
 
             //Invited Stakeholders for case
             hs_attendance atCase1 = new hs_attendance();
@@ -104,6 +112,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.hs_agendaitem
             entities.Add(incident);
             entities.Add(tm1);
             entities.Add(tm2);
+            entities.Add(tm3);
             entities.Add(atCase1);
             entities.Add(atCase2);
             entities.Add(agendaItem);

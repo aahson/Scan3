@@ -5,14 +5,14 @@
   <IntroducedVersion>1.0</IntroducedVersion>
   <FileName>/PluginAssemblies/CSYWUnifySCANPlugins-8E22A8D1-A3B6-4D31-B5DB-FFFECDE35617/CSYWUnifySCANPlugins.dll</FileName>
   <PluginTypes>
-    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="9605dc4c-fa05-4a34-ad4f-cb6698bd369d" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate">
-      <FriendlyName>5819e3b4-396e-44cb-a911-d7d571dacf1e</FriendlyName>
+    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="d3f25eac-abf1-4a82-9e0d-a2568ff00bf2" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate">
+      <FriendlyName>9b799179-01ac-4fb6-b3f8-d3c3049b308d</FriendlyName>
     </PluginType>
     <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.incident.CreateSubjectChildToReferralOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="eaf1a5ea-60ee-4bde-b0f0-3faa25243753" Name="CSYW.Unify.SCAN.Plugins.Tables.incident.CreateSubjectChildToReferralOnCreate">
       <FriendlyName>3faefcc0-4f49-440f-91f6-d4a9794e1c73</FriendlyName>
     </PluginType>
-    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.incident.ReactivateSCANProcessOnCaseReactivation, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="58df036d-fae5-4882-97fc-f75ca95a9756" Name="CSYW.Unify.SCAN.Plugins.Tables.incident.ReactivateSCANProcessOnCaseReactivation">
-      <FriendlyName>40ef1ca4-b068-4a92-aa45-4118ff2c0bd2</FriendlyName>
+    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.incident.ReactivateSCANProcessOnCaseReactivation, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="94193057-1da8-401d-bc5f-02baa999576a" Name="CSYW.Unify.SCAN.Plugins.Tables.incident.ReactivateSCANProcessOnCaseReactivation">
+      <FriendlyName>d52f5b23-0e4e-4b0b-b540-24435c4a050d</FriendlyName>
     </PluginType>
   </PluginTypes>
 </PluginAssembly>
