@@ -1,7 +1,10 @@
 ﻿using System;
+using System.ComponentModel;
+using System.Linq;
 using CSYW.Unify.SCAN.EarlyBoundClasses;
 using CSYW.Unify.SCAN.Plugins.Extensions;
 using Microsoft.Xrm.Sdk;
+using Microsoft.Xrm.Sdk.Query;
 
 namespace CSYW.Unify.SCAN.Plugins.Tables.incident
 {
@@ -29,18 +32,111 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
             var service = serviceFactory.CreateOrganizationService(context.UserId);
 
             tracingService.Trace($"Executing Plugin '{nameof(CreateSubjectChildToReferralOnCreate)}'");
-            
+
             var target = context.InputParameters["Target"] as Entity;
 
             if (target?.Attributes == null) return;
 
+            var targetEntity = target.ToEntity<Incident>();
+
+            // will not create shell identity if cannot derive contact to drawn Person Details from
+            if (string.IsNullOrWhiteSpace(targetEntity.hs_PersonID)) return;
+
             foreach (var kvp in target.Attributes)
-            {   
+            {
                 tracingService.Trace($"Key: {kvp.Key}, Value: {kvp.Value}");
             }
 
+            var queryExpression = new QueryExpression("contact");
+            queryExpression.Criteria.AddCondition("hs_personid", ConditionOperator.Equal, targetEntity.hs_PersonID);
+            queryExpression.ColumnSet = new ColumnSet(true);
+            var contactsFound = service.RetrieveMultiple(queryExpression);
+
+            if (contactsFound.Entities.Count == 0)
+            {
+                tracingService.Trace($"No contacts found with Person Identifier '{targetEntity.hs_PersonID}'");
+                return;
+            }
+
+            var contact = contactsFound.Entities.First();
+
+            var clonedIncident = CloneReferralForShellCase(target);
+
+            CopyPersonDetailsToIncident(clonedIncident, contact, service);
+
+            
+            service.Create(clonedIncident);
+        }
+
+        // todo: do early bound class for contact/person
+        private static void CopyPersonDetailsToIncident(Incident clonedIncident, Entity contact, IOrganizationService service)
+        {
+            clonedIncident.hs_SubjectChild = new EntityReference("contact", contact.Id);
+
+            if (contact.Contains("firstname") && !string.IsNullOrWhiteSpace(contact.GetAttributeValue<string>("firstname")))
+            {
+                clonedIncident.hs_ChildFirstName = contact.GetAttributeValue<string>("firstname");
+            }
+
+            if (contact.Contains("lastname") && !string.IsNullOrWhiteSpace(contact.GetAttributeValue<string>("lastname")))
+            {
+                clonedIncident.hs_ChildSurname = contact.GetAttributeValue<string>("lastname");
+            }
+
+            if (contact.Contains("hs_birthdate") && contact.GetAttributeValue<DateTime?>("hs_birthdate") != null)
+            {
+                clonedIncident.hs_BirthDate = contact.GetAttributeValue<DateTime>("hs_birthdate");
+            }
+
+            clonedIncident.hs_DateofBirthConfidence = Utility.GetAttrEntityReferenceValue(contact, "hs_birthdateconfidence");
+
+            if (contact.Contains("hs_estimatedage") && !string.IsNullOrWhiteSpace(contact.GetAttributeValue<string>("hs_estimatedage")))
+            {
+                clonedIncident.hs_EstimatedAge = contact.GetAttributeValue<string>("hs_estimatedage");
+            }
+
+            clonedIncident.hs_GenderReference = Utility.GetAttrEntityReferenceValue(contact, "hs_sexreference");
+            clonedIncident.hs_SchoolorChildCareCentre = Utility.GetAttrEntityReferenceValue(contact, "hs_currenteducationcentre");
+            clonedIncident.hs_IndigenousStatus = Utility.GetAttrEntityReferenceValue(contact, "hs_indigenousstatus");
+            clonedIncident.hs_Ethnicity = Utility.GetAttrEntityReferenceValue(contact, "hs_ethnicity");
+
+            if (contact.Contains("hs_primaryaddress"))
+            {
+                var addressReference = contact.GetAttributeValue<EntityReference>("hs_primaryaddress");
+                clonedIncident.hs_PrimaryAddress = addressReference;
+                var address = service.Retrieve("hs_address", addressReference.Id, new ColumnSet("hs_addressline1", "hs_suburb", "hs_postcode"));
+
+                if (address.Contains("hs_addressline1"))
+                {
+                    clonedIncident.hs_StreetAddress = address.GetAttributeValue<string>("hs_addressline1");
+                }
+
+                if (address.Contains("hs_suburb"))
+                {
+                    clonedIncident.hs_SuburbTown = address.GetAttributeValue<EntityReference>("hs_suburb")?.Name;
+                }
+
+                if (address.Contains("hs_postcode"))
+                {
+                    clonedIncident.hs_PostCodeText = address.GetAttributeValue<string>("hs_postcode");
+
+                    int postcode = int.TryParse(clonedIncident.hs_PostCodeText, out postcode) ? postcode : 0;
+                    if (postcode != 0)
+                    {
+                        clonedIncident.hs_Postcode = postcode;
+                    }
+                }
+            }
+
+            // todo: require mapping between two different entities, potential of non-existence
+            // clonedIncident.hs_PrimaryLanguage = Utility.GetAttrEntityReferenceValue(contact, "hs_primarylanguage");
+        }
+
+        private static Incident CloneReferralForShellCase(Entity target)
+        {
             var clone = target.Clone();
             var clonedIncident = clone.ToEntity<Incident>();
+            clonedIncident.Title = $"{clonedIncident.hs_SubjectFullName} - Subject Child - {clonedIncident.TicketNumber}";
             clonedIncident.TicketNumber = null;
             clonedIncident.hs_CaseScope = hs_CaseScope.Subject;
             clonedIncident.hs_ExistingReferral = target.ToEntityReference();
@@ -48,14 +144,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
             clonedIncident.hs_SubjectChildExists = false;
             clonedIncident.ParentCaseId = target.ToEntityReference();
             clonedIncident.RouteCase = false;
-            clonedIncident.Title = $"{clonedIncident.hs_SubjectFullName} - Subject Child - {clonedIncident.TicketNumber}";
-
-            // todo: discuss if entirely necessary to populate the first name and surname for the child.
-
-            service.Create(clonedIncident);
-
-            // Create the shell
-
+            return clonedIncident;
         }
     }
 }
