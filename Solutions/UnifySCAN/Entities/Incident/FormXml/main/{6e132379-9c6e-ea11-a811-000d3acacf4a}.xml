@@ -56,11 +56,11 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{6eed4982-36e6-6a48-82c7-5b5494dbc241}" showlabel="false" locklevel="0" ordinalvalue="10000">
+                      <cell id="{8d631de0-3db3-2156-1836-1284b9588007}" showlabel="false" locklevel="0" ordinalvalue="10000">
                         <labels>
                           <label description="AttachmentsGrid" languagecode="1033" />
                         </labels>
-                        <control id="new_attachmentsgrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="new_attachmentsgrid" disabled="false" uniqueid="{c1e8867e-abce-c6d9-da93-da383656d8a2}" />
+                        <control id="hs_attachmentsgrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="hs_attachmentsgrid" disabled="false" uniqueid="{b60dbaca-555d-c0b7-b3da-53c0237a578a}" />
                       </cell>
                     </row>
                   </rows>
@@ -71,27 +71,27 @@
         </tab>
       </tabs>
       <controlDescriptions>
-        <controlDescription forControl="{c1e8867e-abce-c6d9-da93-da383656d8a2}" solutionaction="Added">
+        <controlDescription forControl="{b60dbaca-555d-c0b7-b3da-53c0237a578a}" solutionaction="Added">
           <customControl id="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}">
             <parameters>
-              <datafieldname>new_attachmentsgrid</datafieldname>
+              <datafieldname>hs_attachmentsgrid</datafieldname>
             </parameters>
           </customControl>
           <customControl formFactor="0" name="hs_Unify.PCFControls.RelatedAttachmentsGrid">
             <parameters>
-              <sampleProperty>new_attachmentsgrid</sampleProperty>
+              <sampleProperty>hs_attachmentsgrid</sampleProperty>
               <incidentid type="SingleLine.Text">incidentid</incidentid>
             </parameters>
           </customControl>
           <customControl formFactor="1" name="hs_Unify.PCFControls.RelatedAttachmentsGrid">
             <parameters>
-              <sampleProperty>new_attachmentsgrid</sampleProperty>
+              <sampleProperty>hs_attachmentsgrid</sampleProperty>
               <incidentid type="SingleLine.Text">incidentid</incidentid>
             </parameters>
           </customControl>
           <customControl formFactor="2" name="hs_Unify.PCFControls.RelatedAttachmentsGrid">
             <parameters>
-              <sampleProperty>new_attachmentsgrid</sampleProperty>
+              <sampleProperty>hs_attachmentsgrid</sampleProperty>
               <incidentid type="SingleLine.Text">incidentid</incidentid>
             </parameters>
           </customControl>
