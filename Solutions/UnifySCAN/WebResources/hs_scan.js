@@ -86,6 +86,43 @@ function openPowerApps(primaryControl) {
         console.log(error.message);
     });
 }
+
+function  CheckRole(executionContext){
+
+        var formContext = executionContext;
+        var globalContext = Xrm.Utility.getGlobalContext();
+        var currentUserRoles = globalContext.userSettings.roles;
+        var state = (formContext.getAttribute("statecode") != null) ? 
+                            formContext.getAttribute("statecode").getValue() : null; 
+        var isAdmin = false;
+        var shouldHideReactivateButton = false;
+        currentUserRoles.forEach(function (item) {
+        if(state=='2'){//Cancelled case
+           if (item.name.toLowerCase() == "_scan - administrator"  || 
+                  item.name.toLowerCase() == "_scan - coordinator") 
+                {
+                    shouldHideReactivateButton = true;
+                }
+            }
+            if (item.name.toLowerCase() == "system administrator")
+            {
+                isAdmin = true;
+            }
+           
+        });
+    
+        if(isAdmin)
+        {
+           return true;
+        }
+        else
+        {
+         if(shouldHideReactivateButton)
+                return false;
+        }
+        
+}
+            
 function openCaseDetailsPowerApps(primaryControl) {
     var formContext = primaryControl;
     var PersonID = (formContext.getAttribute("hs_personid") != null) ? formContext.getAttribute("hs_personid").getValue() : null;
