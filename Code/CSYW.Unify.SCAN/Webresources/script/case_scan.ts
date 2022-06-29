@@ -23,6 +23,8 @@ namespace Unify.SCAN {
             }
         }
 
+      
+
         private static SetPersonId(_) {
             const personDetailStringified = sessionStorage.getItem("personDetails");
             
