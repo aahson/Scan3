@@ -24,6 +24,33 @@ var Unify;
                     (_g = (_f = formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _f === void 0 ? void 0 : _f.getAttribute()) === null || _g === void 0 ? void 0 : _g.setRequiredLevel("none");
                     (_j = (_h = formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _h === void 0 ? void 0 : _h.getAttribute()) === null || _j === void 0 ? void 0 : _j.setValue(null);
                     (_k = formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _k === void 0 ? void 0 : _k.setVisible(false);
+            Case.CheckRole = function (executionContext) {
+                var formContext = executionContext;
+                var globalContext = Xrm.Utility.getGlobalContext();
+                var currentUserRoles = globalContext.userSettings.roles;
+                var state = (formContext.getAttribute("statecode") != null) ?
+                    formContext.getAttribute("statecode").getValue() : null;
+                var isAdmin = false;
+                var shouldHideReactivateButton = false;
+                currentUserRoles.forEach(function (item) {
+                    if (state == '2') {
+                        if (item.name.toLowerCase() == "_scan - administrator" ||
+                            item.name.toLowerCase() == "_scan - coordinator") {
+                            shouldHideReactivateButton = true;
+                        }
+                    }
+                    if (item.name.toLowerCase() == "system administrator") {
+                        isAdmin = true;
+                    }
+                });
+                if (isAdmin) {
+                    return true;
+                }
+                else {
+                    if (shouldHideReactivateButton)
+                        return false;
+                }
+            };
                 }
             };
             return Case;
