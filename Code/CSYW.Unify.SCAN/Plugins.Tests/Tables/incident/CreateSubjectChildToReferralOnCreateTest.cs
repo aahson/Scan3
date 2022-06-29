@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.Remoting.Contexts;
 using CSYW.Unify.SCAN.EarlyBoundClasses;
 using CSYW.Unify.SCAN.Plugins.Tables.incident;
 using FakeXrmEasy;
@@ -63,7 +62,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.incident
         }
 
         [Fact(DisplayName = @"
-            Given Person Id Is Not Passed
+            Given Person Id 
             When Creating Referral 
             Then Shell Case Is Created with details copied fron contact")]
         public void GivenPersonIdWhenCreatingReferralThenShellCaseCreatedWithCopiedDetails()
@@ -94,32 +93,32 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.incident
             sut.Execute(serviceProvider);
 
             // Assert
+            ThenShellCaseContainsPersonDetails();
+        }
 
-
+        private void ThenShellCaseContainsPersonDetails()
+        {
             var queryExpression = new QueryExpression("incident");
             queryExpression.Criteria.AddCondition("hs_personid", ConditionOperator.Equal, "123456789K");
             queryExpression.Criteria.AddCondition("hs_casescope", ConditionOperator.Equal, Convert.ToInt32(hs_CaseScope.Subject));
 
-            var shellCaseEntity = orgService.RetrieveMultiple(queryExpression).Entities.FirstOrDefault();
+            var shellCaseEntity = (from inc in context.CreateQuery("incident").Cast<Incident>() where inc.hs_PersonID == "123456789K" select inc).ToList().FirstOrDefault();
 
             if (shellCaseEntity != null)
             {
+                var shellCase = shellCaseEntity.ToEntity<Incident>();
+                shellCase.hs_ChildFirstName.Should().Be("Jenny");
+                shellCase.hs_ChildSurname.Should().Be("Matrix");
 
-                shellCaseEntity.Attributes["hs_childfirstname"].Should().Be("Jenny");
+                if (shellCase.hs_BirthDate.HasValue)
+                {
+                    shellCase.hs_BirthDate.Value.Ticks.Should().Be(new DateTime(2010, 1, 1).Ticks);
+                }
 
-                //var shellCase = shellCaseEntity.ToEntity<Incident>();
-                //shellCase.hs_ChildFirstName.Should().Be("Jenny");
-                //shellCase.hs_ChildSurname.Should().Be("Matrix");
-
-                //if (shellCase.hs_BirthDate.HasValue)
-                //{
-                //    shellCase.hs_BirthDate.Value.Ticks.Should().Be(new DateTime(2010, 1, 1).Ticks);
-                //}
-                
-                //shellCase.hs_EstimatedAge.Should().Be("12 years, 6 months");
+                shellCase.hs_EstimatedAge.Should().Be("12 years, 6 months");
             }
-
         }
+
 
         private void ThenContactNotRetrievedToCorrelate(IOrganizationService organizationService)
         {
