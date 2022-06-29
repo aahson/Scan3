@@ -23,10 +23,6 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.incident
         public CreateSubjectChildToReferralOnCreateTest()
         {
             context = new XrmFakedContext();
-            
-            //context.EnableProxyTypes(typeof(EarlyBoundClasses.CrmServiceContext).Assembly);
-            //context.pr
-
             sut = new CreateSubjectChildToReferralOnCreate();
             serviceProvider = Substitute.For<IServiceProvider>();
             executionContext = Substitute.For<IPluginExecutionContext>();
