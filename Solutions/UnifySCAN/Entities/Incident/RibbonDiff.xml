@@ -14,7 +14,7 @@
     <CommandDefinition Id="Mscrm.Form.incident.Reactivate">
       <EnableRules>
         <EnableRule Id="Mscrm.CanChangeIncidentForm" />
-        <EnableRule Id="hs.incident.EnableRule1.EnableRule" />
+        <EnableRule Id="hs.incident.DisableForAdminandCoord" />
       </EnableRules>
       <DisplayRules>
         <DisplayRule Id="Mscrm.CanChangeIncidentForm" />
@@ -39,7 +39,7 @@
       </DisplayRule>
     </DisplayRules>
     <EnableRules>
-      <EnableRule Id="hs.incident.EnableRule1.EnableRule">
+      <EnableRule Id="hs.incident.DisableForAdminandCoord">
         <CustomRule FunctionName="Unify.SCAN.Case.CheckRole" Library="$webresource:hs_scan.js">
           <CrmParameter Value="PrimaryControl" />
         </CustomRule>
