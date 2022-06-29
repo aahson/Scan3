@@ -41,15 +41,15 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
 
             // will not create shell identity if cannot derive contact to drawn Person Details from
             if (string.IsNullOrWhiteSpace(targetEntity.hs_PersonID)) return;
-
-            foreach (var kvp in target.Attributes)
-            {
-                tracingService.Trace($"Key: {kvp.Key}, Value: {kvp.Value}");
-            }
-
+            
             var queryExpression = new QueryExpression("contact");
             queryExpression.Criteria.AddCondition("hs_personid", ConditionOperator.Equal, targetEntity.hs_PersonID);
-            queryExpression.ColumnSet = new ColumnSet(true);
+            queryExpression.ColumnSet = new ColumnSet(
+                "firstname", "lastname", "hs_birthdate", 
+                "hs_birthdateconfidence", "hs_estimatedage", "hs_sexreference", 
+                "hs_currenteducationcentre", "hs_indigenousstatus", "hs_ethnicity", 
+                "hs_primaryaddress");
+
             var contactsFound = service.RetrieveMultiple(queryExpression);
 
             if (contactsFound.Entities.Count == 0)
