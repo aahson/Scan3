@@ -14,7 +14,7 @@
     <CommandDefinition Id="Mscrm.Form.incident.Reactivate">
       <EnableRules>
         <EnableRule Id="Mscrm.CanChangeIncidentForm" />
-        <EnableRule Id="hs.incident.DisableForAdminandCoord" />
+        <EnableRule Id="hs.incident.HideReactivatebuttonforCancelledReferrals" />
       </EnableRules>
       <DisplayRules>
         <DisplayRule Id="Mscrm.CanChangeIncidentForm" />
@@ -39,8 +39,8 @@
       </DisplayRule>
     </DisplayRules>
     <EnableRules>
-      <EnableRule Id="hs.incident.DisableForAdminandCoord">
-        <CustomRule FunctionName="Unify.SCAN.Case.CheckRole" Library="$webresource:hs_scan.js">
+      <EnableRule Id="hs.incident.HideReactivatebuttonforCancelledReferrals">
+        <CustomRule FunctionName="Unify.SCAN.Case.HideReactivateButtonforall" Library="$webresource:hs_scan.js">
           <CrmParameter Value="PrimaryControl" />
         </CustomRule>
       </EnableRule>
