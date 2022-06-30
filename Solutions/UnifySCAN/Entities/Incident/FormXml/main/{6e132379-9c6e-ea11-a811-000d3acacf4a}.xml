@@ -56,11 +56,11 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{8d631de0-3db3-2156-1836-1284b9588007}" showlabel="false" locklevel="0" ordinalvalue="10000">
+                      <cell id="{6c70ac8a-9237-2d82-ac31-1ca9c9cead6e}" showlabel="false" locklevel="0" ordinalvalue="10000">
                         <labels>
                           <label description="AttachmentsGrid" languagecode="1033" />
                         </labels>
-                        <control id="hs_attachmentsgrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="hs_attachmentsgrid" disabled="false" uniqueid="{b60dbaca-555d-c0b7-b3da-53c0237a578a}" />
+                        <control id="hs_attachmentsgrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="hs_attachmentsgrid" disabled="false" uniqueid="{7ea757d9-83e1-9924-90a7-a68274aa250a}" />
                       </cell>
                     </row>
                   </rows>
@@ -71,7 +71,7 @@
         </tab>
       </tabs>
       <controlDescriptions>
-        <controlDescription forControl="{b60dbaca-555d-c0b7-b3da-53c0237a578a}" solutionaction="Added">
+        <controlDescription forControl="{7ea757d9-83e1-9924-90a7-a68274aa250a}" solutionaction="Added">
           <customControl id="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}">
             <parameters>
               <datafieldname>hs_attachmentsgrid</datafieldname>
