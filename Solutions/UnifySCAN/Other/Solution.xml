@@ -80,6 +80,7 @@
       </Addresses>
     </Publisher>
     <RootComponents>
+      <RootComponent type="1" schemaName="hs_agencyresponse" behavior="1" />
       <RootComponent type="1" schemaName="hs_agendaitem" behavior="1" />
       <RootComponent type="1" schemaName="hs_attendance" behavior="1" />
       <RootComponent type="1" schemaName="hs_conditionsaddressed" behavior="1" />
