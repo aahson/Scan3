@@ -27,31 +27,12 @@ var Unify;
                     (_k = formContext === null || formContext === void 0 ? void 0 : formContext.getControl("header_process_hs_caseacceptancedetails")) === null || _k === void 0 ? void 0 : _k.setVisible(false);
                 }
             };
-            Case.CheckRole = function (executionContext) {
+            Case.HideReactivateButtonforall = function (executionContext) {
                 var formContext = executionContext;
-                var globalContext = Xrm.Utility.getGlobalContext();
-                var currentUserRoles = globalContext.userSettings.roles;
                 var state = (formContext.getAttribute("statecode") != null) ?
                     formContext.getAttribute("statecode").getValue() : null;
-                var isAdmin = false;
-                var shouldHideReactivateButton = false;
-                currentUserRoles.forEach(function (item) {
-                    if (state == '2') {
-                        if (item.name.toLowerCase() == "_scan - administrator" ||
-                            item.name.toLowerCase() == "_scan - coordinator") {
-                            shouldHideReactivateButton = true;
-                        }
-                    }
-                    if (item.name.toLowerCase() == "system administrator") {
-                        isAdmin = true;
-                    }
-                });
-                if (isAdmin) {
-                    return true;
-                }
-                else {
-                    if (shouldHideReactivateButton)
-                        return false;
+                if (state == '2') {
+                    return false;
                 }
             };
             Case.SetPersonId = function (_) {
