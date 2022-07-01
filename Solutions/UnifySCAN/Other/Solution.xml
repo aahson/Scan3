@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ImportExportXml version="9.2.22055.182" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <SolutionManifest>
     <UniqueName>UnifySCAN</UniqueName>
@@ -123,6 +123,7 @@
       <RootComponent type="29" id="{8684f541-aa7f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{88c84f29-5c88-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{891f12e3-f07f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{8bd6479f-3782-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{969a97c9-f87d-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{b02de838-9f14-eb11-a813-000d3a6a3e59}" behavior="0" />
       <RootComponent type="29" id="{b46b7612-fb0e-468f-9873-2f9f6a6fe792}" behavior="0" />
