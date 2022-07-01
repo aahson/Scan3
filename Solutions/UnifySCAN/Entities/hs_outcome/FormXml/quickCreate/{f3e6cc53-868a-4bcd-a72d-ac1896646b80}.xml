@@ -87,12 +87,12 @@
         </tab>
       </tabs>
       <formLibraries solutionaction="Added">
-        <Library name="hs_hideOutcomeSummary" libraryUniqueId="{770bae41-3e5b-b6e5-c179-7052a86210d8}" />
+        <Library name="hs_scan.js" libraryUniqueId="{c13cc635-e441-8a83-090d-b4a19ab7200d}" />
       </formLibraries>
       <events solutionaction="Added">
         <event name="onload" application="false" active="false">
           <Handlers>
-            <Handler functionName="hideOutcomeSummaryField" libraryName="hs_hideOutcomeSummary" handlerUniqueId="{b1eaba77-390e-de87-5341-52ed0c2a1ea0}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+            <Handler functionName="Unify.SCAN.Outcome.QuickCreate.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{49da9658-3441-d7c7-583b-6da745062c32}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
           </Handlers>
         </event>
       </events>

@@ -1,5 +1,0 @@
-function hideOutcomeSummaryField(executionContext) {
-	//Getting FromContext
-	var formContext = executionContext.getFormContext();
-	formContext.getControl("hs_name").setVisible(false);
-}
