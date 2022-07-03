@@ -86,7 +86,7 @@ var Unify;
                 hs_meetingsession.removePreSearch(AgendaItem.FilterMeetingSessionsBySelectedTeam);
                 if (hs_team.getValue() && hs_team.getValue().length != 0) {
                     var teamid = hs_team.getValue()[0].id.replace("{", "").replace("}", "");
-                    var filter = "<filter type=\"and\">\n                        <condition attribute=\"hs_team\" operator=\"eq\" value=\"".concat(teamid, "\" />\n                     </filter>");
+                    var filter = "<filter type=\"and\">\n <condition attribute=\"hs_team\" operator=\"eq\" value=\"" + teamid + "\" />\n </filter>";
                     hs_meetingsession.addCustomFilter(filter);
                 }
             };
@@ -269,6 +269,26 @@ var Unify;
             }());
             Attendance.QuickCreate = QuickCreate;
         })(Attendance = SCAN.Attendance || (SCAN.Attendance = {}));
+    })(SCAN = Unify.SCAN || (Unify.SCAN = {}));
+})(Unify || (Unify = {}));
+var Unify;
+(function (Unify) {
+    var SCAN;
+    (function (SCAN) {
+        var Outcome;
+        (function (Outcome) {
+            var QuickCreate = (function () {
+                function QuickCreate() {
+                }
+                QuickCreate.OnLoad = function (executionContext) {
+                    var formContext = executionContext.getFormContext();
+                    var hs_outcomename = formContext.getControl("hs_name");
+                    hs_outcomename.setVisible(false);
+                };
+                return QuickCreate;
+            }());
+            Outcome.QuickCreate = QuickCreate;
+        })(Outcome = SCAN.Outcome || (SCAN.Outcome = {}));
     })(SCAN = Unify.SCAN || (Unify.SCAN = {}));
 })(Unify || (Unify = {}));
 //# sourceMappingURL=hs_scan.js.map

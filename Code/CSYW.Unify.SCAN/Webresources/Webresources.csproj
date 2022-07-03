@@ -90,6 +90,7 @@
     <TypeScriptCompile Include="script\hs_agendaitem.ts" />
     <TypeScriptCompile Include="script\hs_attendance\Main.ts" />
     <TypeScriptCompile Include="script\hs_attendance\QuickCreate.ts" />
+    <TypeScriptCompile Include="script\hs_outcome\QuickCreate.ts" />
     <TypeScriptCompile Include="script\hs_powerapps.ts" />
     <TypeScriptCompile Include="types\Xrm.ts" />
   </ItemGroup>
