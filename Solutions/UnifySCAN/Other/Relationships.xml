@@ -7,6 +7,7 @@
   <EntityRelationship Name="hs_incident_hs_attendance_linkedtoincidentid" />
   <EntityRelationship Name="hs_incident_hs_involvedperson_linkedtoincidentid" />
   <EntityRelationship Name="hs_incident_incident_linkedtoincidentid" />
+  <EntityRelationship Name="hs_systemuser_hs_agencyresponse_respondingdcsywuserid" />
   <EntityRelationship Name="lk_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854_activestageid" />
   <EntityRelationship Name="lk_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854_createdby" />
   <EntityRelationship Name="lk_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854_modifiedby" />

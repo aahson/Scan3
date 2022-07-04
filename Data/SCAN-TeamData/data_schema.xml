@@ -35,4 +35,20 @@
       &lt;condition attribute="isdefault" operator="eq" value="0" /&gt;
     &lt;/filter&gt;</filter>
   </entity>
+  <entity name="hs_parameter" displayname="Parameter" etc="12453" primaryidfield="hs_parameterid" primarynamefield="hs_name" disableplugins="false">
+    <fields>
+      <field displayname="Key" name="hs_key" type="string" customfield="true" />
+      <field displayname="Name" name="hs_name" type="string" customfield="true" />
+      <field displayname="Agreement Component trigger date" name="hs_agreementcomponenttriggerdate" type="datetime" customfield="true" />
+      <field displayname="Parameter" name="hs_parameterid" type="guid" primaryKey="true" />
+      <field displayname="Parent" name="hs_parent" type="entityreference" lookupType="hs_parameter" customfield="true" />
+      <field displayname="Text" name="hs_text" type="string" customfield="true" />
+      <field displayname="Training/Accreditation expiry trigger date" name="hs_trainingaccreditationtriggerdate" type="datetime" customfield="true" />
+      <field displayname="Type" name="hs_type" type="optionsetvalue" customfield="true" />
+      <field displayname="Value" name="hs_value" type="string" customfield="true" />
+    </fields>
+    <filter>  &lt;filter type="and"&gt;
+      &lt;condition attribute="hs_key" operator="eq" value="DCSYW_Organisation_id" /&gt;
+    &lt;/filter&gt;</filter>
+  </entity>
 </entities>
