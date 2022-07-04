@@ -341,6 +341,7 @@
     <RolePrivilege name="prvReadhs_organisationtype" level="Global" />
     <RolePrivilege name="prvReadhs_outcome" level="Global" />
     <RolePrivilege name="prvReadhs_outcometype" level="Global" />
+    <RolePrivilege name="prvReadhs_parameter" level="Global" />
     <RolePrivilege name="prvReadhs_PersonCategory" level="Global" />
     <RolePrivilege name="prvReadhs_placement" level="Global" />
     <RolePrivilege name="prvReadhs_placementperiod" level="Global" />
