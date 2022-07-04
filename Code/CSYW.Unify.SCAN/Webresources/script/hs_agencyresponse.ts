@@ -5,7 +5,7 @@
             let hs_respondingagency: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_respondingagency");
             this.SetDefaultAgencyToDCSYW(executionContext);
             this.SetDCSYWUserFiedlVisibility(executionContext);
-            //On change events
+            //OnChange events
             hs_respondingagency.addOnChange((e) => this.SetRespondingFieldsVisibility(e));
         }
 
@@ -50,6 +50,10 @@
             }
         }
 
+        /**
+         * On change of Responding Agency set Agency Member and DCSYW User fields visibility and values
+         * @param e
+         */
         private static SetRespondingFieldsVisibility(e) {
             let formContext: Xrm.FormContext = e.getFormContext();
             let hs_respondingagency: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_respondingagency");
@@ -89,6 +93,10 @@
             }
         }
 
+        /**
+         * On load of the record if not Create form set DCSYW User fiedl visibility
+         * @param executionContext
+         */
         private static SetDCSYWUserFiedlVisibility(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             //Only run this function if form is not create
