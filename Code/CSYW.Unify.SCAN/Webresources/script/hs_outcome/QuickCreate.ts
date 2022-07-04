@@ -1,5 +1,4 @@
 namespace Unify.SCAN.Outcome {
-    /** Used on the quick create form for Attendance table */
     export class QuickCreate {
         public static OnLoad(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
