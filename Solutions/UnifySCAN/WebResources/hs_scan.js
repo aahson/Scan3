@@ -86,7 +86,7 @@ var Unify;
                 hs_meetingsession.removePreSearch(AgendaItem.FilterMeetingSessionsBySelectedTeam);
                 if (hs_team.getValue() && hs_team.getValue().length != 0) {
                     var teamid = hs_team.getValue()[0].id.replace("{", "").replace("}", "");
-                    var filter = "<filter type=\"and\">\n <condition attribute=\"hs_team\" operator=\"eq\" value=\"" + teamid + "\" />\n </filter>";
+                    var filter = "<filter type=\"and\">\n                        <condition attribute=\"hs_team\" operator=\"eq\" value=\"" + teamid + "\" />\n                     </filter>";
                     hs_meetingsession.addCustomFilter(filter);
                 }
             };
@@ -269,6 +269,106 @@ var Unify;
             }());
             Attendance.QuickCreate = QuickCreate;
         })(Attendance = SCAN.Attendance || (SCAN.Attendance = {}));
+    })(SCAN = Unify.SCAN || (Unify.SCAN = {}));
+})(Unify || (Unify = {}));
+var Unify;
+(function (Unify) {
+    var SCAN;
+    (function (SCAN) {
+        var AgencyResponse = (function () {
+            function AgencyResponse() {
+            }
+            AgencyResponse.OnLoad = function (executionContext) {
+                var _this = this;
+                var formContext = executionContext.getFormContext();
+                var hs_respondingagency = formContext.getAttribute("hs_respondingagency");
+                this.SetDefaultAgencyToDCSYW(executionContext);
+                this.SetDCSYWUserFiedlVisibility(executionContext);
+                hs_respondingagency.addOnChange(function (e) { return _this.SetRespondingFieldsVisibility(e); });
+            };
+            AgencyResponse.SetDefaultAgencyToDCSYW = function (executionContext) {
+                var formContext = executionContext.getFormContext();
+                if (formContext.ui.getFormType() === 1) {
+                    var hs_respondingagency_1 = formContext.getAttribute("hs_respondingagency");
+                    var hs_respondingagencymember_1 = formContext.getControl("hs_respondingagencymember");
+                    var hs_respondingdcsywuserid_1 = formContext.getControl("hs_respondingdcsywuserid");
+                    Xrm.WebApi.retrieveMultipleRecords("hs_parameter", "?$select=hs_value&$filter= (hs_key eq 'DCSYW_Organisation_Id')").then(function success(result) {
+                        if (result.entities.length > 0) {
+                            var agencyLookup = new Array();
+                            agencyLookup[0] = new Object();
+                            agencyLookup[0].id = result.entities[0].hs_value;
+                            agencyLookup[0].name = "Department of Child Safety, Youth and Women";
+                            agencyLookup[0].entityType = "account";
+                            hs_respondingagency_1.setValue(agencyLookup);
+                            hs_respondingagencymember_1.setVisible(false);
+                            hs_respondingdcsywuserid_1.setVisible(true);
+                            var userSettings = Xrm.Utility.getGlobalContext().userSettings;
+                            var currentUserLookup = new Array();
+                            currentUserLookup[0] = new Object();
+                            currentUserLookup[0].id = userSettings.userId;
+                            currentUserLookup[0].name = userSettings.userName;
+                            currentUserLookup[0].entityType = "systemuser";
+                            hs_respondingdcsywuserid_1.getAttribute().setValue(currentUserLookup);
+                        }
+                    }, function (error) {
+                        console.log(error.message);
+                    });
+                }
+            };
+            AgencyResponse.SetRespondingFieldsVisibility = function (e) {
+                var formContext = e.getFormContext();
+                var hs_respondingagency = formContext.getAttribute("hs_respondingagency");
+                var hs_respondingagencymember = formContext.getControl("hs_respondingagencymember");
+                var hs_respondingdcsywuserid = formContext.getControl("hs_respondingdcsywuserid");
+                if (hs_respondingagency.getValue() && hs_respondingagency.getValue().length != 0) {
+                    Xrm.WebApi.retrieveMultipleRecords("hs_parameter", "?$select=hs_value&$filter= (hs_key eq 'DCSYW_Organisation_Id')").then(function success(result) {
+                        if (result.entities.length > 0) {
+                            if (hs_respondingagency.getValue()[0].id.toLowerCase().replace("{", "").replace("}", "") === result.entities[0].hs_value) {
+                                hs_respondingagencymember.setVisible(false);
+                                hs_respondingagencymember.getAttribute().setValue(null);
+                                hs_respondingdcsywuserid.setVisible(true);
+                                var userSettings = Xrm.Utility.getGlobalContext().userSettings;
+                                var currentUserLookup = new Array();
+                                currentUserLookup[0] = new Object();
+                                currentUserLookup[0].id = userSettings.userId;
+                                currentUserLookup[0].name = userSettings.userName;
+                                currentUserLookup[0].entityType = "systemuser";
+                                hs_respondingdcsywuserid.getAttribute().setValue(currentUserLookup);
+                            }
+                            else {
+                                hs_respondingagencymember.setVisible(true);
+                                hs_respondingdcsywuserid.setVisible(false);
+                                hs_respondingdcsywuserid.getAttribute().setValue(null);
+                            }
+                        }
+                    }, function (error) {
+                        console.log(error.message);
+                    });
+                }
+                else {
+                    hs_respondingagencymember.setVisible(true);
+                    hs_respondingdcsywuserid.setVisible(false);
+                    hs_respondingdcsywuserid.getAttribute().setValue(null);
+                }
+            };
+            AgencyResponse.SetDCSYWUserFiedlVisibility = function (executionContext) {
+                var formContext = executionContext.getFormContext();
+                if (formContext.ui.getFormType() !== 1) {
+                    var hs_respondingagencymember = formContext.getControl("hs_respondingagencymember");
+                    var hs_respondingdcsywuserid = formContext.getControl("hs_respondingdcsywuserid");
+                    if (hs_respondingdcsywuserid.getAttribute().getValue() && hs_respondingdcsywuserid.getAttribute().getValue().length != 0) {
+                        hs_respondingagencymember.setVisible(false);
+                        hs_respondingdcsywuserid.setVisible(true);
+                    }
+                    else {
+                        hs_respondingagencymember.setVisible(true);
+                        hs_respondingdcsywuserid.setVisible(false);
+                    }
+                }
+            };
+            return AgencyResponse;
+        }());
+        SCAN.AgencyResponse = AgencyResponse;
     })(SCAN = Unify.SCAN || (Unify.SCAN = {}));
 })(Unify || (Unify = {}));
 var Unify;
