@@ -1,0 +1,5 @@
+# The following files are files that get produced from source code, and as such, we don't want to use the versions that get extracted from the dev environment.
+# Make sure you updated that the mapping.xml file is updated with any plugins or webresources that come from source.
+
+hs_scan.js
+*.dll
