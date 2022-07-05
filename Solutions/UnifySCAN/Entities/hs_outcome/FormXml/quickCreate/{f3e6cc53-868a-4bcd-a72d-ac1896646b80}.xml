@@ -24,7 +24,18 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{7aa33728-c024-42a3-b51c-45a9cede477a}" showlabel="true" locklevel="0" ordinalvalue="10006" solutionaction="Modified" />
+                      <cell id="{7aa33728-c024-42a3-b51c-45a9cede477a}" showlabel="true" locklevel="0" ordinalvalue="10006" solutionaction="Modified">
+                        <control id="hs_reviewmeeting" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_reviewmeeting" disabled="false" uniqueid="{61149081-a821-d296-e695-7113c00c6c96}" solutionaction="Modified">
+                          <parameters solutionaction="Added">
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <DisableViewPicker>true</DisableViewPicker>
+                            <DefaultViewId>{CEA6B0C4-6983-EA11-A811-000D3ACACF4A}</DefaultViewId>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
                     </row>
                     <row>
                       <cell id="{68d586a3-7455-4b28-ada0-03cd91251928}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Modified" />

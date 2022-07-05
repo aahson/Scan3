@@ -1,5 +1,4 @@
 namespace Unify.SCAN.Outcome {
-    /** Used on the quick create form for Attendance table */
     export class QuickCreate {
         public static OnLoad(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
@@ -11,6 +10,8 @@ namespace Unify.SCAN.Outcome {
             let hs_outcomename: Xrm.Controls.LookupControl = formContext.getControl("hs_name");
             hs_outcomename.setVisible(false);
 
+            // See Bug 43745: SCAN - Meeting session dropdown doesn't filter by SCAN team
+            Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_scanteam", "hs_reviewmeeting");
         }
     }
 }
