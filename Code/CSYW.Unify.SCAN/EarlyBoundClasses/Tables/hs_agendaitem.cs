@@ -1468,6 +1468,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N hs_ConditionsAddressed_AgendaItem_hs_agen
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_ConditionsAddressed_AgendaItem_hs_agen")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed> hs_ConditionsAddressed_AgendaItem_hs_agen
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed>("hs_ConditionsAddressed_AgendaItem_hs_agen", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_ConditionsAddressed_AgendaItem_hs_agen");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed>("hs_ConditionsAddressed_AgendaItem_hs_agen", null, value);
+				this.OnPropertyChanged("hs_ConditionsAddressed_AgendaItem_hs_agen");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N hs_hs_agendaitem_sourceagendaitemid_hs_agend
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_agendaitem_sourceagendaitemid_hs_agend", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
@@ -1484,6 +1504,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("Referencedhs_hs_agendaitem_sourceagendaitemid_hs_agend");
 				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem>("hs_hs_agendaitem_sourceagendaitemid_hs_agend", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
 				this.OnPropertyChanged("Referencedhs_hs_agendaitem_sourceagendaitemid_hs_agend");
+			}
+		}
+		
+		/// <summary>
+		/// 1:N hs_hs_conditionsaddressed_linkedtoagendaitem
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_conditionsaddressed_linkedtoagendaitem")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed> hs_hs_conditionsaddressed_linkedtoagendaitem
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed>("hs_hs_conditionsaddressed_linkedtoagendaitem", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_hs_conditionsaddressed_linkedtoagendaitem");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed>("hs_hs_conditionsaddressed_linkedtoagendaitem", null, value);
+				this.OnPropertyChanged("hs_hs_conditionsaddressed_linkedtoagendaitem");
 			}
 		}
 		
