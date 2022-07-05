@@ -85,6 +85,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string hs_Approve = "hs_approve";
 			public const string hs_ApprovingCoreMemberRepresentative = "hs_approvingcorememberrepresentative";
 			public const string hs_ApprovingPerson = "hs_approvingperson";
+			public const string hs_AttachmentsGrid = "hs_attachmentsgrid";
 			public const string hs_BirthDate = "hs_birthdate";
 			public const string hs_CancelledReferralRationale = "hs_cancelledreferralrationale";
 			public const string hs_CancelReferral = "hs_cancelreferral";
@@ -142,6 +143,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string hs_KeyIssues = "hs_keyissues";
 			public const string hs_laststatuscode = "hs_laststatuscode";
 			public const string hs_laststatusreason = "hs_laststatusreason";
+			public const string hs_linkedtoincidentid = "hs_linkedtoincidentid";
 			public const string hs_ManagingCSSC = "hs_managingcssc";
 			public const string hs_mostrecentcasecloseddate = "hs_mostrecentcasecloseddate";
 			public const string hs_mostrecentcasecloseteam = "hs_mostrecentcasecloseteam";
@@ -215,7 +217,6 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string msdyn_FunctionalLocation = "msdyn_functionallocation";
 			public const string msdyn_IncidentType = "msdyn_incidenttype";
 			public const string msdyn_iotalert = "msdyn_iotalert";
-			public const string new_AttachmentsGrid = "new_attachmentsgrid";
 			public const string NumberOfChildIncidents = "numberofchildincidents";
 			public const string OnHoldTime = "onholdtime";
 			public const string OverriddenCreatedOn = "overriddencreatedon";
@@ -257,6 +258,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string hs_incident_hs_ManagingCSSC_team = "hs_incident_hs_ManagingCSSC_team";
 			public const string hs_incident_hs_Team_team = "hs_incident_hs_Team_team";
 			public const string hs_incident_hs_TransferReceivingTeam_team = "hs_incident_hs_TransferReceivingTeam_team";
+			public const string Referencinghs_incident_incident_linkedtoincidentid = "hs_incident_incident_linkedtoincidentid";
 			public const string Referencingincident_existingcase = "incident_existingcase";
 			public const string Referencingincident_master_incident = "incident_master_incident";
 			public const string Referencingincident_parent_incident = "incident_parent_incident";
@@ -1233,6 +1235,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_ApprovingPerson");
 				this.SetAttributeValue("hs_approvingperson", value);
 				this.OnPropertyChanged("hs_ApprovingPerson");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_attachmentsgrid")]
+		public string hs_AttachmentsGrid
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_attachmentsgrid");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_AttachmentsGrid");
+				this.SetAttributeValue("hs_attachmentsgrid", value);
+				this.OnPropertyChanged("hs_AttachmentsGrid");
 			}
 		}
 		
@@ -2366,6 +2388,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_laststatusreason");
 				this.SetAttributeValue("hs_laststatusreason", value);
 				this.OnPropertyChanged("hs_laststatusreason");
+			}
+		}
+		
+		/// <summary>
+		/// This field will be set on deactivation of subject child record. The purpose for this is to remove link with case so that deactivated records not appear in Document Templates.
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_linkedtoincidentid")]
+		public Microsoft.Xrm.Sdk.EntityReference hs_linkedtoincidentid
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("hs_linkedtoincidentid");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_linkedtoincidentid");
+				this.SetAttributeValue("hs_linkedtoincidentid", value);
+				this.OnPropertyChanged("hs_linkedtoincidentid");
 			}
 		}
 		
@@ -3791,26 +3833,6 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("new_attachmentsgrid")]
-		public string new_AttachmentsGrid
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("new_attachmentsgrid");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("new_AttachmentsGrid");
-				this.SetAttributeValue("new_attachmentsgrid", value);
-				this.OnPropertyChanged("new_AttachmentsGrid");
-			}
-		}
-		
-		/// <summary>
 		/// Number of child incidents associated with the incident.
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("numberofchildincidents")]
@@ -4558,6 +4580,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N hs_ConditionsAddressed_Case_Incident
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_ConditionsAddressed_Case_Incident")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed> hs_ConditionsAddressed_Case_Incident
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed>("hs_ConditionsAddressed_Case_Incident", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_ConditionsAddressed_Case_Incident");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed>("hs_ConditionsAddressed_Case_Incident", null, value);
+				this.OnPropertyChanged("hs_ConditionsAddressed_Case_Incident");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N hs_Incident_ExistingReferral_Incident
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_Incident_ExistingReferral_Incident", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
@@ -4574,6 +4616,46 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("Referencedhs_Incident_ExistingReferral_Incident");
 				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_Incident_ExistingReferral_Incident", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
 				this.OnPropertyChanged("Referencedhs_Incident_ExistingReferral_Incident");
+			}
+		}
+		
+		/// <summary>
+		/// 1:N hs_incident_hs_attendance_linkedtoincidentid
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_incident_hs_attendance_linkedtoincidentid")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_attendance> hs_incident_hs_attendance_linkedtoincidentid
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_attendance>("hs_incident_hs_attendance_linkedtoincidentid", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_incident_hs_attendance_linkedtoincidentid");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_attendance>("hs_incident_hs_attendance_linkedtoincidentid", null, value);
+				this.OnPropertyChanged("hs_incident_hs_attendance_linkedtoincidentid");
+			}
+		}
+		
+		/// <summary>
+		/// 1:N hs_incident_incident_linkedtoincidentid
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_incident_incident_linkedtoincidentid", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.Incident> Referencedhs_incident_incident_linkedtoincidentid
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_incident_incident_linkedtoincidentid", Microsoft.Xrm.Sdk.EntityRole.Referenced);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("Referencedhs_incident_incident_linkedtoincidentid");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_incident_incident_linkedtoincidentid", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
+				this.OnPropertyChanged("Referencedhs_incident_incident_linkedtoincidentid");
 			}
 		}
 		
@@ -4759,6 +4841,27 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_incident_hs_TransferReceivingTeam_team");
 				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_incident_hs_TransferReceivingTeam_team", null, value);
 				this.OnPropertyChanged("hs_incident_hs_TransferReceivingTeam_team");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_incident_incident_linkedtoincidentid
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_linkedtoincidentid")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_incident_incident_linkedtoincidentid", Microsoft.Xrm.Sdk.EntityRole.Referencing)]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Incident Referencinghs_incident_incident_linkedtoincidentid
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_incident_incident_linkedtoincidentid", Microsoft.Xrm.Sdk.EntityRole.Referencing);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("Referencinghs_incident_incident_linkedtoincidentid");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_incident_incident_linkedtoincidentid", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
+				this.OnPropertyChanged("Referencinghs_incident_incident_linkedtoincidentid");
 			}
 		}
 		
