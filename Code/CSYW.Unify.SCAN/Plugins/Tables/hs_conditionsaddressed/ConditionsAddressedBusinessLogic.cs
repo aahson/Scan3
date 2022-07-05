@@ -26,7 +26,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_conditionsaddressed
         {
             if (target.hs_conditiontypes != null)
             {
-                var selectedConditions = DeserialiseJSON(target.hs_conditiontypes);
+                var selectedConditions = Extensions.EntityExtensions.Deserialize<Extensions.NtoNLookupJSON>(target.hs_conditiontypes);
                 foreach (var condition in selectedConditions)
                 {
                     //Update target for 1st item and create new record for subsquent
@@ -47,26 +47,6 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_conditionsaddressed
                         svc.Create(newCon);
                     }                    
                 }
-            }
-        }
-
-        private List<Extensions.NtoNLookupJSON> DeserialiseJSON(string jsonString)
-        {
-            using (MemoryStream stream = new MemoryStream())
-            {
-                //initialize DataContractJsonSerializer object and pass NtoNLookupJSON class type to it
-                DataContractJsonSerializer serializer = new DataContractJsonSerializer(typeof(Extensions.NtoNLookupJSON[]));
-
-                //user stream writer to write JSON string data to memory stream
-                StreamWriter writer = new StreamWriter(stream);
-                writer.Write(jsonString);
-                writer.Flush();
-
-                stream.Position = 0;
-                //get the Desrialized data
-                var convertedJSON = (Extensions.NtoNLookupJSON[])serializer.ReadObject(stream);
-
-                return convertedJSON.ToList();
             }
         }
     }
