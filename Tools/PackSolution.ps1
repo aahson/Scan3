@@ -11,9 +11,10 @@ if((Test-Path $tempFolder) -eq $true)
 New-Item -Path "$PSScriptRoot" -Name "temp" -ItemType "directory"
 
 packages\Microsoft.CrmSdk.CoreTools.9.1.0.111\content\bin\coretools\SolutionPackager.exe `
-/a:Pack `
-/p:Both `
-/f:"$PSScriptRoot\..\Solutions\UnifySCAN\" `
-/z:"$tempFolder\unmanaged.zip" `
-/l:"$tempFolder\" `
-/e:Verbose
+/action:Pack `
+/packagetype:Both `
+/folder:"$PSScriptRoot\..\Solutions\UnifySCAN\" `
+/zipfile:"$tempFolder\unmanaged.zip" `
+/map:"$PSScriptRoot\..\Solutions\mapping.xml"  `
+/log:"$tempFolder\" `
+/errorlevel:Verbose 

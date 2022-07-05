@@ -80,6 +80,7 @@
     <RolePrivilege name="prvReadhs_organisationtype" level="Global" />
     <RolePrivilege name="prvReadhs_outcome" level="Global" />
     <RolePrivilege name="prvReadhs_outcometype" level="Global" />
+    <RolePrivilege name="prvReadhs_parameter" level="Global" />
     <RolePrivilege name="prvReadhs_PersonCategory" level="Global" />
     <RolePrivilege name="prvReadhs_placement" level="Global" />
     <RolePrivilege name="prvReadhs_placementperiod" level="Global" />
@@ -112,7 +113,7 @@
     <RolePrivilege name="prvReadSharePointDocument" level="Global" />
     <RolePrivilege name="prvReadSharePointDocumentLocation" level="Global" />
     <RolePrivilege name="prvReadSubject" level="Global" />
-    <RolePrivilege name="prvWriteContact" level="Deep" />
+    <RolePrivilege name="prvWriteContact" level="Global" />
     <RolePrivilege name="prvWritehs_attachment" level="Basic" />
     <RolePrivilege name="prvWritehs_attendance" level="Global" />
     <RolePrivilege name="prvWritehs_InformationRecord" level="Global" />

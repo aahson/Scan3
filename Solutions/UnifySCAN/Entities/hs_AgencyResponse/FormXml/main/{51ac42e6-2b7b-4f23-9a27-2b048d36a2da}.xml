@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{51ac42e6-2b7b-4f23-9a27-2b048d36a2da}</formid>
+    <IntroducedVersion>0.0.1.1</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" shownavigationbar="true" showImage="false" maxWidth="1920" solutionaction="Modified">
+      <tabs>
+        <tab verticallayout="true" id="{dd2b4152-0bef-4e2e-a3b1-059832ab23eb}" IsUserDefined="1" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{c98c869c-c42c-4d55-870b-2b57150499fd}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{e6a01418-b322-4011-9aa2-a0c5e1b3920c}" showlabel="true" locklevel="0" ordinalvalue="10003">
+                        <control id="hs_respondingagencymember" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_respondingagencymember" disabled="false" uniqueid="{b85b1524-0c1d-1892-5a1b-021bc11bc841}">
+                          <parameters>
+                            <FilterRelationshipName solutionaction="Added">contact_customer_accounts</FilterRelationshipName>
+                            <DependentAttributeName solutionaction="Added">hs_agencyresponse.hs_respondingagency</DependentAttributeName>
+                            <DependentAttributeType solutionaction="Added">account</DependentAttributeType>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{60bacc05-e3ce-114e-8d29-49aa009668ad}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10004" solutionaction="Added">
+                        <labels>
+                          <label description="Responding DCSYW User" languagecode="1033" />
+                        </labels>
+                        <control id="hs_respondingdcsywuserid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_respondingdcsywuserid" disabled="false" uniqueid="{4c0e9b17-7ab2-78a7-157c-b5d82165337b}">
+                          <parameters>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <DisableViewPicker>false</DisableViewPicker>
+                            <DefaultViewId>{E88CA999-0B16-4AE9-B6A9-9EDC840D42D8}</DefaultViewId>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <footer id="{7d0a4261-fd20-43b9-b11c-e6ead8f8ec41}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{c2e3db4e-375b-42b3-a666-6b8a41d7d7f5}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{633b5c5a-6c21-463e-a586-7d7de7705466}" showlabel="false" ordinalvalue="20001" solutionaction="Added">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{b39a9be0-95bd-4a55-88fa-75140d7f1f55}" showlabel="false" ordinalvalue="30002" solutionaction="Added">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Role Id="{564DCD6B-575F-EA11-A811-000D3ACACF4A}" solutionaction="Added" />
+        <Role Id="{C6FF40F3-5C5F-EA11-A811-000D3ACACF4A}" solutionaction="Added" />
+        <Role Id="{69E714E7-5C5F-EA11-A811-000D3ACACF4A}" solutionaction="Added" />
+        <Role Id="{BC07D140-F1B6-EA11-A812-000D3ACACF4A}" solutionaction="Added" />
+        <Role Id="{B8A54985-5D5F-EA11-A811-000D3ACACF4A}" solutionaction="Added" />
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" solutionaction="Added" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" solutionaction="Added" />
+      </DisplayConditions>
+      <Navigation>
+        <NavBar />
+      </Navigation>
+      <formLibraries solutionaction="Added">
+        <Library name="hs_scan.js" libraryUniqueId="{dd59d86a-51a8-2802-45ec-1bd5875360a7}" />
+      </formLibraries>
+      <events solutionaction="Added">
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgencyResponse.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{80abd35c-8216-0b7e-861d-88ebc8d75319}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
