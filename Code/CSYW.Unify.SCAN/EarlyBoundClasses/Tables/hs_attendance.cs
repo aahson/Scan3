@@ -53,6 +53,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string hs_Incident = "hs_incident";
 			public const string hs_InformationForm = "hs_informationform";
 			public const string hs_InternalUserProxy = "hs_internaluserproxy";
+			public const string hs_linkedtoincidentid = "hs_linkedtoincidentid";
 			public const string hs_name = "hs_name";
 			public const string hs_OrganisationOther = "hs_organisationother";
 			public const string hs_Person = "hs_person";
@@ -87,6 +88,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string hs_attendance_Team_Team = "hs_attendance_Team_Team";
 			public const string hs_attendance_TeamMeetingSchedule_hs_Team = "hs_attendance_TeamMeetingSchedule_hs_Team";
 			public const string hs_Case_Stakeholders = "hs_Case_Stakeholders";
+			public const string hs_incident_hs_attendance_linkedtoincidentid = "hs_incident_hs_attendance_linkedtoincidentid";
 			public const string team_hs_attendance = "team_hs_attendance";
 		}
 		
@@ -539,6 +541,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_InternalUserProxy");
 				this.SetAttributeValue("hs_internaluserproxy", value);
 				this.OnPropertyChanged("hs_InternalUserProxy");
+			}
+		}
+		
+		/// <summary>
+		/// This field will be set on deactivation of invited stakeholders record. The purpose for this is to remove link with case so that deactivated records not appear in Document Templates.
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_linkedtoincidentid")]
+		public Microsoft.Xrm.Sdk.EntityReference hs_linkedtoincidentid
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("hs_linkedtoincidentid");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_linkedtoincidentid");
+				this.SetAttributeValue("hs_linkedtoincidentid", value);
+				this.OnPropertyChanged("hs_linkedtoincidentid");
 			}
 		}
 		
@@ -1196,6 +1218,27 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_Case_Stakeholders");
 				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_Case_Stakeholders", null, value);
 				this.OnPropertyChanged("hs_Case_Stakeholders");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_incident_hs_attendance_linkedtoincidentid
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_linkedtoincidentid")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_incident_hs_attendance_linkedtoincidentid")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Incident hs_incident_hs_attendance_linkedtoincidentid
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_incident_hs_attendance_linkedtoincidentid", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_incident_hs_attendance_linkedtoincidentid");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_incident_hs_attendance_linkedtoincidentid", null, value);
+				this.OnPropertyChanged("hs_incident_hs_attendance_linkedtoincidentid");
 			}
 		}
 		

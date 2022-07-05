@@ -972,6 +972,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N team_hs_conditionsaddressed
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("team_hs_conditionsaddressed")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed> team_hs_conditionsaddressed
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed>("team_hs_conditionsaddressed", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("team_hs_conditionsaddressed");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed>("team_hs_conditionsaddressed", null, value);
+				this.OnPropertyChanged("team_hs_conditionsaddressed");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N team_hs_teammeetingplan
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("team_hs_teammeetingplan")]

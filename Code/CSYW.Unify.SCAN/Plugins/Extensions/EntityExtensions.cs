@@ -1,4 +1,9 @@
 ﻿using Microsoft.Xrm.Sdk;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Runtime.Serialization.Json;
+using System.Text;
 
 namespace CSYW.Unify.SCAN.Plugins.Extensions
 {
@@ -26,6 +31,22 @@ namespace CSYW.Unify.SCAN.Plugins.Extensions
             }
 
             return clone.ToEntity<T>();
+        }
+
+        /// <summary>
+		/// Deserializes the specified json object. Returns list of objetcs
+		/// </summary>
+		/// <typeparam name="T"></typeparam>
+		/// <param name="jsonObject">The json object.</param>
+		/// <returns> List<T></returns>
+		public static List<T> Deserialize<T>(string jsonObject)
+        {
+            DataContractJsonSerializer serializer = new DataContractJsonSerializer(typeof(T[]));
+            using (var memoryStream = new MemoryStream(Encoding.UTF8.GetBytes(jsonObject)))
+            {
+                var dataContract = (T[])serializer.ReadObject(memoryStream);
+                return dataContract.ToList();
+            }
         }
     }
 }
