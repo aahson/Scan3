@@ -63,6 +63,12 @@ stages:
       inputs:
         searchFolder: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/Plugins.Tests'
 
+    - task: PublishBuildArtifacts@1
+      displayName: 'PUBLISH: Test results'
+      inputs:
+        PathtoPublish: '$(Agent.TempDirectory)\TestResults'
+        ArtifactName: TestResults
+      condition: succeededOrFailed()
 
     - task: PowerPlatformToolInstaller@0
       inputs:
