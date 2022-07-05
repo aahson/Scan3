@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Mapping>
+	<!-- https://docs.microsoft.com/en-us/previous-versions/dynamicscrm-2016/developers-guide/jj602987(v=crm.8)#use-the-map-command-argument -->
+	<FileToFile map="PluginAssemblies\**\CSYWUnifySCANPlugins.dll" to="..\..\Code\CSYW.Unify.SCAN\Plugins\bin\**\CSYW.Unify.SCAN.Plugins.dll" />
+	<FileToFile map="Webresources\hs_scan.js" to="..\..\Code\CSYW.Unify.SCAN\Webresources\obj\hs_scan.js" />
+</Mapping>
