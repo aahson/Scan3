@@ -40,6 +40,36 @@ stages:
         unpackedFilesFolder: '$(solutionPath)/$(solutionName)'
         versionNumber: '1.0.0.$(Build.BuildId)'
 
+    - task: NuGetToolInstaller@1
+      displayName: 'INIT: Install NuGet'
+      
+    - task: NuGetCommand@2
+      displayName: 'INIT: NuGet restore CSYW.Unify.SCAN'
+      inputs:
+        command: restore
+        restoreSolution: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'      
+
+    - task: MSBuild@1
+      displayName: 'BUILD: plugins, test libraries, cmdlets'
+      inputs:
+        solution: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'
+        clean: true
+        createLogFile: true
+        logFileVerbosity: diagnostic
+        configuration: release
+
+    - task: VSTest@2
+      displayName: 'TEST: run plugins tests'
+      inputs:
+        searchFolder: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/Plugins.Tests'
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'PUBLISH: Test results'
+      inputs:
+        PathtoPublish: '$(Agent.TempDirectory)\TestResults'
+        ArtifactName: TestResults
+      condition: succeededOrFailed()
+
     - task: PowerPlatformToolInstaller@0
       inputs:
         DefaultVersion: true
@@ -50,6 +80,7 @@ stages:
         SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
         SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_$(solutionVersionZip)_unmanaged.zip'
         SolutionType: Unmanaged
+        MapFile: '$(System.DefaultWorkingDirectory)/Solutions/mapping.xml'
 
     - task: PowerPlatformPackSolution@0
       displayName: Pack Managed Solution
@@ -57,6 +88,7 @@ stages:
         SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
         SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_managed.zip'
         SolutionType: Managed
+        MapFile: '$(System.DefaultWorkingDirectory)/Solutions/mapping.xml'
 
     - task: ArchiveFiles@2
       displayName: 'Create Team Data Package'
@@ -76,8 +108,6 @@ stages:
        archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-ReferenceData.zip' 
        replaceExistingArchive: true
 
-    - task: NuGetToolInstaller@1
-      displayName: 'INIT: Install NuGet'
 
     - task: NuGetCommand@2
       displayName: 'INIT: NuGet restore DataverseCmdlets'

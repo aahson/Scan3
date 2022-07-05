@@ -9,9 +9,6 @@
     <Import_RootNamespace>EarlyBoundClasses</Import_RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <Folder Include="$(MSBuildThisFileDirectory)Actions\" />
-  </ItemGroup>
-  <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\appaction_ClientType.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_account_hs_ag.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_agendaitem_hs_ChangeConsensus.cs" />
