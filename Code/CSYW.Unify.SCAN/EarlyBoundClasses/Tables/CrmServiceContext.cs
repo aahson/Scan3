@@ -54,6 +54,18 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed> hs_ConditionsAddressedSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed>();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_PortalTeamMembership"/> entities.
 		/// </summary>
 		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_PortalTeamMembership> hs_PortalTeamMembershipSet
