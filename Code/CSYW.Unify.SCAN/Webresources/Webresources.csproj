@@ -93,6 +93,7 @@
     <TypeScriptCompile Include="script\hs_agendaitem.ts" />
     <TypeScriptCompile Include="script\hs_attendance\Main.ts" />
     <TypeScriptCompile Include="script\hs_attendance\QuickCreate.ts" />
+    <TypeScriptCompile Include="script\Common\FilterMeetingSessionByTeam.ts" />
     <TypeScriptCompile Include="script\hs_outcome\Main.ts" />
     <TypeScriptCompile Include="script\hs_outcome\QuickCreate.ts" />
     <TypeScriptCompile Include="script\hs_powerapps.ts" />
@@ -101,6 +102,7 @@
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
   </ItemGroup>
+  <ItemGroup />
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
