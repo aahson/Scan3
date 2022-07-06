@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{8fe0776e-e58c-4623-a755-ca6d6b41b3d4}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_conditionsaddressedid">
+          <cell name="hs_name" width="150" />
+          <cell name="hs_details" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hs_conditionsaddressed">
+          <attribute name="hs_conditionsaddressedid" />
+          <attribute name="hs_name" />
+          <order attribute="hs_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="hs_details" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.1</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Conditions Addressed" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
