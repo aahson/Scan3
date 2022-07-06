@@ -78,8 +78,12 @@ stages:
         restoreDirectory: 'packages'
 
     - task: PowerShell@2
+      displayName: 'PACKAGE SOLUTION: managed and unmanged'
       inputs:
         filePath: '$(System.DefaultWorkingDirectory)/Pipelines/PackSolution.ps1' 
+        arguments: > # Use this to avoid newline characters in multiline string
+          -solutionName '$(solutionName)'
+          -ArtifactStagingDirectory '$(Build.ArtifactStagingDirectory)'
 
     # - task: PowerPlatformToolInstaller@0
       # inputs:
