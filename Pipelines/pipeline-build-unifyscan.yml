@@ -75,6 +75,7 @@ stages:
       inputs:
         command: restore
         restoreSolution: '$(System.DefaultWorkingDirectory)/Pipelines/packages.config'   
+        restoreDirectory: 'packages'
 
     - task: PowerShell@2
       inputs:
