@@ -71,10 +71,10 @@ stages:
       condition: succeededOrFailed()
 
      - task: NuGetCommand@2
-      displayName: 'NUGT: pipeline dependencies'
-      inputs:
-        command: restore
-        restoreSolution: '$(System.DefaultWorkingDirectory)/Pipelines/packages.config'   
+       displayName: 'NUGT: pipeline dependencies'
+       inputs:
+         command: restore
+         restoreSolution: '$(System.DefaultWorkingDirectory)/Pipelines/packages.config'   
 
      - task: PowerShell@2
         inputs:
