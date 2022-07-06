@@ -71,7 +71,7 @@ stages:
       condition: succeededOrFailed()
 
     - task: NuGetCommand@2
-      displayName: 'NUGT: pipeline dependencies'
+      displayName: 'NUGET: get pipeline dependencies'
       inputs:
         command: restore
         restoreSolution: '$(System.DefaultWorkingDirectory)/Pipelines/packages.config'   
@@ -86,6 +86,7 @@ stages:
           -solutionName $(solutionName)
           -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)
           -DefaultWorkingDirectory $(System.DefaultWorkingDirectory)
+          -coreToolsPath $(System.DefaultWorkingDirectory)/Pipelines/packages/Microsoft.CrmSdk.CoreTools.9.1.0.111\content\bin\coretools
 
     # - task: PowerPlatformToolInstaller@0
       # inputs:
@@ -97,7 +98,6 @@ stages:
         # SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
         # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_$(solutionVersionZip)_unmanaged.zip'
         # SolutionType: Unmanaged
-        # MapFile: '$(System.DefaultWorkingDirectory)/Solutions/mapping.xml'
 
     # - task: PowerPlatformPackSolution@0
       # displayName: Pack Managed Solution
@@ -105,7 +105,6 @@ stages:
         # SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
         # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_managed.zip'
         # SolutionType: Managed
-        # MapFile: '$(System.DefaultWorkingDirectory)/Solutions/mapping.xml'
 
     - task: ArchiveFiles@2
       displayName: 'Create Team Data Package'
@@ -127,7 +126,7 @@ stages:
 
 
     - task: NuGetCommand@2
-      displayName: 'INIT: NuGet restore DataverseCmdlets'
+      displayName: 'NUGET: restore DataverseCmdlets packages'
       inputs:
         command: restore
         restoreSolution: '$(System.DefaultWorkingDirectory)/Tools/DataverseCmdlets.sln'

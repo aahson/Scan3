@@ -1,18 +1,17 @@
-﻿param ($solutionName, $ArtifactStagingDirectory, $DefaultWorkingDirectory)
+﻿param ($solutionName, $ArtifactStagingDirectory, $DefaultWorkingDirectory, $coreToolsPath)
 
-$solutionName
-$ArtifactStagingDirectory
-$DefaultWorkingDirectory
+$solutionPackagerExe = "$coreToolsPath\SolutionPackager.exe"
 
+$folder = "$DefaultWorkingDirectory\Solutions\$solutionName\"
+$mapFile = "$DefaultWorkingDirectory\Solutions\mapping.xml"
+$zipFile = "$ArtifactStagingDirectory/$solutionName.zip"
+$logDir = "$ArtifactStagingDirectory";
 
-
-$ErrorActionPreference  = "Stop";
-
-.\packages\Microsoft.CrmSdk.CoreTools.9.1.0.111\content\bin\coretools\SolutionPackager.exe `
+& $solutionPackagerExe `
 /action:Pack `
 /packagetype:Both `
-/folder:"$PSScriptRoot\..\Solutions\$solutionName\" `
-/zipfile:"$ArtifactStagingDirectory/$solutionName.zip" `
-/map:"$PSScriptRoot\..\Solutions\mapping.xml"  `
-/log:"$ArtifactStagingDirectory" `
-/errorlevel:Verbose 
+/folder: $folder `
+/map: $mapFile `
+/zipfile: $zipFile `
+/log: $logDir `
+/errorlevel:Verbose
