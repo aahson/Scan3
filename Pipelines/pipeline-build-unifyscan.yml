@@ -41,10 +41,10 @@ stages:
         versionNumber: '1.0.0.$(Build.BuildId)'
 
     - task: NuGetToolInstaller@1
-      displayName: 'INIT: Install NuGet'
+      displayName: 'NUGET: Install NuGet'
       
     - task: NuGetCommand@2
-      displayName: 'INIT: NuGet restore CSYW.Unify.SCAN'
+      displayName: 'NUGET: NuGet restore CSYW.Unify.SCAN'
       inputs:
         command: restore
         restoreSolution: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'      
@@ -70,25 +70,41 @@ stages:
         ArtifactName: TestResults
       condition: succeededOrFailed()
 
-    - task: PowerPlatformToolInstaller@0
+    - task: NuGetCommand@2
+      displayName: 'NUGET: get pipeline dependencies'
       inputs:
-        DefaultVersion: true
+        command: restore
+        restoreSolution: '$(System.DefaultWorkingDirectory)/Pipelines/packages.config'   
+        restoreDirectory: 'packages'
 
-    - task: PowerPlatformPackSolution@0
-      displayName: Pack Unmanaged Solution
+    - task: PowerShell@2
+      displayName: 'PACKAGE SOLUTION: managed and unmanged'
       inputs:
-        SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
-        SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_$(solutionVersionZip)_unmanaged.zip'
-        SolutionType: Unmanaged
-        MapFile: '$(System.DefaultWorkingDirectory)/Solutions/mapping.xml'
+        targetType: 'filePath'
+        filePath: '$(System.DefaultWorkingDirectory)/Pipelines/PackSolution.ps1' 
+        arguments: > # Use this to avoid newline characters in multiline string
+          -solutionName $(solutionName)
+          -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)
+          -DefaultWorkingDirectory $(System.DefaultWorkingDirectory)
+          -coreToolsPath $(System.DefaultWorkingDirectory)/Pipelines/packages/Microsoft.CrmSdk.CoreTools.9.1.0.111\content\bin\coretools
 
-    - task: PowerPlatformPackSolution@0
-      displayName: Pack Managed Solution
-      inputs:
-        SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
-        SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_managed.zip'
-        SolutionType: Managed
-        MapFile: '$(System.DefaultWorkingDirectory)/Solutions/mapping.xml'
+    # - task: PowerPlatformToolInstaller@0
+      # inputs:
+        # DefaultVersion: true
+
+    # - task: PowerPlatformPackSolution@0
+      # displayName: Pack Unmanaged Solution
+      # inputs:
+        # SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
+        # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_$(solutionVersionZip)_unmanaged.zip'
+        # SolutionType: Unmanaged
+
+    # - task: PowerPlatformPackSolution@0
+      # displayName: Pack Managed Solution
+      # inputs:
+        # SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
+        # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_managed.zip'
+        # SolutionType: Managed
 
     - task: ArchiveFiles@2
       displayName: 'Create Team Data Package'
@@ -110,7 +126,7 @@ stages:
 
 
     - task: NuGetCommand@2
-      displayName: 'INIT: NuGet restore DataverseCmdlets'
+      displayName: 'NUGET: restore DataverseCmdlets packages'
       inputs:
         command: restore
         restoreSolution: '$(System.DefaultWorkingDirectory)/Tools/DataverseCmdlets.sln'
