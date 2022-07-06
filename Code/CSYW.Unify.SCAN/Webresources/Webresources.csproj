@@ -94,6 +94,8 @@
     <TypeScriptCompile Include="script\hs_attendance\Main.ts" />
     <TypeScriptCompile Include="script\hs_attendance\QuickCreate.ts" />
     <TypeScriptCompile Include="script\Common\FilterMeetingSessionByTeam.ts" />
+    <TypeScriptCompile Include="script\hs_conditionsaddressed\Main.ts" />
+    <TypeScriptCompile Include="script\hs_conditionsaddressed\QuickCreate.ts" />
     <TypeScriptCompile Include="script\hs_outcome\Main.ts" />
     <TypeScriptCompile Include="script\hs_outcome\QuickCreate.ts" />
     <TypeScriptCompile Include="script\hs_powerapps.ts" />

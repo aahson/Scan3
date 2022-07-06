@@ -15,19 +15,23 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Absent", 5)]
+		[OptionSetMetadataAttribute("Absent", 4)]
 		Absent = 717710005,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Attended", 2)]
+		[OptionSetMetadataAttribute("Apology", 2)]
+		Apology = 717710004,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Attended", 1)]
 		Attended = 717710002,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Attended Remotely", 3)]
+		[OptionSetMetadataAttribute("Attended Remotely", 5)]
 		AttendedRemotely = 717710003,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Cancelled", 7)]
+		[OptionSetMetadataAttribute("Cancelled", 8)]
 		Cancelled = 717710007,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -35,15 +39,15 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		Invited = 717710000,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Partial Attendance", 1)]
+		[OptionSetMetadataAttribute("No response to invite", 3)]
+		Noresponsetoinvite = 717710009,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Partial Attendance", 6)]
 		PartialAttendance = 717710001,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Pre-Arranged Absence", 4)]
-		PreArrangedAbsence = 717710004,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Substituted by Proxy", 6)]
+		[OptionSetMetadataAttribute("Substituted by Proxy", 7)]
 		SubstitutedbyProxy = 717710006,
 	}
 }

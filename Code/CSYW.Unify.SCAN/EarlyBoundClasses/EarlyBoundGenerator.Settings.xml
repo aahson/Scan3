@@ -22,6 +22,7 @@
     <EntitiesToSkip />
     <EntitiesWhitelist>hs_agendaitem|
 hs_attendance|
+hs_conditionsaddressed|
 hs_portalteammembership|
 hs_teammeetingplan|
 incident|
