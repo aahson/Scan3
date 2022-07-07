@@ -41,7 +41,18 @@
                       <cell showlabel="true" locklevel="0" id="{d62377a8-b3b1-4e45-bfc9-89735abc2211}" ordinalvalue="20013" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{d913e177-6007-42ae-9329-ef4c4779541f}" showlabel="true" locklevel="0" ordinalvalue="10016" solutionaction="Modified" />
+                      <cell id="{d913e177-6007-42ae-9329-ef4c4779541f}" showlabel="true" locklevel="0" ordinalvalue="10016" solutionaction="Modified">
+                        <control id="hs_team" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_team" disabled="false" uniqueid="{b990540c-0b9e-7e90-73de-5325e63d0c7d}" solutionaction="Modified">
+                          <parameters>
+                            <DefaultViewId solutionaction="Modified">{04B6F406-46FE-EC11-82E6-002248180A05}</DefaultViewId>
+                            <AvailableViewIds solutionaction="Modified">{04B6F406-46FE-EC11-82E6-002248180A05},{57E39843-404C-48E5-B1D9-1889098FB65C}</AvailableViewIds>
+                            <AutoResolve solutionaction="Added">true</AutoResolve>
+                            <DisableMru solutionaction="Added">false</DisableMru>
+                            <DisableQuickFind solutionaction="Added">false</DisableQuickFind>
+                            <AllowFilterOff solutionaction="Added">false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
                       <cell showlabel="true" locklevel="0" id="{2e84eeb4-8dd3-49c6-815f-73f8e331327e}" ordinalvalue="20015" solutionaction="Modified" />
                     </row>
                     <row>
