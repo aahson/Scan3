@@ -38,7 +38,19 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{68d586a3-7455-4b28-ada0-03cd91251928}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Modified" />
+                      <cell id="{68d586a3-7455-4b28-ada0-03cd91251928}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Modified">
+                        <control id="hs_team" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_team" disabled="false" uniqueid="{3091a331-68dc-eed0-346e-157d7e7a0a05}" solutionaction="Modified">
+                          <parameters solutionaction="Added">
+                            <DefaultViewId>{C1592911-B96D-EA11-A811-000D3ACACF4A}</DefaultViewId>
+                            <AvailableViewIds>{C1592911-B96D-EA11-A811-000D3ACACF4A},{57E39843-404C-48E5-B1D9-1889098FB65C}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
                     </row>
                     <row>
                       <cell id="{98691de1-bc72-142a-26ec-59801bd14597}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Removed" />
