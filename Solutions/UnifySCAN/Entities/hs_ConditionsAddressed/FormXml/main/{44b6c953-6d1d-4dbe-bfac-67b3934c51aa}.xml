@@ -17,6 +17,15 @@
                       <cell id="{09a26f01-285f-4fdf-9ef0-17f9503bacaf}" showlabel="true" locklevel="0" ordinalvalue="10001" solutionaction="Removed" />
                     </row>
                     <row>
+                      <cell id="{a78b20dc-30f1-4161-bbdd-ad4e8e0fa86a}" showlabel="true" locklevel="0" ordinalvalue="10003" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{adf1fa7c-865b-41b2-a167-bde19156843c}" showlabel="true" locklevel="0" ordinalvalue="10004" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{0ccc7882-9509-4e32-b05c-2751b59d0dca}" rowspan="1" colspan="1" ordinalvalue="10005" solutionaction="Removed" />
+                    </row>
+                    <row>
                       <cell id="{3067be8b-2cbe-7149-2168-7ce044e48963}" showlabel="true" locklevel="0" ordinalvalue="10001" solutionaction="Added">
                         <labels>
                           <label description="Other Details" languagecode="1033" />
@@ -32,7 +41,7 @@
         </tab>
       </tabs>
       <Navigation solutionaction="Added">
-        <NavBar></NavBar>
+        <NavBar />
         <NavBarAreas>
           <NavBarArea Id="Info">
             <Titles>
