@@ -39,6 +39,20 @@
                 </section>
               </sections>
             </column>
+            <column width="33%" id="1">
+              <sections>
+                <section id="02DECBA0-3AE2-484D-A19F-C5353AF4F4F2" name="tab_1_column_2_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{07b397cc-4433-4063-89e9-145347e29f83}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{0301304d-2f61-40ac-972c-bfb8aeb2ef59}" showlabel="true" locklevel="0" labelid="{970897a5-a9b8-4fce-ac90-8ad0a7f7e630}" ordinalvalue="10001" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{e12ad403-1f6b-4908-8a14-628f82779bb8}" showlabel="true" locklevel="0" labelid="{a9c40166-578a-4339-92fd-e5552be74263}" ordinalvalue="10002" solutionaction="Removed" />
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
             <column width="33%" id="2">
               <sections>
                 <section id="46FD66EA-B686-41D9-AAE0-C565BD78EC1F" name="tab_1_column_3_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{c32a7050-20ac-473c-885d-225c06db34b5}" locklevel="0" celllabelalignment="Left" celllabelposition="Left" visible="false" ordinalvalue="0" solutionaction="Modified">
