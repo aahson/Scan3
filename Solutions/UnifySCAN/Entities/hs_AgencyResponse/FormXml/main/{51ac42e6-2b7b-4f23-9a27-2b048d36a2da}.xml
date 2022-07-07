@@ -7,7 +7,7 @@
     <FormActivationState>1</FormActivationState>
     <form headerdensity="HighWithControls" shownavigationbar="true" showImage="false" maxWidth="1920" solutionaction="Modified">
       <tabs>
-        <tab verticallayout="true" id="{dd2b4152-0bef-4e2e-a3b1-059832ab23eb}" IsUserDefined="1" ordinalvalue="0">
+        <tab verticallayout="true" id="{dd2b4152-0bef-4e2e-a3b1-059832ab23eb}" IsUserDefined="1" expanded="true" ordinalvalue="0" solutionaction="Modified">
           <columns>
             <column width="100%" id="0">
               <sections>
@@ -41,6 +41,32 @@
                         </control>
                       </cell>
                     </row>
+                  </rows>
+                </section>
+                <section name="{dd2b4152-0bef-4e2e-a3b1-059832ab23eb}_section_2" showlabel="false" showbar="false" locklevel="0" id="{d43c1d01-0bab-bb02-3a78-7ac9d3907b65}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="1" solutionaction="Added">
+                  <labels>
+                    <label description="Coordinator" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{be205d6e-b10e-3826-b213-ce2495a62a6a}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="Change accepted by Coordinator" languagecode="1033" />
+                        </labels>
+                        <control id="hs_changeacceptedbycoordinator" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="hs_changeacceptedbycoordinator" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{16b89ce2-6bbb-9920-0c50-da6982315c49}" showlabel="true" locklevel="0" rowspan="4" ordinalvalue="10001">
+                        <labels>
+                          <label description="Coordinator Comment" languagecode="1033" />
+                        </labels>
+                        <control id="hs_coordinatorcomment" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_coordinatorcomment" disabled="false" uniqueid="{d74769e0-1d85-008c-dd17-e07a9a2d1670}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
                   </rows>
                 </section>
               </sections>
