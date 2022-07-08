@@ -36,7 +36,7 @@
             let hs_whowillbeinformedandbywhom: Xrm.Controls.StringControl = formContext.getControl("hs_whowillbeinformedandbywhom");
             let hs_whyisthedecisiontonotinformthechildparent: Xrm.Controls.StringControl = formContext.getControl("hs_whyisthedecisiontonotinformthechildparent");
 
-            if (hs_childparenttobeinformedofscanreferralcode.getValue() === 717710000) {
+            if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170000) { //Yes
 
                 hs_whowillbeinformedandbywhom.setVisible(true);
                 hs_whowillbeinformedandbywhom.getAttribute().setRequiredLevel("required");
@@ -44,7 +44,7 @@
                 hs_whyisthedecisiontonotinformthechildparent.setVisible(false);
                 hs_whyisthedecisiontonotinformthechildparent.getAttribute().setRequiredLevel("none");
 
-            } else if (hs_childparenttobeinformedofscanreferralcode.getValue() === 717710001) {
+            } else if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170001) { //No
 
                 hs_whyisthedecisiontonotinformthechildparent.setVisible(true);
                 hs_whyisthedecisiontonotinformthechildparent.getAttribute().setRequiredLevel("required");
@@ -73,10 +73,10 @@
             let hs_whowillbeinformedandbywhom: Xrm.Attributes.StringAttribute = formContext.getAttribute("hs_whowillbeinformedandbywhom");
             let hs_whyisthedecisiontonotinformthechildparent: Xrm.Attributes.StringAttribute = formContext.getAttribute("hs_whyisthedecisiontonotinformthechildparent");
 
-            if (hs_childparenttobeinformedofscanreferralcode.getValue() === 717710000) {
+            if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170000) { //Yes
                 hs_whyisthedecisiontonotinformthechildparent.setValue(null);
 
-            } else if (hs_childparenttobeinformedofscanreferralcode.getValue() === 717710001) {
+            } else if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170001) { //No
                 hs_whowillbeinformedandbywhom.setValue(null);
             } else {
                 hs_whyisthedecisiontonotinformthechildparent.setValue(null);
