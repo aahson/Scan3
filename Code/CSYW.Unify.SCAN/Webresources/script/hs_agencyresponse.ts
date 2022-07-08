@@ -1,4 +1,4 @@
-﻿namespace Unify.SCAN {
+﻿export namespace Unify.SCAN {
     export class AgencyResponse {
         public static OnLoad(executionContext) {  
             let formContext: Xrm.FormContext = executionContext.getFormContext();

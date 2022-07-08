@@ -1,4 +1,4 @@
-﻿namespace Unify.SCAN.Common {
+﻿export namespace Unify.SCAN.Common {
     export class FilterMeetingSessionByTeam {
         formContext: Xrm.FormContext;
         scanTeamAttribute: Xrm.Attributes.LookupAttribute;

@@ -3,6 +3,6 @@
  */
 export abstract class ModelDrivenAppForm {
     abstract OnLoad(executionContext: Xrm.Events.EventContext): void;
-    
-    abstract OnSave(executionContext: Xrm.Events.EventContext): void; 
+
+    abstract OnSave(executionContext: Xrm.Events.EventContext): void;
 }

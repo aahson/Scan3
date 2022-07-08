@@ -1,10 +1,12 @@
-﻿namespace Unify.SCAN {
+﻿import { Unify as UnifyCommon } from "./Common/FilterMeetingSessionByTeam";
+
+export namespace Unify.SCAN {
     export class AgendaItem {
         public static OnLoad(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
 
             // See Bug 25541: SCAN - Meeting session dropdown doesn't filter by SCAN team
-            Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_team", "hs_meetingsession");
+            UnifyCommon.SCAN.Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_team", "hs_meetingsession");
        }
 
         /**

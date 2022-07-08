@@ -6,3 +6,15 @@
 ***Working on Visual Studio***
 - The Typescript version is derived from the Microsoft.TypeScript.MSBuild version (currently 4.7.4) restored from Nuget (defined in the package.config file within the Webresources csproj)
 - Note: might be issues with Intellisense if you use Resharper on the null-condition (?.) operator
+
+***Build process: WIP***
+- go to the root folder for Webresources "$unify-products-scan\Code\CSYW.Unify.SCAN\Webresources"
+- enter command `npm install -g rollup` // install rollup.js globally
+- enter command `npm install` // to resolve dev dependencies
+- enter command `npm run build` // to build hs_scan.js to the dist folder
+
+***TypseScript structure***
+- Always have a index.ts (barrel file) in each folder structure
+- The index.ts just needs to export all from the folder 
+- In the build file `script/hs_scan.ts` remember to include to folders / files you want to compile
+- Remember to add the import to the `export default` object dictionary

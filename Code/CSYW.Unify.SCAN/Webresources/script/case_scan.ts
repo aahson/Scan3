@@ -1,5 +1,3 @@
-/// <reference path='../types/Xrm.ts' />
-
 import { ModelDrivenAppForm } from "./ModelDrivenAppForm";
 
 namespace Unify.SCAN {
