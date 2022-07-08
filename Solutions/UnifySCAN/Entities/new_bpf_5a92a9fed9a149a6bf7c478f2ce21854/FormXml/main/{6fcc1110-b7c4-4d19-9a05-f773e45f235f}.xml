@@ -15,12 +15,12 @@
                   <rows>
                     <row>
                       <cell id="{86bf0577-81a0-4d11-aca1-79911e174b25}" showlabel="true" visible="true" labelid="{ba66d9cb-aef5-45e0-8fa5-82597402ebbc}" ordinalvalue="10000">
-                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_approvingcorememberrepresentative" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="hs_approvingcorememberrepresentative" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="true" disabled="false" />
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_approvingcorememberrepresentative" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="hs_approvingcorememberrepresentative" disabled="false" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" solutionaction="Modified" />
                       </cell>
                     </row>
                     <row>
                       <cell id="{a8cb20f5-4fd8-47ef-a725-7668bd8041a5}" showlabel="true" visible="true" labelid="{a4c1f86d-13fb-4aa2-a274-8396139bd096}" ordinalvalue="10001">
-                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_submitforapproval" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="hs_submitforapproval" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="true" disabled="false" />
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_submitforapproval" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="hs_submitforapproval" disabled="false" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" solutionaction="Modified" />
                       </cell>
                     </row>
                     <row>
@@ -165,6 +165,9 @@
             <column width="100%" id="0">
               <sections>
                 <section showbar="false" columns="1" id="{f79b5899-88be-e748-5cdb-075e453b76b0}" name="StageStep45_section1" labelid="{756c658c-35dc-4cdc-9be0-99d91eff208d}" ordinalvalue="0">
+                  <labels>
+                    <label description="" languagecode="1033" solutionaction="Modified" />
+                  </labels>
                   <rows>
                     <row>
                       <cell id="{e7ec2e89-7408-47b4-84aa-83bef3cf1ae8}" showlabel="true" visible="true" labelid="{60f9db14-fba8-4100-986f-212c333d300f}" ordinalvalue="10000">
