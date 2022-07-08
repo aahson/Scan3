@@ -126,7 +126,37 @@
                 <section name="tab_2_section_9" id="0bb4f3f2-1229-47c8-aaf4-4d63bbf7787c" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{08d72896-998b-4688-a8a2-39877f004afb}" ordinalvalue="4" solutionaction="Removed" />
                 <section name="RecommendationSection" id="93526109-43dd-4a6f-9c6a-819cf38aeea0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ebcdb687-a61b-44e8-96ad-3eac8af52b44}" ordinalvalue="4" solutionaction="Modified" />
                 <section name="DepartureSection" id="1ee7d2a0-5238-4d9f-840e-56c05196b267" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{b546dd37-d5a8-45db-8451-4d208b7ffc8e}" ordinalvalue="5" solutionaction="Modified" />
-                <section name="ContactParentSection" id="c003d52e-8c05-421b-bf10-575ef46889dd" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{9f5f0124-756c-4bb9-a6e8-c4bc29d03870}" ordinalvalue="6" solutionaction="Modified" />
+                <section name="ContactParentSection" id="c003d52e-8c05-421b-bf10-575ef46889dd" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="250" labelid="{9f5f0124-756c-4bb9-a6e8-c4bc29d03870}" ordinalvalue="6" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{f4ecc865-03d5-4ca8-b822-3247e29267c2}" showlabel="true" locklevel="0" labelid="{54c80700-0fdc-41dc-b5cd-490ba0398e64}" ordinalvalue="10000" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{0c435116-b689-190d-c398-694e3d29e9e6}" showlabel="true" locklevel="0" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="Child / parent to be informed of SCAN referral?" languagecode="1033" />
+                        </labels>
+                        <control id="hs_childparenttobeinformedofscanreferralcode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="hs_childparenttobeinformedofscanreferralcode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{26c860ac-0159-e78a-e09b-ca8471814747}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="Who will be informed and by whom?" languagecode="1033" />
+                        </labels>
+                        <control id="hs_whowillbeinformedandbywhom" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_whowillbeinformedandbywhom" disabled="false" uniqueid="{9bc48953-7cdd-8345-8a49-2373b38c3666}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{44519513-23d6-c06b-d4e0-757dd6936851}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Why is the decision to not inform the child/parent" languagecode="1033" />
+                        </labels>
+                        <control id="hs_whyisthedecisiontonotinformthechildparent" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_whyisthedecisiontonotinformthechildparent" disabled="false" uniqueid="{b00d9870-e780-db52-b58b-5063c57c98ca}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
                 <section name="OutcomeSection" id="731d36e7-99ae-4ff6-9ba7-82684e3e7a84" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{487b4a45-e569-488b-baa1-9a207fda74c0}" ordinalvalue="7" solutionaction="Modified" />
                 <section name="tab_2_section_10" id="040e4f56-f90d-44b2-a1af-177a3a7d2e52" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{dadff94d-b104-4edf-86b5-b47d6ed288bb}" visible="false" ordinalvalue="8" solutionaction="Modified" />
                 <section name="meeting_minutes_section_13" id="40ce0b41-f784-4eaa-a856-8b5bfb1ac5f6" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="9" solutionaction="Modified" />

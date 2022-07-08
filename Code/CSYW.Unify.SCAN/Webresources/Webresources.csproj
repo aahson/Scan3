@@ -105,6 +105,8 @@
     <TypeScriptCompile Include="script\hs_outcome\Main.ts" />
     <TypeScriptCompile Include="script\hs_outcome\QuickCreate.ts" />
     <TypeScriptCompile Include="script\hs_powerapps.ts" />
+    <TypeScriptCompile Include="script\incident\incident_bpf.ts" />
+    <TypeScriptCompile Include="types\Xrm.ts" />
     <TypeScriptCompile Include="script\hs_scan.ts" />
     <TypeScriptCompile Include="script\ModelDrivenAppForm.ts" />
   </ItemGroup>
