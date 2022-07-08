@@ -1,5 +1,5 @@
 ﻿//Person Search Power Apps
-function openPowerApps(primaryControl) {
+export function openPowerApps(primaryControl) {
     var formContext = primaryControl;
 
     var Name = (formContext.getAttribute("hs_subjectfullname") != null) ? formContext.getAttribute("hs_subjectfullname").getValue() : null;
@@ -30,7 +30,7 @@ function openPowerApps(primaryControl) {
 }
 
 //Case Details Power Apps
-function openCaseDetailsPowerApps(primaryControl) {
+export function openCaseDetailsPowerApps(primaryControl) {
     var formContext = primaryControl;
     var PersonID = (formContext.getAttribute("hs_personid") != null) ? formContext.getAttribute("hs_personid").getValue() : null;
     var IsDuplicatePerson = (formContext.getAttribute("hs_isduplicateperson") != null) ? formContext.getAttribute("hs_isduplicateperson").getValue() : null;

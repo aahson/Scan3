@@ -1,4 +1,4 @@
-namespace Unify.SCAN.Incident {
+export namespace Unify.SCAN.Incident {
     export class BPF {
         public static OnLoad(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();

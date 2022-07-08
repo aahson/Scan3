@@ -6,7 +6,7 @@ export namespace Unify.SCAN {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
 
             // See Bug 25541: SCAN - Meeting session dropdown doesn't filter by SCAN team
-            Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_team", "hs_meetingsession");
+            UnifyCommon.SCAN.Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_team", "hs_meetingsession");
             AgendaItem.SetChildParentFieldsVisibilityandRequirementLevel(executionContext);
             //On change events
             let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedofscanreferralcode");

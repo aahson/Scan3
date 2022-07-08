@@ -1,4 +1,4 @@
-﻿namespace Unify.SCAN.Attendance {
+﻿export namespace Unify.SCAN.Attendance {
     /** Used on the quick create form for Attendance table */
     export class QuickCreate {
         public static OnLoad(executionContext) {
