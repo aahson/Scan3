@@ -70,6 +70,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include=".eslintrc.js" />
     <Content Include="images\hs_add_icon.svg" />
     <Content Include="rollup.config.js" />
     <TypeScriptCompile Include="script\Common\index.ts" />
@@ -111,7 +112,7 @@
     <TypeScriptCompile Include="script\hs_outcome\QuickCreate.ts" />
     <TypeScriptCompile Include="script\hs_powerapps.ts" />
     <TypeScriptCompile Include="script\incident\incident_bpf.ts" />
-    <TypeScriptCompile Include="script\hs_scan.ts" />
+    <TypeScriptCompile Include="script\main.ts" />
     <TypeScriptCompile Include="script\ModelDrivenAppForm.ts" />
   </ItemGroup>
   <ItemGroup>

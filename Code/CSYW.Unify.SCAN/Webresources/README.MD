@@ -18,3 +18,14 @@
 - The index.ts just needs to export all from the folder 
 - In the build file `script/hs_scan.ts` remember to include to folders / files you want to compile
 - Remember to add the import to the `export default` object dictionary
+
+
+***Working on Visual Studio***
+- Navigate to "Tools" > "Options".
+- Select "Text Editor" on the left pane.
+- Expand "JavaScript/TypeScript".
+- Choose "Linting" > "General"
+- Check the "Enable ESLint" box to enable it. Uncheck it to disable it. Select "OK" when you're done.
+
+***Working in VS Code***
+- Install ESLint extension (https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)

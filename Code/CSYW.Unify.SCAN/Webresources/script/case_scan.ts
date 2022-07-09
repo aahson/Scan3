@@ -1,12 +1,10 @@
-import { ModelDrivenAppForm } from "./ModelDrivenAppForm";
+import { ModelDrivenAppForm } from './ModelDrivenAppForm';
 
-namespace Unify.SCAN {
-   
+export namespace Unify.SCAN {
     /**
      * Defines handlers for the Case / Referral form
      */
     export class Case extends ModelDrivenAppForm {
-
         /**
          * Handles the OnLoad event for the form
          * @param executionContext the injected execution context
@@ -14,7 +12,7 @@ namespace Unify.SCAN {
         public OnLoad(executionContext: Xrm.Events.EventContext): void {
             const formContext = executionContext.getFormContext();
             this.SetReferralRejectionVisibility(executionContext);
-            formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptance")?.getAttribute()?.addOnChange(this.SetReferralRejectionVisibility);
+            formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptance')?.getAttribute()?.addOnChange(this.SetReferralRejectionVisibility);
             this.SetPersonId(executionContext);
         }
 
@@ -27,14 +25,14 @@ namespace Unify.SCAN {
         private SetReferralRejectionVisibility(executionContext: Xrm.Events.EventContext): void {
             const formContext = executionContext.getFormContext();
             const REJECTED = 717710001;
-            const caseAcceptance = formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptance")?.getAttribute()?.getValue();
+            const caseAcceptance = formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptance')?.getAttribute()?.getValue();
             if (caseAcceptance === REJECTED) {
-                formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptancedetails")?.setVisible(true);
-                formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptancedetails")?.getAttribute()?.setRequiredLevel("required");
+                formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptancedetails')?.setVisible(true);
+                formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptancedetails')?.getAttribute()?.setRequiredLevel('required');
             } else {
-                formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptancedetails")?.getAttribute()?.setRequiredLevel("none");
-                formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptancedetails")?.getAttribute()?.setValue(null);
-                formContext?.getControl<Xrm.Controls.StandardControl>("header_process_hs_caseacceptancedetails")?.setVisible(false);
+                formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptancedetails')?.getAttribute()?.setRequiredLevel('none');
+                formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptancedetails')?.getAttribute()?.setValue(null);
+                formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptancedetails')?.setVisible(false);
             }
         }
 
@@ -44,8 +42,7 @@ namespace Unify.SCAN {
          * @param executionContext the injected execution context
          */
         private SetPersonId(executionContext: Xrm.Events.EventContext): void {
-            const personDetailStringified = sessionStorage.getItem("personDetails");
-            
+            const personDetailStringified = sessionStorage.getItem('personDetails');
             if (personDetailStringified !== null && personDetailStringified !== undefined) {
                 const personDetail = JSON.parse(personDetailStringified) as PersonDetail;
                 const formContext = executionContext.getFormContext();
@@ -61,12 +58,12 @@ namespace Unify.SCAN {
         }
     }
 
+    export class PersonName {
+        public formattedName: string;
+    }
+
     export class PersonDetail {
         public personID: string;
         public names: Array<PersonName>;
-    }
-
-    export class PersonName {
-        public formattedName: string;
     }
 }
