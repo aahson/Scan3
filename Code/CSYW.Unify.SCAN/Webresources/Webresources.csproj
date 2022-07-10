@@ -79,6 +79,7 @@
     <TypeScriptCompile Include="script\hs_conditionsaddressed\index.ts" />
     <TypeScriptCompile Include="script\hs_outcome\index.ts" />
     <TypeScriptCompile Include="script\incident\index.ts" />
+    <TypeScriptCompile Include="script\incident\RibbonCommand.ts" />
     <TypeScriptCompile Include="types\Xrm.ts" />
   </ItemGroup>
   <ItemGroup>

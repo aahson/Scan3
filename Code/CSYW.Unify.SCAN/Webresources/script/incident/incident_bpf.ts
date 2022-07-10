@@ -1,12 +1,14 @@
+
 export namespace Unify.SCAN.Incident {
+
     export class BPF {
         public static OnLoad(executionContext) {
-            let formContext: Xrm.FormContext = executionContext.getFormContext();
+            let formContext: Xrm.FormContext = executionContext.getFormContext(); 
 
             // Initialise fields as required
-            BPF.SetFieldsRequiredOrNotRequired(true, formContext);
+            BPF.SetFieldsRequiredOrNotRequired(true, formContext); 
             
-            /**
+            /** 
              * See Bug 43398 - SCAN - Cancelling referral shows unnecessary mandatory field errors
              */
             formContext.data.process.addOnStageSelected(BPF.StageSelectedEvent);
@@ -19,7 +21,7 @@ export namespace Unify.SCAN.Incident {
          * and the 'hs_submitforapproval' fields not required. When it is 'No', these fields should be required.
          * This method will create an 'on change' event handler to listen to changes to the hs_cancelreferral field.
          * Method 'HandleCancelReferralFieldChange' will be invoked on change.
-         * @param executionContext
+         * @param executionContext 
          */
         private static StageSelectedEvent(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
@@ -110,3 +112,4 @@ export namespace Unify.SCAN.Incident {
         }
     }
 }
+    

@@ -1,15 +1,14 @@
-import { ModelDrivenAppForm } from './ModelDrivenAppForm';
-
 export namespace Unify.SCAN {
+
     /**
      * Defines handlers for the Case / Referral form
      */
-    export class Case extends ModelDrivenAppForm {
+    export class Case {
         /**
          * Handles the OnLoad event for the form
          * @param executionContext the injected execution context
          */
-        public OnLoad(executionContext: Xrm.Events.EventContext): void {
+        public static OnLoad(executionContext: Xrm.Events.EventContext): void {
             const formContext = executionContext.getFormContext();
             this.SetReferralRejectionVisibility(executionContext);
             formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptance')?.getAttribute()?.addOnChange(this.SetReferralRejectionVisibility);
@@ -22,7 +21,7 @@ export namespace Unify.SCAN {
          * Set visibility on 'Referral Rejection' field.
          * @param executionContext the injected execution context
          */
-        private SetReferralRejectionVisibility(executionContext: Xrm.Events.EventContext): void {
+        private static SetReferralRejectionVisibility(executionContext: Xrm.Events.EventContext): void {
             const formContext = executionContext.getFormContext();
             const REJECTED = 717710001;
             const caseAcceptance = formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptance')?.getAttribute()?.getValue();
@@ -41,7 +40,7 @@ export namespace Unify.SCAN {
          * Set the Subject Full Name on the read-only text input to give the user context as to which Subject Child the referral shall be created for
          * @param executionContext the injected execution context
          */
-        private SetPersonId(executionContext: Xrm.Events.EventContext): void {
+        private static SetPersonId(executionContext: Xrm.Events.EventContext): void {
             const personDetailStringified = sessionStorage.getItem('personDetails');
             if (personDetailStringified !== null && personDetailStringified !== undefined) {
                 const personDetail = JSON.parse(personDetailStringified) as PersonDetail;
