@@ -1,4 +1,4 @@
-﻿export namespace Unify.SCAN {
+﻿namespace Unify.SCAN {
     export class AgencyResponse {
         public static OnLoad(executionContext) {  
             let formContext: Xrm.FormContext = executionContext.getFormContext();
@@ -6,7 +6,7 @@
             this.SetDefaultAgencyToDCSYW(executionContext);
             this.SetDCSYWUserFiedlVisibility(executionContext);
             //OnChange events
-            hs_respondingagency.addOnChange((e) => this.SetRespondingFieldsVisibility(e));
+            hs_respondingagency.addOnChange((e) => this.SetRespondingFieldsVisibility(e)); 
         }
 
         /**

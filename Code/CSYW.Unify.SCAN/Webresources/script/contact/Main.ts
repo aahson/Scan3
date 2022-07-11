@@ -1,4 +1,4 @@
-﻿export namespace Unify.SCAN.Person {
+﻿namespace Unify.SCAN.Person {
 
     /**
      * Used on the Main form for SCAN Person

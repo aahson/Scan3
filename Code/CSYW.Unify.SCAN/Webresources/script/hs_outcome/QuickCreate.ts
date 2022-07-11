@@ -1,4 +1,4 @@
-export namespace Unify.SCAN.Outcome {
+namespace Unify.SCAN.Outcome {
     export class QuickCreate {
         public static OnLoad(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();

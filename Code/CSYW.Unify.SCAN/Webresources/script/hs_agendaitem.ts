@@ -1,14 +1,13 @@
-﻿import { Unify as UnifyCommon } from "./Common/FilterMeetingSessionByTeam";
-
-export namespace Unify.SCAN {
+﻿namespace Unify.SCAN {
     export class AgendaItem {
         public static OnLoad(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
 
             // See Bug 25541: SCAN - Meeting session dropdown doesn't filter by SCAN team
-            UnifyCommon.SCAN.Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_team", "hs_meetingsession");
+            Unify.SCAN.Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_team", "hs_meetingsession");
             AgendaItem.SetChildParentFieldsVisibilityandRequirementLevel(executionContext);
-            //On change events
+
+            // On change events
             let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedofscanreferralcode");
             hs_childparenttobeinformedofscanreferralcode.addOnChange((e) => AgendaItem.SetChildParentFieldsVisibilityandRequirementLevel(e));
             hs_childparenttobeinformedofscanreferralcode.addOnChange((e) => AgendaItem.ClearChildParentFields(e));
@@ -19,7 +18,6 @@ export namespace Unify.SCAN {
          * @param formContext
          */
         public static OnRecordSelectAttendance(executionContext) {
-
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             var currentEntity = formContext.data.entity;
 

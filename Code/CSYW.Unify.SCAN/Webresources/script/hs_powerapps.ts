@@ -1,5 +1,5 @@
 ﻿// Person Search Power Apps
-export function openPowerApps(primaryControl) {
+function openPowerApps(primaryControl) {
     const formContext = primaryControl;
 
     const name = (formContext.getAttribute("hs_subjectfullname") != null) ? formContext.getAttribute("hs_subjectfullname").getValue() : null;
@@ -20,7 +20,7 @@ export function openPowerApps(primaryControl) {
                 Xrm.Navigation.openUrl(url + "&Name=" + name + "&Address=" + address + "&Suburb=" + suburb + "&Postcode=" + postcode + "&Gender=" + gender + "&DOB=" + dateOfBirth + "&CaseID=" + guid + "&PersonID=" + personId);
             }
         },
-        function(error) {
+        error => {
             console.log(error.message);
             // handle error conditions
         }
@@ -28,20 +28,20 @@ export function openPowerApps(primaryControl) {
 }
 
 // Case Details Power Apps
-export function openCaseDetailsPowerApps(primaryControl) {
+function openCaseDetailsPowerApps(primaryControl) {
     const formContext = primaryControl;
     const personID = (formContext.getAttribute("hs_personid") != null) ? formContext.getAttribute("hs_personid").getValue() : null;
     const isDuplicatePerson = (formContext.getAttribute("hs_isduplicateperson") != null) ? formContext.getAttribute("hs_isduplicateperson").getValue() : null;
     const masterPersonId = (formContext.getAttribute("hs_masterpersonid") != null) ? formContext.getAttribute("hs_masterpersonid").getValue() : null;
 
     Xrm.WebApi.retrieveMultipleRecords("hs_parameter", "?$select=hs_value&$filter= (hs_name eq 'CaseDetails_CanvasApp_Id')").then(
-        function success(result) {
+        result => {
             if (result.entities.length > 0) {
                 const url = "https://apps.powerapps.com/play/" + result.entities[0].hs_value + "?tenantId=95b907c2-752b-4850-88ad-86939ce522f0&HideNavbar=true";
                 Xrm.Navigation.openUrl(url + "&PersonID=" + personID + "&IsDuplicatePerson=" + isDuplicatePerson + "&MasterPersonId=" + masterPersonId);
             }
         },
-        function(error) {
+        error => {
             console.log(error.message);
             // handle error conditions
         }

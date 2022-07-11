@@ -1,4 +1,4 @@
-﻿export namespace Unify.SCAN.Attendance {
+﻿namespace Unify.SCAN.Attendance {
     /**
      * Used on the Main form for Attendance table
     */

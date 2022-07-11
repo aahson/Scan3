@@ -1,5 +1,4 @@
-
-export namespace Unify.SCAN.Incident {
+namespace Unify.SCAN.Incident {
 
     export class BPF {
         public static OnLoad(executionContext) {
@@ -45,7 +44,7 @@ export namespace Unify.SCAN.Incident {
          */
         private static HandleCancelReferralFieldChange(e) {
             let formContext: Xrm.FormContext = e.getFormContext();
-            //let hs_cancelreferral: Xrm.Attributes.LookupAttribute = e.getEventSource();
+            // let hs_cancelreferral: Xrm.Attributes.LookupAttribute = e.getEventSource();
             let hs_cancelreferral: Xrm.Controls.LookupControl = formContext.getControl("header_process_hs_cancelreferral");
             if (!hs_cancelreferral || !hs_cancelreferral.getAttribute()) {
                 return;
@@ -68,8 +67,7 @@ export namespace Unify.SCAN.Incident {
 
                 // The Case is not being cancelled. Ensure the 'Submit for Approval' field is required
                 hs_submitforapproval.getAttribute().setRequiredLevel('required');
-            }
-            else {
+            } else {
                 // The Case is being cancelled. Ensure the 'Approving User' field is not required
                 hs_approvingcorememberrepresentative.getAttribute().setRequiredLevel('none');
 

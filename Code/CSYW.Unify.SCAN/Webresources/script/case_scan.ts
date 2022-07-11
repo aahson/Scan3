@@ -1,4 +1,4 @@
-export namespace Unify.SCAN {
+namespace Unify.SCAN {
 
     /**
      * Defines handlers for the Case / Referral form
@@ -52,7 +52,7 @@ export namespace Unify.SCAN {
 
                 if (personDetail.personID !== null && personDetail.personID !== undefined) {
                     formContext.getAttribute('hs_personid').setValue(personDetail.personID);
-                }
+                } 
             }
         }
     }

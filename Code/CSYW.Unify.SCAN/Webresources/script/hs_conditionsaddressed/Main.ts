@@ -1,4 +1,4 @@
-﻿export namespace Unify.SCAN.ConditionAddressed {
+﻿namespace Unify.SCAN.ConditionAddressed {
     export class Main {
         public static OnLoad(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();

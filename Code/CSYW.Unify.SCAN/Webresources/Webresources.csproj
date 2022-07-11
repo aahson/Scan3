@@ -73,12 +73,8 @@
     <Content Include=".eslintrc.js" />
     <Content Include="images\hs_add_icon.svg" />
     <Content Include="rollup.config.js" />
-    <TypeScriptCompile Include="script\Common\index.ts" />
     <Content Include="Web.config" />
-    <TypeScriptCompile Include="script\hs_attendance\index.ts" />
-    <TypeScriptCompile Include="script\hs_conditionsaddressed\index.ts" />
-    <TypeScriptCompile Include="script\hs_outcome\index.ts" />
-    <TypeScriptCompile Include="script\incident\index.ts" />
+    <TypeScriptCompile Include="script\Common\ModelDrivenAppForm.ts" />
     <TypeScriptCompile Include="script\incident\RibbonCommand.ts" />
     <TypeScriptCompile Include="types\Xrm.ts" />
   </ItemGroup>
@@ -100,7 +96,6 @@
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="script\case_scan.ts" />
-    <TypeScriptCompile Include="script\contact\index.ts" />
     <TypeScriptCompile Include="script\contact\Main.ts" />
     <TypeScriptCompile Include="script\hs_agencyresponse.ts" />
     <TypeScriptCompile Include="script\hs_agendaitem.ts" />
@@ -113,8 +108,6 @@
     <TypeScriptCompile Include="script\hs_outcome\QuickCreate.ts" />
     <TypeScriptCompile Include="script\hs_powerapps.ts" />
     <TypeScriptCompile Include="script\incident\incident_bpf.ts" />
-    <TypeScriptCompile Include="script\main.ts" />
-    <TypeScriptCompile Include="script\ModelDrivenAppForm.ts" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
