@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8f424161-ae6e-ea11-a811-000d3ad1972a}</formid>
+    <IntroducedVersion>0.0.1.12</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form enablerelatedinformation="false" shownavigationbar="true" hasmargin="false" headerdensity="HighWithControls" relatedInformationCollapsed="false" showImage="false" maxWidth="1920">
+      <tabs showlabels="true">
+        <tab name="tab_16" id="9aea4a98-8beb-4a87-9ab2-594307da6824" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="3">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="documents_section" showlabel="false" showbar="false" locklevel="0" id="{b288e4d9-8c19-318d-acbd-c0e91026b400}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="2" solutionaction="Added">
+                  <labels>
+                    <label description="Documents" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{61614366-d27c-eac8-2b66-256854100810}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="Documents" languagecode="1033" />
+                        </labels>
+                        <control id="hs_attachmentsgrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="hs_attachmentsgrid" disabled="false" uniqueid="{6e616b80-a88b-3412-8d7a-672c39a8db78}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="CaseAssessments" id="{23a6bbd4-7622-55d0-7170-bd60c471e9a5}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="false" labelid="{95286e29-bc53-4d0c-8179-3fcae2616622}" visible="false" ordinalvalue="4" solutionaction="Modified" />
+        <tab name="tab_10" id="{5d7d547d-48d8-6ba5-20ab-039593078214}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="false" labelid="{56593e96-f9a6-4bbf-aea7-174496c6e3be}" visible="false" ordinalvalue="5" solutionaction="Modified" />
+      </tabs>
+      <Navigation>
+        <NavBar />
+      </Navigation>
+      <controlDescriptions>
+        <controlDescription forControl="{6e616b80-a88b-3412-8d7a-672c39a8db78}" solutionaction="Added">
+          <customControl id="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}">
+            <parameters>
+              <datafieldname>hs_attachmentsgrid</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="hs_Unify.PCFControls.RelatedAttachmentsGrid">
+            <parameters>
+              <sampleProperty>hs_attachmentsgrid</sampleProperty>
+              <incidentid type="SingleLine.Text">incidentid</incidentid>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="hs_Unify.PCFControls.RelatedAttachmentsGrid">
+            <parameters>
+              <sampleProperty>hs_attachmentsgrid</sampleProperty>
+              <incidentid type="SingleLine.Text">incidentid</incidentid>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="hs_Unify.PCFControls.RelatedAttachmentsGrid">
+            <parameters>
+              <sampleProperty>hs_attachmentsgrid</sampleProperty>
+              <incidentid type="SingleLine.Text">incidentid</incidentid>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team Case Form - Portal" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="SCAN Case Form for Unify" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
