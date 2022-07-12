@@ -30,7 +30,9 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail
                                                         target.Id, new ColumnSet("hs_recommendation", "hs_status","hs_statusrationale"));
             EntityReference parentRecommendation = (EntityReference)recommendationDetail.Attributes["hs_recommendation"];
 
-            Entity pRecommendation = svc.Retrieve("hs_recommendation", parentRecommendation.Id, new ColumnSet("statuscode"));
+            
+            Entity pRecommendation = new Entity("hs_recommendation");
+            pRecommendation.Id = parentRecommendation.Id;
             int newStatus = ((OptionSetValue)recommendationDetail.Attributes["hs_status"]).Value;
             pRecommendation["statuscode"] = new OptionSetValue(newStatus);
             if (recommendationDetail.Attributes.Contains("hs_statusrationale"))
