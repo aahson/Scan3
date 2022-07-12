@@ -179,8 +179,6 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
                     };
 
                     EntityCollection caseRecommendations = svc.RetrieveMultiple(query);
-
-                    int i = 0;
                 
                     foreach (Entity recommendation in caseRecommendations.Entities)
                     {
@@ -194,11 +192,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
                         recommendationDetail.Attributes.Add("hs_status", rStatus);
                         recommendationDetail.Attributes.Add("hs_recommendation", new EntityReference("hs_recommendation", recommendation.Id));
                         svc.Create(recommendationDetail);
-                        i++;
-                        if(i>5)//TODO Remove this
-                        {
-                            break;
-                        }
+                     
                     }
 
 

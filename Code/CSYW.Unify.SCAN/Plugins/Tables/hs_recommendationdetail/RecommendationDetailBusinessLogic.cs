@@ -25,22 +25,21 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail
 
         public void UpdateRecommendationStatus(Entity target)
         {
-            if (context.Depth < 2)//TODO Remove this
+          
+            Entity recommendationDetail = svc.Retrieve("hs_recommendationdetail",
+                                                        target.Id, new ColumnSet("hs_recommendation", "hs_status","hs_statusrationale"));
+            EntityReference parentRecommendation = (EntityReference)recommendationDetail.Attributes["hs_recommendation"];
+
+            Entity pRecommendation = svc.Retrieve("hs_recommendation", parentRecommendation.Id, new ColumnSet("statuscode"));
+            int newStatus = ((OptionSetValue)recommendationDetail.Attributes["hs_status"]).Value;
+            pRecommendation["statuscode"] = new OptionSetValue(newStatus);
+            if (recommendationDetail.Attributes.Contains("hs_statusrationale"))
             {
-                Entity recommendationDetail = svc.Retrieve("hs_recommendationdetail",
-                                                            target.Id, new ColumnSet("hs_recommendation", "hs_status","hs_statusrationale"));
-                EntityReference parentRecommendation = (EntityReference)recommendationDetail.Attributes["hs_recommendation"];
-
-                Entity pRecommendation = svc.Retrieve("hs_recommendation", parentRecommendation.Id, new ColumnSet("statuscode"));
-                int newStatus = ((OptionSetValue)recommendationDetail.Attributes["hs_status"]).Value;
-                pRecommendation["statuscode"] = new OptionSetValue(newStatus);
-                if (recommendationDetail.Attributes.Contains("hs_statusrationale"))
-                {
-                    pRecommendation.Attributes.Add("hs_statusrationale", recommendationDetail.Attributes["hs_statusrationale"]);
-                }
-                svc.Update(pRecommendation);
-
+                pRecommendation.Attributes.Add("hs_statusrationale", recommendationDetail.Attributes["hs_statusrationale"]);
             }
+            svc.Update(pRecommendation);
+
+            
         }
     }
 }
