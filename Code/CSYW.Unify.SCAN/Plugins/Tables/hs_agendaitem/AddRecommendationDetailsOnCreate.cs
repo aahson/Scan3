@@ -1,10 +1,6 @@
 ﻿using System;
-using System.ComponentModel;
-using System.Linq;
-using CSYW.Unify.SCAN.EarlyBoundClasses;
-using CSYW.Unify.SCAN.Plugins.Extensions;
 using Microsoft.Xrm.Sdk;
-using Microsoft.Xrm.Sdk.Query;
+using System.ServiceModel;
 
 namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
 {
@@ -23,19 +19,26 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
 
             IOrganizationServiceFactory serviceFactory = (IOrganizationServiceFactory)serviceProvider.GetService(typeof(IOrganizationServiceFactory));
             IOrganizationService svc = serviceFactory.CreateOrganizationService(context.UserId);
-
-      
             
-            if (context.InputParameters.Contains("Target"))
+            try
             {
-                Entity target = context.InputParameters["Target"] as Entity;
 
-                AgendaItemBusinessLogic ABL = new AgendaItemBusinessLogic(svc, tracingService);
-                ABL.AddRecommendationsFromCase(target.ToEntity<EarlyBoundClasses.hs_agendaitem>());
+                if (context.InputParameters.Contains("Target"))
+                {
+                    Entity target = context.InputParameters["Target"] as Entity;
+                    AgendaItemBusinessLogic ABL = new AgendaItemBusinessLogic(svc, tracingService);
+                    ABL.AddRecommendationsFromCase(target.ToEntity<EarlyBoundClasses.hs_agendaitem>());
+                }
+            }              
+            catch (FaultException<OrganizationServiceFault> ex)
+            {
+                throw new InvalidPluginExecutionException("An error occurred in AddRecommendationDetailsOnCreate." + ex.ToString(), ex);
             }
-          
-
-
+            catch (Exception ex)
+            {
+                tracingService.Trace("AddRecommendationDetailsOnCreate: {0}", ex.ToString());
+                throw;
+            }
         }
     }
 }

@@ -1,9 +1,7 @@
 ﻿using Microsoft.Xrm.Sdk;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ServiceModel;
+
 
 namespace CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail
 {
@@ -23,17 +21,28 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail
             IOrganizationServiceFactory serviceFactory = (IOrganizationServiceFactory)serviceProvider.GetService(typeof(IOrganizationServiceFactory));
             IOrganizationService svc = serviceFactory.CreateOrganizationService(context.UserId);
 
- 
-            if (context.InputParameters.Contains("Target"))
+            try
             {
-                Entity target = (Entity)context.InputParameters["Target"];
-                RecommendationDetailBusinessLogic RDBL = new RecommendationDetailBusinessLogic(svc, tracingService, context);
-               
-           
-                RDBL.UpdateRecommendationStatus(target);
-                
+                if (context.Depth > 1)
+                    return;
+
+                if (context.InputParameters.Contains("Target"))
+                {
+                    Entity target = (Entity)context.InputParameters["Target"];
+                    RecommendationDetailBusinessLogic RDBL = new RecommendationDetailBusinessLogic(svc, tracingService, context);         
+                    RDBL.UpdateRecommendationStatus(target);        
+                }
             }
-            
+            catch (FaultException<OrganizationServiceFault> ex)
+            {
+                throw new InvalidPluginExecutionException("An error occurred in SetRecommendationStatusOnUpdate." + ex.ToString(), ex);
+            }
+            catch (Exception ex)
+            {
+                tracingService.Trace("SetRecommendationStatusOnUpdate: {0}", ex.ToString());
+                throw;
+            }
+
 
 
         }

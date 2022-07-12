@@ -37,9 +37,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail
             {
                 pRecommendation.Attributes.Add("hs_statusrationale", recommendationDetail.Attributes["hs_statusrationale"]);
             }
-            svc.Update(pRecommendation);
-
-            
+            svc.Update(pRecommendation);          
         }
     }
 }
