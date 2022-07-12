@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.Xrm.Sdk;
 using CSYW.Unify.SCAN.EarlyBoundClasses;
 using Microsoft.Xrm.Sdk.Query;
+using System.ServiceModel;
 
 namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
 {
@@ -128,5 +129,86 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
                 }
             }
         }
+
+        public void AddRecommendationsFromCase(EarlyBoundClasses.hs_agendaitem aItem)
+        {
+            
+            Guid caseReference = aItem.hs_Case.Id;
+
+            if (caseReference != null)
+            {
+               try
+               {     
+                    int[] blockedRecommendationStatuses = new int[] { 717710002, 717710003, 717710004 };//Completed, No Longer Required
+                    QueryExpression query = new QueryExpression
+                    {
+                        EntityName = "hs_recommendation",
+                        ColumnSet = new ColumnSet("statuscode", "statecode"),
+                        Criteria = new FilterExpression
+                        {
+                            Conditions =
+                            {
+                                new ConditionExpression
+                                {
+                                    AttributeName = "hs_case",
+                                    Operator = ConditionOperator.Equal,
+                                    Values = { caseReference }
+                                },
+                                new ConditionExpression
+                                {
+                                    AttributeName = "statuscode",
+                                    Operator = ConditionOperator.NotEqual,
+                                    Values = { 717710002 }
+                                }
+                                ,
+                                new ConditionExpression
+                                {
+                                    AttributeName = "statuscode",
+                                    Operator = ConditionOperator.NotEqual,
+                                    Values = { 717710003 }
+                                }
+                                ,
+                                new ConditionExpression
+                                {
+                                    AttributeName = "statuscode",
+                                    Operator = ConditionOperator.NotEqual,
+                                    Values = { 717710004 }
+                                }
+                            }
+                        }
+                    };
+
+                    EntityCollection caseRecommendations = svc.RetrieveMultiple(query);
+                
+                    foreach (Entity recommendation in caseRecommendations.Entities)
+                    {
+
+                        OptionSetValue rStatus = recommendation.GetAttributeValue<OptionSetValue>("statuscode");
+                        Entity recommendationDetail = new Entity("hs_recommendationdetail");
+                        recommendationDetail.Attributes.Add("hs_name", recommendation.GetAttributeValue<string>("hs_name"));
+                        recommendationDetail.Attributes.Add("hs_detail", recommendation.GetAttributeValue<string>("hs_detail"));
+                        recommendationDetail.Attributes.Add("hs_case", new EntityReference("incident", caseReference));
+                        recommendationDetail.Attributes.Add("hs_agendaitem", new EntityReference("hs_agendaitem", aItem.Id));
+                        recommendationDetail.Attributes.Add("hs_status", rStatus);
+                        recommendationDetail.Attributes.Add("hs_recommendation", new EntityReference("hs_recommendation", recommendation.Id));
+                        svc.Create(recommendationDetail);
+                     
+                    }
+
+
+                }
+                catch (FaultException<OrganizationServiceFault> ex)
+                {
+                    throw new InvalidPluginExecutionException("An error occurred in AddRecommendationDetailsOnCreate." + ex.ToString(), ex);
+                }
+
+                catch (Exception ex)
+                {
+                    tracer.Trace("AddRecommendationDetailsOnCreate: {0}", ex.ToString());
+                    throw;
+                }
+            }
+        }
     }
 }
+
