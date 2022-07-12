@@ -48,6 +48,18 @@ export class RelatedAttachmentsGrid implements ComponentFramework.Standa
 
         }; 
 
+        const queryString = window.location.search;
+        const urlParams = new URLSearchParams(queryString);
+
+        if(!appProps.incidentid && urlParams.has('id'))
+        {
+            appProps.incidentid  = urlParams.get('id');
+        }
+        else
+        {
+            console.log('RelatedAttachmentsGrid PCF control', 'could not get incidentid from binding or from url');
+        }
+
         ReactDOM.render(React.createElement(AttachmentsGrid, appProps), this._container); 
 
     } 
