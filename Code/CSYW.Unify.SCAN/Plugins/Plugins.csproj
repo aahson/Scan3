@@ -96,6 +96,8 @@
     <Compile Include="Extensions\NtoNLookupJSON.cs" />
     <Compile Include="Tables\hs_conditionsaddressed\ConditionsAddressedBusinessLogic.cs" />
     <Compile Include="Tables\hs_conditionsaddressed\CreateConditionsAddressedOnCreate.cs" />
+    <Compile Include="Tables\email\SendTemplatedEmailAction.cs" />
+    <Compile Include="Tables\email\SendTemplatedEmailBusinessLogic.cs" />
     <Compile Include="Utility.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tables\hs_agendaitem\AddAttendeesToAgendaItemOnCreate.cs" />
