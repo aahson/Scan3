@@ -9,8 +9,61 @@
     <Import_RootNamespace>EarlyBoundClasses</Import_RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Actions\Actions.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\activitypointer_DeliveryPriorityCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\appaction_ClientType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\ComponentState.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_AccountRoleCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_Address1_AddressTypeCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_Address1_FreightTermsCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_Address1_ShippingMethodCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_Address2_AddressTypeCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_Address2_FreightTermsCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_Address2_ShippingMethodCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_Address3_AddressTypeCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_Address3_FreightTermsCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_Address3_ShippingMethodCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_CustomerSizeCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_CustomerTypeCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_EducationCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_FamilyStatusCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_GenderCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_HasChildrenCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_alert.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_causeofdeath.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_countryofbirth.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_createdandupdatedfrom.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_deathstatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_Doesbehaviourneedsupervision.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_involvementinsmart.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_nametype.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_overallrisklevel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_Reasons.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_ReligiousImportance.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_sexassignedatbirth.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_Source.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_stateterritoryofbirth.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_support.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_unbornchildstatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_hs_unbornstatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_LeadSourceCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_msdyn_orgchangestatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_PaymentTermsCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_PreferredAppointmentDayCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_PreferredAppointmentTimeCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_PreferredContactMethodCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_ShippingMethodCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_StatusCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_TerritoryCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Email_CorrelationMethod.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Email_EmailReminderStatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Email_EmailReminderType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Email_hs_Purpose.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Email_Notifications.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Email_PriorityCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Email_StatusCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_account_hs_ag.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_Affiliation.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_agendaitem_hs_ChangeConsensus.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_agendaitem_StatusCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_AgendaType.cs" />
@@ -24,6 +77,10 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_carearrangement_hs_ReferralReason.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_CaseAcceptance.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_CaseScope.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_CaseStatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_CommonOptionsPhoneEmailBoth.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_CommonOptionsReminderFrequency.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_commonyesnooptions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_ConditionsAddressed_StatusCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csreport_hs_CSQuestion9.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csreport_hs_TypeofAbuseInportal.cs" />
@@ -44,6 +101,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_referralresponse_hs_ReferralResponseReason.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_referral_hs_ChildSafetyResponseAttachment.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_referral_hs_RelevantState.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_Religions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_requestforinformation_hs_relevant.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_ricrequest_hs_reasonforamendmentsyjsc.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_riskassessment_hs_youthassessment.cs" />
@@ -54,6 +112,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_screeningcriteria_hs_Policeoverrideto24hours.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_screeningcriteria_hs_SexualAbuse.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_screeningcriteria_hs_UnbornChild.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_SharedMailboxLink_StatusCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_spavailability_hs_Selectdays.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_SubjectChildConditions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_supportplan_hs_crimneeds.cs" />
@@ -61,6 +120,9 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_supportplan_hs_LinktoOrder.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_TeamCategory.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_TeamMeetingPlan_StatusCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yesno.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yesnoonly.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yesreviewrequired.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsattendances_hs_Status.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsreferral_hs_Coremodulesthatapplytothisreferral.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsreferral_hs_discretionarymodulesthatapplytothisreferr.cs" />
@@ -84,14 +146,18 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\SocialActivity_PostMessageType.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Team_MembershipType.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Team_TeamType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\Contact.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\CrmServiceContext.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\Email.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_agendaitem.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_attendance.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_ConditionsAddressed.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_PortalTeamMembership.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_SharedMailboxLink.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_TeamMeetingPlan.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\Incident.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\Team.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\Template.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="$(MSBuildThisFileDirectory)EarlyBoundGenerator.Settings.xml" />
