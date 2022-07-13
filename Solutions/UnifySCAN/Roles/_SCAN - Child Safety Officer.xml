@@ -58,6 +58,7 @@
     <RolePrivilege name="prvAppendhs_outcometype" level="Global" />
     <RolePrivilege name="prvAppendhs_placementperiod" level="Global" />
     <RolePrivilege name="prvAppendhs_Recommendation" level="Global" />
+    <RolePrivilege name="prvAppendhs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvAppendhs_region" level="Global" />
     <RolePrivilege name="prvAppendhs_review" level="Global" />
     <RolePrivilege name="prvAppendhs_reviewtype" level="Global" />
@@ -129,6 +130,7 @@
     <RolePrivilege name="prvAppendTohs_outcometype" level="Global" />
     <RolePrivilege name="prvAppendTohs_placementperiod" level="Global" />
     <RolePrivilege name="prvAppendTohs_Recommendation" level="Global" />
+    <RolePrivilege name="prvAppendTohs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvAppendTohs_region" level="Global" />
     <RolePrivilege name="prvAppendTohs_review" level="Global" />
     <RolePrivilege name="prvAppendTohs_reviewtype" level="Global" />
@@ -200,6 +202,7 @@
     <RolePrivilege name="prvAssignhs_outcometype" level="Global" />
     <RolePrivilege name="prvAssignhs_placementperiod" level="Global" />
     <RolePrivilege name="prvAssignhs_Recommendation" level="Global" />
+    <RolePrivilege name="prvAssignhs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvAssignhs_region" level="Global" />
     <RolePrivilege name="prvAssignhs_review" level="Global" />
     <RolePrivilege name="prvAssignhs_reviewtype" level="Global" />
@@ -295,6 +298,7 @@
     <RolePrivilege name="prvReadhs_placementperiod" level="Global" />
     <RolePrivilege name="prvReadhs_PortalTeamMembership" level="Global" />
     <RolePrivilege name="prvReadhs_Recommendation" level="Global" />
+    <RolePrivilege name="prvReadhs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvReadhs_region" level="Global" />
     <RolePrivilege name="prvReadhs_review" level="Global" />
     <RolePrivilege name="prvReadhs_reviewtype" level="Global" />
