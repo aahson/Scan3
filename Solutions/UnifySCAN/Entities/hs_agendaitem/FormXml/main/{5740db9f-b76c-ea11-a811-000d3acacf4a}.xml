@@ -132,19 +132,19 @@
                       <cell id="{f4ecc865-03d5-4ca8-b822-3247e29267c2}" showlabel="true" locklevel="0" labelid="{54c80700-0fdc-41dc-b5cd-490ba0398e64}" ordinalvalue="10000" solutionaction="Removed" />
                     </row>
                     <row>
-                      <cell id="{ae2ccdaa-e7a2-d08d-19cd-94a134a9141a}" showlabel="true" locklevel="0" ordinalvalue="10000" solutionaction="Added">
+                      <cell id="{bc7247a0-241c-21b3-2ce2-eb5613219ebc}" showlabel="true" locklevel="0" ordinalvalue="10000" solutionaction="Added">
                         <labels>
-                          <label description="Child / parent to be informed of SCAN referral?" languagecode="1033" />
+                          <label description="Child/Parent to be informed of SCAN referral?" languagecode="1033" />
                         </labels>
                         <control id="hs_childparenttobeinformedofscanreferralcode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="hs_childparenttobeinformedofscanreferralcode" disabled="false" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{cabc6d87-1a6d-9918-bbaa-4c0732c4ee1d}" showlabel="true" locklevel="0" ordinalvalue="10001" solutionaction="Added">
+                      <cell id="{bdd44948-58b2-3216-d6d5-8e6333d584a6}" showlabel="true" locklevel="0" ordinalvalue="10001" solutionaction="Added">
                         <labels>
                           <label description="Comments" languagecode="1033" />
                         </labels>
-                        <control id="hs_childparenttobeinformedcomments" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_childparenttobeinformedcomments" disabled="false" uniqueid="{232ca865-5a1b-9431-7a03-5eb8d0b9a263}" />
+                        <control id="hs_childparenttobeinformedcomments" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_childparenttobeinformedcomments" disabled="false" />
                       </cell>
                     </row>
                   </rows>
