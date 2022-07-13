@@ -3,6 +3,14 @@ namespace Unify.SCAN.Outcome {
         public static OnLoad(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
 
+
+            /**
+            * See User Story 26234: SCAN - Outcome should have a warning
+            * @param e
+            */
+            alert("Before creating this outcome, please ensure that you have created all"+
+               " new recommendations arising from this discussion.");
+
             /**
              * See Bug 31728: SCAN - Outcome has extra field 'Outcome Summary'
              * @param e

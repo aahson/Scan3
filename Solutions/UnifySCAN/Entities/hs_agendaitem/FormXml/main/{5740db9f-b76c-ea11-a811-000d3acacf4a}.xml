@@ -124,7 +124,42 @@
             <column width="100%" id="0">
               <sections>
                 <section name="tab_2_section_9" id="0bb4f3f2-1229-47c8-aaf4-4d63bbf7787c" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{08d72896-998b-4688-a8a2-39877f004afb}" ordinalvalue="4" solutionaction="Removed" />
-                <section name="RecommendationSection" id="93526109-43dd-4a6f-9c6a-819cf38aeea0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ebcdb687-a61b-44e8-96ad-3eac8af52b44}" ordinalvalue="4" solutionaction="Modified" />
+                <section name="RecommendationSection" id="93526109-43dd-4a6f-9c6a-819cf38aeea0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ebcdb687-a61b-44e8-96ad-3eac8af52b44}" ordinalvalue="4" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{22e91b07-872e-429f-af68-aefdfa943f1b}" rowspan="7" colspan="1" auto="false" ordinalvalue="10000" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{77dce464-4738-5017-1462-a2853ac0079c}" showlabel="true" colspan="1" auto="false" rowspan="7" ordinalvalue="10001" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{5e2d4548-7679-29b9-7e90-8e3702042266}" showlabel="false" colspan="1" auto="false" rowspan="6" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="Recommendation Details" languagecode="1033" />
+                        </labels>
+                        <control id="RecDetailsGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{e2b9088b-c338-a07e-c8bb-1dd6331d65d3}">
+                          <parameters>
+                            <ViewId>{0454F224-85F6-EC11-82E7-0022481800C1}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>hs_hs_agendaitem_hs_recommendationdetail_AgendaItem</RelationshipName>
+                            <TargetEntityType>hs_recommendationdetail</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{8DBB9FB5-F8BE-469B-9446-49D4D431D18C},{0454F224-85F6-EC11-82E7-0022481800C1}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
                 <section name="DepartureSection" id="1ee7d2a0-5238-4d9f-840e-56c05196b267" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{b546dd37-d5a8-45db-8451-4d208b7ffc8e}" ordinalvalue="5" solutionaction="Modified" />
                 <section name="ContactParentSection" id="c003d52e-8c05-421b-bf10-575ef46889dd" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="250" labelid="{9f5f0124-756c-4bb9-a6e8-c4bc29d03870}" ordinalvalue="6" solutionaction="Modified">
                   <rows>
@@ -432,6 +467,69 @@
                 <TargetEntityType>hs_attendance</TargetEntityType>
                 <EnableViewPicker>false</EnableViewPicker>
                 <FilteredViewIds>{1EABE5F5-C071-EA11-A811-000D3AD1972A},{BBA36FB3-5CEF-EC11-BB3D-002248180D76}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{e2b9088b-c338-a07e-c8bb-1dd6331d65d3}" solutionaction="Added">
+          <customControl id="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" formFactor="0">
+            <parameters>
+              <ViewId>{0454F224-85F6-EC11-82E7-0022481800C1}</ViewId>
+              <IsUserView>false</IsUserView>
+              <RelationshipName>hs_hs_agendaitem_hs_recommendationdetail_AgendaItem</RelationshipName>
+              <TargetEntityType>hs_recommendationdetail</TargetEntityType>
+              <AutoExpand>Fixed</AutoExpand>
+              <EnableQuickFind>false</EnableQuickFind>
+              <EnableViewPicker>false</EnableViewPicker>
+              <ViewIds>{8DBB9FB5-F8BE-469B-9446-49D4D431D18C},{0454F224-85F6-EC11-82E7-0022481800C1}</ViewIds>
+              <EnableJumpBar>false</EnableJumpBar>
+              <ChartGridMode>All</ChartGridMode>
+              <VisualizationId />
+              <IsUserChart>false</IsUserChart>
+              <EnableChartPicker>true</EnableChartPicker>
+              <RecordsPerPage>4</RecordsPerPage>
+              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{0454F224-85F6-EC11-82E7-0022481800C1}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_hs_agendaitem_hs_recommendationdetail_AgendaItem</RelationshipName>
+                <TargetEntityType>hs_recommendationdetail</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{8DBB9FB5-F8BE-469B-9446-49D4D431D18C},{0454F224-85F6-EC11-82E7-0022481800C1}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{0454F224-85F6-EC11-82E7-0022481800C1}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_hs_agendaitem_hs_recommendationdetail_AgendaItem</RelationshipName>
+                <TargetEntityType>hs_recommendationdetail</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{8DBB9FB5-F8BE-469B-9446-49D4D431D18C},{0454F224-85F6-EC11-82E7-0022481800C1}</FilteredViewIds>
               </data-set>
               <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
               <EnableEditing static="true" type="Enum">yes</EnableEditing>
