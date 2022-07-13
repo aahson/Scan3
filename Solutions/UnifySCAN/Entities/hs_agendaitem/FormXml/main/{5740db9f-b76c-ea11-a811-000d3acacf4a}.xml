@@ -132,27 +132,19 @@
                       <cell id="{f4ecc865-03d5-4ca8-b822-3247e29267c2}" showlabel="true" locklevel="0" labelid="{54c80700-0fdc-41dc-b5cd-490ba0398e64}" ordinalvalue="10000" solutionaction="Removed" />
                     </row>
                     <row>
-                      <cell id="{0c435116-b689-190d-c398-694e3d29e9e6}" showlabel="true" locklevel="0" ordinalvalue="10000" solutionaction="Added">
+                      <cell id="{bc7247a0-241c-21b3-2ce2-eb5613219ebc}" showlabel="true" locklevel="0" ordinalvalue="10000" solutionaction="Added">
                         <labels>
-                          <label description="Child / parent to be informed of SCAN referral?" languagecode="1033" />
+                          <label description="Child/Parent to be informed of SCAN referral?" languagecode="1033" />
                         </labels>
                         <control id="hs_childparenttobeinformedofscanreferralcode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="hs_childparenttobeinformedofscanreferralcode" disabled="false" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{26c860ac-0159-e78a-e09b-ca8471814747}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10001" solutionaction="Added">
+                      <cell id="{bdd44948-58b2-3216-d6d5-8e6333d584a6}" showlabel="true" locklevel="0" ordinalvalue="10001" solutionaction="Added">
                         <labels>
-                          <label description="Who will be informed and by whom?" languagecode="1033" />
+                          <label description="Comments" languagecode="1033" />
                         </labels>
-                        <control id="hs_whowillbeinformedandbywhom" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_whowillbeinformedandbywhom" disabled="false" uniqueid="{9bc48953-7cdd-8345-8a49-2373b38c3666}" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{44519513-23d6-c06b-d4e0-757dd6936851}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10002" solutionaction="Added">
-                        <labels>
-                          <label description="Why is the decision to not inform the child/parent" languagecode="1033" />
-                        </labels>
-                        <control id="hs_whyisthedecisiontonotinformthechildparent" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_whyisthedecisiontonotinformthechildparent" disabled="false" uniqueid="{b00d9870-e780-db52-b58b-5063c57c98ca}" />
+                        <control id="hs_childparenttobeinformedcomments" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_childparenttobeinformedcomments" disabled="false" />
                       </cell>
                     </row>
                   </rows>

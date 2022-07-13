@@ -4,13 +4,13 @@
             let formContext: Xrm.FormContext = executionContext.getFormContext();
 
             // See Bug 25541: SCAN - Meeting session dropdown doesn't filter by SCAN team
-            Unify.SCAN.Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_team", "hs_meetingsession");
-            AgendaItem.SetChildParentFieldsVisibilityandRequirementLevel(executionContext);
-
-            // On change events
+            Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_team", "hs_meetingsession");
+            
+            //On change events
             let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedofscanreferralcode");
-            hs_childparenttobeinformedofscanreferralcode.addOnChange((e) => AgendaItem.SetChildParentFieldsVisibilityandRequirementLevel(e));
-            hs_childparenttobeinformedofscanreferralcode.addOnChange((e) => AgendaItem.ClearChildParentFields(e));
+            hs_childparenttobeinformedofscanreferralcode.addOnChange((e) => AgendaItem.SetChildParentCommentsNotification(e));
+            let hs_childparenttobeinformedcomments: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedcomments");
+            hs_childparenttobeinformedcomments.addOnChange((e) => AgendaItem.ClearNotification(e));
         }
 
         /**
@@ -26,61 +26,54 @@
         }
 
         /**
-         * Set field's visibility and requirement level based on the hs_childparenttobeinformedofscanreferralcode selected value
-         * This function will be run on ONlOad and OnChange of hs_childparenttobeinformedofscanreferralcode
+         * This function executes OnChange of hs_childparenttobeinformedofscanreferralcode
+         * Sets notification on  the field
          * @param executionContext
          */
-        public static SetChildParentFieldsVisibilityandRequirementLevel(executionContext) {
+        public static SetChildParentCommentsNotification(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedofscanreferralcode");
-            let hs_whowillbeinformedandbywhom: Xrm.Controls.StringControl = formContext.getControl("hs_whowillbeinformedandbywhom");
-            let hs_whyisthedecisiontonotinformthechildparent: Xrm.Controls.StringControl = formContext.getControl("hs_whyisthedecisiontonotinformthechildparent");
+            let hs_childparenttobeinformedcomments: Xrm.Controls.StringControl = formContext.getControl("hs_childparenttobeinformedcomments");
 
-            if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170000) { //Yes
+            if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170000) { //Yes               
+                //Set field notification
+                hs_childparenttobeinformedcomments.addNotification({
+                    messages: ['Who will be informed and by whom? Any restriction to information sharing?'],
+                    notificationLevel: 'ERROR',
+                    uniqueId: 'childparent_field_notify'
+                });
 
-                hs_whowillbeinformedandbywhom.setVisible(true);
-                hs_whowillbeinformedandbywhom.getAttribute().setRequiredLevel("required");
+                //hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");            
 
-                hs_whyisthedecisiontonotinformthechildparent.setVisible(false);
-                hs_whyisthedecisiontonotinformthechildparent.getAttribute().setRequiredLevel("none");
-
-            } else if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170001) { //No
-
-                hs_whyisthedecisiontonotinformthechildparent.setVisible(true);
-                hs_whyisthedecisiontonotinformthechildparent.getAttribute().setRequiredLevel("required");
-
-                hs_whowillbeinformedandbywhom.setVisible(false);
-                hs_whowillbeinformedandbywhom.getAttribute().setRequiredLevel("none");
-
+            } else if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170001) { //No                
+                //Set field notification
+                hs_childparenttobeinformedcomments.addNotification({
+                    messages: ['Why was the decision made not to inform the child/parent?'],
+                    notificationLevel: 'ERROR',
+                    uniqueId: 'childparent_field_notify'
+                });
+                //hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");            
             } else {
-
-                hs_whowillbeinformedandbywhom.setVisible(false);
-                hs_whowillbeinformedandbywhom.getAttribute().setRequiredLevel("none");
-
-                hs_whyisthedecisiontonotinformthechildparent.setVisible(false);
-                hs_whyisthedecisiontonotinformthechildparent.getAttribute().setRequiredLevel("none");
+                //Clear field notification
+                hs_childparenttobeinformedcomments.clearNotification('childparent_field_notify');
+                //hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("none");
             }
-
         }
 
         /**
-         * Clear fields based on the hs_childparenttobeinformedofscanreferralcode selected value
+         * This function executes OnChange of hs_childparenttobeinformedcomments
+         * Clears notification on the Comments field
          * @param executionContext
          */
-        public static ClearChildParentFields(executionContext) {
+        public static ClearNotification(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
-            let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = executionContext.getEventSource();
-            let hs_whowillbeinformedandbywhom: Xrm.Attributes.StringAttribute = formContext.getAttribute("hs_whowillbeinformedandbywhom");
-            let hs_whyisthedecisiontonotinformthechildparent: Xrm.Attributes.StringAttribute = formContext.getAttribute("hs_whyisthedecisiontonotinformthechildparent");
+            let hs_childparenttobeinformedcomments: Xrm.Controls.StringControl = formContext.getControl("hs_childparenttobeinformedcomments");           
 
-            if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170000) { //Yes
-                hs_whyisthedecisiontonotinformthechildparent.setValue(null);
-
-            } else if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170001) { //No
-                hs_whowillbeinformedandbywhom.setValue(null);
+            //Commenst field contains data clear notification
+            if (hs_childparenttobeinformedcomments.getAttribute().getValue()) {
+                hs_childparenttobeinformedcomments.clearNotification('childparent_field_notify');
             } else {
-                hs_whyisthedecisiontonotinformthechildparent.setValue(null);
-                hs_whowillbeinformedandbywhom.setValue(null);
+                AgendaItem.SetChildParentCommentsNotification(executionContext);
             }
 
         }
