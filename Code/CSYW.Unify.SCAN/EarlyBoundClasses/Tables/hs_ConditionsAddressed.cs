@@ -61,6 +61,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string VersionNumber = "versionnumber";
 			public const string hs_ConditionsAddressed_AgendaItem_hs_agen = "hs_ConditionsAddressed_AgendaItem_hs_agen";
 			public const string hs_ConditionsAddressed_Case_Incident = "hs_ConditionsAddressed_Case_Incident";
+			public const string hs_ConditionsAddressed_Person_Contact = "hs_ConditionsAddressed_Person_Contact";
 			public const string hs_hs_conditionsaddressed_linkedtoagendaitem = "hs_hs_conditionsaddressed_linkedtoagendaitem";
 			public const string team_hs_conditionsaddressed = "team_hs_conditionsaddressed";
 		}
@@ -278,7 +279,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
-		/// 
+		/// Specify Details for Condition Type Other
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_details")]
 		public string hs_Details
@@ -649,6 +650,27 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_ConditionsAddressed_Case_Incident");
 				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_ConditionsAddressed_Case_Incident", null, value);
 				this.OnPropertyChanged("hs_ConditionsAddressed_Case_Incident");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_ConditionsAddressed_Person_Contact
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_person")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_ConditionsAddressed_Person_Contact")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Contact hs_ConditionsAddressed_Person_Contact
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_ConditionsAddressed_Person_Contact", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_ConditionsAddressed_Person_Contact");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_ConditionsAddressed_Person_Contact", null, value);
+				this.OnPropertyChanged("hs_ConditionsAddressed_Person_Contact");
 			}
 		}
 		
