@@ -89,6 +89,8 @@
       <RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
       <RootComponent type="1" schemaName="hs_outcome" behavior="1" />
       <RootComponent type="1" schemaName="hs_portalteammembership" behavior="1" />
+      <RootComponent type="1" schemaName="hs_recommendation" behavior="1" />
+      <RootComponent type="1" schemaName="hs_recommendationdetail" behavior="0" />
       <RootComponent type="1" schemaName="hs_teammeetingplan" behavior="1" />
       <RootComponent type="1" schemaName="incident" behavior="2" />
       <RootComponent type="1" schemaName="new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" behavior="0" />
@@ -105,6 +107,7 @@
       <RootComponent type="29" id="{08963ddb-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{0b2c1172-f4e4-4241-8c05-c243a48d18aa}" behavior="0" />
       <RootComponent type="29" id="{0c7988ae-8541-4c3e-b998-01e12bbb020e}" behavior="0" />
+      <RootComponent type="29" id="{0f395e1d-732c-48ea-b3cc-d38a97e89b43}" behavior="0" />
       <RootComponent type="29" id="{17473872-4d99-431e-baeb-d14d9219f927}" behavior="0" />
       <RootComponent type="29" id="{179567da-0e50-eb11-a812-000d3a6a3e59}" behavior="0" />
       <RootComponent type="29" id="{193c3637-927f-ea11-a811-000d3acacf4a}" behavior="0" />
