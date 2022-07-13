@@ -5,10 +5,10 @@
 
             // See Bug 25541: SCAN - Meeting session dropdown doesn't filter by SCAN team
             Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_team", "hs_meetingsession");
-            AgendaItem.SetChildParentCommentsRequirementLevel(executionContext);
+            
             //On change events
             let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedofscanreferralcode");
-            hs_childparenttobeinformedofscanreferralcode.addOnChange((e) => AgendaItem.ClearChildParentCommentsandSetNotification(e));
+            hs_childparenttobeinformedofscanreferralcode.addOnChange((e) => AgendaItem.SetChildParentCommentsNotification(e));
             let hs_childparenttobeinformedcomments: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedcomments");
             hs_childparenttobeinformedcomments.addOnChange((e) => AgendaItem.ClearNotification(e));
         }
@@ -27,34 +27,13 @@
         }
 
         /**
-         * Set Comments field requirement level based on the hs_childparenttobeinformedofscanreferralcode selected value
-         * This function executes on OnLoad and OnChange of hs_childparenttobeinformedofscanreferralcode
+         * This function executes OnChange of hs_childparenttobeinformedofscanreferralcode
+         * Sets notification on  the field
          * @param executionContext
          */
-        public static SetChildParentCommentsRequirementLevel(executionContext) {
+        public static SetChildParentCommentsNotification(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedofscanreferralcode");
-            let hs_childparenttobeinformedcomments: Xrm.Controls.StringControl = formContext.getControl("hs_childparenttobeinformedcomments");
-           //Yes or No make Comments field required
-            if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170000
-                || hs_childparenttobeinformedofscanreferralcode.getValue() === 741170001) { //Yes or NO
-
-                hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");               
-
-            } else {
-                hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("none");
-            }
-
-        }
-
-        /**
-         * This function executes OnChange of hs_childparenttobeinformedofscanreferralcode
-         * Clears Comments field and sets notification on  the field
-         * @param executionContext
-         */
-        public static ClearChildParentCommentsandSetNotification(executionContext) {
-            let formContext: Xrm.FormContext = executionContext.getFormContext();
-            let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = executionContext.getEventSource();
             let hs_childparenttobeinformedcomments: Xrm.Controls.StringControl = formContext.getControl("hs_childparenttobeinformedcomments");
 
             if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170000) { //Yes               
@@ -65,21 +44,20 @@
                     uniqueId: 'childparent_field_notify'
                 });
 
-                hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");            
+                //hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");            
 
-            } else if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170001) { //No
-                hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");
+            } else if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170001) { //No                
                 //Set field notification
                 hs_childparenttobeinformedcomments.addNotification({
-                    messages: ['Why was the decision made not to inform the child / parent?'],
+                    messages: ['Why was the decision made not to inform the child/parent?'],
                     notificationLevel: 'ERROR',
                     uniqueId: 'childparent_field_notify'
                 });
-                hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");            
+                //hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");            
             } else {
                 //Clear field notification
                 hs_childparenttobeinformedcomments.clearNotification('childparent_field_notify');
-                hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("none");
+                //hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("none");
             }
         }
 
@@ -93,9 +71,11 @@
             let hs_childparenttobeinformedcomments: Xrm.Controls.StringControl = formContext.getControl("hs_childparenttobeinformedcomments");           
 
             //Commenst field contains data clear notification
-            if (hs_childparenttobeinformedcomments.getAttribute().getValue()) {             
+            if (hs_childparenttobeinformedcomments.getAttribute().getValue()) {
                 hs_childparenttobeinformedcomments.clearNotification('childparent_field_notify');
-            } 
+            } else {
+                AgendaItem.SetChildParentCommentsNotification(executionContext);
+            }
 
         }
     }

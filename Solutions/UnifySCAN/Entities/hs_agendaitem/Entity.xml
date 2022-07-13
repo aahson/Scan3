@@ -41,7 +41,7 @@
             <displayname description="Comments" languagecode="1033" />
           </displaynames>
           <Descriptions>
-            <Description description="This field is to record the comments provided after selecting field Child / parent to be informed of SCAN referral?" languagecode="1033" />
+            <Description description="Who will be informed and by whom? Any restriction to information sharing? OR Why was the decision made not to inform the child/parent?" languagecode="1033" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="hs_childparenttobeinformedofscanreferralcode">
@@ -77,7 +77,7 @@
           <AppDefaultValue>-1</AppDefaultValue>
           <OptionSetName>hs_yesnoonly</OptionSetName>
           <displaynames>
-            <displayname description="Child / parent to be informed of SCAN referral?" languagecode="1033" />
+            <displayname description="Child/Parent to be informed of SCAN referral?" languagecode="1033" />
           </displaynames>
           <Descriptions>
             <Description description="This field is to accurately document the details of the decision to advise a family of the SCAN discussion." languagecode="1033" />
