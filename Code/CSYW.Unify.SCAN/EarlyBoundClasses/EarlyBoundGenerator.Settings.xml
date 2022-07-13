@@ -8,7 +8,7 @@
   <Version>1.2022.5.3</Version>
   <ExtensionConfig>
     <ActionPrefixesWhitelist>hs_</ActionPrefixesWhitelist>
-    <ActionsWhitelist />
+    <ActionsWhitelist>hs_SendTemplatedEmail</ActionsWhitelist>
     <ActionsToSkip />
     <AddDebuggerNonUserCode>true</AddDebuggerNonUserCode>
     <AddNewFilesToProject>true</AddNewFilesToProject>
@@ -20,17 +20,23 @@
     <CreateOneFilePerOptionSet>true</CreateOneFilePerOptionSet>
     <DeleteFilesFromOutputFolders>false</DeleteFilesFromOutputFolders>
     <EntitiesToSkip />
-    <EntitiesWhitelist>hs_agendaitem|
+    <EntitiesWhitelist>contact|
+email|
+hs_agendaitem|
 hs_attendance|
 hs_conditionsaddressed|
 hs_portalteammembership|
+hs_recommendation|
+hs_recommendationdetail|
+hs_sharedmailboxlink|
 hs_teammeetingplan|
 incident|
-team</EntitiesWhitelist>
+team|
+template</EntitiesWhitelist>
     <EntityAttributeSpecifiedNames />
     <EntityPrefixesToSkip />
     <EntityPrefixesWhitelist />
-    <GenerateActionAttributeNameConsts>false</GenerateActionAttributeNameConsts>
+    <GenerateActionAttributeNameConsts>true</GenerateActionAttributeNameConsts>
     <GenerateAttributeNameConsts>true</GenerateAttributeNameConsts>
     <GenerateAnonymousTypeConstructor>true</GenerateAnonymousTypeConstructor>
     <GenerateConstructorsSansLogicalName>false</GenerateConstructorsSansLogicalName>

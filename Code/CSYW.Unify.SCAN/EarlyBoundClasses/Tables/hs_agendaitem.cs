@@ -43,6 +43,8 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string hs_ChangeConsensus = "hs_changeconsensus";
 			public const string hs_ChangesConsensus = "hs_changesconsensus";
 			public const string hs_ChangestoRecommendations = "hs_changestorecommendations";
+			public const string hs_childparenttobeinformedcomments = "hs_childparenttobeinformedcomments";
+			public const string hs_childparenttobeinformedofscanreferralcode = "hs_childparenttobeinformedofscanreferralcode";
 			public const string hs_ChildSafetyServiceCentre = "hs_childsafetyservicecentre";
 			public const string hs_ConditionsAddress = "hs_conditionsaddress";
 			public const string hs_Decision = "hs_decision";
@@ -358,6 +360,46 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_ChangestoRecommendations");
 				this.SetAttributeValue("hs_changestorecommendations", value);
 				this.OnPropertyChanged("hs_ChangestoRecommendations");
+			}
+		}
+		
+		/// <summary>
+		/// Who will be informed and by whom? Any restriction to information sharing? OR Why was the decision made not to inform the child/parent?
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_childparenttobeinformedcomments")]
+		public string hs_childparenttobeinformedcomments
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_childparenttobeinformedcomments");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_childparenttobeinformedcomments");
+				this.SetAttributeValue("hs_childparenttobeinformedcomments", value);
+				this.OnPropertyChanged("hs_childparenttobeinformedcomments");
+			}
+		}
+		
+		/// <summary>
+		/// This field is to accurately document the details of the decision to advise a family of the SCAN discussion.
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_childparenttobeinformedofscanreferralcode")]
+		public virtual hs_yesnoonly? hs_childparenttobeinformedofscanreferralcode
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return ((hs_yesnoonly?)(EntityOptionSetEnum.GetEnum(this, "hs_childparenttobeinformedofscanreferralcode")));
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_childparenttobeinformedofscanreferralcode");
+				this.SetAttributeValue("hs_childparenttobeinformedofscanreferralcode", value.HasValue ? new Microsoft.Xrm.Sdk.OptionSetValue((int)value) : null);
+				this.OnPropertyChanged("hs_childparenttobeinformedofscanreferralcode");
 			}
 		}
 		
@@ -1448,6 +1490,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N hs_agendaitem_Emails
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_agendaitem_Emails")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.Email> hs_agendaitem_Emails
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Email>("hs_agendaitem_Emails", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_agendaitem_Emails");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Email>("hs_agendaitem_Emails", null, value);
+				this.OnPropertyChanged("hs_agendaitem_Emails");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N hs_attendance_AgendaItem_hs_agendaitem
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_attendance_AgendaItem_hs_agendaitem")]
@@ -1488,6 +1550,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N hs_hs_agendaitem_hs_recommendationdetail_AgendaItem
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_agendaitem_hs_recommendationdetail_AgendaItem")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail> hs_hs_agendaitem_hs_recommendationdetail_AgendaItem
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_hs_agendaitem_hs_recommendationdetail_AgendaItem", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_hs_agendaitem_hs_recommendationdetail_AgendaItem");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_hs_agendaitem_hs_recommendationdetail_AgendaItem", null, value);
+				this.OnPropertyChanged("hs_hs_agendaitem_hs_recommendationdetail_AgendaItem");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N hs_hs_agendaitem_sourceagendaitemid_hs_agend
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_agendaitem_sourceagendaitemid_hs_agend", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
@@ -1524,6 +1606,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_hs_conditionsaddressed_linkedtoagendaitem");
 				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed>("hs_hs_conditionsaddressed_linkedtoagendaitem", null, value);
 				this.OnPropertyChanged("hs_hs_conditionsaddressed_linkedtoagendaitem");
+			}
+		}
+		
+		/// <summary>
+		/// 1:N hs_hs_recommendation_hs_OriginatingAgenda
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_recommendation_hs_OriginatingAgenda")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation> hs_hs_recommendation_hs_OriginatingAgenda
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>("hs_hs_recommendation_hs_OriginatingAgenda", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_hs_recommendation_hs_OriginatingAgenda");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>("hs_hs_recommendation_hs_OriginatingAgenda", null, value);
+				this.OnPropertyChanged("hs_hs_recommendation_hs_OriginatingAgenda");
 			}
 		}
 		
