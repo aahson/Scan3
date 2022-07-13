@@ -27,6 +27,7 @@ module.exports = {
         '@typescript-eslint/naming-convention': ['warn', { format: ['camelCase', 'UPPER_CASE'], selector: ['variable', 'function'] }],
         'prefer-const': ['warn'],
         'eol-last': ['error', 'never'],
-        'no-extra-boolean-cast': ['warn']
+        'no-extra-boolean-cast': ['warn'],
+        'dot-notation': ["error", 'never']
     }
 };

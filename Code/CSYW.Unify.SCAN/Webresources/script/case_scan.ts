@@ -36,10 +36,10 @@ namespace Unify.SCAN {
         }
 
         /**
-         * Set the 'Person Identifier' in the entity to be handled by the Entity Plugin on Create
-         * Set the Subject Full Name on the read-only text input to give the user context as to which Subject Child the referral shall be created for
-         * @param executionContext the injected execution context
-         */
+           * Set the 'Person Identifier' in the entity to be handled by the Entity Plugin on Create
+           * Set the Subject Full Name on the read-only text input to give the user context as to which Subject Child the referral shall be created for
+           * @param executionContext the injected execution context
+           */
         private static SetPersonId(executionContext: Xrm.Events.EventContext): void {
             const personDetailStringified = sessionStorage.getItem('personDetails');
             if (personDetailStringified !== null && personDetailStringified !== undefined) {
@@ -52,7 +52,7 @@ namespace Unify.SCAN {
 
                 if (personDetail.personID !== null && personDetail.personID !== undefined) {
                     formContext.getAttribute('hs_personid').setValue(personDetail.personID);
-                } 
+                }
             }
         }
     }

@@ -8,83 +8,77 @@
             document.addEventListener('create-referral', (e) => {
                 const referralType = (e as any).detail.referralType;
                 const control = (e as any).detail.control;
-                
+                sessionStorage.removeItem("personDetails");
+
                 if (referralType === 'hs_scan') {
-                    const personId = control.getAttribute("hs_personid").getValue();
+                    const personId: string = control.getAttribute("hs_personid").getValue();
                     if (!personId) { alert("Person Id is empty or blank.") };
-                    Main.GetPersonDetails(personId, referralType);
+                    Main.GetPersonDetails(personId);
                 }
             });
         }
 
-        private static GetPersonDetails(personId: string, entityName: string): void {
-            let parameters = {} as any;
-            parameters.PersonId = personId;
-            parent.Xrm.Utility.showProgressIndicator("Loading...");
-            var req = new XMLHttpRequest();
-            req.open("POST", parent.Xrm.Page.context.getClientUrl() + "/api/data/v9.1/hs_PersonSearchById", true);
-            req.setRequestHeader("OData-MaxVersion", "4.0");
-            req.setRequestHeader("OData-Version", "4.0");
-            req.setRequestHeader("Accept", "application/json");
-            req.setRequestHeader("Content-Type", "application/json; charset=utf-8");
-            req.onreadystatechange = function () {
-                if (this.readyState === 4) {
-                    req.onreadystatechange = null;
-                    if (this.status === 200) {
-                        var results = JSON.parse(this.response);
-                        var personDetails = JSON.parse(results.Response);
-                        Main.AddPersonDetails(personDetails);
-                    } else {
-                        parent.Xrm.Utility.alertDialog(this.statusText, () => {});
-                    }
+        /**
+         * Get the Person Details from ICMS
+         * @param personId The ICMS Person's unique identifier value
+         */
+        private static GetPersonDetails(personId: string): void {
+            Xrm.Utility.showProgressIndicator("Loading...");
+
+            const personSearchRequest = {
+                PersonId: personId,
+                getMetadata() {
+                    return {
+                        boundParameter: null,
+                        parameterTypes: {
+                            PersonId: {
+                                typeName: 'Edm.String',
+                                structuralProperty: 1
+                            }
+                        },
+                        operationType: 0,
+                        operationName: 'hs_PersonSearchById'
+                    };
                 }
-            }; 
-            req.send(JSON.stringify(parameters));
+            } as any;
+
+            Xrm.WebApi.online.execute(personSearchRequest)
+                .then((response: Xrm.ExecuteResponse) => {
+                    if (response.ok) {
+                        Promise.resolve(response.json()).then((responseJson) => {
+                            const personDetails = JSON.parse(responseJson);
+                            Main.NavigateToNewReferralForm(personDetails);
+                            Xrm.Utility.closeProgressIndicator();
+                        });
+                    }
+                })
+                .catch((error: Xrm.ErrorResponse) => {
+                    Xrm.Utility.alertDialog(error.message, () => { });
+                    Xrm.Utility.closeProgressIndicator();
+                });
         }
 
-        private static AddPersonDetails(personDetails) {
-            if (personDetails) {
-                var json;
-                var parameters = {} as any;
-                parameters.persondetails = JSON.stringify(personDetails);
-                parameters.actionParams = "";
-
-                var req = new XMLHttpRequest();
-                req.open("POST", parent.Xrm.Page.context.getClientUrl() + "/api/data/v9.1/hs_AddPersonDetailsToUnify", true);
-                req.setRequestHeader("OData-MaxVersion", "4.0");
-                req.setRequestHeader("OData-Version", "4.0");
-                req.setRequestHeader("Accept", "application/json");
-                req.setRequestHeader("Content-Type", "application/json; charset=utf-8");
-                req.onreadystatechange = function () {
-                    if (this.readyState === 4) { 
-
-                        req.onreadystatechange = null;
-                        if (this.status === 200) {
-                            var results = JSON.parse(this.response);
-                            json = results.response;
-                            sessionStorage["personDetail"] = json;
-                            parent.Xrm.Utility.closeProgressIndicator();
-
-                            const entityFormOptions = {};
-                            entityFormOptions["entityName"] = "incident";
-                            entityFormOptions["formId"] = '7f468b03-a96e-ea11-a811-000d3acacf4a';
-
-                            Xrm.Navigation.openForm(entityFormOptions).then(success => {
-                                console.log(success);
-                            }, error => {
-                                console.log(error);
-                            });
-
-                        } else {
-                            parent.Xrm.Utility.closeProgressIndicator();
-                            parent.Xrm.Utility.alertDialog(`Error occurred. Please contact system administrator: ${this.statusText}`, () => {});
-
-                        }
-                    }
-                    parent.Xrm.Utility.closeProgressIndicator();
-                };
-                req.send(JSON.stringify(parameters));
+        /**
+         * 
+         * @param personDetails Serialised Person Details object from ICMS
+         */
+        private static NavigateToNewReferralForm(personDetails: any) {
+            if (!!personDetails) {
+                sessionStorage['personDetails'] = JSON.stringify(personDetails);
             }
+
+            const entityFormOptions = {
+                entityName: 'incident',
+                formId: '7f468b03-a96e-ea11-a811-000d3acacf4a' // Team Referral Form; todo: move this to constants?
+            };
+
+            Xrm.Navigation.openForm(entityFormOptions).then((_) => {
+
+            }, error => {
+                console.error(error);
+            });
+
+            Xrm.Utility.closeProgressIndicator();
         }
     }
 }
