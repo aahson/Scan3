@@ -4692,6 +4692,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N hs_incident_hs_recommendationdetail_Case
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_incident_hs_recommendationdetail_Case")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail> hs_incident_hs_recommendationdetail_Case
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_incident_hs_recommendationdetail_Case", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_incident_hs_recommendationdetail_Case");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_incident_hs_recommendationdetail_Case", null, value);
+				this.OnPropertyChanged("hs_incident_hs_recommendationdetail_Case");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N hs_incident_incident_linkedtoincidentid
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_incident_incident_linkedtoincidentid", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
@@ -4728,6 +4748,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_PortalTeamMembership_Case_Incident");
 				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_PortalTeamMembership>("hs_PortalTeamMembership_Case_Incident", null, value);
 				this.OnPropertyChanged("hs_PortalTeamMembership_Case_Incident");
+			}
+		}
+		
+		/// <summary>
+		/// 1:N hs_Recommendation_Case_Incident
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_Recommendation_Case_Incident")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation> hs_Recommendation_Case_Incident
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>("hs_Recommendation_Case_Incident", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_Recommendation_Case_Incident");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>("hs_Recommendation_Case_Incident", null, value);
+				this.OnPropertyChanged("hs_Recommendation_Case_Incident");
 			}
 		}
 		

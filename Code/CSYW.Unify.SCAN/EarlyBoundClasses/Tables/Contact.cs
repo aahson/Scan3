@@ -9915,6 +9915,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N hs_Recommendation_ResponsiblePerson_Conta
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_Recommendation_ResponsiblePerson_Conta")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation> hs_Recommendation_ResponsiblePerson_Conta
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>("hs_Recommendation_ResponsiblePerson_Conta", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_Recommendation_ResponsiblePerson_Conta");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>("hs_Recommendation_ResponsiblePerson_Conta", null, value);
+				this.OnPropertyChanged("hs_Recommendation_ResponsiblePerson_Conta");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N hs_SharedMailboxLink_Person_Contact
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_SharedMailboxLink_Person_Contact")]

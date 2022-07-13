@@ -9,7 +9,6 @@
     <Import_RootNamespace>EarlyBoundClasses</Import_RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(MSBuildThisFileDirectory)Actions\Actions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\activitypointer_DeliveryPriorityCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\appaction_ClientType.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\ComponentState.cs" />
@@ -153,6 +152,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_attendance.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_ConditionsAddressed.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_PortalTeamMembership.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_Recommendation.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_recommendationdetail.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_SharedMailboxLink.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_TeamMeetingPlan.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\Incident.cs" />
@@ -161,5 +162,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="$(MSBuildThisFileDirectory)EarlyBoundGenerator.Settings.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="$(MSBuildThisFileDirectory)Actions\" />
   </ItemGroup>
 </Project>
