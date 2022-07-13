@@ -63,6 +63,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Email_StatusCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_account_hs_ag.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_Affiliation.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_Agency.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_agendaitem_hs_ChangeConsensus.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_agendaitem_StatusCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_AgendaType.cs" />
@@ -95,6 +96,9 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_policecontact_hs_rationaleforwhbailrefusal.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_policecontact_hs_Reasonforwatchhousebailrefusal.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_PortalTeamMembership_StatusCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_RecommendationDetailsStatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_recommendationdetail_StatusCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_Recommendation_StatusCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_RecordType.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_ReferralCriteria.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_referralresponse_hs_ReferralResponseReason.cs" />
