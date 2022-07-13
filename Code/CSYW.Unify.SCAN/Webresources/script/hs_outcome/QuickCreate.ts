@@ -11,7 +11,7 @@ namespace Unify.SCAN.Outcome {
             hs_outcomename.setVisible(false);
 
             // See Bug 43745: SCAN - Meeting session dropdown doesn't filter by SCAN team
-            // Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_scanteam", "hs_reviewmeeting");
+            Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_scanteam", "hs_reviewmeeting");
         }
     }
 }

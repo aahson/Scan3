@@ -18,19 +18,7 @@ export default {
             exclude: ["**/types/Xrm.ts"]
         }),
         replace({
-            Unify$a: "Unify",
-            Unify$b: "Unify",
-            Unify$c: "Unify",
-            Unify$1: "Unify",
-            Unify$2: "Unify",
-            Unify$3: "Unify",
-            Unify$4: "Unify",
-            Unify$5: "Unify",
-            Unify$6: "Unify",
-            Unify$7: "Unify",
-            Unify$8: "Unify",
-            Unify$9: "Unify",
-            "Unify$9.": "Unify."
+          // todo: find exclusions
         })
     ]
 };
