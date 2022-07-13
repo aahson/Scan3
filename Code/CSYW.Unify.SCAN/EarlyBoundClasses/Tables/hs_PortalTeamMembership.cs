@@ -57,6 +57,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string UTCConversionTimeZoneCode = "utcconversiontimezonecode";
 			public const string VersionNumber = "versionnumber";
 			public const string hs_PortalTeamMembership_Case_Incident = "hs_PortalTeamMembership_Case_Incident";
+			public const string hs_PortalTeamMembership_Person_Contact = "hs_PortalTeamMembership_Person_Contact";
 			public const string hs_PortalTeamMembership_Team_Team = "hs_PortalTeamMembership_Team_Team";
 			public const string hs_PortalTeamMembership_TeamMeetingSchedu = "hs_PortalTeamMembership_TeamMeetingSchedu";
 		}
@@ -578,6 +579,27 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_PortalTeamMembership_Case_Incident");
 				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_PortalTeamMembership_Case_Incident", null, value);
 				this.OnPropertyChanged("hs_PortalTeamMembership_Case_Incident");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_PortalTeamMembership_Person_Contact
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_person")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_PortalTeamMembership_Person_Contact")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Contact hs_PortalTeamMembership_Person_Contact
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_PortalTeamMembership_Person_Contact", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_PortalTeamMembership_Person_Contact");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_PortalTeamMembership_Person_Contact", null, value);
+				this.OnPropertyChanged("hs_PortalTeamMembership_Person_Contact");
 			}
 		}
 		
