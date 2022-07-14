@@ -51,4 +51,13 @@
       &lt;condition attribute="hs_key" operator="eq" value="DCSYW_Organisation_id" /&gt;
     &lt;/filter&gt;</filter>
   </entity>
+  <entity name="hs_addressedconditiontype" displayname="Addressed Condition Type" etc="10788" primaryidfield="hs_addressedconditiontypeid" primarynamefield="hs_name" disableplugins="false">
+    <fields>
+      <field displayname="Addressed Condition Type" name="hs_addressedconditiontypeid" type="guid" primaryKey="true" />
+      <field displayname="Description" name="hs_description" type="string" customfield="true" />
+      <field displayname="Name" name="hs_name" type="string" customfield="true" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Status" name="statecode" type="state" />
+    </fields>
+  </entity>
 </entities>
