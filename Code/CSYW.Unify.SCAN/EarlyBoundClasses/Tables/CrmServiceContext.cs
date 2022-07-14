@@ -30,6 +30,18 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.Contact"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.Contact> ContactSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.Email"/> entities.
 		/// </summary>
 		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.Email> EmailSet
@@ -98,6 +110,30 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			get
 			{
 				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_PortalTeamMembership>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation> hs_RecommendationSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail> hs_recommendationdetailSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>();
 			}
 		}
 		

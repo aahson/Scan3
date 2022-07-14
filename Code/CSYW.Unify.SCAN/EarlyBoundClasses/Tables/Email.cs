@@ -143,6 +143,8 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string TraversedPath = "traversedpath";
 			public const string UTCConversionTimeZoneCode = "utcconversiontimezonecode";
 			public const string VersionNumber = "versionnumber";
+			public const string Contact_Email_EmailSender = "Contact_Email_EmailSender";
+			public const string Contact_Emails = "Contact_Emails";
 			public const string Referencingemail_email_CorrelatedActivityId = "email_email_CorrelatedActivityId";
 			public const string Referencingemail_email_parentactivityid = "email_email_parentactivityid";
 			public const string Email_EmailTemplate = "Email_EmailTemplate";
@@ -2257,6 +2259,41 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("Referencedemail_email_parentactivityid");
 				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Email>("email_email_parentactivityid", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
 				this.OnPropertyChanged("Referencedemail_email_parentactivityid");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 Contact_Email_EmailSender
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("emailsender")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("Contact_Email_EmailSender")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Contact Contact_Email_EmailSender
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("Contact_Email_EmailSender", null);
+			}
+		}
+		
+		/// <summary>
+		/// N:1 Contact_Emails
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("regardingobjectid")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("Contact_Emails")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Contact Contact_Emails
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("Contact_Emails", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("Contact_Emails");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("Contact_Emails", null, value);
+				this.OnPropertyChanged("Contact_Emails");
 			}
 		}
 		

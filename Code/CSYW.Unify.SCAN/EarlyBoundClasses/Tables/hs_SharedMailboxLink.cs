@@ -58,6 +58,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string UTCConversionTimeZoneCode = "utcconversiontimezonecode";
 			public const string VersionNumber = "versionnumber";
 			public const string hs_hs_sharedmailboxlink_hs_Team_team = "hs_hs_sharedmailboxlink_hs_Team_team";
+			public const string hs_SharedMailboxLink_Person_Contact = "hs_SharedMailboxLink_Person_Contact";
 			public const string team_hs_sharedmailboxlink = "team_hs_sharedmailboxlink";
 		}
 		
@@ -584,6 +585,27 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_hs_sharedmailboxlink_hs_Team_team");
 				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Team>("hs_hs_sharedmailboxlink_hs_Team_team", null, value);
 				this.OnPropertyChanged("hs_hs_sharedmailboxlink_hs_Team_team");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_SharedMailboxLink_Person_Contact
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_person")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_SharedMailboxLink_Person_Contact")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Contact hs_SharedMailboxLink_Person_Contact
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_SharedMailboxLink_Person_Contact", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_SharedMailboxLink_Person_Contact");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_SharedMailboxLink_Person_Contact", null, value);
+				this.OnPropertyChanged("hs_SharedMailboxLink_Person_Contact");
 			}
 		}
 		

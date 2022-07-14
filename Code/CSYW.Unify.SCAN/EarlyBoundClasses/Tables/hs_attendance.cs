@@ -85,9 +85,11 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string UTCConversionTimeZoneCode = "utcconversiontimezonecode";
 			public const string VersionNumber = "versionnumber";
 			public const string hs_attendance_AgendaItem_hs_agendaitem = "hs_attendance_AgendaItem_hs_agendaitem";
+			public const string hs_attendance_ProxiedBy_Contact = "hs_attendance_ProxiedBy_Contact";
 			public const string hs_attendance_Team_Team = "hs_attendance_Team_Team";
 			public const string hs_attendance_TeamMeetingSchedule_hs_Team = "hs_attendance_TeamMeetingSchedule_hs_Team";
 			public const string hs_Case_Stakeholders = "hs_Case_Stakeholders";
+			public const string hs_contact_hs_attendance_Person = "hs_contact_hs_attendance_Person";
 			public const string hs_incident_hs_attendance_linkedtoincidentid = "hs_incident_hs_attendance_linkedtoincidentid";
 			public const string team_hs_attendance = "team_hs_attendance";
 		}
@@ -1159,6 +1161,27 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// N:1 hs_attendance_ProxiedBy_Contact
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_proxiedby")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_attendance_ProxiedBy_Contact")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Contact hs_attendance_ProxiedBy_Contact
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_attendance_ProxiedBy_Contact", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_attendance_ProxiedBy_Contact");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_attendance_ProxiedBy_Contact", null, value);
+				this.OnPropertyChanged("hs_attendance_ProxiedBy_Contact");
+			}
+		}
+		
+		/// <summary>
 		/// N:1 hs_attendance_Team_Team
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_team")]
@@ -1218,6 +1241,27 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_Case_Stakeholders");
 				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_Case_Stakeholders", null, value);
 				this.OnPropertyChanged("hs_Case_Stakeholders");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_contact_hs_attendance_Person
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_person")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_contact_hs_attendance_Person")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Contact hs_contact_hs_attendance_Person
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_contact_hs_attendance_Person", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_contact_hs_attendance_Person");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_contact_hs_attendance_Person", null, value);
+				this.OnPropertyChanged("hs_contact_hs_attendance_Person");
 			}
 		}
 		
