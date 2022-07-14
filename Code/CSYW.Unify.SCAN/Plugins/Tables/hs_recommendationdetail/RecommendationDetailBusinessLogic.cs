@@ -23,23 +23,18 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail
             this.context = context;
         }
 
-        public void UpdateRecommendationStatus(Entity target)
+        public void UpdateRecommendationStatus(EarlyBoundClasses.hs_recommendationdetail rdItem, Guid parentRec)
         {
-          
-            Entity recommendationDetail = svc.Retrieve("hs_recommendationdetail",
-                                                        target.Id, new ColumnSet("hs_recommendation", "hs_status","hs_statusrationale"));
-            EntityReference parentRecommendation = (EntityReference)recommendationDetail.Attributes["hs_recommendation"];
 
-            
-            Entity pRecommendation = new Entity("hs_recommendation");
-            pRecommendation.Id = parentRecommendation.Id;
-            int newStatus = ((OptionSetValue)recommendationDetail.Attributes["hs_status"]).Value;
-            pRecommendation["statuscode"] = new OptionSetValue(newStatus);
-            if (recommendationDetail.Attributes.Contains("hs_statusrationale"))
+            Entity pRecommendation = new Entity("hs_recommendation", parentRec);
+
+            OptionSetValue newStatus = (OptionSetValue)(rdItem.GetAttributeValue<OptionSetValue>("hs_status"));
+            pRecommendation["statuscode"] = new OptionSetValue(newStatus.Value);
+            if (rdItem.Contains("hs_statusrationale"))
             {
-                pRecommendation.Attributes.Add("hs_statusrationale", recommendationDetail.Attributes["hs_statusrationale"]);
+                pRecommendation.Attributes.Add("hs_statusrationale", rdItem.Attributes["hs_statusrationale"]);
             }
-            svc.Update(pRecommendation);          
+            svc.Update(pRecommendation);
         }
     }
 }
