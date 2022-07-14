@@ -8,6 +8,9 @@ using Microsoft.Crm.Sdk.Messages;
 using System.Runtime.Serialization;
 using CSYW.Unify.SCAN.EarlyBoundClasses;
 using Microsoft.Xrm.Sdk.Client;
+using System.Runtime.Serialization.Json;
+using System.IO;
+using System.Text;
 
 namespace CSYW.Unify.SCAN.Plugins.Tables.email
 {
@@ -107,7 +110,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             var emailEnt = GetEmailInstantiatedFromTemplate(emailTemplateEnt, regardingObjectEntRef); // Note: the email record hasn't been created in the db yet.
             //Entity emailEnt = GetEmailFromTemplate(emailTemplateEnt); // TODO: check if this required. Does GetEmailInstantiatedFromTemplate handle null object types and object ids?
 
-            if (regardingObjectEntRef != null) emailEnt.RegardingObjectId = regardingObjectEntRef; // Set the email's Regarding Object.
+            if (emailEnt != null && regardingObjectEntRef != null) emailEnt.RegardingObjectId = regardingObjectEntRef; // Set the email's Regarding Object.
 
             ////////////////////////////////
             /// Set the from, to, cc & bcc email fields.
@@ -255,7 +258,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                 var entRefs = String.Join(", ", activityPartyEnts.Select(p => $"{p.LogicalName}({p.Id})")); // User friendly format.
                 tracingService.Trace($"Setting '{fieldName}' field to {entRefs}");
 
-                emailEnt[fieldName] = activityPartyEnts.ToArray();
+                emailEnt[fieldName] = new EntityCollection(activityPartyEnts);
             }
         }
 
@@ -358,14 +361,14 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                     {
                         objectTypeStr = objectTypeStr.Trim();
                         var objectType = GetEntityLogicalNameFromCollectionName(objectTypeStr); // e.g. "incidents" -> "incident"
-                        if (String.IsNullOrWhiteSpace(objectType)) {
-                            throw new ArgumentException($"Invalid entity collection name in {odatas}");
-                        }
+                        if (String.IsNullOrWhiteSpace(objectType))  // Fail if a logical name could not be found.
+                            throw new ArgumentException($"Invalid entity collection name {objectTypeStr} in {odatas}");
 
-                        if (Guid.TryParse(odataSplit[1], out Guid objectIdParsed)) // has an object id
-                        {
-                            map.Add(objectType, objectIdParsed);
-                        }
+                        if (String.IsNullOrWhiteSpace(objectIdStr) || !Guid.TryParse(objectIdStr, out Guid objectIdParsed))  // Fail if a guid dound not be found.
+                            throw new ArgumentException($"Invalid guid in {odatas}");
+
+                        if (map.ContainsKey(objectType)) tracingService.Trace($"Skipping duplicate {odatas}");
+                        else map.Add(objectType, objectIdParsed);
                     }
                 }
             }
@@ -416,17 +419,27 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         }
 
         /// <summary>
-        /// Deserialises the mail merge json into a list.
+        /// Deserialises the mail merge json.
         /// </summary>
         /// <param name="mailMergeJson">The token substitutions in a json format, e.g
-        ///     {{'#TotalCost#', '182.15'}, {'#CompanyName#', 'ACME'}}</param>
-        /// <returns>A list of MailMergeToken objects</returns>
-        private List<MailMergeToken> MailMergeDeserializer(string mailMergeJson)
+        ///    { "Tokens": [ { "Token": "#TotalCost#", "ValStr": "182.15" }, { "Token": "#CompanyName#", "ValStr": "ACME" } ] }
+        ///  </param>
+        /// <returns>The deserialised content.</returns>
+        private MailMerge MailMergeDeserializer(string mailMergeJson)
         {
             // Orginal code used "JsonSerializer.Deserialize<Dictionary<string, string>>(mailMergeJson)" but
             // hit problems with the deployed version of System.Text.Json.
 
-            return Extensions.EntityExtensions.Deserialize<MailMergeToken>(mailMergeJson);
+            if (string.IsNullOrWhiteSpace(mailMergeJson)) return null; // Nothing to do.
+
+            //return Extensions.EntityExtensions.Deserialize<MailMerge>(mailMergeJson);
+
+            var serializer = new DataContractJsonSerializer(typeof(MailMerge));
+            using (var memoryStream = new MemoryStream(Encoding.UTF8.GetBytes(mailMergeJson)))
+            {
+                var dataContract = (MailMerge)serializer.ReadObject(memoryStream);
+                return dataContract;
+            }
         }
 
         /// <summary>
@@ -435,9 +448,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         /// </summary>
         /// <param name="emailEnt">The email to update</param>
         /// <param name="replacementTokens">e.g. '#TotalCost#' -> '182.15'and '#CompanyName#' -> 'ACME'</param>
-        private void MailMerge(Entity emailEnt, List<MailMergeToken> replacementTokens)
+        private void MailMerge(Entity emailEnt, MailMerge replacementTokens)
         {
-            if (replacementTokens == null || replacementTokens.Count == 0) return; // Nothing to do.
+            if (replacementTokens == null || replacementTokens.tokens == null || replacementTokens.tokens.Length == 0)
+                return; // Nothing to do.
 
             var subject = emailEnt["subject"] as string;
             var description = emailEnt["description"] as string;
@@ -448,7 +462,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
             // Update tokens in email body.
             tracingService.Trace("Updating tokens in email description (body)");
-            description = GetDataFromXml(description, "match");
+            description = UnwrapperEmailTemplateXml(description);
             description = ReplaceTokens(description, replacementTokens);
 
             emailEnt["subject"] = subject;
@@ -548,16 +562,22 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             return template;
         }
 
-        private static string GetDataFromXml(string content, string attributeName)
+        /// <summary>
+        /// Get the actual subject/boby from the template xml, i.e. from template.subject or template.boby. 
+        /// </summary>
+        /// <param name="content">For example, content from template.subject or template.boby</param>
+        /// <param name="attributeName"></param>
+        /// <returns>For example, <![CDATA[<div>...</div>]]></returns>
+        private static string UnwrapperEmailTemplateXml(string content)
         {
             var data = string.Empty;
-            if (!string.IsNullOrEmpty(content) && !string.IsNullOrEmpty(attributeName))
+            if (!string.IsNullOrEmpty(content))
             {
                 XDocument document = XDocument.Parse(content);
 
-                // Get the Element with the attribute name specified.
-                XElement element = document.Descendants().Where(ele => ele.Attributes().Any(attr => attr.Name == attributeName)).FirstOrDefault();
-                if (element == null) data = element.Value;
+                // Get the xml element with the attribute "match", e.g. <xsl:template match=""/data"">...</xsl>
+                XElement element = document.Descendants().Where(ele => ele.Attributes().Any(attr => attr.Name == "match")).FirstOrDefault();
+                if (element != null) data = element.Value; // e.g. <![CDATA[<div>...</div>]]>
             }
             return data;
         }
@@ -566,15 +586,15 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         /// Simple token replacement into the specified content.
         /// </summary>
         /// <returns>The content with token replacement</returns>
-        private static string ReplaceTokens(string content, List<MailMergeToken> tokens)
+        private static string ReplaceTokens(string content, MailMerge tokens)
         {
-            if (String.IsNullOrWhiteSpace(content) || tokens == null) return content; // Nothing to do.
+            if (String.IsNullOrWhiteSpace(content) || tokens == null || tokens.tokens.Length == 0) return content; // Nothing to do.
 
-            foreach (var token in tokens)
+            foreach (var token in tokens.tokens)
             {
-                if (!String.IsNullOrWhiteSpace(token.Token))
+                if (!String.IsNullOrWhiteSpace(token.token))
                 {
-                    content = content.Replace(token.Token, token.Subtitution);
+                    content = content.Replace(token.token, token.valStr);
                 }
             }   
             return content;
@@ -585,11 +605,20 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
     /// Holds the deserialised mail merge token replacements.
     /// </summary>
     [DataContract]
-    public class MailMergeToken
+    public class MailMerge
     {
-        [DataMember]
-        public string Token { get; set; }
-        [DataMember]
-        public string Subtitution { get; set; }
+        [DataMember(Name = "tokens")]
+        public Token[] tokens;
     }
+
+    [DataContract(Name = "token")]
+    public class Token
+    {
+        [DataMember(Name = "token")]
+        public string token;
+
+        [DataMember(Name = "valStr")]
+        public string valStr;
+    }
+
 }
