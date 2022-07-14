@@ -3,6 +3,28 @@ namespace Unify.SCAN.Outcome {
         public static OnLoad(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
 
+
+            /**
+            * See User Story 26234: SCAN - Outcome should have a warning
+            * @param e
+            */
+           
+            var alertStrings = {
+                confirmButtonLabel: "Ok",
+                text: "Before creating this outcome, please ensure that you have created all" +
+                    " new recommendations arising from this discussion.",
+                title: "Warning"
+            };
+            var alertOptions = { height: 120, width: 260 };
+            Xrm.Navigation.openAlertDialog(alertStrings, alertOptions).then(
+                function (success) {
+                    console.log("Warning presented to user.");
+                },
+                function (error) {
+                    console.log(error.message);
+                }
+            );
+
             /**
              * See Bug 31728: SCAN - Outcome has extra field 'Outcome Summary'
              * @param e

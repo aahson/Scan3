@@ -26,11 +26,13 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail
                 if (context.Depth > 1)
                     return;
 
-                if (context.InputParameters.Contains("Target"))
+                if (context.PreEntityImages.Contains("RDPreSaveImage"))
                 {
                     Entity target = (Entity)context.InputParameters["Target"];
-                    RecommendationDetailBusinessLogic RDBL = new RecommendationDetailBusinessLogic(svc, tracingService, context);         
-                    RDBL.UpdateRecommendationStatus(target);        
+                    Entity preImage = context.PreEntityImages["RDPreSaveImage"];
+                    EntityReference parentRecommendation = preImage.GetAttributeValue<EntityReference>("hs_recommendation");
+                    RecommendationDetailBusinessLogic RDBL = new RecommendationDetailBusinessLogic(svc, tracingService, context);
+                    RDBL.UpdateRecommendationStatus(target.ToEntity<EarlyBoundClasses.hs_recommendationdetail>(), parentRecommendation.Id);
                 }
             }
             catch (FaultException<OrganizationServiceFault> ex)
@@ -42,9 +44,6 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail
                 tracingService.Trace("SetRecommendationStatusOnUpdate: {0}", ex.ToString());
                 throw;
             }
-
-
-
         }
     }
 }

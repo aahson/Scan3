@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{c7df708c-69b7-413a-a922-5cbf544f983f}</formid>
+    <IntroducedVersion>0.0.1.1</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form shownavigationbar="true" showImage="false" maxWidth="1920" headerdensity="HighWithControls">
+      <tabs>
+        <tab name="Profile" id="{6d745b65-431b-d959-40bb-baade6e62745}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" labelid="{0e144932-cff0-4d9b-aa42-5749ce6a450b}" visible="false" ordinalvalue="1">
+          <columns>
+            <column width="33%" id="1">
+              <sections>
+                <section name="Profile_section_7" id="796818fb-d921-410c-b3fc-5f58cf3f1a78" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{3d16bcf7-722f-47d2-bc95-4690e37d7d17}" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <events>
+        <event name="onload" application="true" active="true">
+          <Handlers solutionaction="Added">
+            <Handler functionName="Unify.SCAN.Person.Main.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{befa145d-54ba-4d2d-9972-e967a0f29001}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
+      <formLibraries solutionaction="Added">
+        <Library name="hs_scan.js" libraryUniqueId="{80f9d534-6ca1-44c8-a269-45ca12f39efe}" />
+      </formLibraries>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="SCAN" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Default Interactive experience Contact form." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

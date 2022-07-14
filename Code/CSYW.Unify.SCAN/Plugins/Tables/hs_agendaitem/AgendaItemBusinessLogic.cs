@@ -56,7 +56,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
             tmQuery.ColumnSet = new ColumnSet(hs_PortalTeamMembership.Fields.hs_Person, hs_PortalTeamMembership.Fields.hs_Team,
                 hs_PortalTeamMembership.Fields.hs_Agency, hs_PortalTeamMembership.Fields.hs_User, hs_PortalTeamMembership.Fields.hs_Role);
             tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.hs_TeamMeetingSchedule, ConditionOperator.Equal, teamRecord.hs_CurrentMeetingSchedule.Id);
-            tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.hs_Role, ConditionOperator.NotEqual, (int) hs_Role.NonAttendingTeamMember);
+            tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.hs_Role, ConditionOperator.NotEqual, (int)hs_Role.NonAttendingTeamMember);
             tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.StateCode, ConditionOperator.Equal, (int)hs_PortalTeamMembershipState.Active);
 
             var tmRecords = svc.RetrieveMultiple(tmQuery);
@@ -132,7 +132,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
 
         public void AddRecommendationsFromCase(EarlyBoundClasses.hs_agendaitem aItem)
         {
-            
+
             Guid caseReference = aItem.hs_Case.Id;
 
             if (caseReference != null)
@@ -140,7 +140,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
                 QueryExpression query = new QueryExpression
                 {
                     EntityName = "hs_recommendation",
-                    ColumnSet = new ColumnSet("statuscode", "statecode"),
+                    ColumnSet = new ColumnSet("statuscode", "hs_details", "hs_responsibleagencies", "hs_name"),
                     Criteria = new FilterExpression
                     {
                         Conditions =
@@ -175,23 +175,21 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
 
                 EntityCollection caseRecommendations = svc.RetrieveMultiple(query);
 
-              
-                
                 foreach (Entity recommendation in caseRecommendations.Entities)
                 {
-                    OptionSetValue rStatus = recommendation.GetAttributeValue<OptionSetValue>("statuscode");
                     Entity recommendationDetail = new Entity("hs_recommendationdetail");
+                    OptionSetValue rStatus = recommendation.GetAttributeValue<OptionSetValue>("statuscode");
+                    recommendationDetail.Attributes.Add("hs_status", rStatus);
                     recommendationDetail.Attributes.Add("hs_name", recommendation.GetAttributeValue<string>("hs_name"));
-                    recommendationDetail.Attributes.Add("hs_detail", recommendation.GetAttributeValue<string>("hs_detail"));
+                    recommendationDetail.Attributes.Add("hs_detail", recommendation.GetAttributeValue<string>("hs_details"));
+                    recommendationDetail.Attributes.Add("hs_responsibleagencies", recommendation.GetAttributeValue<string>("hs_responsibleagencies"));
                     recommendationDetail.Attributes.Add("hs_case", new EntityReference("incident", caseReference));
                     recommendationDetail.Attributes.Add("hs_agendaitem", new EntityReference("hs_agendaitem", aItem.Id));
-                    recommendationDetail.Attributes.Add("hs_status", rStatus);
                     recommendationDetail.Attributes.Add("hs_recommendation", new EntityReference("hs_recommendation", recommendation.Id));
                     svc.Create(recommendationDetail);
-                     
-                }          
+
+                }
             }
         }
     }
 }
-

@@ -1,0 +1,262 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{cb2b837d-0cfc-ec11-82e6-0022481800c1}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="F931FFE2-B873-473F-8F95-9502F0AA3F5E" name="tab_1" showlabel="false" labelid="{60cfec5d-1a36-4fab-9980-8816d893d201}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="34%">
+              <sections>
+                <section id="0C655D4E-C6E3-424E-9AF5-71E72D30D12E" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{517a2ac7-fdbd-4ebf-9f0d-c28140ac937f}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{d13b13ed-6e1c-4cd6-b3b4-b11586007bc1}" locklevel="0" colspan="1" rowspan="1" labelid="{44e12329-4178-4f99-af56-27fb8a9a85f9}">
+                        <labels>
+                          <label description="Detail" languagecode="1033" />
+                        </labels>
+                        <control id="hs_detail" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_detail" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b54fd385-868c-4b69-81e8-4fee4869f11b}" locklevel="0" colspan="1" rowspan="1" labelid="{8eefe1f6-6128-4d82-b8fe-29b2658425ad}">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="statecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statecode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{36b99b34-e12f-45fa-b3a4-4c5860134f54}" locklevel="0" colspan="1" rowspan="1" labelid="{99f4aeee-f5b4-4a81-b87a-21f5ec1d5f5d}">
+                        <labels>
+                          <label description="Recommendation" languagecode="1033" />
+                        </labels>
+                        <control id="hs_recommendation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_recommendation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fed7d83a-9464-4df1-8c14-54cef9521064}" locklevel="0" colspan="1" rowspan="1" labelid="{b9ce345a-4070-43e0-85c9-994c59c3957d}">
+                        <labels>
+                          <label description="Agenda Item" languagecode="1033" />
+                        </labels>
+                        <control id="hs_agendaitem" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_agendaitem" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{44ece4f5-ed23-48ea-99c1-0319f0b9e7af}" locklevel="0" colspan="1" rowspan="1" labelid="{256bd676-36ab-490f-b9b5-f9bb4b13ac55}">
+                        <labels>
+                          <label description="Case" languagecode="1033" />
+                        </labels>
+                        <control id="hs_case" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_case" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="02DECBA0-3AE2-484D-A19F-C5353AF4F4F2" name="tab_1_column_2_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" visible="false" labelid="{3d532793-e5ae-4a57-8fbd-c4159e66750e}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="266FE48D-4D04-4E9A-8C5A-7DEF9A2F059B" labelid="{45d1e624-1498-4857-b80f-3d2d3f8b4dec}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="46FD66EA-B686-41D9-AAE0-C565BD78EC1F" name="tab_1_column_3_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" visible="false" labelid="{eab880c2-1a8c-485c-82e3-374f3b6751c1}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="07C04A4E-A482-45CC-BAB7-7FCA3CD02938" labelid="{06d4fdb2-0d12-4949-b653-e3a57663b0d3}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+        <Role Id="{dcf17367-a5ba-42ad-8e5d-01c3a09c5fa2}" />
+        <Role Id="{dcfd6f99-d826-4c52-874f-027868420075}" />
+        <Role Id="{beb0f965-c716-4f9d-b4b6-02f3df737431}" />
+        <Role Id="{89ac838a-cc8a-46a9-93de-03840b255748}" />
+        <Role Id="{bc0ba6ee-f003-4e0e-b959-03cd2d00acf6}" />
+        <Role Id="{0a383bbc-4812-488e-9f2e-044c402f6ba5}" />
+        <Role Id="{a6009ddb-57de-472c-9c2d-070e3af796ba}" />
+        <Role Id="{56f7bcdc-a4c8-4e41-b0cf-07940970ed81}" />
+        <Role Id="{c490c589-1d38-41ef-bd9f-09225390e1b3}" />
+        <Role Id="{c8c11d2b-f4f0-4640-a3db-0bed7e339e96}" />
+        <Role Id="{96033ab3-7d4b-47b3-ab82-0c270098c66f}" />
+        <Role Id="{4b29c9a3-d873-47b8-9c2b-0db5b581ae97}" />
+        <Role Id="{2af69e28-9808-4958-8a00-0ec923e6881f}" />
+        <Role Id="{f9763234-4fe1-4e54-98e2-0ed62ec29afb}" />
+        <Role Id="{aad6cfbd-7db8-4f2b-bb65-10992e3b7891}" />
+        <Role Id="{c108d26d-1f86-45c3-a6a7-13e9a3575158}" />
+        <Role Id="{9e032c5c-d4c8-4b97-a0bf-14b3816a7c22}" />
+        <Role Id="{01f59cdf-22d0-47b7-92a3-182e6e2c2bfa}" />
+        <Role Id="{5497f818-cc17-4c24-8e8a-197fb298214b}" />
+        <Role Id="{d15ccea8-e54e-495b-995c-1acf55e10cde}" />
+        <Role Id="{9a6bfe96-de3d-4211-97af-1ad18a935fd9}" />
+        <Role Id="{a80f1608-3ac9-4a2d-ba28-1b3d4764ab0c}" />
+        <Role Id="{344498e1-b7ed-4ca9-b500-1ce7adaf4f73}" />
+        <Role Id="{a40b2440-7b65-41c3-ae4c-25f364817592}" />
+        <Role Id="{cb6a303d-5e30-4664-998c-2bc814290bae}" />
+        <Role Id="{a49f2e6a-c9dc-4c6a-8402-2be6d2da8abb}" />
+        <Role Id="{47b9b8f7-d57d-42ff-9c15-2c87c61c296c}" />
+        <Role Id="{0a78f737-2f5d-438d-8bbd-2df1e95ca217}" />
+        <Role Id="{a3cb27ec-7c01-49bc-9ca7-2e0e3721d210}" />
+        <Role Id="{bdb81f0d-36ff-4fb3-b121-2f6ea646ecc7}" />
+        <Role Id="{48aa4abd-11f4-4195-b6e4-35a143ee22b4}" />
+        <Role Id="{3502edd2-0a6e-4c4e-8321-360e19de7c42}" />
+        <Role Id="{295075be-ef87-4971-8eda-373b437819b8}" />
+        <Role Id="{8863da10-1d6a-4e73-863f-3746371d8152}" />
+        <Role Id="{4827f77d-7ee1-4a29-9c9d-37610d925d88}" />
+        <Role Id="{31eb2b90-c815-40c0-a260-3896a708ddc1}" />
+        <Role Id="{79c8df38-7ce8-49fb-aa05-39457d21d412}" />
+        <Role Id="{37e28458-cc47-40f4-ad25-3b13ac517e45}" />
+        <Role Id="{04224613-cd2e-4e84-8470-4037b4972b17}" />
+        <Role Id="{34934ce0-287c-4d6c-9bab-43dc98f667af}" />
+        <Role Id="{c7a8bc6b-0444-42c9-8ae1-49f4b9431d8e}" />
+        <Role Id="{bac824c6-fb91-4403-9a92-4b3bfb30b765}" />
+        <Role Id="{e8d96924-9728-4185-b86c-5311e1d32f3d}" />
+        <Role Id="{68707a21-695d-4f8d-a5a7-54912cb713e3}" />
+        <Role Id="{e4df7a12-f5af-4165-9793-57de1ad03b43}" />
+        <Role Id="{c66f8ca0-bcd5-4e67-a58d-591e4a33a2c1}" />
+        <Role Id="{118076d8-2f5d-402d-98a9-5bdede6ecd67}" />
+        <Role Id="{45dace4a-2e36-4e6f-927c-5d66f4144256}" />
+        <Role Id="{f047fa48-700c-482f-afdf-5defd267ba66}" />
+        <Role Id="{7789fbb0-33be-41cf-9786-5e6a07cc09da}" />
+        <Role Id="{3acf6742-01ad-420d-95ec-633ca7968442}" />
+        <Role Id="{7daeffe1-e249-44e2-ab88-6372f5f4c2bc}" />
+        <Role Id="{2d822355-b74d-4420-860c-6489413b80b1}" />
+        <Role Id="{d94b1104-15e0-432a-ac46-6550d0cc017e}" />
+        <Role Id="{b91f56cb-6d8c-4656-a995-65c29c62bd01}" />
+        <Role Id="{bb06f9e0-1da2-42c4-9efa-65e6a70b599d}" />
+        <Role Id="{4ddee005-bf57-4538-ae14-6a198a9d5c76}" />
+        <Role Id="{778add1b-b878-4550-b0fc-6c2fb05ed080}" />
+        <Role Id="{e523019b-46c8-491b-bf48-6cf173c6b166}" />
+        <Role Id="{16bf4810-a998-4aa3-bb1e-6cf1c1e2d38d}" />
+        <Role Id="{a7cb6fd8-4f3f-4eb7-ab59-6dbd55d5033a}" />
+        <Role Id="{62e0ebf8-2333-4a56-9c9b-6e28ea4759ff}" />
+        <Role Id="{b3686795-be85-4808-ae51-6e559afd2b84}" />
+        <Role Id="{b1150915-6d9a-41db-a806-717312c333d0}" />
+        <Role Id="{b7826af5-a3e1-4f30-a8fe-718a57d502d1}" />
+        <Role Id="{3cf8f393-70f1-46f7-857d-71bc61e2673d}" />
+        <Role Id="{2adc405e-d1b9-48af-ba48-740f334de710}" />
+        <Role Id="{911237e4-8aa3-4a1a-93f3-7a229eaaeeb8}" />
+        <Role Id="{424e9afb-b6a5-4f11-8f9d-7aa54593391f}" />
+        <Role Id="{030169b8-faa3-4877-a694-7c4624fcee1e}" />
+        <Role Id="{4a1a075f-b5c7-4967-b9c0-7fbc269ba262}" />
+        <Role Id="{c43f65d3-12f4-4696-8e2c-85393927e997}" />
+        <Role Id="{41725e04-037b-4fa2-af13-86ccb131cdaf}" />
+        <Role Id="{84bd8949-5edf-4176-84f1-86f8e029a0d3}" />
+        <Role Id="{a437c45a-8803-40ef-b718-8709cef0c216}" />
+        <Role Id="{7f646ac8-b584-43d3-be67-8781b684a5ad}" />
+        <Role Id="{43f299bf-0612-4f85-a037-8be89cff5aab}" />
+        <Role Id="{a2d0941f-707c-471f-8929-8e24251587f7}" />
+        <Role Id="{be302bda-549c-4c27-8d70-8f8a00a3bc4d}" />
+        <Role Id="{dfe0ec73-2d28-4fae-b4c6-8fc44e0d46e9}" />
+        <Role Id="{1d908c5d-a0a4-4b81-8853-8ffbbb61c759}" />
+        <Role Id="{2fbd0903-2d6e-4ab1-976b-921c113200b5}" />
+        <Role Id="{712bfcba-737b-4409-a9ff-9418106a9075}" />
+        <Role Id="{74bdf7e7-a881-4cbe-9fcb-990b65b5668e}" />
+        <Role Id="{859de611-831c-4f4c-96b5-9f2cf185fac6}" />
+        <Role Id="{fa590141-7ce0-473c-83da-9f5e506a5a7e}" />
+        <Role Id="{17c37daa-1eb5-46d6-87e5-a3546f6cc8d4}" />
+        <Role Id="{76386767-4e6b-43ba-8d82-a55e9b450301}" />
+        <Role Id="{424e7f6e-8484-4f18-bda7-a6e6de5cb01b}" />
+        <Role Id="{54e86965-8c98-4d2f-b91f-a751ab3c38c9}" />
+        <Role Id="{7b29aa3f-db84-40a4-8668-ad341cedbe98}" />
+        <Role Id="{faddec1f-2911-4d5f-8ea3-ad93f224379d}" />
+        <Role Id="{1f54a436-4753-4142-aad4-adf0dcd3d7e3}" />
+        <Role Id="{e9ffaa3f-e9d9-4ccf-8b29-aefaf539bf6e}" />
+        <Role Id="{9c2a9761-bf95-4b44-85b3-b5fba79db107}" />
+        <Role Id="{fa024554-1229-4929-9353-b6d8bd61656f}" />
+        <Role Id="{36288bc1-4873-4e11-836d-b8a825e24b31}" />
+        <Role Id="{6974f6a0-88cd-4052-8a9b-bab2985ff515}" />
+        <Role Id="{765282b0-7552-4782-b584-bba57ef46b21}" />
+        <Role Id="{b2dd4703-cdbf-4386-b6b2-bbd02506994f}" />
+        <Role Id="{a67d39c6-8a82-4274-a060-bca96dad6532}" />
+        <Role Id="{4b78ec4f-6188-4089-80ff-bd8224c64b75}" />
+        <Role Id="{2f9619aa-2ca8-4679-93b7-bdad87b2440a}" />
+        <Role Id="{f34d4a35-48f9-42a4-a769-be0aba88078c}" />
+        <Role Id="{274ebb14-8a38-4990-8954-c0f2d43e223f}" />
+        <Role Id="{f314544e-35f6-41d0-bab3-c4a8b34fe2d9}" />
+        <Role Id="{e4bb0ff6-0ea2-46d7-8e86-c525ef5e0002}" />
+        <Role Id="{eb3e00e9-0a99-4981-9b6a-c53ca3ddb37a}" />
+        <Role Id="{32000be9-46b0-4931-bc3f-c5880df6f5e1}" />
+        <Role Id="{3fd8d526-969d-4055-b538-c76079d7f02b}" />
+        <Role Id="{0629f915-443b-4222-be99-c9aa66554979}" />
+        <Role Id="{3e713f01-8cd3-40d6-bad6-cc3863decff5}" />
+        <Role Id="{84bc76d6-4320-416e-a86c-cedc2dc13001}" />
+        <Role Id="{7fc6045a-8964-4041-a033-cfae04facd05}" />
+        <Role Id="{207354d2-f268-4480-9f51-d153bfa015e1}" />
+        <Role Id="{e8c5e3ae-e272-4012-9aad-d3471e56e2c7}" />
+        <Role Id="{aaa7a600-5e22-47f1-aca7-d52095ed4ceb}" />
+        <Role Id="{8f1df4cb-114c-49e3-9bb6-d670c05025d0}" />
+        <Role Id="{1f61ca22-2eab-4494-a501-d76e0ffb79aa}" />
+        <Role Id="{14f64467-79e5-41fe-aa59-d912a050bbfa}" />
+        <Role Id="{7a4b24b2-6e86-4c1e-8031-d9895bd84197}" />
+        <Role Id="{74b25e71-8901-4801-8872-dc8f302ec7dc}" />
+        <Role Id="{df7f0aa8-c788-4544-8d46-dcff5ee95b1b}" />
+        <Role Id="{2d4e32da-c888-4f5a-ad60-de7ccf34d6aa}" />
+        <Role Id="{c4a568af-d862-45d7-8450-def7a83be875}" />
+        <Role Id="{1e266293-12fe-490d-b1f3-e05b1fb4fd9c}" />
+        <Role Id="{68653548-a19b-44c3-bf8e-e3365225d7a7}" />
+        <Role Id="{fc119677-a565-498c-a06d-e551507f1737}" />
+        <Role Id="{f7654340-9dd4-4d5e-8338-e726c98c0c3e}" />
+        <Role Id="{30402d32-2725-4a97-bf49-e767f1374d93}" />
+        <Role Id="{47edf12b-912d-4bbd-ac25-e8163e43b24c}" />
+        <Role Id="{c3deacbd-a647-46cb-9ee8-e81b039bbcf7}" />
+        <Role Id="{cb1ed1e5-0131-4cc7-b97c-e8d04599ddc3}" />
+        <Role Id="{7f816bc8-f166-4434-b08d-e8fa5f02d008}" />
+        <Role Id="{a598b4ec-f826-4023-beff-ebcf8a5323fc}" />
+        <Role Id="{55ba6b78-a69b-4e0d-9469-ee832368a259}" />
+        <Role Id="{096c3a68-51b4-4026-8d9b-f0202bfd2212}" />
+        <Role Id="{edad2c12-b135-413c-86a2-f0e3387645a4}" />
+        <Role Id="{2ffad6d6-058d-41f4-8ee2-f1ca5e99df1f}" />
+        <Role Id="{fc9a98f3-8b90-4e24-9c9d-f32e3860993e}" />
+        <Role Id="{e0ae4699-a877-4bc5-8aa7-f3929f572777}" />
+        <Role Id="{492716a0-4d00-41a2-b6a3-f7a7bac1e3db}" />
+        <Role Id="{a94eb89a-ffbe-4dce-9e73-f8f17e2ff1c7}" />
+        <Role Id="{364c6b3c-3281-4c48-a20a-fdc254249bfa}" />
+        <Role Id="{b868cb20-8831-48e9-8d6d-fe9a1275aee0}" />
+        <Role Id="{df9d64ac-6578-446f-9217-ffabed372779}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Recommendation Detail quick create form" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

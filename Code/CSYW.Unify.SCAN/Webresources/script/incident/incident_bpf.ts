@@ -1,12 +1,13 @@
 namespace Unify.SCAN.Incident {
+
     export class BPF {
         public static OnLoad(executionContext) {
-            let formContext: Xrm.FormContext = executionContext.getFormContext();
+            let formContext: Xrm.FormContext = executionContext.getFormContext(); 
 
             // Initialise fields as required
-            BPF.SetFieldsRequiredOrNotRequired(true, formContext);
+            BPF.SetFieldsRequiredOrNotRequired(true, formContext); 
             
-            /**
+            /** 
              * See Bug 43398 - SCAN - Cancelling referral shows unnecessary mandatory field errors
              */
             formContext.data.process.addOnStageSelected(BPF.StageSelectedEvent);
@@ -19,7 +20,7 @@ namespace Unify.SCAN.Incident {
          * and the 'hs_submitforapproval' fields not required. When it is 'No', these fields should be required.
          * This method will create an 'on change' event handler to listen to changes to the hs_cancelreferral field.
          * Method 'HandleCancelReferralFieldChange' will be invoked on change.
-         * @param executionContext
+         * @param executionContext 
          */
         private static StageSelectedEvent(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
@@ -43,7 +44,7 @@ namespace Unify.SCAN.Incident {
          */
         private static HandleCancelReferralFieldChange(e) {
             let formContext: Xrm.FormContext = e.getFormContext();
-            //let hs_cancelreferral: Xrm.Attributes.LookupAttribute = e.getEventSource();
+            // let hs_cancelreferral: Xrm.Attributes.LookupAttribute = e.getEventSource();
             let hs_cancelreferral: Xrm.Controls.LookupControl = formContext.getControl("header_process_hs_cancelreferral");
             if (!hs_cancelreferral || !hs_cancelreferral.getAttribute()) {
                 return;
@@ -66,8 +67,7 @@ namespace Unify.SCAN.Incident {
 
                 // The Case is not being cancelled. Ensure the 'Submit for Approval' field is required
                 hs_submitforapproval.getAttribute().setRequiredLevel('required');
-            }
-            else {
+            } else {
                 // The Case is being cancelled. Ensure the 'Approving User' field is not required
                 hs_approvingcorememberrepresentative.getAttribute().setRequiredLevel('none');
 
@@ -110,3 +110,4 @@ namespace Unify.SCAN.Incident {
         }
     }
 }
+    

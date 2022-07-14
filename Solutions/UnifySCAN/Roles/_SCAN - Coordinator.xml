@@ -65,6 +65,7 @@
     <RolePrivilege name="prvAppendhs_PortalTeamMembership" level="Global" />
     <RolePrivilege name="prvAppendhs_portaluser" level="Global" />
     <RolePrivilege name="prvAppendhs_Recommendation" level="Global" />
+    <RolePrivilege name="prvAppendhs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvAppendhs_region" level="Global" />
     <RolePrivilege name="prvAppendhs_review" level="Global" />
     <RolePrivilege name="prvAppendhs_reviewtype" level="Global" />
@@ -145,6 +146,7 @@
     <RolePrivilege name="prvAppendTohs_PortalTeamMembership" level="Global" />
     <RolePrivilege name="prvAppendTohs_portaluser" level="Global" />
     <RolePrivilege name="prvAppendTohs_Recommendation" level="Global" />
+    <RolePrivilege name="prvAppendTohs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvAppendTohs_region" level="Global" />
     <RolePrivilege name="prvAppendTohs_review" level="Global" />
     <RolePrivilege name="prvAppendTohs_reviewtype" level="Global" />
@@ -223,6 +225,7 @@
     <RolePrivilege name="prvAssignhs_plantype" level="Global" />
     <RolePrivilege name="prvAssignhs_portaluser" level="Global" />
     <RolePrivilege name="prvAssignhs_Recommendation" level="Global" />
+    <RolePrivilege name="prvAssignhs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvAssignhs_region" level="Global" />
     <RolePrivilege name="prvAssignhs_review" level="Global" />
     <RolePrivilege name="prvAssignhs_reviewtype" level="Global" />
@@ -265,6 +268,7 @@
     <RolePrivilege name="prvCreatehs_PortalTeamMembership" level="Global" />
     <RolePrivilege name="prvCreatehs_portaluser" level="Global" />
     <RolePrivilege name="prvCreatehs_Recommendation" level="Global" />
+    <RolePrivilege name="prvCreatehs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvCreatehs_scancaseprocesssubjectchild" level="Global" />
     <RolePrivilege name="prvCreatehs_SharedMailboxLink" level="Global" />
     <RolePrivilege name="prvCreatehs_SubjectChildCase" level="Global" />
@@ -343,6 +347,7 @@
     <RolePrivilege name="prvReadhs_PortalTeamMembership" level="Global" />
     <RolePrivilege name="prvReadhs_portaluser" level="Global" />
     <RolePrivilege name="prvReadhs_Recommendation" level="Global" />
+    <RolePrivilege name="prvReadhs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvReadhs_region" level="Global" />
     <RolePrivilege name="prvReadhs_review" level="Global" />
     <RolePrivilege name="prvReadhs_reviewtype" level="Global" />
@@ -399,6 +404,7 @@
     <RolePrivilege name="prvWritehs_PortalTeamMembership" level="Global" />
     <RolePrivilege name="prvWritehs_portaluser" level="Global" />
     <RolePrivilege name="prvWritehs_Recommendation" level="Global" />
+    <RolePrivilege name="prvWritehs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvWritehs_scancaseprocesssubjectchild" level="Global" />
     <RolePrivilege name="prvWritehs_SharedMailboxLink" level="Global" />
     <RolePrivilege name="prvWritehs_SubjectChildCase" level="Global" />

@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{7f468b03-a96e-ea11-a811-000d3acacf4a}</formid>
+    <IntroducedVersion>0.0.1.12</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form enablerelatedinformation="false" shownavigationbar="true" hasmargin="false" headerdensity="HighWithControls" relatedInformationCollapsed="false" showImage="false" maxWidth="1920">
+      <tabs showlabels="true">
+        <tab name="general" verticallayout="true" id="{564b9a08-4626-46f5-8bd8-3d31e17a8873}" IsUserDefined="0" labelid="{97b4a085-cc18-4cbe-a93f-aa81ff617cfc}" locklevel="0" expanded="true" showlabel="true" ordinalvalue="0" solutionaction="Modified">
+          <columns>
+            <column width="50%" id="0">
+              <sections>
+                <section name="Subject_Children" id="4337d8b3-95e9-4887-8d3e-83676e6ab51b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{2f3774b4-d9de-43a0-b300-d1ea1053ccc9}" ordinalvalue="1">
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{34bed83e-44af-49d9-8ae5-66106b148eb8}" rowspan="6" colspan="1" auto="false" labelid="{837ae105-7ed7-4fa8-b823-f2e41cb7ad0f}" ordinalvalue="10001" solutionaction="Modified">
+                        <labels>
+                          <label description="New SG control 1579139547691" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                        <control id="Subgrid_2" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{ddec8af3-89b7-408e-b98f-3a6f833f3235}" solutionaction="Modified">
+                          <parameters>
+                            <TargetEntityType solutionaction="Modified">actioncard</TargetEntityType>
+                            <ViewId solutionaction="Modified">{92AFD454-0F2E-4397-A1C8-05E37C6AD699}</ViewId>
+                            <ViewIds solutionaction="Modified">{92AFD454-0F2E-4397-A1C8-05E37C6AD699}</ViewIds>
+                            <RelationshipName solutionaction="Modified">incident_actioncard</RelationshipName>
+                            <VisualizationId solutionaction="Removed">{4143B74E-4A07-4D01-9FFE-2CDCAA4208FD}</VisualizationId>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{dadbcd6e-782e-4906-84e7-19445ab0ea85}" locklevel="1" colspan="1" rowspan="1" showlabel="false" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="Subject Child Full Name" languagecode="1033" />
+                        </labels>
+                        <control id="hs_subjectfullname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_subjectfullname" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Subject_Details" id="1f807be1-6ccf-4d64-9a47-76144257f527" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115" labelid="{0f59655f-53bb-4eda-a565-7a9bfda5df29}" ordinalvalue="2">
+                  <rows>
+                    <row>
+                      <cell id="{d2a24827-157e-4520-859d-80fc6c5f6d43}" showlabel="true" locklevel="0" labelid="{76076c6b-c002-4a7d-a4a6-2b5e98126d08}" colspan="1" rowspan="1" ordinalvalue="10000" solutionaction="Modified" />
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="FieldService" id="{56868698-240e-5b49-3ed3-487c78cab12b}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="false" labelid="{fc4a6d72-7fe6-4042-8a17-29c8121ae6d4}" visible="false" ordinalvalue="11">
+          <columns>
+            <column width="50%" id="1">
+              <sections>
+                <section name="tab_8_section_2" showlabel="false" showbar="false" locklevel="0" id="{02ee4497-88ad-0943-edb0-d08b60903ebb}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" labelid="{a5b8c0a9-9061-49bc-9e74-ca353b6d0835}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{60536cc3-b709-4f61-9816-1c4e80a40623}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <Navigation>
+        <NavBar />
+      </Navigation>
+      <controlDescriptions>
+        <controlDescription forControl="{767809AB-50C9-4E52-D8BA-B38B426A2433}" solutionaction="Removed" />
+        <controlDescription forControl="{ddec8af3-89b7-408e-b98f-3a6f833f3235}" solutionaction="Added">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="2">
+            <parameters />
+          </customControl>
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
+            <parameters />
+          </customControl>
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="1">
+            <parameters />
+          </customControl>
+          <customControl formFactor="-1" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <TargetEntityType>actioncard</TargetEntityType>
+                <ViewId>{92afd454-0f2e-4397-a1c8-05e37c6ad699}</ViewId>
+                <IsUserView>false</IsUserView>
+                <EnableViewPicker>false</EnableViewPicker>
+                <RelationshipName>incident_actioncard</RelationshipName>
+                <FilteredViewIds>{92AFD454-0F2E-4397-A1C8-05E37C6AD699}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy type="Enum" static="true">yes</EnableGroupBy>
+              <EnableEditing type="Enum" static="true">yes</EnableEditing>
+              <ReflowBehavior type="Enum" static="true">GridOnly</ReflowBehavior>
+              <ListLayoutDirection type="Enum" static="true">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse type="Enum" static="true">false</EnableSubGridAutoCollapse>
+              <EnableFiltering type="Enum" static="true">yes</EnableFiltering>
+              <HideNestedGridColumnHeader type="Enum" static="true">no</HideNestedGridColumnHeader>
+              <EnableJumpBar type="Enum" static="true">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+      <events>
+        <event name="onload" application="true" active="true">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.Case.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{5d15b948-e3ed-8363-8589-4aa4c6ca4011}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="4" solutionaction="Added" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="header_statuscode" solutionaction="Removed" />
+        <event name="onsave" application="true" active="true" solutionaction="Modified">
+          <Handlers>
+            <Handler functionName="SectionVisibility" libraryName="hs_Case.SectionVisibility" handlerUniqueId="{5b1908e9-e769-3276-994b-48e1a44b2d5b}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Removed" />
+            <Handler functionName="SectionVisibility" libraryName="hs_Case.SectionVisibility" handlerUniqueId="{2360b076-b7b3-40bd-8752-47689b48ddec}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Added" />
+          </Handlers>
+        </event>
+      </events>
+      <formLibraries>
+        <Library name="hs_scan.js" libraryUniqueId="{6000517c-bae0-7a7b-41cc-0793364b1ab3}" solutionaction="Added" />
+      </formLibraries>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team Referral Form - Unify" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="SCAN Case Form for Unify" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

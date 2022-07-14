@@ -98,6 +98,10 @@
     <AppModuleComponent type="60" id="{e590c9a9-07ea-491e-bad6-9c2e504c0d74}" />
     <AppModuleComponent type="60" id="{e2fa0723-5c57-ea11-a811-000d3a795150}" />
     <AppModuleComponent type="60" id="{fe874a27-459e-485f-a2b9-e2676ac862e5}" />
+    <AppModuleComponent type="1" schemaName="hs_recommendationdetail" />
+    <AppModuleComponent type="60" id="{fca4bed7-438a-43ee-9d09-89e415bb3e80}" />
+    <AppModuleComponent type="60" id="{bf2ac746-dcf3-4ddd-98e7-e44e2df29496}" />
+    <AppModuleComponent type="60" id="{cb2b837d-0cfc-ec11-82e6-0022481800c1}" />
     <AppModuleComponent type="1" schemaName="hs_involvedperson" />
     <AppModuleComponent type="60" id="{9ce3923d-641f-47bb-846b-d0cd07b5094f}" />
     <AppModuleComponent type="60" id="{38ca3ee0-b401-4196-a865-b1ea69ed7162}" />

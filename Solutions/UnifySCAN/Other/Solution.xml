@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.22055.182" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<ImportExportXml version="9.2.22063.184" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <SolutionManifest>
     <UniqueName>UnifySCAN</UniqueName>
     <LocalizedNames>
@@ -80,6 +80,7 @@
       </Addresses>
     </Publisher>
     <RootComponents>
+      <RootComponent type="1" schemaName="contact" behavior="2" />
       <RootComponent type="1" schemaName="hs_agencyresponse" behavior="1" />
       <RootComponent type="1" schemaName="hs_agendaitem" behavior="1" />
       <RootComponent type="1" schemaName="hs_attendance" behavior="1" />
@@ -89,6 +90,8 @@
       <RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
       <RootComponent type="1" schemaName="hs_outcome" behavior="1" />
       <RootComponent type="1" schemaName="hs_portalteammembership" behavior="1" />
+      <RootComponent type="1" schemaName="hs_recommendation" behavior="1" />
+      <RootComponent type="1" schemaName="hs_recommendationdetail" behavior="0" />
       <RootComponent type="1" schemaName="hs_teammeetingplan" behavior="1" />
       <RootComponent type="1" schemaName="incident" behavior="2" />
       <RootComponent type="1" schemaName="new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" behavior="0" />
@@ -96,6 +99,8 @@
       <RootComponent type="9" schemaName="hs_agreementwithcontent" behavior="0" />
       <RootComponent type="9" schemaName="hs_attendancestatus" behavior="0" />
       <RootComponent type="9" schemaName="hs_meetingminutesstatus" behavior="0" />
+      <RootComponent type="9" schemaName="hs_recommendationdetailsstatus" behavior="0" />
+      <RootComponent type="9" schemaName="hs_role" behavior="0" />
       <RootComponent type="9" schemaName="hs_yesnoonly" behavior="0" />
       <RootComponent type="20" id="{564dcd6b-575f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="20" id="{69e714e7-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
@@ -105,6 +110,7 @@
       <RootComponent type="29" id="{08963ddb-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{0b2c1172-f4e4-4241-8c05-c243a48d18aa}" behavior="0" />
       <RootComponent type="29" id="{0c7988ae-8541-4c3e-b998-01e12bbb020e}" behavior="0" />
+      <RootComponent type="29" id="{0f395e1d-732c-48ea-b3cc-d38a97e89b43}" behavior="0" />
       <RootComponent type="29" id="{17473872-4d99-431e-baeb-d14d9219f927}" behavior="0" />
       <RootComponent type="29" id="{179567da-0e50-eb11-a812-000d3a6a3e59}" behavior="0" />
       <RootComponent type="29" id="{193c3637-927f-ea11-a811-000d3acacf4a}" behavior="0" />
@@ -156,12 +162,12 @@
       <RootComponent type="61" schemaName="hs_add_icon.svg" behavior="0" />
       <RootComponent type="61" schemaName="hs_scan.js" behavior="0" />
       <RootComponent type="61" schemaName="hs_TeamMemberships" behavior="0" />
-      <RootComponent type="61" schemaName="hs_createScanReferral.js" behavior="0" />
-      <RootComponent type="61" schemaName="hs_peoplesearchhtml" behavior="0" />
       <RootComponent type="62" schemaName="hs_SCAN" behavior="0" />
       <RootComponent type="66" schemaName="hs_Unify.PCFControls.RelatedAttachmentsGrid" behavior="0" />
       <RootComponent type="80" schemaName="hs_SCAN" behavior="0" />
       <RootComponent type="91" id="{8e22a8d1-a3b6-4d31-b5db-fffecde35617}" schemaName="CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" behavior="0" />
+      <RootComponent type="92" id="{02d2d10d-adfd-ec11-82e6-002248180422}" behavior="0" />
+      <RootComponent type="92" id="{0d30218c-bdfc-ec11-82e6-0022481803b8}" behavior="0" />
       <RootComponent type="92" id="{29315f53-fef2-ec11-bb3d-002248180176}" behavior="0" />
       <RootComponent type="92" id="{69bcbcb5-31fc-ec11-82e6-002248180176}" behavior="0" />
       <RootComponent type="92" id="{df6da62e-32f6-ec11-82e7-0022481800c1}" behavior="0" />

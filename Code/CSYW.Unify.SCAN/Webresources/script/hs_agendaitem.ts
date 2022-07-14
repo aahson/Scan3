@@ -5,10 +5,10 @@
 
             // See Bug 25541: SCAN - Meeting session dropdown doesn't filter by SCAN team
             Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_team", "hs_meetingsession");
-            AgendaItem.SetChildParentCommentsRequirementLevel(executionContext);
+            
             //On change events
             let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedofscanreferralcode");
-            hs_childparenttobeinformedofscanreferralcode.addOnChange((e) => AgendaItem.ClearChildParentCommentsandSetNotification(e));
+            hs_childparenttobeinformedofscanreferralcode.addOnChange((e) => AgendaItem.SetChildParentCommentsNotification(e));
             let hs_childparenttobeinformedcomments: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedcomments");
             hs_childparenttobeinformedcomments.addOnChange((e) => AgendaItem.ClearNotification(e));
         }
@@ -18,7 +18,6 @@
          * @param formContext
          */
         public static OnRecordSelectAttendance(executionContext) {
-
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             var currentEntity = formContext.data.entity;
 
@@ -27,34 +26,13 @@
         }
 
         /**
-         * Set Comments field requirement level based on the hs_childparenttobeinformedofscanreferralcode selected value
-         * This function executes on OnLoad and OnChange of hs_childparenttobeinformedofscanreferralcode
+         * This function executes OnChange of hs_childparenttobeinformedofscanreferralcode
+         * Sets notification on  the field
          * @param executionContext
          */
-        public static SetChildParentCommentsRequirementLevel(executionContext) {
+        public static SetChildParentCommentsNotification(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedofscanreferralcode");
-            let hs_childparenttobeinformedcomments: Xrm.Controls.StringControl = formContext.getControl("hs_childparenttobeinformedcomments");
-           //Yes or No make Comments field required
-            if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170000
-                || hs_childparenttobeinformedofscanreferralcode.getValue() === 741170001) { //Yes or NO
-
-                hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");               
-
-            } else {
-                hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("none");
-            }
-
-        }
-
-        /**
-         * This function executes OnChange of hs_childparenttobeinformedofscanreferralcode
-         * Clears Comments field and sets notification on  the field
-         * @param executionContext
-         */
-        public static ClearChildParentCommentsandSetNotification(executionContext) {
-            let formContext: Xrm.FormContext = executionContext.getFormContext();
-            let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = executionContext.getEventSource();
             let hs_childparenttobeinformedcomments: Xrm.Controls.StringControl = formContext.getControl("hs_childparenttobeinformedcomments");
 
             if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170000) { //Yes               
@@ -65,21 +43,20 @@
                     uniqueId: 'childparent_field_notify'
                 });
 
-                hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");            
+                //hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");            
 
-            } else if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170001) { //No
-                hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");
+            } else if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170001) { //No                
                 //Set field notification
                 hs_childparenttobeinformedcomments.addNotification({
-                    messages: ['Why was the decision made not to inform the child / parent?'],
+                    messages: ['Why was the decision made not to inform the child/parent?'],
                     notificationLevel: 'ERROR',
                     uniqueId: 'childparent_field_notify'
                 });
-                hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");            
+                //hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");            
             } else {
                 //Clear field notification
                 hs_childparenttobeinformedcomments.clearNotification('childparent_field_notify');
-                hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("none");
+                //hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("none");
             }
         }
 
@@ -93,10 +70,98 @@
             let hs_childparenttobeinformedcomments: Xrm.Controls.StringControl = formContext.getControl("hs_childparenttobeinformedcomments");           
 
             //Commenst field contains data clear notification
-            if (hs_childparenttobeinformedcomments.getAttribute().getValue()) {             
+            if (hs_childparenttobeinformedcomments.getAttribute().getValue()) {
                 hs_childparenttobeinformedcomments.clearNotification('childparent_field_notify');
-            } 
+            } else {
+                AgendaItem.SetChildParentCommentsNotification(executionContext);
+            }
 
         }
+
+        /**
+      * This function executes on new Recommendation 
+      * Opens QuickCreate of Recommendation
+      * @param executionContext
+      */
+
+        public static OnCreateRecommendation(primaryControl) {
+
+            var entityFormOptions = {};
+            entityFormOptions['entityName'] = 'hs_recommendation';
+            entityFormOptions['useQuickCreateForm'] = true;
+            var formParameters = {};
+            var formContext = primaryControl;
+            var parentCase = formContext.getAttribute("hs_case").getValue();
+            var agendaItem = formContext.data.entity.getEntityReference();
+
+            if (parentCase != null) {
+                formParameters["hs_case"] = parentCase;
+            }
+            if (agendaItem != null) {
+                formParameters["hs_originatingagendaitem"] = agendaItem;
+            }
+            Xrm.Navigation.openForm(entityFormOptions, formParameters).then(
+                function (success) { },
+                function (error) { console.log(error.message); });
+        }
+
+        /**
+       * User Story 26234: This function checks status of parent recommendation 
+       * and warns user if status change is risky
+       * @param executionContext
+       */
+
+        public static CompareStatusOfRecommendation(executionContext) {
+
+            var formContext = executionContext.getFormContext();
+            var recommendation = formContext.getAttribute("hs_recommendation");
+            var recId = recommendation.getValue()[0].id.slice(1, -1);
+
+            const fieldsToDisable = ["hs_recommendation", "hs_responsibleagencies","hs_detail"];
+            var recDetail = formContext.data.entity;
+            recDetail.attributes.forEach(function (attribute, i) {
+                if (fieldsToDisable.indexOf(attribute.getName()) > -1) {
+                    var attributeToDisable = attribute.controls.get(0);
+                    attributeToDisable.setDisabled(true);
+
+                }
+            });
+            Xrm.WebApi.online.retrieveRecord("hs_recommendation", recId, "?$select=statuscode").then(
+                function success(result) {
+
+                    var hs_recommendationid = result["hs_recommendationid"]; // Guid
+                    var statuscode = result["statuscode"]; // Status
+                    var statuscode_formatted = result["statuscode@OData.Community.Display.V1.FormattedValue"];
+                    if (statuscode == "717710002" ||
+                        statuscode == "717710003" || statuscode == "717710004") {
+
+                        var confirmationMessage = "This recommendation has been marked as '" + statuscode_formatted + "' in either" +
+                            " this or another agenda item.";
+                        var alertStrings = {
+                            confirmButtonLabel: "Ok",
+                            text: confirmationMessage,
+                            title: "Warning"
+                        };
+                        var alertOptions = { height: 120, width: 260 };
+                        Xrm.Navigation.openAlertDialog(alertStrings, alertOptions).then(
+                            function (success) {
+                                console.log("Warning presented to user.");
+                            },
+                            function (error) {
+                                console.log(error.message);
+                            }
+                        );
+                    }
+                },
+                function (error) {
+                    console.log(error.message);
+                }
+            );
+
+
+
+    }
+
+
     }
 }
