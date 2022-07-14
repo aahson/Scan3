@@ -30,7 +30,7 @@
                     <sco:Collection x:TypeArguments="Variable" x:Key="Variables" />
                     <sco:Collection x:TypeArguments="Activity" x:Key="Activities">
                       <Sequence DisplayName="ControlStep5">
-                        <mcwb:Control ClassId="270bd3db-d9af-4782-9025-509e298dec0a" ControlDisplayName="Approving Internal User" ControlId="hs_approvingcorememberrepresentative" DataFieldName="hs_approvingcorememberrepresentative" IsSystemControl="False" IsUnbound="False" SystemStepType="0">
+                        <mcwb:Control ClassId="270bd3db-d9af-4782-9025-509e298dec0a" ControlDisplayName="DCSYW Approver" ControlId="hs_approvingcorememberrepresentative" DataFieldName="hs_approvingcorememberrepresentative" IsSystemControl="False" IsUnbound="False" SystemStepType="0">
                           <mcwb:Control.Parameters>
                             <InArgument x:TypeArguments="x:String">
                               <Literal x:TypeArguments="x:String" Value="" />
@@ -43,7 +43,7 @@
                       <mcwo:StepLabel Description="Approving User" LabelId="86bf0577-81a0-4d11-aca1-79911e174b25" LanguageCode="1033" />
                     </sco:Collection>
                     <x:String x:Key="ProcessStepId">86bf0577-81a0-4d11-aca1-79911e174b25</x:String>
-                    <x:Boolean x:Key="IsProcessRequired">True</x:Boolean>
+                    <x:Boolean x:Key="IsProcessRequired">False</x:Boolean>
                   </mxswa:ActivityReference.Properties>
                 </mxswa:ActivityReference>
                 <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.StepComposite, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="StepStep6: New Step">
@@ -64,7 +64,7 @@
                       <mcwo:StepLabel Description="Submit for Approval" LabelId="a8cb20f5-4fd8-47ef-a725-7668bd8041a5" LanguageCode="1033" />
                     </sco:Collection>
                     <x:String x:Key="ProcessStepId">a8cb20f5-4fd8-47ef-a725-7668bd8041a5</x:String>
-                    <x:Boolean x:Key="IsProcessRequired">True</x:Boolean>
+                    <x:Boolean x:Key="IsProcessRequired">False</x:Boolean>
                   </mxswa:ActivityReference.Properties>
                 </mxswa:ActivityReference>
                 <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.StepComposite, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="StepStep8: New Step">
