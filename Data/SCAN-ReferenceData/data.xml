@@ -1,5 +1,5 @@
 
-<entities xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" timestamp="2022-07-14T07:21:55.4829463Z">
+<entities xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" timestamp="2022-07-14T07:39:00.4040900Z">
   <entity name="team" displayname="Team">
     <records>
       <record id="7f5888fa-796d-ea11-a811-000d3ad199c8">
@@ -37,7 +37,7 @@
       </record>
       <record id="edac4649-d25d-ea11-a811-000d3ad0702d">
         <field name="hs_addressedconditiontypeid" value="edac4649-d25d-ea11-a811-000d3ad0702d" />
-        <field name="hs_name" value="Absent child" />
+        <field name="hs_name" value="Absent or frequently absent" />
         <field name="statuscode" value="1" />
         <field name="statecode" value="0" />
       </record>
@@ -187,6 +187,24 @@
       <record id="1ead4649-d25d-ea11-a811-000d3ad0702d">
         <field name="hs_addressedconditiontypeid" value="1ead4649-d25d-ea11-a811-000d3ad0702d" />
         <field name="hs_name" value="Unmet medical needs - child" />
+        <field name="statuscode" value="1" />
+        <field name="statecode" value="0" />
+      </record>
+      <record id="946fd5db-4703-ed11-82e5-0022481816e7">
+        <field name="hs_addressedconditiontypeid" value="946fd5db-4703-ed11-82e5-0022481816e7" />
+        <field name="hs_name" value="Missing child in care" />
+        <field name="statuscode" value="1" />
+        <field name="statecode" value="0" />
+      </record>
+      <record id="939755e2-4703-ed11-82e5-0022481816e7">
+        <field name="hs_addressedconditiontypeid" value="939755e2-4703-ed11-82e5-0022481816e7" />
+        <field name="hs_name" value="Missing child - located" />
+        <field name="statuscode" value="1" />
+        <field name="statecode" value="0" />
+      </record>
+      <record id="e3dc99eb-4703-ed11-82e5-0022481816e7">
+        <field name="hs_addressedconditiontypeid" value="e3dc99eb-4703-ed11-82e5-0022481816e7" />
+        <field name="hs_name" value="QHealth discharge escalation pathway" />
         <field name="statuscode" value="1" />
         <field name="statecode" value="0" />
       </record>
