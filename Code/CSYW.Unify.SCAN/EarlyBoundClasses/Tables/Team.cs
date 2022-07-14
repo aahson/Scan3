@@ -60,12 +60,6 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string hs_Team_CurrentMeetingSchedule_hs_TeamMeetin = "hs_Team_CurrentMeetingSchedule_hs_TeamMeetin";
 		}
 		
-		public static class Relationships
-		{
-			public const string hs_Person_SCANTeam = "hs_Person_SCANTeam";
-			public const string hs_SCANTeamMembership = "hs_SCANTeamMembership";
-		}
-		
 		/// <summary>
 		/// Default Constructor.
 		/// </summary>
@@ -838,26 +832,6 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
-		/// 1:N hs_Contact_ChildSafetyServiceCentre_Team
-		/// </summary>
-		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_Contact_ChildSafetyServiceCentre_Team")]
-		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.Contact> hs_Contact_ChildSafetyServiceCentre_Team
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_Contact_ChildSafetyServiceCentre_Team", null);
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_Contact_ChildSafetyServiceCentre_Team");
-				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_Contact_ChildSafetyServiceCentre_Team", null, value);
-				this.OnPropertyChanged("hs_Contact_ChildSafetyServiceCentre_Team");
-			}
-		}
-		
-		/// <summary>
 		/// 1:N hs_hs_sharedmailboxlink_hs_Team_team
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_sharedmailboxlink_hs_Team_team")]
@@ -958,66 +932,6 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
-		/// 1:N hs_Recommendation_Team_Team
-		/// </summary>
-		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_Recommendation_Team_Team")]
-		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation> hs_Recommendation_Team_Team
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>("hs_Recommendation_Team_Team", null);
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_Recommendation_Team_Team");
-				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>("hs_Recommendation_Team_Team", null, value);
-				this.OnPropertyChanged("hs_Recommendation_Team_Team");
-			}
-		}
-		
-		/// <summary>
-		/// 1:N hs_team_contact_CSSC
-		/// </summary>
-		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_team_contact_CSSC")]
-		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.Contact> hs_team_contact_CSSC
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_team_contact_CSSC", null);
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_team_contact_CSSC");
-				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_team_contact_CSSC", null, value);
-				this.OnPropertyChanged("hs_team_contact_CSSC");
-			}
-		}
-		
-		/// <summary>
-		/// 1:N hs_team_contact_TeamName
-		/// </summary>
-		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_team_contact_TeamName")]
-		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.Contact> hs_team_contact_TeamName
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_team_contact_TeamName", null);
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_team_contact_TeamName");
-				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_team_contact_TeamName", null, value);
-				this.OnPropertyChanged("hs_team_contact_TeamName");
-			}
-		}
-		
-		/// <summary>
 		/// 1:N hs_TeamMeetingPlan_SCANTeam_Team
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_TeamMeetingPlan_SCANTeam_Team")]
@@ -1034,26 +948,6 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_TeamMeetingPlan_SCANTeam_Team");
 				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_TeamMeetingPlan>("hs_TeamMeetingPlan_SCANTeam_Team", null, value);
 				this.OnPropertyChanged("hs_TeamMeetingPlan_SCANTeam_Team");
-			}
-		}
-		
-		/// <summary>
-		/// 1:N team_contacts
-		/// </summary>
-		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("team_contacts")]
-		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.Contact> team_contacts
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("team_contacts", null);
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("team_contacts");
-				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("team_contacts", null, value);
-				this.OnPropertyChanged("team_contacts");
 			}
 		}
 		
@@ -1158,46 +1052,6 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
-		/// 1:N team_hs_recommendation
-		/// </summary>
-		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("team_hs_recommendation")]
-		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation> team_hs_recommendation
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>("team_hs_recommendation", null);
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("team_hs_recommendation");
-				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>("team_hs_recommendation", null, value);
-				this.OnPropertyChanged("team_hs_recommendation");
-			}
-		}
-		
-		/// <summary>
-		/// 1:N team_hs_recommendationdetail
-		/// </summary>
-		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("team_hs_recommendationdetail")]
-		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail> team_hs_recommendationdetail
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("team_hs_recommendationdetail", null);
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("team_hs_recommendationdetail");
-				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("team_hs_recommendationdetail", null, value);
-				this.OnPropertyChanged("team_hs_recommendationdetail");
-			}
-		}
-		
-		/// <summary>
 		/// 1:N team_hs_sharedmailboxlink
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("team_hs_sharedmailboxlink")]
@@ -1254,46 +1108,6 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("team_incidents");
 				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("team_incidents", null, value);
 				this.OnPropertyChanged("team_incidents");
-			}
-		}
-		
-		/// <summary>
-		/// N:N hs_Person_SCANTeam
-		/// </summary>
-		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_Person_SCANTeam")]
-		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.Contact> hs_Person_SCANTeam
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_Person_SCANTeam", null);
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_Person_SCANTeam");
-				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_Person_SCANTeam", null, value);
-				this.OnPropertyChanged("hs_Person_SCANTeam");
-			}
-		}
-		
-		/// <summary>
-		/// N:N hs_SCANTeamMembership
-		/// </summary>
-		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_SCANTeamMembership")]
-		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.Contact> hs_SCANTeamMembership
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_SCANTeamMembership", null);
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_SCANTeamMembership");
-				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_SCANTeamMembership", null, value);
-				this.OnPropertyChanged("hs_SCANTeamMembership");
 			}
 		}
 		

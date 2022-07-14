@@ -52,7 +52,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             ITracingService tracingService = (ITracingService)serviceProvider.GetService(typeof(ITracingService));
             IPluginExecutionContext context = (IPluginExecutionContext)serviceProvider.GetService(typeof(IPluginExecutionContext));
             IOrganizationServiceFactory factory = (IOrganizationServiceFactory)serviceProvider.GetService(typeof(IOrganizationServiceFactory));
-            IOrganizationService service = factory.CreateOrganizationService(context.InitiatingUserId);
+            //IOrganizationService service = factory.CreateOrganizationService(context.InitiatingUserId);
             IOrganizationService adminService = factory.CreateOrganizationService(null);
 
             try
@@ -67,9 +67,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                 //var target = context.InputParameters.Contains("Target") ? context.InputParameters["Target"] as string : null; // A nice-to-have. Not currently in workflow.            
                 var mailMerge = context.InputParameters.Contains("MailMerge") ? context.InputParameters["MailMerge"] as string : null;
                 bool useSharedMailbox = context.InputParameters.Contains("UseSharedMailbox") ? Convert.ToBoolean(context.InputParameters["UseSharedMailbox"]) : false;
-                
+
                 // Use the business class to send the email.
-                SendTemplatedEmailBusinessLogic sendEmailBL = new SendTemplatedEmailBusinessLogic(adminService, service, tracingService,
+                var sendEmailBL = new SendTemplatedEmailBusinessLogic(adminService, tracingService);
+                var emailId = sendEmailBL.SendEmail(
                         templateId: (Guid)templateId,
                         regarding: regarding,
                         sender: sender,
@@ -79,7 +80,6 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                         //target: target,
                         mailMerge: mailMerge,
                         useSharedMailbox: useSharedMailbox);
-                var emailId = sendEmailBL.SendEmail();
 
                 context.OutputParameters["EmailId"] = emailId?.ToString();
             }

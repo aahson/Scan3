@@ -1550,26 +1550,6 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
-		/// 1:N hs_hs_agendaitem_hs_recommendationdetail_AgendaItem
-		/// </summary>
-		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_agendaitem_hs_recommendationdetail_AgendaItem")]
-		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail> hs_hs_agendaitem_hs_recommendationdetail_AgendaItem
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_hs_agendaitem_hs_recommendationdetail_AgendaItem", null);
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_hs_agendaitem_hs_recommendationdetail_AgendaItem");
-				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_hs_agendaitem_hs_recommendationdetail_AgendaItem", null, value);
-				this.OnPropertyChanged("hs_hs_agendaitem_hs_recommendationdetail_AgendaItem");
-			}
-		}
-		
-		/// <summary>
 		/// 1:N hs_hs_agendaitem_sourceagendaitemid_hs_agend
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_agendaitem_sourceagendaitemid_hs_agend", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
@@ -1606,26 +1586,6 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_hs_conditionsaddressed_linkedtoagendaitem");
 				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed>("hs_hs_conditionsaddressed_linkedtoagendaitem", null, value);
 				this.OnPropertyChanged("hs_hs_conditionsaddressed_linkedtoagendaitem");
-			}
-		}
-		
-		/// <summary>
-		/// 1:N hs_hs_recommendation_hs_OriginatingAgenda
-		/// </summary>
-		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_recommendation_hs_OriginatingAgenda")]
-		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation> hs_hs_recommendation_hs_OriginatingAgenda
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>("hs_hs_recommendation_hs_OriginatingAgenda", null);
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_hs_recommendation_hs_OriginatingAgenda");
-				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation>("hs_hs_recommendation_hs_OriginatingAgenda", null, value);
-				this.OnPropertyChanged("hs_hs_recommendation_hs_OriginatingAgenda");
 			}
 		}
 		

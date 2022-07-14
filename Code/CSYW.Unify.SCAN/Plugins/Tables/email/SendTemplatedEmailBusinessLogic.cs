@@ -1,104 +1,61 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.Xrm.Sdk;
-using CSYW.Unify.SCAN.EarlyBoundClasses;
 using Microsoft.Xrm.Sdk.Query;
 using System.Xml.Linq;
-using System.Text.Json;
-using System.Text.RegularExpressions;
 using Microsoft.Crm.Sdk.Messages;
+using System.Runtime.Serialization;
+using CSYW.Unify.SCAN.EarlyBoundClasses;
+using Microsoft.Xrm.Sdk.Client;
 
 namespace CSYW.Unify.SCAN.Plugins.Tables.email
 {
     /// <summary>
     /// Generic business class to send an email using a D365 email template. 
     /// 
-    /// IN Parameters:
-    ///     templateId
-    ///         The email template guid, e.g. '77170a20-f7e6-ec11-bb3d-0022481800c1' for 'Send Email - Notify Approver and Referrer of SCAN Rejection'.
-    /// 
-    ///     regarding
-    ///         The email's regarding object,  e.g. '/incidents(2c5561d2-8cb5-4102-b687-7ecacb6125d7)' of a Case.
-    ///         
-    ///     sender
-    ///         The email sender, e.g. 'systemusers(9b04f9ce-5bc7-ec11-a7b5-0022481800c1)' for a user.
-    /// 
-    ///     toRecipient
-    ///         The TO email recipients, e.g. 'systemusers(9b04f9ce-5bc7-ec11-a7b5-0022481800c1), queues(12532441-ddd0-ec11-a7b6-0022481800c1)'
-    /// 
-    ///     ccRecipient
-    ///         The CC email recipients, e.g. 'systemusers(9b04f9ce-5bc7-ec11-a7b5-0022481800c1), queues(12532441-ddd0-ec11-a7b6-0022481800c1)'
-    /// 
-    ///     bccRecipient
-    ///         The BCC email recipients, e.g. 'systemusers(9b04f9ce-5bc7-ec11-a7b5-0022481800c1), queues(12532441-ddd0-ec11-a7b6-0022481800c1)'
-    /// 
-    ///     target      (future functionality)
-    ///         The sender and recipients, e.g. '{'email_activity_parties': ...}'.
-    ///         If this is set then the Sender and *Recipient arguments are ignored.
-    /// 
-    ///     mailMerge
-    ///         The tokens and their values to substitute in the email template, e.g. '{{'#TotalCost#', '182.15'}, {'#CompanyName#', 'ACME'}}'.
-    ///         
-    ///     useSharedMailbox
-    ///         Indicates if it should look for shared mailboxes on the email recipients. Defaults to false.
-    ///         
-    /// OUT Parameters:
-    ///    emailId
-    ///         The generated email guid.
-    /// See
+    /// See:
     ///     ActivityParty table https://docs.microsoft.com/en-us/power-apps/developer/data-platform/activityparty-entity
     //      Sample: Send an email https://docs.microsoft.com/en-us/power-apps/developer/data-platform/org-service/samples/send-email
     //      Sample: Send an email using a template https://docs.microsoft.com/en-us/power-apps/developer/data-platform/org-service/samples/send-email-template
     /// </summary>
     public class SendTemplatedEmailBusinessLogic
     {
-        private IOrganizationService service;
-        private IOrganizationService adminService;
-        private ITracingService tracingService;
-        private Guid templateId;
-        private string sender;
-        private string toRecipient;
-        private string ccRecipient;
-        private string bccRecipient;
-        //private string target;
-        private string regarding;
-        private string mailMerge;
-        private bool useSharedMailbox;
+        private readonly IOrganizationService adminService;
+        private readonly ITracingService tracingService;
 
         public SendTemplatedEmailBusinessLogic(
             IOrganizationService adminService,
-            IOrganizationService service,
-            ITracingService tracingService,
+            ITracingService tracingService)
+        {
+            this.adminService = adminService;
+            this.tracingService = tracingService;
+        }
+
+        /// <summary>
+        /// Sends an email using the specified template.
+        /// </summary>
+        /// <param name="templateId">The email's regarding object,  e.g. '/incidents(2c5561d2-8cb5-4102-b687-7ecacb6125d7)' of a Case.</param>
+        /// <param name="regarding">The email's regarding object,  e.g. '/incidents(2c5561d2-8cb5-4102-b687-7ecacb6125d7)' of a Case.</param>
+        /// <param name="sender">The email sender, e.g. 'systemusers(9b04f9ce-5bc7-ec11-a7b5-0022481800c1)' for a user.</param>
+        /// <param name="toRecipient">The TO email recipients, e.g. 'systemusers(9b04f9ce-5bc7-ec11-a7b5-0022481800c1), queues(12532441-ddd0-ec11-a7b6-0022481800c1)'</param>
+        /// <param name="ccRecipient">The CC email recipients, e.g. 'systemusers(9b04f9ce-5bc7-ec11-a7b5-0022481800c1), queues(12532441-ddd0-ec11-a7b6-0022481800c1)'</param>
+        /// <param name="bccRecipient">The BCC email recipients, e.g. 'systemusers(9b04f9ce-5bc7-ec11-a7b5-0022481800c1), queues(12532441-ddd0-ec11-a7b6-0022481800c1)'</param>
+        /// <param name="mailMerge">The tokens and their values to substitute in the email template, e.g. '{{'#TotalCost#', '182.15'}, {'#CompanyName#', 'ACME'}}'.</param>
+        /// <param name="useSharedMailbox">Indicates if it should look for shared mailboxes on the email recipients. Defaults to false.</param>
+        /// <returns>The generated email guid.</returns>
+        public Guid? SendEmail(
             Guid templateId,
             string regarding,
             string sender,
             string toRecipient,
             string ccRecipient,
             string bccRecipient,
-            //string target,
+            //string target, // Future functionality
             string mailMerge,
             bool useSharedMailbox)
-        {
-            this.adminService = adminService;
-            this.service = service;
-            this.tracingService = tracingService;
+        { 
 
-            this.templateId = templateId;
-            this.regarding = regarding;
-            this.sender = sender;
-            this.toRecipient = toRecipient;
-            this.ccRecipient = ccRecipient;
-            this.bccRecipient = bccRecipient;
-            //this.target = target;      
-            this.mailMerge = mailMerge;
-            this.useSharedMailbox = useSharedMailbox;
-        }
-
-        public Guid? SendEmail()
-        {
             ////////////////////////////////
             /// Mandatory parameter check
 
@@ -130,17 +87,14 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                 tracingService.Trace($"Could not find email template for {templateId}");
                 throw new ArgumentException($"Cannot find Email Template for {templateId}");
             }
-
-            var title = emailTemplateEnt.Attributes.Contains("title") ? emailTemplateEnt.Attributes["title"] as string : null;
-            var templatetypecode = emailTemplateEnt.Attributes.Contains("templatetypecode") ? emailTemplateEnt.Attributes["templatetypecode"] as string: null; // e.g. "incident" for Case.
-            tracingService.Trace($"Found email template for {templateId}: templatetypecode = {templatetypecode}, title = {title}");
+            tracingService.Trace($"Found email template for {templateId}: templatetypecode = {emailTemplateEnt?.TemplateTypeCode}, title = {emailTemplateEnt?.Title}");
 
             ////////////////////////////////
             /// Get the regarding object
 
-            // Convert the regarding object odata string into an Entity Reference.
-            // The regardingObjectEntRef.LogicalName is likely to be same as templatetypecode.
-            EntityReference regardingObjectEntRef = ParseRegardingObject(regarding);
+            // Get the regarding object's Entity Reference.
+            // The regardingObjectEntRef.LogicalName is likely to be same as templatetypecode, e.g. "incident" for Case.
+            var regardingObjectEntRef = GetEntityReferenceForRegardingObject(regarding);
             if (!String.IsNullOrWhiteSpace(regarding) && 
                 (regardingObjectEntRef == null || regardingObjectEntRef.LogicalName == null || regardingObjectEntRef.Id == null || regardingObjectEntRef.Id == default))
             {
@@ -150,10 +104,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             ////////////////////////////////
             /// Get email record to create
 
-            Entity emailEnt = GetEmailInstantiatedFromTemplate(emailTemplateEnt, regardingObjectEntRef); // Note: the email record hasn't been created in the db yet.
+            var emailEnt = GetEmailInstantiatedFromTemplate(emailTemplateEnt, regardingObjectEntRef); // Note: the email record hasn't been created in the db yet.
             //Entity emailEnt = GetEmailFromTemplate(emailTemplateEnt); // TODO: check if this required. Does GetEmailInstantiatedFromTemplate handle null object types and object ids?
 
-            if (regardingObjectEntRef != null) emailEnt["regardingobjectid"] = regardingObjectEntRef; // Set the email's Regarding Object.
+            if (regardingObjectEntRef != null) emailEnt.RegardingObjectId = regardingObjectEntRef; // Set the email's Regarding Object.
 
             ////////////////////////////////
             /// Set the from, to, cc & bcc email fields.
@@ -166,22 +120,22 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             //if (!String.IsNullOrWhiteSpace(target)) {  ... } // TODO: Implement this nice-to-have. Note: if a target is set then it trumps the activity parties above.
 
             // Process the email recipients, e.g. remove persons flagged as Do Not Email and use Shared Mailboxes if a person has one.
-            ProcessEmailRecipients(toRecipientActivityParties);
-            ProcessEmailRecipients(ccRecipientActivityParties);
-            ProcessEmailRecipients(bccRecipientActivityParties);
+            ProcessEmailRecipients(toRecipientActivityParties, useSharedMailbox);
+            ProcessEmailRecipients(ccRecipientActivityParties, useSharedMailbox);
+            ProcessEmailRecipients(bccRecipientActivityParties, useSharedMailbox);
 
             // Set the corresponding email fields.
-            SetEmailField(emailEnt, "from", senderActivityParties);
-            SetEmailField(emailEnt, "to", toRecipientActivityParties);
-            SetEmailField(emailEnt, "cc", ccRecipientActivityParties);
-            SetEmailField(emailEnt, "bcc", bccRecipientActivityParties);
+            SetEmailField(emailEnt, Email.Fields.From, senderActivityParties);
+            SetEmailField(emailEnt, Email.Fields.To, toRecipientActivityParties);
+            SetEmailField(emailEnt, Email.Fields.Cc, ccRecipientActivityParties);
+            SetEmailField(emailEnt, Email.Fields.Bcc, bccRecipientActivityParties);
 
             ////////////////////////////////
             /// Mail merge
 
             if (!String.IsNullOrWhiteSpace(mailMerge))
             {
-                var replacementTokens = JsonSerializer.Deserialize<Dictionary<string, string>>(mailMerge);
+                var replacementTokens = MailMergeDeserializer(mailMerge);
                 MailMerge(emailEnt, replacementTokens);
             }
 
@@ -221,30 +175,16 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             tracingService.Trace($"Email sent");
         }
 
-        void SetEmailField(Entity emailEnt, string fieldName, List<Entity> activityPartyEnts)
-        {
-            if (activityPartyEnts == null|| activityPartyEnts.Count == 0)
-            {
-                tracingService.Trace($"Setting '{fieldName}' field to null");
-                emailEnt[fieldName] = null;
-            }
-            else
-            {
-                var entRefs = String.Join(", ", activityPartyEnts.Select(p => $"{p.LogicalName} {p.Id}"));
-                tracingService.Trace($"Setting '{fieldName}' field to {entRefs}");
-
-                emailEnt[fieldName] = activityPartyEnts.ToArray();
-            }
-        }
-
         /// <summary>
         /// Process the email recipients, e.g. remove persons flagged as Do Not Email and use Shared Mailboxes if a person has one.
         /// </summary>
-        void ProcessEmailRecipients(List<Entity> activityPartyEnts)
+        void ProcessEmailRecipients(List<Entity> activityPartyEnts, bool useSharedMailbox)
         {
             if (activityPartyEnts == null || activityPartyEnts.Count == 0) return; // Nothing to do.
 
-            foreach (var activityPartyEnt in activityPartyEnts.ToList()) // Uses a copy of the list. Allows for removes.
+            tracingService.Trace($"Processing {activityPartyEnts?.Count} email recipients. useSharedMailbox = {useSharedMailbox}");
+
+            foreach (var activityPartyEnt in activityPartyEnts.ToList()) // Uses a copy of the list- allows for removals.
             {
                 var logicalName = activityPartyEnt.LogicalName;
                 var id = activityPartyEnt.Id;
@@ -255,9 +195,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                 if (logicalName == "contact") // Is a person.
                 {
                     var personEnt = GetPerson(id); // Read the person (contact) record.
-                    var fullName = personEnt.Contains("fullname") ? personEnt.GetAttributeValue<string>("fullname") : null;
-                    var doNotEmail = personEnt.Contains("donotemail") ? personEnt.GetAttributeValue<bool>("donotemail") : false;
-                    tracingService.Trace($"Is a person email recipient: full name = {fullName}");
+                    var doNotEmail = personEnt.DoNotEMail ?? false;
+                    tracingService.Trace($"Is a person email recipient: fullName = {personEnt.FullName}, doNotEmail = {doNotEmail}");
 
                     if (doNotEmail) // Person flagged as not to recieve emails.
                     {
@@ -269,27 +208,25 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                     if (useSharedMailbox) // Check for shared mailboxes. Currently this plugin only supports shared mailboxes linked to person records.
                     {
                         var sharedMailBoxEnts = GetSharedMailBoxesForPerson(id);
-                        tracingService.Trace($"Found {sharedMailBoxEnts?.Entities?.Count} shared mailboxes for the person");
+                        tracingService.Trace($"Found {sharedMailBoxEnts?.Count} shared mailboxes for the person");
 
-                        if (sharedMailBoxEnts != null && sharedMailBoxEnts.Entities.Count > 0) // Person has shared mailboxes.
+                        if (sharedMailBoxEnts != null && sharedMailBoxEnts.Count > 0) // Person has shared mailboxes.
                         {
                             // Use the person's share mailboxes instead of their normal email address, i.e.
-                            // remove the person from the email recipients then add the person's shared mailed boxes.
+                            // remove the person from the email recipients then add the person's shared mailboxes.
 
-                            tracingService.Trace($"Person has shared mailboxes so removing their normal email address from the email recipients");
+                            tracingService.Trace($"Person {sharedMailBoxEnts.Count} shared mailboxes so removing their normal email address from the email recipients");
                             activityPartyEnts.Remove(activityPartyEnt); // Remove the person from the email recipients.
 
-                            foreach (var sharedMailBoxEnt in sharedMailBoxEnts.Entities)
+                            foreach (var sharedMailBoxEnt in sharedMailBoxEnts)
                             {
-                                var sharedMailBoxId = sharedMailBoxEnt.Id;
-                                var sharedMailBoxName = sharedMailBoxEnt.Contains("hs_name") ? sharedMailBoxEnt.GetAttributeValue<string>("hs_name") : null;
-                                var sharedMailBoxQueue = sharedMailBoxEnt.Contains("hs_queue") ? sharedMailBoxEnt.GetAttributeValue<EntityReference>("hs_queue") : null;
-
-                                tracingService.Trace($"Adding queue of Shared Mailbox {sharedMailBoxName} ({sharedMailBoxId}) to email recipients: queue = {sharedMailBoxQueue?.Id} ({sharedMailBoxQueue?.Name}");
-                                if (sharedMailBoxQueue != null)
+                                if (sharedMailBoxEnt?.hs_Queue != null)
                                 {
+                                    tracingService.Trace($"Adding queue from Shared Mailbox {sharedMailBoxEnt.hs_Name} ({sharedMailBoxEnt.Id}) to email recipients: queue = {sharedMailBoxEnt.hs_Queue.Name} ({sharedMailBoxEnt.hs_Queue.Id})");
+
+                                    // Add a new activityparty to the list.
                                     Entity newActivityPartyEnt = new Entity("activityparty");
-                                    newActivityPartyEnt["partyid"] = sharedMailBoxQueue;
+                                    newActivityPartyEnt["partyid"] = sharedMailBoxEnt.hs_Queue;
                                     activityPartyEnts.Add(newActivityPartyEnt);
                                 }
                             }
@@ -304,12 +241,31 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         }
 
         /// <summary>
+        /// Sets the email field with the activities parties.
+        /// </summary>
+        private void SetEmailField(Email emailEnt, string fieldName, List<Entity> activityPartyEnts)
+        {
+            if (activityPartyEnts == null || activityPartyEnts.Count == 0)
+            {
+                tracingService.Trace($"Setting '{fieldName}' field to null");
+                emailEnt[fieldName] = null;
+            }
+            else
+            {
+                var entRefs = String.Join(", ", activityPartyEnts.Select(p => $"{p.LogicalName}({p.Id})")); // User friendly format.
+                tracingService.Trace($"Setting '{fieldName}' field to {entRefs}");
+
+                emailEnt[fieldName] = activityPartyEnts.ToArray();
+            }
+        }
+
+        /// <summary>
         /// Converts the regarding object odata string into an Entity Reference, e.g.
         /// "/incidents(2c5561d2-8cb5-4102-b687-7ecacb6125d7)" -> "incident" and "2c5561d2-8cb5-4102-b687-7ecacb6125d7".
         ///
         /// The entity collection name in the odata is converted to its logical name, e.g. "incidents" -> "incident".
         /// </summary>
-        private EntityReference ParseRegardingObject(string regardingObject)
+        private EntityReference GetEntityReferenceForRegardingObject(string regardingObject)
         {
             if (String.IsNullOrWhiteSpace(regardingObject)) return null; // Nothing to do.
 
@@ -374,26 +330,21 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
         /// <summary>
         /// Converts a comma separated odata list to a map. It maps the entity logical name to the entity id.
-        /// <paramref name="odataObj">For example, "systemusers(9b04f9ce-5bc7-ec11-a7b5-0022481800c1), queues(12532441-ddd0-ec11-a7b6-0022481800c1)"</paramref>
+        /// <paramref name="odatas">For example, "systemusers(9b04f9ce-5bc7-ec11-a7b5-0022481800c1), queues(12532441-ddd0-ec11-a7b6-0022481800c1)"</paramref>
         /// </summary>
-        private Dictionary<string, Guid> ParseOdataObjects(string odataObj)
+        private Dictionary<string, Guid> ParseOdataObjects(string odatas)
         {
-            char[] odataDelimiters = { '(' };
+            char[] odataDelimiters = { '/', '(', ')' };
             char[] csvDelimiters = { ',' };
             Dictionary<string, Guid> map = new Dictionary<string, Guid>();
 
-            if (String.IsNullOrWhiteSpace(odataObj)) return map; // Nothing to do.
+            if (String.IsNullOrWhiteSpace(odatas)) return map; // Nothing to do.
 
-            tracingService.Trace($"Parsing odataObj {odataObj}");
+            tracingService.Trace($"Parsing odataObj {odatas}");
 
-            if (odataObj.Length < 40) // Cannot be parsed. Guid length is 36 chars only.
-            {
-                return map;
-            }
+            if (odatas.Length < 40) return map; // Cannot be parsed. Guid length is 36 chars only.
 
-            odataObj = odataObj.Replace("/", ""); // e.g. "/incidents(2c5561d2-8cb5-4102-b687-7ecacb6125d7)" ->  "incidents(2c5561d2-8cb5-4102-b687-7ecacb6125d7)" 
-
-            var splits = odataObj.Split(csvDelimiters, StringSplitOptions.RemoveEmptyEntries);
+            var splits = odatas.Split(csvDelimiters, StringSplitOptions.RemoveEmptyEntries);
             foreach (var odataStr in splits)
             {
                 // "incidents(2c5561d2-8cb5-4102-b687-7ecacb6125d7)" -> ["incidents", "2c5561d2-8cb5-4102-b687-7ecacb6125d7"]            
@@ -401,13 +352,17 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
                 if (odataSplit.Length >= 2) // Should be 2.
                 {
-                    var objectType = odataSplit[0];
-                    if (!string.IsNullOrWhiteSpace(objectType))  // has an object type.
+                    var objectTypeStr = odataSplit[0]; // e.g. "incidents" 
+                    var objectIdStr = odataSplit[1];   // e.g. "2c5561d2-8cb5-4102-b687-7ecacb6125d7"
+                    if (!string.IsNullOrWhiteSpace(objectTypeStr)) // has an object type.
                     {
-                        objectType = objectType.Trim();
-                        objectType = GetEntityLogicalNameFromCollectionName(objectType); // e.g. "incidents" -> "incident"
+                        objectTypeStr = objectTypeStr.Trim();
+                        var objectType = GetEntityLogicalNameFromCollectionName(objectTypeStr); // e.g. "incidents" -> "incident"
+                        if (String.IsNullOrWhiteSpace(objectType)) {
+                            throw new ArgumentException($"Invalid entity collection name in {odatas}");
+                        }
 
-                        if (Guid.TryParse(odataSplit[1], out Guid objectIdParsed)) // has an object id.
+                        if (Guid.TryParse(odataSplit[1], out Guid objectIdParsed)) // has an object id
                         {
                             map.Add(objectType, objectIdParsed);
                         }
@@ -434,39 +389,53 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         /// Instantiates an email record from the email template. 
         /// The record is not created in database. 
         /// </summary>
-        private Entity GetEmailInstantiatedFromTemplate(Entity template, EntityReference objectEntRef)
+        private Email GetEmailInstantiatedFromTemplate(Entity template, EntityReference objectEntRef)
         {
             tracingService.Trace($"Instantiating email template {template} for object {objectEntRef?.Id} ({objectEntRef?.LogicalName})");
 
+            // Instantiate the email template.
             var instantiateTemplateRequest = new InstantiateTemplateRequest();
             instantiateTemplateRequest.TemplateId = template.Id;
-            if (objectEntRef != null) instantiateTemplateRequest.ObjectId = objectEntRef.Id;  // e.g. a guid for a user id
-            if (objectEntRef != null) instantiateTemplateRequest.ObjectType = objectEntRef.LogicalName; // e.g. "systemuser"
+            if (objectEntRef != null) instantiateTemplateRequest.ObjectId = objectEntRef.Id;  // e.g. a guid for a user.
+            if (objectEntRef != null) instantiateTemplateRequest.ObjectType = objectEntRef.LogicalName; // e.g. "systemuser".
             var instantiateTemplateResponse = adminService.Execute(instantiateTemplateRequest) as InstantiateTemplateResponse;
 
-            Entity email = null;
+            // Get the resulting email details.
+            Email email = null;
             if (instantiateTemplateResponse?.EntityCollection?.Entities == null || instantiateTemplateResponse.EntityCollection.Entities.Count == 0)
             {
                 tracingService.Trace($"Cannot instantiate email template");
             }
             else
             {
-                email = instantiateTemplateResponse.EntityCollection.Entities[0];
+                email = instantiateTemplateResponse.EntityCollection.Entities[0].ToEntity<Email>();
                 tracingService.Trace($"Instantiated email template: email id = {email.Id}");
             }
 
             return email;
         }
 
+        /// <summary>
+        /// Deserialises the mail merge json into a list.
+        /// </summary>
+        /// <param name="mailMergeJson">The token substitutions in a json format, e.g
+        ///     {{'#TotalCost#', '182.15'}, {'#CompanyName#', 'ACME'}}</param>
+        /// <returns>A list of MailMergeToken objects</returns>
+        private List<MailMergeToken> MailMergeDeserializer(string mailMergeJson)
+        {
+            // Orginal code used "JsonSerializer.Deserialize<Dictionary<string, string>>(mailMergeJson)" but
+            // hit problems with the deployed version of System.Text.Json.
+
+            return Extensions.EntityExtensions.Deserialize<MailMergeToken>(mailMergeJson);
+        }
 
         /// <summary>
         /// Mail merge into the email's subject and body. 
         /// Uses token replacement, i.e. does a search & replace using the specified tokens and values.
         /// </summary>
         /// <param name="emailEnt">The email to update</param>
-        /// <param name="replacementTokens">The token substitutions in a json format, e.g
-        ///     {{'#TotalCost#', '182.15'}, {'#CompanyName#', 'ACME'}}</param>
-        private void MailMerge(Entity emailEnt, Dictionary<string, string> replacementTokens)
+        /// <param name="replacementTokens">e.g. '#TotalCost#' -> '182.15'and '#CompanyName#' -> 'ACME'</param>
+        private void MailMerge(Entity emailEnt, List<MailMergeToken> replacementTokens)
         {
             if (replacementTokens == null || replacementTokens.Count == 0) return; // Nothing to do.
 
@@ -475,80 +444,109 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             
             // Update tokens in email subject.
             tracingService.Trace("Updating tokens in email subject");
-            //subject = GetDataFromXml(subject, "match");
-            subject = ReplaceTokens(replacementTokens, subject);
+            subject = ReplaceTokens(subject, replacementTokens);
 
             // Update tokens in email body.
             tracingService.Trace("Updating tokens in email description (body)");
             description = GetDataFromXml(description, "match");
-            description = ReplaceTokens(replacementTokens, description);
+            description = ReplaceTokens(description, replacementTokens);
 
-            emailEnt["subject"] = subject; // StripHTML(subject);
+            emailEnt["subject"] = subject;
             emailEnt["description"] = description;
         }
 
-        private Entity GetPerson(Guid contactId)
+        /// <summary>
+        /// Gets the db record for the specified person.
+        /// </summary>
+        /// <param name="contactId">The person id to search on</param>
+        /// <returns>Record with the following fields populated: Id, FullName and DoNotEMail</returns>
+        private Contact GetPerson(Guid contactId)
         {
-            QueryExpression query = new QueryExpression
+            Contact contact = null;
+            using (var ctx = new OrganizationServiceContext(adminService))
             {
-                EntityName = "contact",
-                ColumnSet = new ColumnSet("contactid", "fullname", "donotemail"), // "emailaddress1"
-                Criteria = new FilterExpression()
-            };
-            query.Criteria.AddCondition("contactid", ConditionOperator.Equal, contactId);
-            EntityCollection templateEntityCollection = adminService.RetrieveMultiple(query);
-            return templateEntityCollection.Entities.FirstOrDefault();
+                contact = (
+                    from q in ctx.CreateQuery<Contact>()
+                    where q.Id == contactId
+                    select new Contact(new
+                    {
+                        Id = q.Id,
+                        FullName = q.FullName,
+                        DoNotEMail = q.DoNotEMail
+                    })
+                ).ToList().FirstOrDefault();
+            }
+            return contact;
         }
 
-        private EntityCollection GetSharedMailBoxesForPerson(Guid contactId)
+        /// <summary>
+        /// Gets the db records for the Shared Mailboxes linked to the person.
+        /// </summary>
+        /// <param name="contactId">The person id to search on</param>
+        /// <returns>Records with the following fields populated: Id, hs_Name and hs_Queue</returns>
+        private List<hs_SharedMailboxLink> GetSharedMailBoxesForPerson(Guid contactId)
         {
-            QueryExpression query = new QueryExpression
+            List<hs_SharedMailboxLink> sharedMailBoxes = null;
+            using (var ctx = new OrganizationServiceContext(adminService))
             {
-                EntityName = "hs_sharedmailboxlink",
-                ColumnSet = new ColumnSet("hs_sharedmailboxlinkid", "hs_name", "hs_queue"),
-                Criteria = new FilterExpression()
-            };
-            query.Criteria.AddCondition("hs_person", ConditionOperator.Equal, contactId); // Matches the person
-            query.Criteria.AddCondition("statecode", ConditionOperator.Equal, 0); // Is active
-            query.Orders.Add(new OrderExpression("hs_name", OrderType.Ascending)); // Sort by Shared MailBox name.
-            return adminService.RetrieveMultiple(query);
+                List<hs_SharedMailboxLink> sharedMailBoxes1 = (
+                    from q in ctx.CreateQuery<hs_SharedMailboxLink>() where
+                    q.hs_Person.Id == contactId &&      // Matches the person
+                    q.StateCode == 0                    // Is active
+                    orderby q.hs_Name                   // Sort by Shared MailBox name.
+                    select new hs_SharedMailboxLink
+                    {
+                        Id = q.Id,
+                        hs_Name = q.hs_Name,
+                        hs_Queue = q.hs_Queue
+                    }
+                ).ToList();
+            }
+            return sharedMailBoxes;
         }
 
-        private string GetEntityLogicalNameFromCollectionName(string logicalCollectionName)
+        /// <summary>
+        /// Maps an entity's collection name to its logical name, e.g. "incidents" -> "incident".
+        /// </summary>
+        private string GetEntityLogicalNameFromCollectionName(string collectionName)
         {
-            QueryExpression query = new QueryExpression("entity");
-            query.NoLock = true;
-            query.ColumnSet = new ColumnSet(new string[] { "logicalname" });
-            query.Criteria.AddCondition(new ConditionExpression("logicalcollectionname", ConditionOperator.Equal, logicalCollectionName));
-
-            EntityCollection entityEnts = adminService.RetrieveMultiple(query);
-
             string logicalName = null;
-            if (entityEnts.Entities.Count > 0)
+            using (var ctx = new OrganizationServiceContext(adminService))
             {
-                var entityEnt = entityEnts.Entities[0];
-                logicalName = entityEnt.Contains("logicalname") ? entityEnt.Attributes["logicalname"] as string : null; 
+                logicalName = (  
+                    from q in ctx.CreateQuery<Entity_Ent>()
+                    where q.CollectionName == collectionName // Not to be confused with the OOTB LogicalCollectionName field.
+                    select q.LogicalName1  // Not to be confused with the OOTB LogicalName field.
+                ).FirstOrDefault();
             }
             return logicalName;
         }
 
-        private Entity GetTemplate(Guid templateid)
+        /// <summary>
+        /// Gets the Template db record with the specified id.
+        /// </summary>
+        /// <param name="templateid">The template id to search on</param>
+        /// <returns>Record with the following fields populated: Id, TemplateTypeCode, Title, Subject and Body</returns>       
+        private Template GetTemplate(Guid templateid)
         {
-            QueryExpression query = new QueryExpression("template");
-            query.NoLock = true;
-            query.ColumnSet = new ColumnSet(new string[] { "templateid", "templatetypecode", "title", "subject", "body" });
-            query.Criteria.AddCondition(new ConditionExpression("templateid", ConditionOperator.Equal, templateid));
-
-            EntityCollection templatesCollection = adminService.RetrieveMultiple(query);
-            return templatesCollection.Entities.FirstOrDefault();
+            Template template = null;
+            using (var ctx = new OrganizationServiceContext(adminService))
+            {
+                template = (
+                    from q in ctx.CreateQuery<Template>()
+                    where q.Id == templateid
+                    select new Template
+                    {
+                        Id = q.Id,
+                        TemplateTypeCode = q.TemplateTypeCode,
+                        Title = q.Title, 
+                        Subject = q.Subject,
+                        Body = q.Body
+                    }
+                ).ToList().FirstOrDefault();
+            }
+            return template;
         }
-
-        /*
-        private static string StripHTML(string input)
-        {
-            return Regex.Replace(input, "<.*?>", String.Empty);
-        }
-        */
 
         private static string GetDataFromXml(string content, string attributeName)
         {
@@ -564,19 +562,34 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             return data;
         }
 
-        private static string ReplaceTokens(Dictionary<string, string> tokens, string content)
+        /// <summary>
+        /// Simple token replacement into the specified content.
+        /// </summary>
+        /// <returns>The content with token replacement</returns>
+        private static string ReplaceTokens(string content, List<MailMergeToken> tokens)
         {
-            if (!String.IsNullOrWhiteSpace(content) && tokens != null)
-            { 
-                foreach (var token in tokens.Keys)
+            if (String.IsNullOrWhiteSpace(content) || tokens == null) return content; // Nothing to do.
+
+            foreach (var token in tokens)
+            {
+                if (!String.IsNullOrWhiteSpace(token.Token))
                 {
-                    if (!String.IsNullOrWhiteSpace(token))
-                    {
-                        content = content.Replace(token, tokens[token]);
-                    }
-                }   
-            }
+                    content = content.Replace(token.Token, token.Subtitution);
+                }
+            }   
             return content;
         }
+    }
+
+    /// <summary>
+    /// Holds the deserialised mail merge token replacements.
+    /// </summary>
+    [DataContract]
+    public class MailMergeToken
+    {
+        [DataMember]
+        public string Token { get; set; }
+        [DataMember]
+        public string Subtitution { get; set; }
     }
 }
