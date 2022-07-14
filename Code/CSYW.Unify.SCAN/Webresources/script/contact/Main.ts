@@ -46,8 +46,10 @@
                 .then((response: Xrm.ExecuteResponse) => {
                     if (response.ok) {
                         Promise.resolve(response.json()).then((responseJson) => {
-                            const personDetails = JSON.parse(responseJson);
-                            Main.NavigateToNewReferralForm(personDetails);
+                            const personDetails = JSON.parse(responseJson?.Response);
+                            if (!!personDetails) {
+                                Main.NavigateToNewReferralForm(personDetails);
+                            }
                             Xrm.Utility.closeProgressIndicator();
                         });
                     }

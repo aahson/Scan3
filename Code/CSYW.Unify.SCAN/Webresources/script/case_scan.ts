@@ -13,9 +13,18 @@ namespace Unify.SCAN {
             this.SetReferralRejectionVisibility(executionContext);
             formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptance')?.getAttribute()?.addOnChange(this.SetReferralRejectionVisibility);
             this.SetPersonId(executionContext);
+
+            window.onunload = this.FormOnUnload;
         }
 
         public OnSave(_): void { }
+
+        /**
+         * Remove session variable used to populate this form.
+         */
+        private static FormOnUnload() : void {
+            sessionStorage.removeItem('personDetails');
+        }
 
         /**
          * Set visibility on 'Referral Rejection' field.
