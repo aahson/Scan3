@@ -12,6 +12,7 @@ using Microsoft.Crm.Sdk.Messages;
 namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
 {
     /// <summary>
+    /// Unit test for the SendTemplatedEmailBusinessLogic class.
     /// 
     /// D365 unit testing tips:
     ///     Mocking unimplemented organisation requests in FakeXrmEasy
@@ -59,12 +60,15 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
         private const bool USE_SHARED_MAILBOX1 = true;
 
         private readonly Guid contact1Id = Guid.NewGuid();
+        private readonly Guid contact2Id = Guid.NewGuid();
+        private readonly Guid contact3Id = Guid.NewGuid();
+        private readonly Guid contact4Id = Guid.NewGuid();
+        private readonly Guid contact5Id = Guid.NewGuid();
 
         private Template template = null;
         private Entity_Ent entityIncident = null;
         private Entity_Ent entityQueue = null;
         private Entity_Ent entitySystemUser = null;
-
         private Email instantiatedEmail = null;
 
         private List<Entity> entitiesToPreLoad = null;
@@ -92,7 +96,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
 
             instantiatedEmail = new Email()
             {
-                ActivityId = Guid.NewGuid(),            // TODO: check if this is normally set at this point.
+                //ActivityId = Guid.NewGuid(),            // not set at this point.
                 Subject = SUBJECT1_INNER_XML,
                 Description = BOBY1_INNER_XML
             };
@@ -152,11 +156,11 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             Guid templateId = template.Id;
             string sender = "queues(d4522441-ddd0-ec11-a7b6-0022481800c1)";
             string regarding = "/incidents(289b7f79-ff87-4095-aec9-82ff54d25773)";
-            string toRecipient = "systemusers(c8c623b9-59c7-ec11-a7b5-002248180fcf), systemusers(c8c623b9-59c7-ec11-a7b5-002248180fcf)"; // Test is removes this duplicate.
-            string ccRecipient = null;
-            string bccRecipient = null;
+            string toRecipient = $"systemusers({contact1Id})";
+            string ccRecipient = $"systemusers({contact1Id}), systemusers({contact1Id})"; // Test is removes this duplicate.
+            string bccRecipient = $"systemusers({contact3Id}), systemusers({contact4Id},systemusers({contact5Id})"; 
             string mailMerge = MAIL_MERGE1;
-            bool useSharedMailbox = true;
+            bool useSharedMailbox = false;
 
             context.Initialize(entitiesToPreLoad); // Load the prep db records.
             Debug.WriteLine("Pre load: records: " + ConvertPreLoadedEntitiesToTraceMessage());
@@ -177,21 +181,31 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             var email = GetEmail(emailId);
 
             var emailResult = ConvertEmailToTraceMessage(email); // User friendly format.
-            Debug.WriteLine("Post load: email: " + emailResult);
+            Debug.WriteLine("Post load: email: " + emailResult); 
 
-            Assert.NotNull(email.From);
-            Assert.NotNull(email.To);
-            Assert.Null(email.Cc);
-            Assert.Null(email.Bcc);
+ 
+            Assert.NotNull(email.RegardingObjectId);
+            //Assert.NotNull(email.Sender); // e.g. unifytestdev08scanteam@communities.qld.gov.au
+            Assert.NotNull(email.From); // e.g. queue:d4522441-ddd0-ec11-a7b6-0022481800c1
+            //Assert.NotNull(email.ToRecipients); // e.g. Caroline.Ferris @cyjma.qld.gov.au;
+            Assert.NotNull(email.To); // e.g systemuser:c8c623b9-59c7-ec11-a7b5-002248180fcf     
+            Assert.NotNull(email.Cc);
+            Assert.NotNull(email.Bcc);
             Assert.NotNull(email.Subject);
             Assert.NotNull(email.Description);
-
+   
             Assert.Single(email.From);
-            Assert.Single(email.To); // Original was 2 but has duplicates so it should be 1.
-
+            Assert.Single(email.To);
+            Assert.Single(email.Cc); // Original was 2 but has duplicates so it should be 1.
+            Assert.Equal(3, email.Bcc.Count());
             Debug.WriteLine("template.Body = " + template.Body);
             Debug.WriteLine("email.Description = " + email.Description);
-            Assert.NotEqual(email.Description, template.Body); // The token substitution should have been applied.
+            Assert.NotEqual(email.Description, template.Body);
+
+            // Check mail merge, i.e. token replacements.
+            Assert.Contains("RejectionUser1", email.Subject);
+            Assert.Contains("ScanTeam1", email.Description);
+            Assert.Contains("ACME", email.Description);
 
             Debug.WriteLine("Finished");
         }
@@ -204,13 +218,15 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
                          where q.Id == emailId
                          select new Email
                          {
-                             To = q.To,
+                             RegardingObjectId = q.RegardingObjectId,
+                             Sender = q.Sender,
                              From = q.From,
+                             ToRecipients = q.ToRecipients,
+                             To = q.To,                     
                              Cc = q.Cc,
                              Bcc = q.Bcc,
                              Subject = q.Subject,
-                             Description = q.Description,
-                             RegardingObjectId = q.RegardingObjectId
+                             Description = q.Description
                          }).ToList().FirstOrDefault();
             return email;
         }
@@ -224,18 +240,6 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             msg += ", To = " + ConvertActivityPartiesToTraceMessage(email.To);
             msg += ", CC = " + ConvertActivityPartiesToTraceMessage(email.Cc);
             msg += ", BCC = " + ConvertActivityPartiesToTraceMessage(email.Bcc);
-
-            /*
-            var emailResult = String.Join(", ",
-                email.Select(p =>
-                    "From = " + String.Join(", ",
-                        p.From?.Select(t => $"{t?.LogicalName}({t?.Id})")) +
-                    ", To = " + String.Join(", ",
-                        p.To?.Select(t => $"{t?.LogicalName}({t?.Id})")) +
-                    ", CC = " + String.Join(", ",
-                        p.Cc?.Select(t => $"{t?.LogicalName}({t?.Id})"))
-                )); // User friendly format.
-            */
             return msg;
         }
 

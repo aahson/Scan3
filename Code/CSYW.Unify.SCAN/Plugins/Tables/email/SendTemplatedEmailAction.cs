@@ -31,8 +31,11 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
     ///         If this is set then the Sender and *Recipient arguments are ignored.
     /// 
     ///     MailMerge
-    ///         The tokens and their values to substitute in the email template, e.g. '{{'#TotalCost#', '182.15'}, {'#CompanyName#', 'ACME'}}'.
-    ///         
+    ///         The tokens and their values to substitute in the email template, e.g. 
+    ///              { "tokens": [
+    ///              	{ "token": "#TotalCost#", "valStr": "182.50" },                                        
+    ///              	{ "token": "#SCAN_TEAM_NAME#", "valStr": "Cairns SCAN" }         ] }  
+    ///              	
     ///     UseSharedMailbox
     ///         Indicates if it should look for shared mailboxes on the email recipients. Defaults to false.
     ///         
