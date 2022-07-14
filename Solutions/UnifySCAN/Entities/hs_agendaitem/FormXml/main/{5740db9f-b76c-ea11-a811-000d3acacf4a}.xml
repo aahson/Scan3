@@ -577,6 +577,11 @@
             <Handler functionName="Unify.SCAN.AgendaItem.OnRecordSelectAttendance" libraryName="hs_scan.js" handlerUniqueId="{c1d20cc7-78d7-b3e5-221b-ab4a01a910ac}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
           </Handlers>
         </event>
+        <event name="onrecordselect" application="false" active="false" relationship="" control="RecDetailsGrid" solutionaction="Added">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgendaItem.CompareStatusOfRecommendation" libraryName="hs_scan.js" handlerUniqueId="{dd4b4d2a-9971-2e4a-0d2a-b8642531a34d}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
       </events>
     </form>
     <LocalizedNames>
