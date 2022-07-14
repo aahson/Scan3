@@ -18,7 +18,6 @@
          * @param formContext
          */
         public static OnRecordSelectAttendance(executionContext) {
-
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             var currentEntity = formContext.data.entity;
 
