@@ -99,6 +99,7 @@
       <RootComponent type="9" schemaName="hs_agreementwithcontent" behavior="0" />
       <RootComponent type="9" schemaName="hs_attendancestatus" behavior="0" />
       <RootComponent type="9" schemaName="hs_meetingminutesstatus" behavior="0" />
+      <RootComponent type="9" schemaName="hs_recommendationdetailsstatus" behavior="0" />
       <RootComponent type="9" schemaName="hs_yesnoonly" behavior="0" />
       <RootComponent type="20" id="{564dcd6b-575f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="20" id="{69e714e7-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
