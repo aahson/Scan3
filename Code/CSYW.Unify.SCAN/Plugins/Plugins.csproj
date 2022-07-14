@@ -97,6 +97,8 @@
     <Compile Include="Tables\hs_agendaitem\AddRecommendationDetailsOnCreate.cs" />
     <Compile Include="Tables\hs_conditionsaddressed\ConditionsAddressedBusinessLogic.cs" />
     <Compile Include="Tables\hs_conditionsaddressed\CreateConditionsAddressedOnCreate.cs" />
+    <Compile Include="Tables\email\SendTemplatedEmailAction.cs" />
+    <Compile Include="Tables\email\SendTemplatedEmailBusinessLogic.cs" />
     <Compile Include="Tables\hs_recommendationdetail\RecommendationDetailBusinessLogic.cs" />
     <Compile Include="Tables\hs_recommendationdetail\SetRecommendationStatusOnUpdate.cs" />
     <Compile Include="Utility.cs" />

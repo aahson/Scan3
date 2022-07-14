@@ -5,7 +5,7 @@
 //     Changes to this file may cause incorrect behavior and will be lost if
 //     the code is regenerated.
 // </auto-generated>
-// Created via this command line: "C:\Users\pgk51\AppData\Roaming\MscrmTools\XrmToolBox\Plugins\DLaB.EarlyBoundGenerator\crmsvcutil.exe" /url:"https://unify-dev08.api.crm6.dynamics.com" /namespace:"CSYW.Unify.SCAN.EarlyBoundClasses" /SuppressGeneratedCodeAttribute /out:"G:\WORK\CYJMA\Dev\unify-products-scan\Code\CSYW.Unify.SCAN\EarlyBoundClasses\Tables\CrmServiceContext.cs" /servicecontextname:"CrmServiceContext" /codecustomization:"DLaB.CrmSvcUtilExtensions.Entity.CustomizeCodeDomService,DLaB.CrmSvcUtilExtensions" /codegenerationservice:"DLaB.CrmSvcUtilExtensions.Entity.CustomCodeGenerationService,DLaB.CrmSvcUtilExtensions" /codewriterfilter:"DLaB.CrmSvcUtilExtensions.Entity.CodeWriterFilterService,DLaB.CrmSvcUtilExtensions" /namingservice:"DLaB.CrmSvcUtilExtensions.NamingService,DLaB.CrmSvcUtilExtensions" /metadataproviderservice:"DLaB.CrmSvcUtilExtensions.Entity.MetadataProviderService,DLaB.CrmSvcUtilExtensions" /username:"gpatiban@communities.qld.gov.au" /password:"**********" /interactivelogin:true 
+// Created via this command line: "C:\Users\mkennish\AppData\Roaming\MscrmTools\XrmToolBox\Plugins\DLaB.EarlyBoundGenerator\crmsvcutil.exe" /url:"https://unify-dev08.api.crm6.dynamics.com" /namespace:"CSYW.Unify.SCAN.EarlyBoundClasses" /SuppressGeneratedCodeAttribute /out:"C:\Dev\Unify_SCAN\Code\CSYW.Unify.SCAN\EarlyBoundClasses\Tables\CrmServiceContext.cs" /servicecontextname:"CrmServiceContext" /codecustomization:"DLaB.CrmSvcUtilExtensions.Entity.CustomizeCodeDomService,DLaB.CrmSvcUtilExtensions" /codegenerationservice:"DLaB.CrmSvcUtilExtensions.Entity.CustomCodeGenerationService,DLaB.CrmSvcUtilExtensions" /codewriterfilter:"DLaB.CrmSvcUtilExtensions.Entity.CodeWriterFilterService,DLaB.CrmSvcUtilExtensions" /namingservice:"DLaB.CrmSvcUtilExtensions.NamingService,DLaB.CrmSvcUtilExtensions" /metadataproviderservice:"DLaB.CrmSvcUtilExtensions.Entity.MetadataProviderService,DLaB.CrmSvcUtilExtensions" 
 //------------------------------------------------------------------------------
 
 [assembly: Microsoft.Xrm.Sdk.Client.ProxyTypesAssemblyAttribute()]
@@ -50,6 +50,18 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			get
 			{
 				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.Email>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.Entity_Ent"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.Entity_Ent> Entity_EntSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.Entity_Ent>();
 			}
 		}
 		

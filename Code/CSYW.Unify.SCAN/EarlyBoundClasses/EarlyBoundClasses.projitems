@@ -152,6 +152,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Tables\Contact.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\CrmServiceContext.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\Email.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\Entity_Ent.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_agendaitem.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_attendance.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_ConditionsAddressed.cs" />

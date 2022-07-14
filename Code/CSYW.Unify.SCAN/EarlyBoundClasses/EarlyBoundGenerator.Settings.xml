@@ -8,7 +8,7 @@
   <Version>1.2022.5.3</Version>
   <ExtensionConfig>
     <ActionPrefixesWhitelist>hs_</ActionPrefixesWhitelist>
-    <ActionsWhitelist>hs_SendTemplatedEmail</ActionsWhitelist>
+    <ActionsWhitelist>hs_sendtemplatedemail</ActionsWhitelist>
     <ActionsToSkip />
     <AddDebuggerNonUserCode>true</AddDebuggerNonUserCode>
     <AddNewFilesToProject>true</AddNewFilesToProject>
@@ -22,6 +22,7 @@
     <EntitiesToSkip />
     <EntitiesWhitelist>contact|
 email|
+entity|
 hs_agendaitem|
 hs_attendance|
 hs_conditionsaddressed|
