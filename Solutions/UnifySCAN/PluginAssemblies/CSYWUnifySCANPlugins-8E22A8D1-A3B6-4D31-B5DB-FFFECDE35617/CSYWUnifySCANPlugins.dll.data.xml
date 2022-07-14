@@ -8,8 +8,14 @@
     <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="d3f25eac-abf1-4a82-9e0d-a2568ff00bf2" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddAttendeesToAgendaItemOnCreate">
       <FriendlyName>9b799179-01ac-4fb6-b3f8-d3c3049b308d</FriendlyName>
     </PluginType>
+    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddRecommendationDetailsOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="2a1ec248-31e9-4160-8c29-b8e4c3a53271" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem.AddRecommendationDetailsOnCreate">
+      <FriendlyName>743ffebd-2fe0-4ae6-b3d3-a0af4f1d4324</FriendlyName>
+    </PluginType>
     <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_conditionsaddressed.CreateConditionsAddressedOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="4a0f05bc-92d7-42d1-882c-448010e17db0" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_conditionsaddressed.CreateConditionsAddressedOnCreate">
       <FriendlyName>11c7bee7-f611-4577-aa20-1a9710e3a007</FriendlyName>
+    </PluginType>
+    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail.SetRecommendationStatusOnUpdate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="15c98228-86a5-4cd6-9a35-6b653e7a116c" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail.SetRecommendationStatusOnUpdate">
+      <FriendlyName>b7de61c3-e75a-4610-9e21-07058ef281b0</FriendlyName>
     </PluginType>
     <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.incident.CreateSubjectChildToReferralOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="eaf1a5ea-60ee-4bde-b0f0-3faa25243753" Name="CSYW.Unify.SCAN.Plugins.Tables.incident.CreateSubjectChildToReferralOnCreate">
       <FriendlyName>3faefcc0-4f49-440f-91f6-d4a9794e1c73</FriendlyName>
