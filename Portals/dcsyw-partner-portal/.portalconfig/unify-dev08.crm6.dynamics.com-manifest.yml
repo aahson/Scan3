@@ -1233,6 +1233,10 @@ adx_entitylist:
   CheckSum: e63381a0f71ba3993cd37d265fab022d644e7c6a7d47bf4eba86bd907f775a68
   IsDeleted: false
 adx_entitypermission:
+- RecordId: dd9e63bd-a602-ed11-82e6-002248180fed
+  DisplayName: SCAN Recommendation Detail
+  CheckSum: c943ed235035e87d1a19c3c046dbcb71c401a5fa176f2604c194fef2abe9b04c
+  IsDeleted: false
 - RecordId: c3942d7a-cc6f-ea11-a811-000d3ad1972a
   DisplayName: Unify User - Read
   CheckSum: 060d0becf0c36a493ff57ed30c0776ff62fb37675f4c9341d9f904d4b0cb1998
