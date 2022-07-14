@@ -106,17 +106,10 @@ stages:
         # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_managed.zip'
         # SolutionType: Managed
 
-    - task: ArchiveFiles@2
-      displayName: 'Create Team Data Package'
-      inputs:
-       rootFolderOrFile: '$(dataPath)/SCAN-TeamData' 
-       includeRootFolder: false
-       archiveType: 'zip'
-       archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-TeamData.zip' 
-       replaceExistingArchive: true
+
 
     - task: ArchiveFiles@2
-      displayName: 'Create Reference Data Package'
+      displayName: 'Create SCAN specific reference data package'
       inputs:
        rootFolderOrFile: '$(dataPath)/SCAN-ReferenceData' 
        includeRootFolder: false
