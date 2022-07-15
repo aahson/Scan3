@@ -74,6 +74,9 @@
     <Content Include="images\hs_add_icon.svg" />
     <Content Include="rollup.config.js" />
     <Content Include="Web.config" />
+    <TypeScriptCompile Include="script\Common\FilterPersonsByAgency.ts" />
+    <TypeScriptCompile Include="script\hs_portalteammembership\Main.ts" />
+    <TypeScriptCompile Include="script\hs_portalteammembership\QuickCreate.ts" />
     <TypeScriptCompile Include="script\incident\RibbonCommand.ts" />
     <TypeScriptCompile Include="types\Xrm.ts" />
   </ItemGroup>

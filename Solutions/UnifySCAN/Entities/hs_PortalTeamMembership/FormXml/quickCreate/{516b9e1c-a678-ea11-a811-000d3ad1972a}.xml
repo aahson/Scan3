@@ -6,13 +6,38 @@
     <FormPresentation>1</FormPresentation>
     <FormActivationState>1</FormActivationState>
     <form maxWidth="1920" solutionaction="Modified">
+      <tabs>
+        <tab id="F931FFE2-B873-473F-8F95-9502F0AA3F5E" name="tab_1" showlabel="false" labelid="{0118d3db-fc55-44e3-b3e7-0cef1767780d}" ordinalvalue="0">
+          <columns>
+            <column width="34%" id="0">
+              <sections>
+                <section id="0C655D4E-C6E3-424E-9AF5-71E72D30D12E" name="tab_1_column_1_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{3c3f9ef4-6b33-4fae-83da-a9c474d800c6}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{2ac7a49a-cdb3-4a5e-a6cf-fe012bb6e976}" showlabel="true" locklevel="0" labelid="{486250c6-251c-4378-8214-3869dffc7ea4}" ordinalvalue="10001">
+                        <control id="hs_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_person" disabled="false" uniqueid="{5977aadb-7daa-4c3a-153a-6c84be9a45a2}">
+                          <parameters>
+                            <DisableViewPicker solutionaction="Modified">true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
       <formLibraries solutionaction="Added">
         <Library name="hs_TeamMemberships" libraryUniqueId="{64d9e893-8b2a-7e16-259d-8817c8074776}" />
+        <Library name="hs_scan.js" libraryUniqueId="{4cb5cef2-7126-4330-ab4e-27e937da993d}" />
       </formLibraries>
       <events solutionaction="Added">
         <event name="onload" application="false" active="false">
           <Handlers>
             <Handler functionName="hideRoles" libraryName="hs_TeamMemberships" handlerUniqueId="{61d259ad-47d2-bb3a-e118-77e4922b3981}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+            <Handler functionName="Unify.SCAN.TeamMembership.QuickCreate.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{83d1bdf5-f744-42be-8feb-bd4c35e62087}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="1" />
           </Handlers>
         </event>
       </events>
