@@ -55,8 +55,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             ITracingService tracingService = (ITracingService)serviceProvider.GetService(typeof(ITracingService));
             IPluginExecutionContext context = (IPluginExecutionContext)serviceProvider.GetService(typeof(IPluginExecutionContext));
             IOrganizationServiceFactory factory = (IOrganizationServiceFactory)serviceProvider.GetService(typeof(IOrganizationServiceFactory));
-            //IOrganizationService service = factory.CreateOrganizationService(context.InitiatingUserId);
-            IOrganizationService adminService = factory.CreateOrganizationService(null);
+            IOrganizationService service = factory.CreateOrganizationService(context.InitiatingUserId);
+            //IOrganizationService adminService = factory.CreateOrganizationService(null);
 
             try
             {
@@ -72,7 +72,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                 bool useSharedMailbox = context.InputParameters.Contains("UseSharedMailbox") ? Convert.ToBoolean(context.InputParameters["UseSharedMailbox"]) : false;
 
                 // Use the business class to send the email.
-                var sendEmailBL = new SendTemplatedEmailBusinessLogic(adminService, tracingService);
+                var sendEmailBL = new SendTemplatedEmailBusinessLogic(context, service, tracingService);
                 var emailId = sendEmailBL.SendEmail(
                         templateId: (Guid)templateId,
                         regarding: regarding,
