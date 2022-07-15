@@ -1,10 +1,7 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xrm.Sdk;
-using Microsoft.Xrm.Sdk.Query;
-using System.Xml.Linq;
 using Microsoft.Crm.Sdk.Messages;
 using System.Runtime.Serialization;
 using CSYW.Unify.SCAN.EarlyBoundClasses;
@@ -25,14 +22,24 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
     /// </summary>
     public class SendTemplatedEmailBusinessLogic
     {
-        private readonly IOrganizationService adminService;
+        private readonly IPluginExecutionContext context;
+        private readonly IOrganizationService service;
         private readonly ITracingService tracingService;
 
+        /// <summary>
+        /// Constructor for the generic email. 
+        /// </summary>
+        /// <param name="service">This should be the user service not org (admin) service else the tracking token on the end of the 
+        ///     email subjects will not be updated properly, e.g. they will always be 'XXXX CRM:0000001' not a rolling number like 'XXXX CRM:0435001'
+        /// </param>
+        /// </summary>
         public SendTemplatedEmailBusinessLogic(
-            IOrganizationService adminService,
+            IPluginExecutionContext context,
+            IOrganizationService service,
             ITracingService tracingService)
         {
-            this.adminService = adminService;
+            this.context = context;
+            this.service = service;
             this.tracingService = tracingService;
         }
 
@@ -153,9 +160,11 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
             ////////////////////////////////
             /// Create email db record
-           
+
+            emailEnt.OwnerId = new EntityReference("systemuser", context.UserId);
+
             tracingService.Trace($"Creating email record");        
-            Guid emailId = adminService.Create(emailEnt);
+            Guid emailId = service.Create(emailEnt);
             tracingService.Trace($"Created email record {emailId}");
 
             // CreateActivityMimeAttachments(emailTemplateEnt, emailEnt, attachments, allowDuplicateAttachments, onlyUseAttachmentsInTemplate); // Nice to have.
@@ -182,7 +191,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                 IssueSend = true
             };
 
-            adminService.Execute(sendEmailreq);
+            service.Execute(sendEmailreq);
 
             tracingService.Trace($"Email sent");
         }
@@ -287,7 +296,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             if (String.IsNullOrWhiteSpace(regardingObject)) return null; // Nothing to do.
 
             var entityReferences = ConvertOdataToEntityReferences(regardingObject);
-            tracingService.Trace($"Found {entityReferences?.Count} entity references in Regarding Object {regardingObject}");
+            tracingService.Trace($"Found {entityReferences?.Count ?? 0} unique entity references in Regarding Object {regardingObject}");
 
             EntityReference entRef = null;
             if (entityReferences != null && entityReferences.Count > 0)
@@ -307,7 +316,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             if (string.IsNullOrWhiteSpace(odata)) return null;
 
             var entityReferences = ConvertOdataToEntityReferences(odata);
-            tracingService.Trace($"Found {entityReferences?.Count ?? 0} entity references in odata {odata}");
+            tracingService.Trace($"Found {entityReferences?.Count ?? 0} unique entity references in odata {odata}");
 
             if (entityReferences == null) return null; // Nothing to do.
 
@@ -330,7 +339,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             if (String.IsNullOrWhiteSpace(odata)) return null; // Nothing to do.
 
             var odataObjs = ParseOdataObjects(odata);
-            tracingService.Trace($"Found {odataObjs.Count} odata objects in {odata}");
+            tracingService.Trace($"Found {odataObjs?.Count ?? 0} unique objects in odata {odata}");
 
             if (odataObjs == null || odataObjs.Count == 0) return null; // Nothing to do.
 
@@ -358,12 +367,12 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
             if (odatas.Length < 40) return map; // Cannot be parsed. Guid length is 36 chars only.
 
-            var splits = odatas.Split(csvDelimiters, StringSplitOptions.RemoveEmptyEntries);
+            var splits = odatas.Trim().Split(csvDelimiters, StringSplitOptions.RemoveEmptyEntries);
             tracingService.Trace($"Found {splits?.Length} splits");
             foreach (var odataStr in splits)
             {
                 // "incidents(2c5561d2-8cb5-4102-b687-7ecacb6125d7)" -> ["incidents", "2c5561d2-8cb5-4102-b687-7ecacb6125d7"]            
-                var odataSplit = odataStr.Split(odataDelimiters, StringSplitOptions.RemoveEmptyEntries);
+                var odataSplit = odataStr.Trim().Split(odataDelimiters, StringSplitOptions.RemoveEmptyEntries);
 
                 if (odataSplit.Length >= 2) // Should be 2.
                 {
@@ -376,7 +385,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                         if (String.IsNullOrWhiteSpace(objectType))  // Fail if a logical name could not be found.
                             throw new ArgumentException($"Invalid entity collection name {objectTypeStr} in {odatas}");
 
-                        if (String.IsNullOrWhiteSpace(objectIdStr) || !Guid.TryParse(objectIdStr, out Guid objectIdParsed))  // Fail if a guid dound not be found.
+                        if (String.IsNullOrWhiteSpace(objectIdStr) || !Guid.TryParse(objectIdStr.Trim(), out Guid objectIdParsed))  // Fail if a guid dound not be found.
                             throw new ArgumentException($"Invalid guid in {odatas}");
 
                         if (map.ContainsKey(objectIdParsed)) tracingService.Trace($"Skipping duplicate {odataStr}"); // Prevent duplicates.
@@ -394,14 +403,14 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         /// </summary>
         private Email GetEmailInstantiatedFromTemplate(Entity template, EntityReference objectEntRef)
         {
-            tracingService.Trace($"Instantiating email template {template} for object {objectEntRef?.Id} ({objectEntRef?.LogicalName})");
+            tracingService.Trace($"Instantiating email template {template?.Id} for object {objectEntRef?.LogicalName}({objectEntRef?.Id})");
 
             // Instantiate the email template.
             var instantiateTemplateRequest = new InstantiateTemplateRequest();
             instantiateTemplateRequest.TemplateId = template.Id;
             if (objectEntRef != null) instantiateTemplateRequest.ObjectId = objectEntRef.Id;  // e.g. a guid for a user.
             if (objectEntRef != null) instantiateTemplateRequest.ObjectType = objectEntRef.LogicalName; // e.g. "systemuser".
-            var instantiateTemplateResponse = adminService.Execute(instantiateTemplateRequest) as InstantiateTemplateResponse;
+            var instantiateTemplateResponse = service.Execute(instantiateTemplateRequest) as InstantiateTemplateResponse;
 
             // Get the resulting email details.
             Email email = null;
@@ -478,7 +487,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         private Contact GetPerson(Guid contactId)
         {
             Contact contact = null;
-            using (var ctx = new OrganizationServiceContext(adminService))
+            using (var ctx = new OrganizationServiceContext(service))
             {
                 contact = (
                     from q in ctx.CreateQuery<Contact>()
@@ -502,7 +511,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         private List<hs_SharedMailboxLink> GetSharedMailBoxesForPerson(Guid contactId)
         {
             List<hs_SharedMailboxLink> sharedMailBoxes = null;
-            using (var ctx = new OrganizationServiceContext(adminService))
+            using (var ctx = new OrganizationServiceContext(service))
             {
                 List<hs_SharedMailboxLink> sharedMailBoxes1 = (
                     from q in ctx.CreateQuery<hs_SharedMailboxLink>() where
@@ -526,7 +535,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         private string GetEntityLogicalNameFromCollectionName(string collectionName)
         {
             string logicalName = null;
-            using (var ctx = new OrganizationServiceContext(adminService))
+            using (var ctx = new OrganizationServiceContext(service))
             {
                 logicalName = (  
                     from q in ctx.CreateQuery<Entity_Ent>()
@@ -545,7 +554,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         private Template GetTemplate(Guid templateid)
         {
             Template template = null;
-            using (var ctx = new OrganizationServiceContext(adminService))
+            using (var ctx = new OrganizationServiceContext(service))
             {
                 template = (
                     from q in ctx.CreateQuery<Template>()

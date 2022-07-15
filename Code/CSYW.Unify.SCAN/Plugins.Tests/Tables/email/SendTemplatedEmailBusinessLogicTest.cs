@@ -8,6 +8,7 @@ using Xunit;
 using CSYW.Unify.SCAN.EarlyBoundClasses;
 using CSYW.Unify.SCAN.Plugins.Tables.email;
 using Microsoft.Crm.Sdk.Messages;
+using System.Reflection;
 
 namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
 {
@@ -23,13 +24,16 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
     ///     
     ///     My experience writing unit tests with FakeXRMEasy
     ///     https://www.cosmansdynamics.com/2018/03/29/my-experience-writing-unit-tests-with-fakexrmeasy/
+    ///     
+    ///     C# (CSharp) FakeXrmEasy XrmFakedContext.ExecutePluginWith Examples
+    ///     https://csharp.hotexamples.com/examples/FakeXrmEasy/XrmFakedContext/ExecutePluginWith/php-xrmfakedcontext-executepluginwith-method-examples.html
     /// 
     /// </summary>
     public class SendTemplatedEmailBusinessLogicTest
     {
-        private readonly IOrganizationService adminService;
+        private readonly IOrganizationService service;
         private readonly ITracingService tracingService;
-        private readonly XrmFakedContext context;
+        private readonly XrmFakedContext fakeContext;
 
         private readonly SendTemplatedEmailBusinessLogic sendEmailBL;
 
@@ -77,9 +81,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
         {
             entitiesToPreLoad = new List<Entity>();
 
-            context = new XrmFakedContext();
-            adminService = context.GetOrganizationService();
-            tracingService = context.GetFakeTracingService();
+            fakeContext = new XrmFakedContext();
+            var pluginContext = fakeContext.GetDefaultPluginContext();
+            service = fakeContext.GetOrganizationService();
+            tracingService = fakeContext.GetFakeTracingService();
 
             /////////////////////////////
             // Data setup
@@ -136,9 +141,9 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
 
             ////////////////////////////////
 
-            context.AddExecutionMock<InstantiateTemplateRequest>(InstantiateTemplateResponseMock);
+            fakeContext.AddExecutionMock<InstantiateTemplateRequest>(InstantiateTemplateResponseMock);
 
-            sendEmailBL = new SendTemplatedEmailBusinessLogic(adminService, tracingService); // Business class being tested.
+            sendEmailBL = new SendTemplatedEmailBusinessLogic(pluginContext, service, tracingService); // Business class being tested.
         }
 
         private OrganizationResponse InstantiateTemplateResponseMock(OrganizationRequest req)
@@ -162,7 +167,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             string mailMerge = MAIL_MERGE1;
             bool useSharedMailbox = false;
 
-            context.Initialize(entitiesToPreLoad); // Load the prep db records.
+            fakeContext.Initialize(entitiesToPreLoad); // Load the prep db records.
             Debug.WriteLine("Pre load: records: " + ConvertPreLoadedEntitiesToTraceMessage());
     
             // Act
@@ -214,20 +219,9 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
         {
             if (emailId == null) return null;
 
-            var email = (from q in context.CreateQuery(Email.EntityLogicalName).Cast<Email>()
+            var email = (from q in fakeContext.CreateQuery<Email>()
                          where q.Id == emailId
-                         select new Email
-                         {
-                             RegardingObjectId = q.RegardingObjectId,
-                             Sender = q.Sender,
-                             From = q.From,
-                             ToRecipients = q.ToRecipients,
-                             To = q.To,                     
-                             Cc = q.Cc,
-                             Bcc = q.Bcc,
-                             Subject = q.Subject,
-                             Description = q.Description
-                         }).ToList().FirstOrDefault();
+                         select q).ToList().FirstOrDefault();
             return email;
         }
 
@@ -262,7 +256,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
         private string ConvertPreLoadedEntitiesToTraceMessage()
         {
             var preLoadedEntities = (
-                from q in context.CreateQuery(Entity_Ent.EntityLogicalName).Cast<Entity_Ent>()
+                from q in fakeContext.CreateQuery<Entity_Ent>()
                 select q.CollectionName).ToList();
 
             return String.Join(", entity: CollectionName ", preLoadedEntities.Select(p => p)); // User friendly format.
