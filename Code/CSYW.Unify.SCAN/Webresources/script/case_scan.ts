@@ -26,17 +26,6 @@ namespace Unify.SCAN {
             sessionStorage.removeItem('personDetails');
         }
 
-        public static HideReactivateButtonforall(executionContext: Xrm.Events.EventContext): boolean {
-            const formContext = executionContext.getFormContext();
-            var state = (formContext.getAttribute("statecode") != null) ?
-                formContext.getAttribute("statecode").getValue() : null;
-            if (state === '2') {
-                return false;
-            }
-
-            return true;
-        }
-
         /**
          * Set visibility on 'Referral Rejection' field.
          * @param executionContext the injected execution context
