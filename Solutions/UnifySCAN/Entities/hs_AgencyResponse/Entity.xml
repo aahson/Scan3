@@ -3,6 +3,15 @@
   <Name LocalizedName="Agency Response" OriginalName="Agency Response">hs_AgencyResponse</Name>
   <EntityInfo>
     <entity Name="hs_AgencyResponse">
+      <LocalizedNames>
+        <LocalizedName description="Agency Response" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Agency Responses" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Entity for an Agency Member to lodge a comments/response to Meeting Minutes, Recommendations, or any other entity moving forward." languagecode="1033" />
+      </Descriptions>
       <attributes>
         <attribute PhysicalName="hs_AgreementwithContent">
           <Type>picklist</Type>
@@ -171,6 +180,7 @@
       <IsDocumentRecommendationsEnabled>0</IsDocumentRecommendationsEnabled>
       <IsBPFEntity>0</IsBPFEntity>
       <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <EntityMask>ActivityPointer</EntityMask>
       <IsAuditEnabled>1</IsAuditEnabled>
       <IsRetrieveAuditEnabled>1</IsRetrieveAuditEnabled>
       <IsRetrieveMultipleAuditEnabled>1</IsRetrieveMultipleAuditEnabled>
@@ -200,6 +210,7 @@
       <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
       <IsEnabledForExternalChannels>0</IsEnabledForExternalChannels>
       <IsSolutionAware>0</IsSolutionAware>
+      <HasRelatedActivities>True</HasRelatedActivities>
     </entity>
   </EntityInfo>
   <FormXml />
