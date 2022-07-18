@@ -102,7 +102,9 @@
             }
             Xrm.Navigation.openForm(entityFormOptions, formParameters).then(
                 function (success) { },
-                function (error) { console.log(error.message); });
+                function (error) {
+                    Unify.SCAN.Common.Helpers.OpenAlertDialog("Error", error.message)
+                });
         }
 
         /**

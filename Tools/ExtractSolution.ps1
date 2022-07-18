@@ -7,11 +7,6 @@ $oAuthUrl =     "https://login.microsoftonline.com/common/oauth2/token";
 $env =          "unify-dev08";
 $solutionName = "UnifySCAN"
 
-if(-Not $credential )
-{
-    $credential = Get-Credential -Message "Enter credentials for connecting to $url"
-}
-
 $tempFolder = "$PSScriptRoot\temp\"
 if((Test-Path $tempFolder) -eq $true)
 {
@@ -22,7 +17,7 @@ New-Item -Path "$PSScriptRoot" -Name "temp" -ItemType "directory"
 
 Write-Host "Exporting solution $($solutionName) from $env" -ForegroundColor Magenta
 
-$connectionString =  "AuthType=OAuth;Url=https://$($env).crm6.dynamics.com;ClientId=$($clientId);UserName=$($credential.UserName);Password=$($credential.GetNetworkCredential().password);ReplyUrl=app://5d3e90d6-aa8e-48a8-8f2c-58b45cc67315"  
+$connectionString =  "AuthType=OAuth;Url=https://$($env).crm6.dynamics.com;ClientId=$($clientId);ReplyUrl=app://5d3e90d6-aa8e-48a8-8f2c-58b45cc67315"  
 
  . .\packages\XrmCIFramework.9.1.0.5\tools\ExportSolution.ps1 `
 -CrmConnectionString  $connectionString `
