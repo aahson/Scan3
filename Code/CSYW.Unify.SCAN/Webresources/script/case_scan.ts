@@ -45,6 +45,19 @@ namespace Unify.SCAN {
         }
 
         /**
+         * Hide Reactivate Button for all users
+         * @param executionContext the injected execution context
+         */
+        public static HideReactivateButtonforall(executionContext) {
+            const formContext = executionContext;
+            const state = (formContext.getAttribute("statecode") != null) ?
+                formContext.getAttribute("statecode").getValue() : null;
+            if (state === '2') { //Cancelled case
+                return false;
+            }
+        }
+
+        /**
            * Set the 'Person Identifier' in the entity to be handled by the Entity Plugin on Create
            * Set the Subject Full Name on the read-only text input to give the user context as to which Subject Child the referral shall be created for
            * @param executionContext the injected execution context
