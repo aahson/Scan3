@@ -17,8 +17,15 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
     /// 
     /// See:
     ///     ActivityParty table https://docs.microsoft.com/en-us/power-apps/developer/data-platform/activityparty-entity
-    //      Sample: Send an email https://docs.microsoft.com/en-us/power-apps/developer/data-platform/org-service/samples/send-email
-    //      Sample: Send an email using a template https://docs.microsoft.com/en-us/power-apps/developer/data-platform/org-service/samples/send-email-template
+    ///     Sample: Send an email https://docs.microsoft.com/en-us/power-apps/developer/data-platform/org-service/samples/send-email
+    ///     Sample: Send an email using a template https://docs.microsoft.com/en-us/power-apps/developer/data-platform/org-service/samples/send-email-template
+    ///
+    /// Tip: For email templates using a custom entity use the global template (Category = User) and then use this for the dynamic text:
+    ///     single line of text : {!EntityLogicalName: FieldLogicalName; Default Text}
+    ///     Date: { !new_loan:new_approvaldate / @date; }
+    ///     Time: { !new_loan:new_approvaldate / @time; }
+    ///     Lookup: as we did above
+    ///     Optionset : { !new_loan:new_loantype / @name; }
     /// </summary>
     public class SendTemplatedEmailBusinessLogic
     {
@@ -124,11 +131,14 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
             if (emailEnt != null && regardingObjectEntRef != null)
             {
+                // Note: If the RegardingObjectId field is being set to an entity that doesn't have Activities enabled then the step later on to create the email entity
+                // will fail with a "Creating Entity with an invalid parent. Entity: Email, ReferencingAttribute:regardingobjectid" error.
+                // See https://kb.xpertdoc.com/display/trouble/Error-+Creating+Entity+with+an+invalid+parent.+Entity%3A+Email.
                 tracingService.Trace($"Setting email Regarding Object to {regardingObjectEntRef.LogicalName}({regardingObjectEntRef.Id})");
                 emailEnt.RegardingObjectId = regardingObjectEntRef; // Set the email's Regarding Object.
             }
 
-            ////////////////////////////////s
+            ////////////////////////////////
             /// Set the from, to, cc & bcc email fields.
             
             // Convert the email lists (odata csv format) into Entity References and remove duplicates.
@@ -163,7 +173,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
             emailEnt.OwnerId = new EntityReference("systemuser", context.UserId);
 
-            tracingService.Trace($"Creating email record");        
+            tracingService.Trace($"Creating email record");  
             Guid emailId = service.Create(emailEnt);
             tracingService.Trace($"Created email record {emailId}");
 
@@ -219,6 +229,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                 if (logicalName == "contact") // Is a person.
                 {
                     var personEnt = GetPerson(party.Id); // Read the person (contact) record.
+                    if (personEnt == null) throw new ArgumentException($"Cannot find person record for {party.Id}");
+
                     var doNotEmail = personEnt.DoNotEMail ?? false;
                     tracingService.Trace($"Is a person email recipient: fullName = {personEnt.FullName}, doNotEmail = {doNotEmail}");
 
@@ -576,7 +588,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         /// Simple token replacement into the specified content.
         /// </summary>
         /// <returns>The content with token replacement</returns>
-        private static string ReplaceTokens(string content, MailMerge tokens)
+        private string ReplaceTokens(string content, MailMerge tokens)
         {
             if (String.IsNullOrWhiteSpace(content) || tokens == null || tokens.tokens.Length == 0) return content; // Nothing to do.
 
@@ -584,6 +596,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             {
                 if (!String.IsNullOrWhiteSpace(token.token))
                 {
+                    tracingService.Trace($"Replacing token {token.token} with {token.valStr}");
                     content = content.Replace(token.token, token.valStr);
                 }
             }   
