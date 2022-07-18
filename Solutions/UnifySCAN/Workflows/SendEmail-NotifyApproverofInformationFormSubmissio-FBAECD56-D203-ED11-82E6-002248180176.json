@@ -1,0 +1,367 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_57174"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_57174"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Information_Form_is_Submitted_for_Approval": {
+          "metadata": {
+            "operationMetadataId": "9aa60c79-7f74-42b3-9758-0b524c50c8b8"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hs_informationrecord",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_submitforapproval",
+              "subscriptionRequest/filterexpression": "hs_submitforapproval eq true",
+              "subscriptionRequest/runas": 3
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Has_Agency_Approver": {
+          "actions": {
+            "Add_Agency_Approver_to_email_list": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "dadc0c16-01c0-4de6-a523-8366fa267a3b"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Email To",
+                "value": "contacts(@{triggerOutputs()?['body/_hs_approvingexternaluser_value']})"
+              }
+            },
+            "Set_Record_Url_TASK01": {
+              "runAfter": {
+                "Get_Portal_URL_from_Parameters": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "70bf826d-9f36-466e-bd13-ea3a17fc4ccc"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "RecordUrl",
+                "value": "@{first(body('Get_Portal_URL_from_Parameters')?['value'])?['hs_value']}SCANTeamInformation/SCANTeamInformationFormEdit/?id=@{triggerOutputs()?['body/hs_informationrecordid']}"
+              }
+            },
+            "Get_Portal_URL_from_Parameters": {
+              "runAfter": {
+                "Add_Agency_Approver_to_email_list": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "97f51e3d-336a-4a79-967f-23dbc0763619"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_2",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_parameters",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_parameter\">\n    <attribute name=\"hs_parameterid\" />\n    <attribute name=\"hs_value\" />\n    <attribute name=\"hs_key\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_key\" operator=\"eq\" value=\"Portal_URL\" />\n    </filter>\n  </entity>\n</fetch>",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Declare_Email_To_variable": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Has_DCSYW_Approver": {
+                "actions": {
+                  "Add_DCSYW_Approver_to_UserTo_list": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "abbcaecc-13ab-4f00-8306-97559e4b6100"
+                    },
+                    "type": "AppendToArrayVariable",
+                    "inputs": {
+                      "name": "Email To",
+                      "value": "systemusers(@{triggerOutputs()?['body/_hs_approvinginternaluser_value']})"
+                    }
+                  },
+                  "Set_Record_Url_TASK02": {
+                    "runAfter": {
+                      "Add_DCSYW_Approver_to_UserTo_list": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "3fb2b5f2-654c-4d44-a03f-1c95b6a632dc"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "RecordUrl",
+                      "value": "https://@{uriHost(body('Get_SCAN_team''s_email_address')?['@odata.id'])}/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf&forceUCI=1&pagetype=entityrecord&etn=hs_informationrecord&id=@{triggerOutputs()?['body/hs_informationrecordid']}"
+                    }
+                  }
+                },
+                "runAfter": {},
+                "expression": {
+                  "not": {
+                    "equals": [
+                      "@triggerOutputs()?['body/_hs_approvinginternaluser_value']",
+                      "@null"
+                    ]
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "d21427db-0664-476a-a13e-52467ee39468"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_approvingexternaluser_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "f8ecd3f6-dc60-4718-93c8-6190ed4300ae"
+          },
+          "type": "If"
+        },
+        "Get_SCAN_team's_email_address": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "88b9b5af-824a-4cd7-9424-88a205d48079"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "teams",
+              "recordId": "@triggerOutputs()?['body/_hs_team_value']",
+              "$select": "name,_queueid_value",
+              "$expand": "queueid($select=queueid,_defaultmailbox_value,description)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Set_Email_Regarding_variable": {
+          "runAfter": {
+            "Set_Email_Template_ID_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1746f825-2411-4641-b641-2c2c155b9ffb"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Regarding",
+                "type": "string",
+                "value": "/hs_informationrecords(@{triggerOutputs()?['body/hs_informationrecordid']})"
+              }
+            ]
+          }
+        },
+        "Set_Email_Template_ID_variable": {
+          "runAfter": {
+            "Declare_Record_Url_HTML": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "08a06c04-7232-464b-8ff8-92e9a8130156"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Template ID",
+                "type": "string",
+                "value": "d6994b14-0504-ed11-82e5-00224814ae3d"
+              }
+            ]
+          },
+          "description": "The email template name is \"SCAN Send Email - Notify Approver of Information Form Submission\""
+        },
+        "Declare_Email_To_variable": {
+          "runAfter": {
+            "Set_Email_Sender_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fab22f80-5bf8-4183-9d5c-bb97f2e96074"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email To",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Set_Email_Sender_variable": {
+          "runAfter": {
+            "Set_Email_Regarding_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5eb4fc9b-6641-4910-9738-a047bf362d1a"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Sender",
+                "type": "string",
+                "value": "queues(@{outputs('Get_SCAN_team''s_email_address')?['body/_queueid_value']})"
+              }
+            ]
+          }
+        },
+        "Send_email": {
+          "runAfter": {
+            "Set_Record_url_HTML": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "796ce388-1969-4d21-b6b7-568be451de40"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "PerformUnboundAction",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "actionName": "hs_SendTemplatedEmail",
+              "item/TemplateId": "@variables('Email Template ID')",
+              "item/Sender": "@variables('Email Sender')",
+              "item/ToRecipient": "@join(variables('Email To'), ', ')",
+              "item/Regarding": "@variables('Email Regarding')",
+              "item/MailMerge": "{ \"tokens\": [\n{ \"token\": \"#InformationRecordUrl#\", \"valStr\": \"@{variables('Record Url HTML')}\" } ] }",
+              "item/UseSharedMailbox": true
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Declare_Record_Url": {
+          "runAfter": {
+            "Get_SCAN_team's_email_address": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ddc4b857-8abc-4104-8c64-a6174d7a3ca5"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "RecordUrl",
+                "type": "string",
+                "value": "@{uriHost(body('Get_SCAN_team''s_email_address')?['@odata.id'])}"
+              }
+            ]
+          }
+        },
+        "Declare_Record_Url_HTML": {
+          "runAfter": {
+            "Declare_Record_Url": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e4f6ce22-2aa9-4216-8837-c460d7989480"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Record Url HTML",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Set_Record_url_HTML": {
+          "runAfter": {
+            "Has_Agency_Approver": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d73157ab-7016-45d2-b96d-b3818949cc2f"
+          },
+          "type": "SetVariable",
+          "inputs": {
+            "name": "Record Url HTML",
+            "value": "<a href ='@{variables('RecordUrl')}'>@{triggerOutputs()?['body/hs_name']}</a>"
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}
