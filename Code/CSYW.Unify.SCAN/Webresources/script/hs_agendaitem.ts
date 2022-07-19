@@ -186,6 +186,15 @@
             });
         }
 
+        static HideAddRecommendationButton(executionContext) {
+            const formContext = executionContext;
+            const state = (formContext.getAttribute("hs_meetingminutesstatus") != null) ?
+                formContext.getAttribute("hs_meetingminutesstatus").getValue() : null;
+            if (state === 717710002) {
+                return false;
+            }
+        }
+
 
 
     }
