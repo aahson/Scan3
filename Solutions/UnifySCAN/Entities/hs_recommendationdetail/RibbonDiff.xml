@@ -51,7 +51,9 @@
       </Actions>
     </CommandDefinition>
     <CommandDefinition Id="hs.hs_recommendationdetail.AddRecommendationDetail">
-      <EnableRules />
+      <EnableRules>
+        <EnableRule Id="hs.hs_recommendationdetail.CheckMinutesStatus" />
+      </EnableRules>
       <DisplayRules />
       <Actions>
         <JavaScriptFunction FunctionName="Unify.SCAN.AgendaItem.OnCreateRecommendationDetail" Library="$webresource:hs_scan.js">
@@ -100,6 +102,11 @@
       </DisplayRule>
     </DisplayRules>
     <EnableRules>
+      <EnableRule Id="hs.hs_recommendationdetail.CheckMinutesStatus">
+        <CustomRule FunctionName="Unify.SCAN.AgendaItem.HideAddRecommendationButton" Library="$webresource:hs_scan.js">
+          <CrmParameter Value="PrimaryControl" />
+        </CustomRule>
+      </EnableRule>
       <EnableRule Id="Mscrm.IsEntityAvailableForUserInMocaOffline">
         <CustomRule FunctionName="XrmCore.Rules.Online.IsEntityAvailableForUserInMocaOffline" Library="$webresource:Main_system_library.js">
           <CrmParameter Value="SelectedEntityTypeName" />
