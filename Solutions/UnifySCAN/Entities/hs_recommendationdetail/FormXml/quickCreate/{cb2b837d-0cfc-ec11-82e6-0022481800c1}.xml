@@ -14,41 +14,76 @@
           <columns>
             <column width="34%">
               <sections>
-                <section id="0C655D4E-C6E3-424E-9AF5-71E72D30D12E" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{517a2ac7-fdbd-4ebf-9f0d-c28140ac937f}">
+                <section id="0C655D4E-C6E3-424E-9AF5-71E72D30D12E" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{517a2ac7-fdbd-4ebf-9f0d-c28140ac937f}" height="auto">
                   <labels>
                     <label description="New Section" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{d13b13ed-6e1c-4cd6-b3b4-b11586007bc1}" locklevel="0" colspan="1" rowspan="1" labelid="{44e12329-4178-4f99-af56-27fb8a9a85f9}">
+                      <cell id="{59068c63-2da3-6c1a-1ad1-5ac52329312b}" showlabel="true" locklevel="0" auto="true" rowspan="4">
                         <labels>
                           <label description="Detail" languagecode="1033" />
                         </labels>
-                        <control id="hs_detail" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_detail" disabled="false" />
+                        <control id="hs_detail" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_detail" disabled="false" uniqueid="{31cebbd1-4010-0c86-61a5-37335da471c6}" />
                       </cell>
                     </row>
+                    <row />
+                    <row />
+                    <row height="auto" />
                     <row>
-                      <cell id="{b54fd385-868c-4b69-81e8-4fee4869f11b}" locklevel="0" colspan="1" rowspan="1" labelid="{8eefe1f6-6128-4d82-b8fe-29b2658425ad}">
+                      <cell id="{b54fd385-868c-4b69-81e8-4fee4869f11b}" locklevel="1" colspan="1" rowspan="1" labelid="{8eefe1f6-6128-4d82-b8fe-29b2658425ad}" showlabel="true" visible="false">
                         <labels>
                           <label description="Status" languagecode="1033" />
                         </labels>
-                        <control id="statecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statecode" disabled="false" />
+                        <control id="statecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statecode" disabled="false" uniqueid="{91715e86-5b3d-3688-e039-7930a88558c6}" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{36b99b34-e12f-45fa-b3a4-4c5860134f54}" locklevel="0" colspan="1" rowspan="1" labelid="{99f4aeee-f5b4-4a81-b87a-21f5ec1d5f5d}">
+                      <cell id="{ce34b516-b666-6b4c-8942-77b10171c0ec}" showlabel="true" locklevel="0">
                         <labels>
-                          <label description="Recommendation" languagecode="1033" />
+                          <label description="Timeframe" languagecode="1033" />
                         </labels>
-                        <control id="hs_recommendation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_recommendation" disabled="false" />
+                        <control id="hs_timeframe" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_timeframe" disabled="false" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{fed7d83a-9464-4df1-8c14-54cef9521064}" locklevel="0" colspan="1" rowspan="1" labelid="{b9ce345a-4070-43e0-85c9-994c59c3957d}">
+                      <cell id="{0264dca9-25e0-1d2b-1a21-5027ee9466c9}" showlabel="true" locklevel="0">
                         <labels>
-                          <label description="Agenda Item" languagecode="1033" />
+                          <label description="Timeframe Due By" languagecode="1033" />
                         </labels>
-                        <control id="hs_agendaitem" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_agendaitem" disabled="false" />
+                        <control id="hs_timeframedueby" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="hs_timeframedueby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2c52209e-889b-7275-bced-2750ade30b4a}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="QHealth responsible" languagecode="1033" />
+                        </labels>
+                        <control id="hs_qhealthresponsible" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_qhealthresponsible" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7568235b-1081-2ea2-1956-595eacaa8269}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="QPS responsible" languagecode="1033" />
+                        </labels>
+                        <control id="hs_qpsresponsible" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_qpsresponsible" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c427069a-1715-6a7c-5c8e-eb1e61be7046}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="DCSYW Reponsible" languagecode="1033" />
+                        </labels>
+                        <control id="hs_dcsywresponsible" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_dcsywresponsible" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{788b37e8-d100-ee1c-97d8-976b5c5d5bbe}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="DOE Responsible" languagecode="1033" />
+                        </labels>
+                        <control id="hs_doeresponsible" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_doeresponsible" disabled="false" />
                       </cell>
                     </row>
                     <row>
@@ -57,6 +92,14 @@
                           <label description="Case" languagecode="1033" />
                         </labels>
                         <control id="hs_case" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_case" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fed7d83a-9464-4df1-8c14-54cef9521064}" locklevel="0" colspan="1" rowspan="1" labelid="{b9ce345a-4070-43e0-85c9-994c59c3957d}">
+                        <labels>
+                          <label description="Agenda Item" languagecode="1033" />
+                        </labels>
+                        <control id="hs_agendaitem" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_agendaitem" disabled="false" />
                       </cell>
                     </row>
                   </rows>
@@ -71,7 +114,7 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="266FE48D-4D04-4E9A-8C5A-7DEF9A2F059B" labelid="{45d1e624-1498-4857-b80f-3d2d3f8b4dec}">
+                      <cell id="266FE48D-4D04-4E9A-8C5A-7DEF9A2F059B" labelid="{45d1e624-1498-4857-b80f-3d2d3f8b4dec}" showlabel="false">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -89,7 +132,7 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="07C04A4E-A482-45CC-BAB7-7FCA3CD02938" labelid="{06d4fdb2-0d12-4949-b653-e3a57663b0d3}">
+                      <cell id="07C04A4E-A482-45CC-BAB7-7FCA3CD02938" labelid="{06d4fdb2-0d12-4949-b653-e3a57663b0d3}" showlabel="false">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -102,6 +145,7 @@
           </columns>
         </tab>
       </tabs>
+      <controlDescriptions />
       <DisplayConditions Order="0" FallbackForm="true">
         <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
         <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />

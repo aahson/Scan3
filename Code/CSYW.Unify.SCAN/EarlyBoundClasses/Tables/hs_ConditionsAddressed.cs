@@ -617,6 +617,66 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddresseda
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddresseda")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail> hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddresseda
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddresseda", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddresseda");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddresseda", null, value);
+				this.OnPropertyChanged("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddresseda");
+			}
+		}
+		
+		/// <summary>
+		/// 1:N hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedb
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedb")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail> hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedb
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedb", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedb");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedb", null, value);
+				this.OnPropertyChanged("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedb");
+			}
+		}
+		
+		/// <summary>
+		/// 1:N hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedc
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedc")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail> hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedc
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedc", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedc");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedc", null, value);
+				this.OnPropertyChanged("hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedc");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N hs_hs_recommendation_hs_ConditionAddresse
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_recommendation_hs_ConditionAddresse")]

@@ -5,7 +5,7 @@
     <IntroducedVersion>1.0.0.0</IntroducedVersion>
     <FormPresentation>1</FormPresentation>
     <FormActivationState>1</FormActivationState>
-    <form>
+    <form shownavigationbar="true" showImage="false" maxWidth="1920">
       <tabs>
         <tab verticallayout="true" id="{7541bced-3a51-4f47-8583-76664ea38d7c}" IsUserDefined="1">
           <labels>
@@ -14,19 +14,30 @@
           <columns>
             <column width="100%">
               <sections>
-                <section showlabel="false" showbar="false" IsUserDefined="0" id="{002f3fa7-1d71-4d98-ade2-25648e9ea89a}">
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{002f3fa7-1d71-4d98-ade2-25648e9ea89a}" height="auto">
                   <labels>
                     <label description="General" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{2b62816c-62c0-4a59-b478-ea323918be18}">
+                      <cell id="{2b62816c-62c0-4a59-b478-ea323918be18}" showlabel="true" locklevel="0" visible="false">
                         <labels>
                           <label description="Name" languagecode="1033" />
                         </labels>
-                        <control id="hs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_name" />
+                        <control id="hs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_name" uniqueid="{4ba4012c-5835-1697-c96b-2a922001d214}" disabled="false" />
                       </cell>
                     </row>
+                    <row>
+                      <cell id="{4ebeb64a-c4c7-65c6-8e20-a41e7eee954d}" showlabel="true" locklevel="0" auto="true" rowspan="4">
+                        <labels>
+                          <label description="Detail" languagecode="1033" />
+                        </labels>
+                        <control id="hs_detail" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_detail" disabled="false" uniqueid="{758b9247-6b11-56a8-8986-00a89e966664}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row height="auto" />
                     <row>
                       <cell id="{bca609cd-c773-623d-a202-bdb9385d30b8}" showlabel="true" locklevel="0">
                         <labels>
@@ -36,27 +47,76 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{8052a78e-3582-a829-ebdb-0109e4ea1630}" showlabel="true" locklevel="0">
+                      <cell id="{945180b2-3b87-b68c-bec2-7b99e9c019a4}" showlabel="true" locklevel="0">
                         <labels>
-                          <label description="Created On" languagecode="1033" />
+                          <label description="Status Rationale" languagecode="1033" />
                         </labels>
-                        <control id="createdon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="false" />
+                        <control id="hs_statusrationale" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_statusrationale" disabled="false" uniqueid="{c1019691-6709-a706-8a76-506dcc0da354}" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{100a3712-352a-44c6-010a-8d37892c0143}" showlabel="true" locklevel="0">
+                      <cell id="{4b0ee21a-ce9b-e01d-5190-29acae09e715}" showlabel="true" locklevel="0">
                         <labels>
-                          <label description="Meeting Session" languagecode="1033" />
+                          <label description="Timeframe" languagecode="1033" />
                         </labels>
-                        <control id="hs_meetingsession" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_meetingsession" disabled="false" />
+                        <control id="hs_timeframe" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_timeframe" disabled="false" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{d3c788cd-6274-be7c-9235-6639533dbd2e}" showlabel="true" locklevel="0">
+                      <cell id="{782d4382-5b9b-415b-55ba-5da362b1b652}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Timeframe Due By" languagecode="1033" />
+                        </labels>
+                        <control id="hs_timeframedueby" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="hs_timeframedueby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{425bb44a-65ed-0dae-612a-6e67c8085db0}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="QPS responsible" languagecode="1033" />
+                        </labels>
+                        <control id="hs_qpsresponsible" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_qpsresponsible" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d908ebd8-9865-6ee9-404c-728cb7ce12a6}" showlabel="true" locklevel="0" visible="false">
                         <labels>
                           <label description="Recommendation" languagecode="1033" />
                         </labels>
-                        <control id="hs_recommendation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_recommendation" disabled="false" />
+                        <control id="hs_recommendation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_recommendation" disabled="false" uniqueid="{deb2b2d9-8534-576d-ede0-cc7c961a4d68}">
+                          <parameters>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <DisableViewPicker>false</DisableViewPicker>
+                            <DefaultViewId>{1FD595D5-AD9D-41D2-9277-70DE36882E98}</DefaultViewId>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c89d3aaa-cca1-6de6-30ce-51e263709580}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="DCSYW Reponsible" languagecode="1033" />
+                        </labels>
+                        <control id="hs_dcsywresponsible" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_dcsywresponsible" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8c2ec080-0952-7894-2ca5-7106804ee301}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="DOE Responsible" languagecode="1033" />
+                        </labels>
+                        <control id="hs_doeresponsible" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_doeresponsible" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{33a48de4-7e3b-4c88-ee50-88c7c4191a3d}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="QHealth responsible" languagecode="1033" />
+                        </labels>
+                        <control id="hs_qhealthresponsible" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_qhealthresponsible" disabled="false" />
                       </cell>
                     </row>
                     <row>
@@ -76,43 +136,24 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{9f372eb1-dcef-45d4-b1e8-ab7aa49452e3}">
-                        <labels>
-                          <label description="Owner" languagecode="1033" />
-                        </labels>
-                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{4a1cc923-0831-d63e-291a-c01bcdd59868}" showlabel="true" locklevel="0">
+                      <cell id="{2b9151b3-59d7-2ac5-1c6b-ec7e44309724}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="Responsible Agencies" languagecode="1033" />
                         </labels>
-                        <control id="hs_responsibleagencies" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_responsibleagencies" disabled="false" />
+                        <control id="hs_responsibleagencies" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_responsibleagencies" disabled="false" uniqueid="{5d7e3c4d-612b-179d-0076-d21adddc41ab}" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{945180b2-3b87-b68c-bec2-7b99e9c019a4}" showlabel="true" locklevel="0">
+                      <cell id="{9f372eb1-dcef-45d4-b1e8-ab7aa49452e3}" showlabel="true" locklevel="1" visible="false">
                         <labels>
-                          <label description="Status Rationale" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
-                        <control id="hs_statusrationale" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_statusrationale" disabled="false" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{4b0ee21a-ce9b-e01d-5190-29acae09e715}" showlabel="true" locklevel="0">
-                        <labels>
-                          <label description="Timeframe" languagecode="1033" />
-                        </labels>
-                        <control id="hs_timeframe" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_timeframe" disabled="false" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{782d4382-5b9b-415b-55ba-5da362b1b652}" showlabel="true" locklevel="0">
-                        <labels>
-                          <label description="Timeframe Due By" languagecode="1033" />
-                        </labels>
-                        <control id="hs_timeframedueby" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="hs_timeframedueby" disabled="false" />
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" uniqueid="{b84abad0-9ea8-72c9-5d51-51069e9208b7}" disabled="false">
+                          <parameters>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                          </parameters>
+                        </control>
                       </cell>
                     </row>
                   </rows>
@@ -152,6 +193,17 @@
           </NavBarArea>
         </NavBarAreas>
       </Navigation>
+      <controlDescriptions />
+      <formLibraries>
+        <Library name="hs_scan.js" libraryUniqueId="{eebda7d4-ae9a-ddde-85eb-e1e803a208de}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.RecommendationDetail.Main.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{894c4353-d238-b9eb-7b5d-ebbb9388b70c}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

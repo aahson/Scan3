@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{0f395e1d-732c-48ea-b3cc-d38a97e89b43}" Name="Recommendation - Create Recommendation Detail for New Recommendation " xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <XamlFileName>/Workflows/Recommendation-CreateRecommendationDetailforNewRec-0F395E1D-732C-48EA-B3CC-D38A97E89B43.xaml</XamlFileName>
+<Workflow WorkflowId="{0f395e1d-732c-48ea-b3cc-d38a97e89b43}" Name="zz DEPRECATED Recommendation - Create Recommendation Detail for New Recommendation " xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/zzDEPRECATEDRecommendation-CreateRecommendationDet-0F395E1D-732C-48EA-B3CC-D38A97E89B43.xaml</XamlFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>0</Category>
@@ -21,6 +21,6 @@
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>hs_Recommendation</PrimaryEntity>
   <LocalizedNames>
-    <LocalizedName languagecode="1033" description="Recommendation - Create Recommendation Detail for New Recommendation " />
+    <LocalizedName languagecode="1033" description="zz DEPRECATED Recommendation - Create Recommendation Detail for New Recommendation " />
   </LocalizedNames>
 </Workflow>

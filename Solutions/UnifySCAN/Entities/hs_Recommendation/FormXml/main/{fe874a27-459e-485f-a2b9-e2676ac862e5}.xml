@@ -59,17 +59,17 @@
       <footer id="{0035e1e3-c3e8-4d33-9c74-ba615d0c4410}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
         <rows>
           <row>
-            <cell id="{bcc93ba5-849e-4a89-a3f5-b84f0a2c4d08}" ordinalvalue="10000" solutionaction="Added">
+            <cell id="{bcc93ba5-849e-4a89-a3f5-b84f0a2c4d08}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
               <labels>
                 <label description="" languagecode="1033" />
               </labels>
             </cell>
-            <cell id="{4b93d2c4-e94c-49a6-9b07-5ce2cee8b78e}" ordinalvalue="20001" solutionaction="Added">
+            <cell id="{4b93d2c4-e94c-49a6-9b07-5ce2cee8b78e}" showlabel="false" ordinalvalue="20001" solutionaction="Added">
               <labels>
                 <label description="" languagecode="1033" />
               </labels>
             </cell>
-            <cell id="{1bdc0c8d-a390-490b-b5a6-371af3f7a4f5}" ordinalvalue="30002" solutionaction="Added">
+            <cell id="{1bdc0c8d-a390-490b-b5a6-371af3f7a4f5}" showlabel="false" ordinalvalue="30002" solutionaction="Added">
               <labels>
                 <label description="" languagecode="1033" />
               </labels>
@@ -81,6 +81,16 @@
         <NavBar />
       </Navigation>
       <controlDescriptions solutionaction="Added" />
+      <formLibraries solutionaction="Added">
+        <Library name="hs_scan.js" libraryUniqueId="{41428e4c-d223-0e75-d3d4-8934a2e96ea5}" />
+      </formLibraries>
+      <events solutionaction="Added">
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.Recommendation.Main.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{61aea942-658b-9742-9489-dc9023c32626}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
     </form>
     <LocalizedNames>
       <LocalizedName description="SCAN Team Recommendation Form" languagecode="1033" />
