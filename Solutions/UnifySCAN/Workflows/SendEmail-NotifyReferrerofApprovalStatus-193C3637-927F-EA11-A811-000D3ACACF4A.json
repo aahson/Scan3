@@ -1,13 +1,13 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataservice": {
+      "shared_commondataserviceforapps_2": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
         },
         "api": {
-          "name": "shared_commondataservice"
+          "name": "shared_commondataserviceforapps"
         }
       },
       "shared_commondataserviceforapps": {
@@ -34,7 +34,10 @@
         }
       },
       "triggers": {
-        "When_a_record_is_created,_updated_or_deleted": {
+        "When_Family_Case_status_set_to_Approved_or_Draft": {
+          "metadata": {
+            "operationMetadataId": "0e3dd13e-b4a0-4ee2-8695-a7aa75157d69"
+          },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
@@ -47,7 +50,7 @@
               "subscriptionRequest/entityname": "incident",
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "statuscode",
-              "subscriptionRequest/filterexpression": "statuscode eq 717710012 or statuscode eq 2",
+              "subscriptionRequest/filterexpression": "hs_casescope eq 717710000 and\n(statuscode eq 717710012 or statuscode eq 2)",
               "subscriptionRequest/runas": 3
             },
             "authentication": "@parameters('$authentication')"
@@ -55,313 +58,142 @@
         }
       },
       "actions": {
-        "Condition": {
-          "actions": {
-            "Get_record_3": {
-              "runAfter": {},
-              "type": "OpenApiConnection",
-              "inputs": {
-                "host": {
-                  "connectionName": "shared_commondataservice",
-                  "operationId": "GetItem_V2",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-                },
-                "parameters": {
-                  "dataset": "default.cds",
-                  "table": "contacts",
-                  "id": "@triggerOutputs()?['body/_hs_referringuser_value']"
-                },
-                "authentication": "@parameters('$authentication')"
-              }
+        "Get_SCAN_team's_email_address": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "88b9b5af-824a-4cd7-9424-88a205d48079"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
-            "Condition_2": {
-              "actions": {
-                "Person_-_Approved": {
-                  "runAfter": {},
-                  "type": "OpenApiConnection",
-                  "inputs": {
-                    "host": {
-                      "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "CreateRecord",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                    },
-                    "parameters": {
-                      "entityName": "emails",
-                      "item/activitypointer_activity_parties": [
-                        {
-                          "participationtypemask": 1,
-                          "partyid@odata.bind": "queues(@{outputs('Get_record')?['body/_queueid_value']})"
-                        },
-                        {
-                          "participationtypemask": 2,
-                          "partyid@odata.bind": "contacts(@{triggerOutputs()?['body/_hs_referringuser_value']})"
-                        }
-                      ],
-                      "item/hs_createdbyflow": true,
-                      "item/description": "A referral you submitted has been approved to go to SCAN:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nCase Title: @{triggerOutputs()?['body/title']}<br>\nSubmitted By: @{outputs('Get_record_3')?['body/fullname']}<br>\nReferring Agency: @{outputs('Get_Agency')?['body/name']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
-                      "item/deliveryattempts": 0,
-                      "item/statuscode": 1,
-                      "item/subject": "REFERRAL APPROVED – A SCAN referral you submitted has been approved to go to SCAN"
-                    },
-                    "authentication": "@parameters('$authentication')"
-                  }
-                },
-                "Perform_a_bound_action": {
-                  "runAfter": {
-                    "Person_-_Approved": [
-                      "Succeeded"
-                    ]
-                  },
-                  "type": "OpenApiConnection",
-                  "inputs": {
-                    "host": {
-                      "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "PerformBoundAction",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                    },
-                    "parameters": {
-                      "entityName": "emails",
-                      "actionName": "Microsoft.Dynamics.CRM.SendEmail",
-                      "recordId": "@outputs('Person_-_Approved')?['body/activityid']",
-                      "item/IssueSend": true
-                    },
-                    "authentication": "@parameters('$authentication')"
-                  }
-                }
+            "parameters": {
+              "entityName": "teams",
+              "recordId": "@triggerOutputs()?['body/_hs_team_value']",
+              "$select": "name,_queueid_value",
+              "$expand": "queueid($select=queueid,_defaultmailbox_value,description)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Declare_Email_Template_ID_variable": {
+          "runAfter": {
+            "Set_Returned_Email_Template_ID_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "08a06c04-7232-464b-8ff8-92e9a8130156"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Template ID",
+                "type": "string"
+              }
+            ]
+          },
+          "description": "The email template name is \"Notify Approver and Referrer of SCAN Rejection\""
+        },
+        "Set_Email_Regarding_variable": {
+          "runAfter": {
+            "Declare_Email_Template_ID_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1746f825-2411-4641-b641-2c2c155b9ffb"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Regarding",
+                "type": "string",
+                "value": "/incidents(@{triggerOutputs()?['body/incidentid']})"
+              }
+            ]
+          }
+        },
+        "Set_Email_Sender_variable": {
+          "runAfter": {
+            "Set_Email_Regarding_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5eb4fc9b-6641-4910-9738-a047bf362d1a"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Sender",
+                "type": "string",
+                "value": "queues(@{outputs('Get_SCAN_team''s_email_address')?['body/_queueid_value']})"
+              }
+            ]
+          }
+        },
+        "Declare_Email_To_variable": {
+          "runAfter": {
+            "Set_Email_Sender_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fab22f80-5bf8-4183-9d5c-bb97f2e96074"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email To",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Get_email_list": {
+          "actions": {
+            "Add_Agency_Referrer_to_email_list": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "915fe05f-fd41-44f9-a525-a2a0748974f8"
               },
-              "runAfter": {
-                "Get_record_3": [
-                  "Succeeded"
-                ]
-              },
-              "else": {
-                "actions": {
-                  "Person_-_Returned": {
-                    "runAfter": {},
-                    "type": "OpenApiConnection",
-                    "inputs": {
-                      "host": {
-                        "connectionName": "shared_commondataserviceforapps",
-                        "operationId": "CreateRecord",
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                      },
-                      "parameters": {
-                        "entityName": "emails",
-                        "item/activitypointer_activity_parties": [
-                          {
-                            "participationtypemask": 1,
-                            "partyid@odata.bind": "queues(@{outputs('Get_record')?['body/_queueid_value']})"
-                          },
-                          {
-                            "participationtypemask": 2,
-                            "partyid@odata.bind": "contacts(@{triggerOutputs()?['body/_hs_referringuser_value']})"
-                          }
-                        ],
-                        "item/hs_createdbyflow": true,
-                        "item/description": "A referral you submitted has been returned to you for amendment:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nCase Title: @{triggerOutputs()?['body/title']}<br>\nSubmitted By: @{outputs('Get_record_3')?['body/fullname']}<br>\nReferring Agency: @{outputs('Get_Agency')?['body/name']}<br>\nReturn Comments: <br>\n@{triggerOutputs()?['body/hs_approvalcomments']} <br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
-                        "item/deliveryattempts": 0,
-                        "item/statuscode": 1,
-                        "item/subject": "REFERRAL RETURNED FOR AMENDMENT - A SCAN referral has been returned for amendment"
-                      },
-                      "authentication": "@parameters('$authentication')"
-                    }
-                  },
-                  "Perform_a_bound_action_2": {
-                    "runAfter": {
-                      "Person_-_Returned": [
-                        "Succeeded"
-                      ]
-                    },
-                    "type": "OpenApiConnection",
-                    "inputs": {
-                      "host": {
-                        "connectionName": "shared_commondataserviceforapps",
-                        "operationId": "PerformBoundAction",
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                      },
-                      "parameters": {
-                        "entityName": "emails",
-                        "actionName": "Microsoft.Dynamics.CRM.SendEmail",
-                        "recordId": "@outputs('Person_-_Returned')?['body/activityid']",
-                        "item/IssueSend": true
-                      },
-                      "authentication": "@parameters('$authentication')"
-                    }
-                  }
-                }
-              },
-              "expression": {
-                "equals": [
-                  "@triggerOutputs()?['body/statuscode']",
-                  717710012
-                ]
-              },
-              "type": "If"
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Email To",
+                "value": "contacts(@{triggerOutputs()?['body/_hs_referringuser_value']})"
+              }
             }
           },
           "runAfter": {
-            "Get_Agency": [
+            "Set_Email_Template_ID_variable": [
               "Succeeded"
             ]
           },
           "else": {
             "actions": {
-              "Condition_3": {
+              "Has_DCSYW_Referrer": {
                 "actions": {
-                  "Get_record_2": {
+                  "Add_DCSYW_Referrer_to_UserTo_list": {
                     "runAfter": {},
-                    "type": "OpenApiConnection",
+                    "metadata": {
+                      "operationMetadataId": "24d046ca-e7de-40e4-b459-ade8430829b0"
+                    },
+                    "type": "AppendToArrayVariable",
                     "inputs": {
-                      "host": {
-                        "connectionName": "shared_commondataservice",
-                        "operationId": "GetItem_V2",
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-                      },
-                      "parameters": {
-                        "dataset": "default.cds",
-                        "table": "systemusers",
-                        "id": "@triggerOutputs()?['body/_hs_referringinternaluser_value']"
-                      },
-                      "authentication": "@parameters('$authentication')"
+                      "name": "Email To",
+                      "value": "systemusers(@{triggerOutputs()?['body/_hs_referringinternaluser_value']})"
                     }
-                  },
-                  "Condition_4": {
-                    "actions": {
-                      "Create_a_new_record": {
-                        "runAfter": {},
-                        "type": "OpenApiConnection",
-                        "inputs": {
-                          "host": {
-                            "connectionName": "shared_commondataserviceforapps",
-                            "operationId": "CreateRecord",
-                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                          },
-                          "parameters": {
-                            "entityName": "emails",
-                            "item/activitypointer_activity_parties": [
-                              {
-                                "participationtypemask": 1,
-                                "partyid@odata.bind": "queues(@{outputs('Get_record')?['body/_queueid_value']})"
-                              },
-                              {
-                                "participationtypemask": 2,
-                                "partyid@odata.bind": "systemusers(@{triggerOutputs()?['body/_hs_referringinternaluser_value']})"
-                              }
-                            ],
-                            "item/hs_createdbyflow": true,
-                            "item/description": "A referral you submitted has been approved to go to SCAN:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nCase Title: @{triggerOutputs()?['body/title']}<br>\nSubmitted By: @{outputs('Get_record_2')?['body/fullname']}<br>\nReferring Agency: @{outputs('Get_Agency')?['body/name']} <br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
-                            "item/deliveryattempts": 0,
-                            "item/statuscode": 1,
-                            "item/subject": "REFERRAL APPROVED – A SCAN referral you submitted has been approved to go to SCAN"
-                          },
-                          "authentication": "@parameters('$authentication')"
-                        }
-                      },
-                      "Perform_a_bound_action_3": {
-                        "runAfter": {
-                          "Create_a_new_record": [
-                            "Succeeded"
-                          ]
-                        },
-                        "type": "OpenApiConnection",
-                        "inputs": {
-                          "host": {
-                            "connectionName": "shared_commondataserviceforapps",
-                            "operationId": "PerformBoundAction",
-                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                          },
-                          "parameters": {
-                            "entityName": "emails",
-                            "actionName": "Microsoft.Dynamics.CRM.SendEmail",
-                            "recordId": "@outputs('Create_a_new_record')?['body/activityid']",
-                            "item/IssueSend": true
-                          },
-                          "authentication": "@parameters('$authentication')"
-                        }
-                      }
-                    },
-                    "runAfter": {
-                      "Get_record_2": [
-                        "Succeeded"
-                      ]
-                    },
-                    "else": {
-                      "actions": {
-                        "Person_-_Returned_2": {
-                          "runAfter": {},
-                          "type": "OpenApiConnection",
-                          "inputs": {
-                            "host": {
-                              "connectionName": "shared_commondataserviceforapps",
-                              "operationId": "CreateRecord",
-                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                            },
-                            "parameters": {
-                              "entityName": "emails",
-                              "item/activitypointer_activity_parties": [
-                                {
-                                  "participationtypemask": 1,
-                                  "partyid@odata.bind": "queues(@{outputs('Get_record')?['body/_queueid_value']})"
-                                },
-                                {
-                                  "participationtypemask": 2,
-                                  "partyid@odata.bind": "systemusers(@{triggerOutputs()?['body/_hs_referringinternaluser_value']})"
-                                }
-                              ],
-                              "item/hs_createdbyflow": true,
-                              "item/description": "A referral you submitted has been returned to you for amendment:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nCase Title: @{triggerOutputs()?['body/title']}<br>\nSubmitted By: @{outputs('Get_record_2')?['body/fullname']}<br>\nReferring Agency: @{outputs('Get_Agency')?['body/name']}<br>\nReturn Comments: <br>\n@{triggerOutputs()?['body/hs_approvalcomments']} <br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
-                              "item/deliveryattempts": 0,
-                              "item/statuscode": 1,
-                              "item/subject": "REFERRAL RETURNED FOR AMENDMENT - A SCAN referral has been returned for amendment"
-                            },
-                            "authentication": "@parameters('$authentication')"
-                          }
-                        },
-                        "Perform_a_bound_action_4": {
-                          "runAfter": {
-                            "Person_-_Returned_2": [
-                              "Succeeded"
-                            ]
-                          },
-                          "type": "OpenApiConnection",
-                          "inputs": {
-                            "host": {
-                              "connectionName": "shared_commondataserviceforapps",
-                              "operationId": "PerformBoundAction",
-                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                            },
-                            "parameters": {
-                              "entityName": "emails",
-                              "actionName": "Microsoft.Dynamics.CRM.SendEmail",
-                              "recordId": "@outputs('Person_-_Returned_2')?['body/activityid']",
-                              "item/IssueSend": true
-                            },
-                            "authentication": "@parameters('$authentication')"
-                          }
-                        }
-                      }
-                    },
-                    "expression": {
-                      "equals": [
-                        "@triggerOutputs()?['body/statuscode']",
-                        717710012
-                      ]
-                    },
-                    "type": "If"
                   }
                 },
                 "runAfter": {},
-                "else": {
-                  "actions": {
-                    "Terminate": {
-                      "runAfter": {},
-                      "type": "Terminate",
-                      "inputs": {
-                        "runStatus": "Cancelled"
-                      }
-                    }
-                  }
-                },
                 "expression": {
                   "not": {
                     "equals": [
@@ -369,6 +201,9 @@
                       "@null"
                     ]
                   }
+                },
+                "metadata": {
+                  "operationMetadataId": "d21427db-0664-476a-a13e-52467ee39468"
                 },
                 "type": "If"
               }
@@ -382,57 +217,50 @@
               ]
             }
           },
-          "type": "If"
+          "metadata": {
+            "operationMetadataId": "f8ecd3f6-dc60-4718-93c8-6190ed4300ae"
+          },
+          "type": "If",
+          "description": "If referrer is from an agency"
         },
-        "Get_record": {
+        "Has_email_list": {
+          "actions": {
+            "Remove_duplicates_from_email_list": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "f341f493-5457-4aa6-97e6-1227c6cc2ca7"
+              },
+              "type": "Compose",
+              "inputs": "@union(variables('Email To'), variables('Email To'))"
+            },
+            "Set_Email_To": {
+              "runAfter": {
+                "Remove_duplicates_from_email_list": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Email To",
+                "value": "@outputs('Remove_duplicates_from_email_list')"
+              }
+            }
+          },
           "runAfter": {
-            "Condition_5": [
+            "Get_email_list": [
               "Succeeded"
             ]
           },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataservice",
-              "operationId": "GetItem_V2",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-            },
-            "parameters": {
-              "dataset": "default.cds",
-              "table": "teams",
-              "id": "@triggerOutputs()?['body/_hs_team_value']"
-            },
-            "authentication": "@parameters('$authentication')"
-          }
-        },
-        "Get_Agency": {
-          "runAfter": {
-            "Get_record": [
-              "Succeeded"
-            ]
-          },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataservice",
-              "operationId": "GetItem_V2",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-            },
-            "parameters": {
-              "dataset": "default.cds",
-              "table": "accounts",
-              "id": "@triggerOutputs()?['body/_hs_referringagency_value']"
-            },
-            "authentication": "@parameters('$authentication')"
-          }
-        },
-        "Condition_5": {
-          "actions": {},
-          "runAfter": {},
           "else": {
             "actions": {
               "Terminate_2": {
                 "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "81256589-0a57-4e47-8f10-c52f4b3c008e"
+                },
                 "type": "Terminate",
                 "inputs": {
                   "runStatus": "Cancelled"
@@ -441,12 +269,152 @@
             }
           },
           "expression": {
-            "equals": [
-              "@triggerOutputs()?['body/hs_casescope']",
-              717710000
+            "greater": [
+              "@length(variables('Email To'))",
+              0
             ]
           },
+          "metadata": {
+            "operationMetadataId": "f6cdc693-2db1-45e9-859e-0a1b5a860d1d"
+          },
           "type": "If"
+        },
+        "Send_emails": {
+          "foreach": "@variables('Email To')",
+          "actions": {
+            "ToRecipient": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "513762a3-88ea-4b87-bb37-50e749836e44"
+              },
+              "type": "Compose",
+              "inputs": "@item()"
+            },
+            "Send_email": {
+              "runAfter": {
+                "ToRecipient": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "796ce388-1969-4d21-b6b7-568be451de40"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_2",
+                  "operationId": "PerformUnboundAction",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "actionName": "hs_SendTemplatedEmail",
+                  "item/TemplateId": "@variables('Email Template ID')",
+                  "item/Sender": "@variables('Email Sender')",
+                  "item/ToRecipient": "@outputs('ToRecipient')",
+                  "item/Regarding": "@variables('Email Regarding')",
+                  "item/UseSharedMailbox": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Has_email_list": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9bf14a84-18c7-4f5c-be43-13db99b9ce07"
+          },
+          "type": "Foreach"
+        },
+        "Set_Approved_Email_Template_ID_variable": {
+          "runAfter": {
+            "Get_SCAN_team's_email_address": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "08a06c04-7232-464b-8ff8-92e9a8130156"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Approved Email Template ID",
+                "type": "string",
+                "value": "915a1228-2c07-ed11-82e5-002248180d76"
+              }
+            ]
+          },
+          "description": "The email template name is \"SCAN Send Email - Notify Referrer of Approval Status- Approved\""
+        },
+        "Set_Returned_Email_Template_ID_variable": {
+          "runAfter": {
+            "Set_Approved_Email_Template_ID_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "08a06c04-7232-464b-8ff8-92e9a8130156"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Returned Email Template ID",
+                "type": "string",
+                "value": "6eb7a4ee-3507-ed11-82e5-002248180d76"
+              }
+            ]
+          },
+          "description": "The email template name is \"SCAN Send Email - Notify Referrer of Approval Status- Returned\""
+        },
+        "Set_Email_Template_ID_variable": {
+          "actions": {
+            "Set_Email_Templated_ID_to_approved_one": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "24a080b2-22f9-46f3-b629-e4d7beebf010"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Email Template ID",
+                "value": "@variables('Approved Email Template ID')"
+              }
+            }
+          },
+          "runAfter": {
+            "Declare_Email_To_variable": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Set_Email_Templated_ID_to_returned_one": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "0660674d-f213-4af8-b820-204aaf830f0c"
+                },
+                "type": "SetVariable",
+                "inputs": {
+                  "name": "Email Template ID",
+                  "value": "@variables('Returned Email Template ID')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/statuscode']",
+              717710012
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e7e4fd82-f924-40c7-89d6-af6dc9e82618"
+          },
+          "type": "If",
+          "description": "If Case status is Approved"
         }
       },
       "outputs": {}
