@@ -1,11 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <RibbonDiffXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <CustomActions>
-    <CustomAction Id="hs.hs_recommendationdetail.AddRecommendation.CustomAction" Location="Mscrm.SubGrid.hs_recommendationdetail.MainTab.Management.Controls._children" Sequence="0">
-      <CommandUIDefinition>
-        <Button Alt="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.Alt" Command="hs.hs_recommendationdetail.AddRecommendation" Id="hs.hs_recommendationdetail.AddRecommendation" LabelText="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.LabelText" Sequence="0" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.ToolTipTitle" ToolTipDescription="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.ToolTipDescription" />
-      </CommandUIDefinition>
-    </CustomAction>
     <CustomAction Id="hs.hs_recommendationdetail.AddRecommendation1.CustomAction" Location="Mscrm.SubGrid.hs_recommendationdetail.MainTab.Management.Controls._children" Sequence="10">
       <CommandUIDefinition>
         <Button Alt="$LocLabels:hs.hs_recommendationdetail.AddRecommendation1.Alt" Command="hs.hs_recommendationdetail.AddRecommendationDetail" Id="hs.hs_recommendationdetail.AddRecommendation1" Image32by32="/_imgs/ribbon/newrecord32.png" Image16by16="/_imgs/ribbon/NewRecord_16.png" LabelText="$LocLabels:hs.hs_recommendationdetail.AddRecommendation1.LabelText" Sequence="10" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.hs_recommendationdetail.AddRecommendation1.ToolTipTitle" ToolTipDescription="$LocLabels:hs.hs_recommendationdetail.AddRecommendation1.ToolTipDescription" />
@@ -26,6 +21,7 @@
     <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Delete.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Delete" />
     <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Detect.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Detect" />
     <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Edit.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Edit" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Flows.RefreshCommandBar.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Flows.RefreshCommandBar" />
     <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.NewRecord.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.NewRecord" />
     <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Remove.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Remove" />
     <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.SendSelected.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.SendSelected" />
@@ -124,26 +120,6 @@
     </EnableRules>
   </RuleDefinitions>
   <LocLabels>
-    <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation.Alt">
-      <Titles>
-        <Title description="Creates Recommendations" languagecode="1033" />
-      </Titles>
-    </LocLabel>
-    <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation.LabelText">
-      <Titles>
-        <Title description="New Recommendation" languagecode="1033" />
-      </Titles>
-    </LocLabel>
-    <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation.ToolTipDescription">
-      <Titles>
-        <Title description="Please record new recommendations for this case agreed within this discussion." languagecode="1033" />
-      </Titles>
-    </LocLabel>
-    <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation.ToolTipTitle">
-      <Titles>
-        <Title description="Help" languagecode="1033" />
-      </Titles>
-    </LocLabel>
     <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation1.Alt">
       <Titles>
         <Title description="Creates Recommendations" languagecode="1033" />
