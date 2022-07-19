@@ -77,6 +77,7 @@
     <TypeScriptCompile Include="script\Common\FilterPersonsByAgency.ts" />
     <TypeScriptCompile Include="script\hs_portalteammembership\Main.ts" />
     <TypeScriptCompile Include="script\hs_portalteammembership\QuickCreate.ts" />
+    <TypeScriptCompile Include="script\hs_recommendationdetail\Main.ts" />
     <TypeScriptCompile Include="script\incident\RibbonCommand.ts" />
     <TypeScriptCompile Include="types\Xrm.ts" />
   </ItemGroup>
