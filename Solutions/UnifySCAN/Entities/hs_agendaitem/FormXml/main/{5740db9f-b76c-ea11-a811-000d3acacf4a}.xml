@@ -510,7 +510,7 @@
                 <EnableViewPicker>false</EnableViewPicker>
                 <FilteredViewIds>{8DBB9FB5-F8BE-469B-9446-49D4D431D18C},{0454F224-85F6-EC11-82E7-0022481800C1}</FilteredViewIds>
               </data-set>
-              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableGroupBy static="true" type="Enum">no</EnableGroupBy>
               <EnableEditing static="true" type="Enum">yes</EnableEditing>
               <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
               <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
@@ -531,7 +531,7 @@
                 <EnableViewPicker>false</EnableViewPicker>
                 <FilteredViewIds>{8DBB9FB5-F8BE-469B-9446-49D4D431D18C},{0454F224-85F6-EC11-82E7-0022481800C1}</FilteredViewIds>
               </data-set>
-              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableGroupBy static="true" type="Enum">no</EnableGroupBy>
               <EnableEditing static="true" type="Enum">yes</EnableEditing>
               <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
               <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
