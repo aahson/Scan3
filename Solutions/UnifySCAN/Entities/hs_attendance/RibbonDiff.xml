@@ -6,6 +6,8 @@
         <Button Alt="$LocLabels:hs.hs_attendance.AddNew.Alt" Command="hs.hs_attendance.AddNewAttendance" Id="hs.hs_attendance.AddNew" Image32by32="$webresource:hs_add_icon.svg" Image16by16="$webresource:hs_add_icon.svg" LabelText="$LocLabels:hs.hs_attendance.AddNew.LabelText" Sequence="18" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.hs_attendance.AddNew.ToolTipTitle" ToolTipDescription="$LocLabels:hs.hs_attendance.AddNew.ToolTipDescription" ModernImage="$webresource:hs_add_icon.svg" />
       </CommandUIDefinition>
     </CustomAction>
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_attendance.AddExistingAssoc.Hide" Location="Mscrm.SubGrid.hs_attendance.AddExistingAssoc" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_attendance.AddExistingStandard.Hide" Location="Mscrm.SubGrid.hs_attendance.AddExistingStandard" />
   </CustomActions>
   <Templates>
     <RibbonTemplates Id="Mscrm.Templates"></RibbonTemplates>
@@ -15,6 +17,7 @@
       <EnableRules />
       <DisplayRules>
         <DisplayRule Id="hs.hs_attendance.ShowOnCaseAgendaItemInformationRecord" />
+        <DisplayRule Id="hs.hs_attendance.HideIfNoPrivileges" />
       </DisplayRules>
       <Actions>
         <JavaScriptFunction FunctionName="Unify.SCAN.Attendance.QuickCreate.OpenQuickCreateForm" Library="$webresource:hs_scan.js">
@@ -55,6 +58,9 @@
   <RuleDefinitions>
     <TabDisplayRules />
     <DisplayRules>
+      <DisplayRule Id="hs.hs_attendance.HideIfNoPrivileges">
+        <EntityPrivilegeRule PrivilegeType="Create" PrivilegeDepth="Basic" EntityName="hs_attendance" Default="true" />
+      </DisplayRule>
       <DisplayRule Id="hs.hs_attendance.HideOnAgendaItem">
         <EntityRule EntityName="hs_agendaitem" AppliesTo="PrimaryEntity" Context="SubGridStandard" InvertResult="true" />
       </DisplayRule>
