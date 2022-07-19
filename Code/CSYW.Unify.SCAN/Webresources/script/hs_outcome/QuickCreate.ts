@@ -11,8 +11,8 @@ namespace Unify.SCAN.Outcome {
            
             var alertStrings = {
                 confirmButtonLabel: "Ok",
-                text: "Before creating this outcome, please ensure that you have created all" +
-                    " new recommendations arising from this discussion.",
+                text: "Before creating this outcome, please ensure you have created and " +
+                    "updated the status of all recommendations resulting from this discussion.",
                 title: "Warning"
             };
             var alertOptions = { height: 120, width: 260 };
