@@ -75,4 +75,19 @@
     <IntroducedVersion>1.0</IntroducedVersion>
     <isenhancededitorenabledname>No</isenhancededitorenabledname>
   </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
+    <templateid>{1cd5ffec-2907-ed11-82e5-002248180e3c}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>112</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - On Case Accept</title>
+    <description>Called by the "Send Email - On Case Accept" SCAN cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
 </EmailTemplates>
