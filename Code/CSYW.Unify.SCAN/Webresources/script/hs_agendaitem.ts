@@ -150,7 +150,7 @@
                     "hs_detail", "hs_status", "hs_statusrationale"];
             }
             else {
-                fieldsToDisable = ["hs_recommendation", "hs_responsibleagencies", "hs_detail"];
+                fieldsToDisable = ["hs_recommendation", "hs_responsibleagencies"];
             }
             var recDetail = formContext.data.entity;
             recDetail.attributes.forEach(function (attribute, i) {

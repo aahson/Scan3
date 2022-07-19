@@ -32,7 +32,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail
                     Entity preImage = context.PreEntityImages["RDPreSaveImage"];
                     EntityReference parentRecommendation = preImage.GetAttributeValue<EntityReference>("hs_recommendation");
                     RecommendationDetailBusinessLogic RDBL = new RecommendationDetailBusinessLogic(svc, tracingService, context);
-                    RDBL.UpdateRecommendationStatus(target.ToEntity<EarlyBoundClasses.hs_recommendationdetail>(), parentRecommendation.Id);
+                    RDBL.UpdateParentRecommendation(target.ToEntity<EarlyBoundClasses.hs_recommendationdetail>(), parentRecommendation.Id);
                 }
             }
             catch (FaultException<OrganizationServiceFault> ex)
