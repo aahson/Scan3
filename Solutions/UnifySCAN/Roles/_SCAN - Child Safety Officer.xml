@@ -9,15 +9,12 @@
     <RolePrivilege name="prvAppendhs_address" level="Global" />
     <RolePrivilege name="prvAppendhs_AddressedConditionType" level="Global" />
     <RolePrivilege name="prvAppendhs_AgencyResponse" level="Global" />
-    <RolePrivilege name="prvAppendhs_agendaitem" level="Global" />
     <RolePrivilege name="prvAppendhs_alias" level="Global" />
     <RolePrivilege name="prvAppendhs_approval" level="Global" />
     <RolePrivilege name="prvAppendhs_assessmenttype" level="Global" />
     <RolePrivilege name="prvAppendhs_attachment" level="Global" />
     <RolePrivilege name="prvAppendhs_attachmenttype" level="Global" />
-    <RolePrivilege name="prvAppendhs_attendance" level="Global" />
     <RolePrivilege name="prvAppendhs_CaseStatusDetails" level="Global" />
-    <RolePrivilege name="prvAppendhs_ConditionsAddressed" level="Global" />
     <RolePrivilege name="prvAppendhs_country" level="Global" />
     <RolePrivilege name="prvAppendhs_DateofBirthConfidence" level="Global" />
     <RolePrivilege name="prvAppendhs_disability" level="Global" />
@@ -54,11 +51,7 @@
     <RolePrivilege name="prvAppendhs_order" level="Global" />
     <RolePrivilege name="prvAppendhs_ordertype" level="Global" />
     <RolePrivilege name="prvAppendhs_organisationtype" level="Global" />
-    <RolePrivilege name="prvAppendhs_outcome" level="Global" />
-    <RolePrivilege name="prvAppendhs_outcometype" level="Global" />
     <RolePrivilege name="prvAppendhs_placementperiod" level="Global" />
-    <RolePrivilege name="prvAppendhs_Recommendation" level="Global" />
-    <RolePrivilege name="prvAppendhs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvAppendhs_region" level="Global" />
     <RolePrivilege name="prvAppendhs_review" level="Global" />
     <RolePrivilege name="prvAppendhs_reviewtype" level="Global" />
@@ -81,15 +74,12 @@
     <RolePrivilege name="prvAppendTohs_address" level="Global" />
     <RolePrivilege name="prvAppendTohs_AddressedConditionType" level="Global" />
     <RolePrivilege name="prvAppendTohs_AgencyResponse" level="Global" />
-    <RolePrivilege name="prvAppendTohs_agendaitem" level="Global" />
     <RolePrivilege name="prvAppendTohs_alias" level="Global" />
     <RolePrivilege name="prvAppendTohs_approval" level="Global" />
     <RolePrivilege name="prvAppendTohs_assessmenttype" level="Global" />
     <RolePrivilege name="prvAppendTohs_attachment" level="Global" />
     <RolePrivilege name="prvAppendTohs_attachmenttype" level="Global" />
-    <RolePrivilege name="prvAppendTohs_attendance" level="Global" />
     <RolePrivilege name="prvAppendTohs_CaseStatusDetails" level="Global" />
-    <RolePrivilege name="prvAppendTohs_ConditionsAddressed" level="Global" />
     <RolePrivilege name="prvAppendTohs_country" level="Global" />
     <RolePrivilege name="prvAppendTohs_DateofBirthConfidence" level="Global" />
     <RolePrivilege name="prvAppendTohs_disability" level="Global" />
@@ -126,11 +116,7 @@
     <RolePrivilege name="prvAppendTohs_order" level="Global" />
     <RolePrivilege name="prvAppendTohs_ordertype" level="Global" />
     <RolePrivilege name="prvAppendTohs_organisationtype" level="Global" />
-    <RolePrivilege name="prvAppendTohs_outcome" level="Global" />
-    <RolePrivilege name="prvAppendTohs_outcometype" level="Global" />
     <RolePrivilege name="prvAppendTohs_placementperiod" level="Global" />
-    <RolePrivilege name="prvAppendTohs_Recommendation" level="Global" />
-    <RolePrivilege name="prvAppendTohs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvAppendTohs_region" level="Global" />
     <RolePrivilege name="prvAppendTohs_review" level="Global" />
     <RolePrivilege name="prvAppendTohs_reviewtype" level="Global" />
@@ -154,15 +140,12 @@
     <RolePrivilege name="prvAssignhs_address" level="Global" />
     <RolePrivilege name="prvAssignhs_AddressedConditionType" level="Global" />
     <RolePrivilege name="prvAssignhs_AgencyResponse" level="Global" />
-    <RolePrivilege name="prvAssignhs_agendaitem" level="Global" />
     <RolePrivilege name="prvAssignhs_alias" level="Global" />
     <RolePrivilege name="prvAssignhs_approval" level="Global" />
     <RolePrivilege name="prvAssignhs_assessmenttype" level="Global" />
     <RolePrivilege name="prvAssignhs_attachment" level="Global" />
     <RolePrivilege name="prvAssignhs_attachmenttype" level="Global" />
-    <RolePrivilege name="prvAssignhs_attendance" level="Global" />
     <RolePrivilege name="prvAssignhs_CaseStatusDetails" level="Global" />
-    <RolePrivilege name="prvAssignhs_ConditionsAddressed" level="Global" />
     <RolePrivilege name="prvAssignhs_DateofBirthConfidence" level="Global" />
     <RolePrivilege name="prvAssignhs_disability" level="Global" />
     <RolePrivilege name="prvAssignhs_disabilitycategory" level="Global" />
@@ -198,11 +181,7 @@
     <RolePrivilege name="prvAssignhs_order" level="Global" />
     <RolePrivilege name="prvAssignhs_ordertype" level="Global" />
     <RolePrivilege name="prvAssignhs_organisationtype" level="Global" />
-    <RolePrivilege name="prvAssignhs_outcome" level="Global" />
-    <RolePrivilege name="prvAssignhs_outcometype" level="Global" />
     <RolePrivilege name="prvAssignhs_placementperiod" level="Global" />
-    <RolePrivilege name="prvAssignhs_Recommendation" level="Global" />
-    <RolePrivilege name="prvAssignhs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvAssignhs_region" level="Global" />
     <RolePrivilege name="prvAssignhs_review" level="Global" />
     <RolePrivilege name="prvAssignhs_reviewtype" level="Global" />
@@ -219,7 +198,6 @@
     <RolePrivilege name="prvCreatehs_address" level="Global" />
     <RolePrivilege name="prvCreatehs_AgencyResponse" level="Global" />
     <RolePrivilege name="prvCreatehs_attachment" level="Global" />
-    <RolePrivilege name="prvCreatehs_attendance" level="Global" />
     <RolePrivilege name="prvCreatehs_disability" level="Global" />
     <RolePrivilege name="prvCreatehs_ethnicity" level="Global" />
     <RolePrivilege name="prvCreatehs_gender" level="Global" />
@@ -328,7 +306,6 @@
     <RolePrivilege name="prvWritehs_address" level="Global" />
     <RolePrivilege name="prvWritehs_AgencyResponse" level="Basic" />
     <RolePrivilege name="prvWritehs_attachment" level="Basic" />
-    <RolePrivilege name="prvWritehs_attendance" level="Basic" />
     <RolePrivilege name="prvWritehs_disability" level="Basic" />
     <RolePrivilege name="prvWritehs_ethnicity" level="Basic" />
     <RolePrivilege name="prvWritehs_gender" level="Basic" />
