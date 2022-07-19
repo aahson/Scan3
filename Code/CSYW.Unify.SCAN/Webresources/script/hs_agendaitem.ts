@@ -160,11 +160,11 @@
                 }
             });
             Xrm.WebApi.online.retrieveRecord("hs_recommendation", recId, "?$select=statuscode").then(function success(result) {
-                var hs_recommendationid = result["hs_recommendationid"];
+
                 var statuscode = result["statuscode"];
                 var statuscode_formatted = result["statuscode@OData.Community.Display.V1.FormattedValue"];
-                if (statuscode == "717710002" ||
-                    statuscode == "717710003" || statuscode == "717710004") {
+                if (statuscode === "717710002" ||
+                    statuscode === "717710003" || statuscode === "717710004") {
                     var confirmationMessage = "This recommendation has been marked as '" + statuscode_formatted + "' in either" +
                         " this or another agenda item.";
                     var alertStrings = {
