@@ -5,7 +5,7 @@
   <PluginTypeId>15c98228-86a5-4cd6-9a35-6b653e7a116c</PluginTypeId>
   <PrimaryEntity>hs_recommendationdetail</PrimaryEntity>
   <AsyncAutoDelete>0</AsyncAutoDelete>
-  <FilteringAttributes>hs_status</FilteringAttributes>
+  <FilteringAttributes>hs_dcsywresponsible,hs_detail,hs_doeresponsible,hs_qhealthresponsible,hs_qpsresponsible,hs_status,hs_statusrationale,hs_timeframe,hs_timeframedueby</FilteringAttributes>
   <InvocationSource>1</InvocationSource>
   <Mode>0</Mode>
   <Rank>1</Rank>

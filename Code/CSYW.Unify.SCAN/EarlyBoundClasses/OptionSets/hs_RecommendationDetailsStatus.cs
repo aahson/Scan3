@@ -16,11 +16,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("Completed", 2, "#0000ff")]
-		Completed_717710002 = 717710002,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Completed", 3, "#0000ff")]
-		Completed_717710004 = 717710004,
+		Completed = 717710004,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("In Progress", 1, "#0000ff")]
@@ -31,7 +27,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		New = 1,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("No Longer Required", 4, "#0000ff")]
+		[OptionSetMetadataAttribute("No Longer Required", 3, "#0000ff")]
 		NoLongerRequired = 717710003,
 	}
 }

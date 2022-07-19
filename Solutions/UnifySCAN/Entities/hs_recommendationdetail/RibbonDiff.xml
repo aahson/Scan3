@@ -1,14 +1,36 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <RibbonDiffXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <CustomActions>
-    <CustomAction Id="hs.hs_recommendationdetail.AddRecommendation.CustomAction" Location="Mscrm.SubGrid.hs_recommendationdetail.MainTab.Management.Controls._children" Sequence="13">
+    <CustomAction Id="hs.hs_recommendationdetail.AddRecommendation.CustomAction" Location="Mscrm.SubGrid.hs_recommendationdetail.MainTab.Management.Controls._children" Sequence="0">
       <CommandUIDefinition>
-        <Button Alt="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.Alt" Command="hs.hs_recommendationdetail.AddParentRecommendation" Id="hs.hs_recommendationdetail.AddRecommendation" LabelText="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.LabelText" Sequence="13" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.ToolTipTitle" ToolTipDescription="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.ToolTipDescription" />
+        <Button Alt="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.Alt" Command="hs.hs_recommendationdetail.AddRecommendation" Id="hs.hs_recommendationdetail.AddRecommendation" LabelText="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.LabelText" Sequence="0" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.ToolTipTitle" ToolTipDescription="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.ToolTipDescription" />
       </CommandUIDefinition>
     </CustomAction>
+    <CustomAction Id="hs.hs_recommendationdetail.AddRecommendation1.CustomAction" Location="Mscrm.SubGrid.hs_recommendationdetail.MainTab.Management.Controls._children" Sequence="10">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:hs.hs_recommendationdetail.AddRecommendation1.Alt" Command="hs.hs_recommendationdetail.AddRecommendationDetail" Id="hs.hs_recommendationdetail.AddRecommendation1" Image32by32="/_imgs/ribbon/newrecord32.png" Image16by16="/_imgs/ribbon/NewRecord_16.png" LabelText="$LocLabels:hs.hs_recommendationdetail.AddRecommendation1.LabelText" Sequence="10" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.hs_recommendationdetail.AddRecommendation1.ToolTipTitle" ToolTipDescription="$LocLabels:hs.hs_recommendationdetail.AddRecommendation1.ToolTipDescription" />
+      </CommandUIDefinition>
+    </CustomAction>
+    <HideCustomAction HideActionId="hs.Mscrm.Form.hs_recommendationdetail.Activate.Hide" Location="Mscrm.Form.hs_recommendationdetail.Activate" />
+    <HideCustomAction HideActionId="hs.Mscrm.Form.hs_recommendationdetail.Deactivate.Hide" Location="Mscrm.Form.hs_recommendationdetail.Deactivate" />
+    <HideCustomAction HideActionId="hs.Mscrm.Form.hs_recommendationdetail.Delete.Hide" Location="Mscrm.Form.hs_recommendationdetail.Delete" />
+    <HideCustomAction HideActionId="hs.Mscrm.Form.hs_recommendationdetail.NewRecordForBPFEntity.Hide" Location="Mscrm.Form.hs_recommendationdetail.NewRecordForBPFEntity" />
+    <HideCustomAction HideActionId="hs.Mscrm.Form.hs_recommendationdetail.SaveAndNew.Hide" Location="Mscrm.Form.hs_recommendationdetail.SaveAndNew" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Activate.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Activate" />
     <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.AddExistingAssoc.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.AddExistingAssoc" />
     <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.AddExistingStandard.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.AddExistingStandard" />
     <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.AddNewStandard.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.AddNewStandard" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Assign.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Assign" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.BulkDelete.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.BulkDelete" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Deactivate.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Deactivate" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Delete.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Delete" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Detect.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Detect" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Edit.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Edit" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.NewRecord.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.NewRecord" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Remove.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Remove" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.SendSelected.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.SendSelected" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendationdetail.Sharing.Hide" Location="Mscrm.SubGrid.hs_recommendationdetail.Sharing" />
+    <HideCustomAction HideActionId="hs.msdyn.ApplicationRibbon.hs_recommendationdetail.SubGrid.BookResource.Button.Hide" Location="msdyn.ApplicationRibbon.hs_recommendationdetail.SubGrid.BookResource.Button" />
   </CustomActions>
   <Templates>
     <RibbonTemplates Id="Mscrm.Templates"></RibbonTemplates>
@@ -23,11 +45,83 @@
         </JavaScriptFunction>
       </Actions>
     </CommandDefinition>
+    <CommandDefinition Id="hs.hs_recommendationdetail.AddRecommendation">
+      <EnableRules />
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="Unify.SCAN.AgendaItem.OnCreateRecommendation" Library="$webresource:hs_scan.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="hs.hs_recommendationdetail.AddRecommendationDetail">
+      <EnableRules />
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="Unify.SCAN.AgendaItem.OnCreateRecommendationDetail" Library="$webresource:hs_scan.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="Mscrm.NewRecordFromGrid">
+      <EnableRules>
+        <EnableRule Id="Mscrm.IsValidForHierarchyView" />
+        <EnableRule Id="Mscrm.IsValidForHierarchyPageInUC" />
+        <EnableRule Id="Mscrm.IsEntityAvailableForUserInMocaOffline" />
+        <EnableRule Id="Mscrm.PrimaryIsNotActivityHomePageGrid" />
+      </EnableRules>
+      <DisplayRules>
+        <DisplayRule Id="Mscrm.CreateSelectedEntityPermission" />
+        <DisplayRule Id="Mscrm.HideAddressEntities" />
+        <DisplayRule Id="Mscrm.SelectedEntityIsNotBPFEntity" />
+        <DisplayRule Id="Mscrm.IsNotActivityPointer" />
+      </DisplayRules>
+      <Actions>
+        <JavaScriptFunction FunctionName="XrmCore.Commands.Open.openNewRecord" Library="$webresource:Main_system_library.js">
+          <CrmParameter Value="SelectedEntityTypeName" />
+          <CrmParameter Value="SelectedControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
   </CommandDefinitions>
   <RuleDefinitions>
     <TabDisplayRules />
-    <DisplayRules />
-    <EnableRules />
+    <DisplayRules>
+      <DisplayRule Id="Mscrm.CreateSelectedEntityPermission">
+        <EntityPrivilegeRule PrivilegeType="Create" PrivilegeDepth="Basic" AppliesTo="SelectedEntity" />
+      </DisplayRule>
+      <DisplayRule Id="Mscrm.HideAddressEntities">
+        <EntityRule EntityName="customeraddress" AppliesTo="SelectedEntity" Default="false" InvertResult="true" />
+      </DisplayRule>
+      <DisplayRule Id="Mscrm.IsNotActivityPointer">
+        <EntityRule EntityName="activitypointer" AppliesTo="SelectedEntity" InvertResult="true" />
+      </DisplayRule>
+      <DisplayRule Id="Mscrm.SelectedEntityIsNotBPFEntity">
+        <EntityPropertyRule AppliesTo="SelectedEntity" PropertyName="IsBPFEntity" PropertyValue="false" />
+      </DisplayRule>
+      <DisplayRule Id="Mscrm.ShowForNonRelationshipBoundGrids">
+        <RelationshipTypeRule AppliesTo="SelectedEntity" RelationshipType="NoRelationship" />
+      </DisplayRule>
+    </DisplayRules>
+    <EnableRules>
+      <EnableRule Id="Mscrm.IsEntityAvailableForUserInMocaOffline">
+        <CustomRule FunctionName="XrmCore.Rules.Online.IsEntityAvailableForUserInMocaOffline" Library="$webresource:Main_system_library.js">
+          <CrmParameter Value="SelectedEntityTypeName" />
+        </CustomRule>
+      </EnableRule>
+      <EnableRule Id="Mscrm.IsValidForHierarchyPageInUC">
+        <CustomRule FunctionName="XrmCore.Rules.HierarchyView.isValidForHierarchyPageInUC" Library="$webresource:Main_system_library.js" />
+      </EnableRule>
+      <EnableRule Id="Mscrm.IsValidForHierarchyView">
+        <CustomRule FunctionName="XrmCore.Rules.HierarchyView.isValidForHierarchyView" Library="$webresource:Main_system_library.js" />
+      </EnableRule>
+      <EnableRule Id="Mscrm.PrimaryIsNotActivityHomePageGrid">
+        <CustomRule FunctionName="XrmCore.Rules.Enabled.PrimaryIsNotActivityHomePageGrid" Library="$webresource:Main_system_library.js">
+          <CrmParameter Value="SelectedEntityTypeName" />
+          <CrmParameter Value="SelectedControl" />
+        </CustomRule>
+      </EnableRule>
+    </EnableRules>
   </RuleDefinitions>
   <LocLabels>
     <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation.Alt">
@@ -42,10 +136,30 @@
     </LocLabel>
     <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation.ToolTipDescription">
       <Titles>
-        <Title description="Creates Recommendation originating at this Agenda Item linked to parent Case" languagecode="1033" />
+        <Title description="Please record new recommendations for this case agreed within this discussion." languagecode="1033" />
       </Titles>
     </LocLabel>
     <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation.ToolTipTitle">
+      <Titles>
+        <Title description="Help" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation1.Alt">
+      <Titles>
+        <Title description="Creates Recommendations" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation1.LabelText">
+      <Titles>
+        <Title description="New Recommendation" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation1.ToolTipDescription">
+      <Titles>
+        <Title description="Please record new recommendations for this case agreed within this discussion.." languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation1.ToolTipTitle">
       <Titles>
         <Title description="Help" languagecode="1033" />
       </Titles>

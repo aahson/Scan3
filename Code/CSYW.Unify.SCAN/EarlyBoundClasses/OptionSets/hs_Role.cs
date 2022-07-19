@@ -23,10 +23,6 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		AgencyStakeholder = 717710004,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Agency Stakeholder Proxy", 6)]
-		AgencyStakeholderProxy = 717710005,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("Coordinator", 1)]
 		Coordinator = 717710000,
 		
@@ -39,7 +35,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		CoreMemberProxy = 717710003,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Invited Stakeholder", 7)]
+		[OptionSetMetadataAttribute("Invited Stakeholder", 6)]
 		InvitedStakeholder = 717710006,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -47,7 +43,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		NonAttendingTeamMember = 717710008,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Observer", 8)]
+		[OptionSetMetadataAttribute("Observer", 7)]
 		Observer = 717710007,
 	}
 }

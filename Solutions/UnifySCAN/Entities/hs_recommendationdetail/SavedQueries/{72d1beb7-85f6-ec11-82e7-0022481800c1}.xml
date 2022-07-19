@@ -38,7 +38,7 @@
     </fetchxml>
     <IntroducedVersion>1.0.0.0</IntroducedVersion>
     <LocalizedNames>
-      <LocalizedName description="Receommendations currently Open" languagecode="1033" />
+      <LocalizedName description="Recommendations currently open" languagecode="1033" />
     </LocalizedNames>
   </savedquery>
 </savedqueries>
