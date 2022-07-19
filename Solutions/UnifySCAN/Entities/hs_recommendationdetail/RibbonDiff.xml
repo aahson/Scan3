@@ -1,14 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <RibbonDiffXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <CustomActions>
+    <CustomAction Id="hs.hs_recommendationdetail.AddRecommendation.CustomAction" Location="Mscrm.SubGrid.hs_recommendationdetail.MainTab.Management.Controls._children" Sequence="0">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.Alt" Command="hs.hs_recommendationdetail.AddRecommendation" Id="hs.hs_recommendationdetail.AddRecommendation" LabelText="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.LabelText" Sequence="0" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.ToolTipTitle" ToolTipDescription="$LocLabels:hs.hs_recommendationdetail.AddRecommendation.ToolTipDescription" />
+      </CommandUIDefinition>
+    </CustomAction>
     <CustomAction Id="hs.hs_recommendationdetail.AddRecommendation1.CustomAction" Location="Mscrm.SubGrid.hs_recommendationdetail.MainTab.Management.Controls._children" Sequence="10">
       <CommandUIDefinition>
         <Button Alt="$LocLabels:hs.hs_recommendationdetail.AddRecommendation1.Alt" Command="hs.hs_recommendationdetail.AddRecommendationDetail" Id="hs.hs_recommendationdetail.AddRecommendation1" Image32by32="/_imgs/ribbon/newrecord32.png" Image16by16="/_imgs/ribbon/NewRecord_16.png" LabelText="$LocLabels:hs.hs_recommendationdetail.AddRecommendation1.LabelText" Sequence="10" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.hs_recommendationdetail.AddRecommendation1.ToolTipTitle" ToolTipDescription="$LocLabels:hs.hs_recommendationdetail.AddRecommendation1.ToolTipDescription" />
-      </CommandUIDefinition>
-    </CustomAction>
-    <CustomAction Id="hs.hs_recommendationdetail.Button2.Button.hs.hs_recommendationdetail.AddRecommendation.CustomAction" Location="Mscrm.SubGrid.hs_recommendationdetail.MainTab.Management.Controls._children" Sequence="0">
-      <CommandUIDefinition>
-        <Button Alt="$LocLabels:hs.hs_recommendationdetail.Button2.Button.hs.hs_recommendationdetail.AddRecommendation.Alt" Command="hs.hs_recommendationdetail.Button2.Button.hs.hs_recommendationdetail.AddRecommendation" Id="hs.hs_recommendationdetail.Button2.Button.hs.hs_recommendationdetail.AddRecommendation" LabelText="$LocLabels:hs.hs_recommendationdetail.Button2.Button.hs.hs_recommendationdetail.AddRecommendation.LabelText" Sequence="0" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.hs_recommendationdetail.Button2.Button.hs.hs_recommendationdetail.AddRecommendation.ToolTipTitle" ToolTipDescription="$LocLabels:hs.hs_recommendationdetail.Button2.Button.hs.hs_recommendationdetail.AddRecommendation.ToolTipDescription" />
       </CommandUIDefinition>
     </CustomAction>
     <HideCustomAction HideActionId="hs.Mscrm.Form.hs_recommendationdetail.Activate.Hide" Location="Mscrm.Form.hs_recommendationdetail.Activate" />
@@ -45,22 +45,20 @@
         </JavaScriptFunction>
       </Actions>
     </CommandDefinition>
+    <CommandDefinition Id="hs.hs_recommendationdetail.AddRecommendation">
+      <EnableRules />
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="Unify.SCAN.AgendaItem.OnCreateRecommendation" Library="$webresource:hs_scan.js">
+          <CrmParameter Value="PrimaryControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
     <CommandDefinition Id="hs.hs_recommendationdetail.AddRecommendationDetail">
       <EnableRules />
       <DisplayRules />
       <Actions>
         <JavaScriptFunction FunctionName="Unify.SCAN.AgendaItem.OnCreateRecommendationDetail" Library="$webresource:hs_scan.js">
-          <CrmParameter Value="PrimaryControl" />
-        </JavaScriptFunction>
-      </Actions>
-    </CommandDefinition>
-    <CommandDefinition Id="hs.hs_recommendationdetail.Button2.Button.hs.hs_recommendationdetail.AddRecommendation">
-      <EnableRules />
-      <DisplayRules>
-        <DisplayRule Id="hs.hs_recommendationdetail.DisplayRule5.DisplayRule" />
-      </DisplayRules>
-      <Actions>
-        <JavaScriptFunction FunctionName="Unify.SCAN.AgendaItem.OnCreateRecommendation" Library="$webresource:hs_scan.js">
           <CrmParameter Value="PrimaryControl" />
         </JavaScriptFunction>
       </Actions>
@@ -89,9 +87,6 @@
   <RuleDefinitions>
     <TabDisplayRules />
     <DisplayRules>
-      <DisplayRule Id="hs.hs_recommendationdetail.DisplayRule5.DisplayRule">
-        <ValueRule Field="hs_case" Value="" />
-      </DisplayRule>
       <DisplayRule Id="Mscrm.CreateSelectedEntityPermission">
         <EntityPrivilegeRule PrivilegeType="Create" PrivilegeDepth="Basic" AppliesTo="SelectedEntity" />
       </DisplayRule>
@@ -129,6 +124,26 @@
     </EnableRules>
   </RuleDefinitions>
   <LocLabels>
+    <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation.Alt">
+      <Titles>
+        <Title description="Creates Recommendations" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation.LabelText">
+      <Titles>
+        <Title description="New Recommendation" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation.ToolTipDescription">
+      <Titles>
+        <Title description="Please record new recommendations for this case agreed within this discussion." languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation.ToolTipTitle">
+      <Titles>
+        <Title description="Help" languagecode="1033" />
+      </Titles>
+    </LocLabel>
     <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation1.Alt">
       <Titles>
         <Title description="Creates Recommendations" languagecode="1033" />
@@ -145,26 +160,6 @@
       </Titles>
     </LocLabel>
     <LocLabel Id="hs.hs_recommendationdetail.AddRecommendation1.ToolTipTitle">
-      <Titles>
-        <Title description="Help" languagecode="1033" />
-      </Titles>
-    </LocLabel>
-    <LocLabel Id="hs.hs_recommendationdetail.Button2.Button.hs.hs_recommendationdetail.AddRecommendation.Alt">
-      <Titles>
-        <Title description="Creates Recommendations" languagecode="1033" />
-      </Titles>
-    </LocLabel>
-    <LocLabel Id="hs.hs_recommendationdetail.Button2.Button.hs.hs_recommendationdetail.AddRecommendation.LabelText">
-      <Titles>
-        <Title description="New Recommendation" languagecode="1033" />
-      </Titles>
-    </LocLabel>
-    <LocLabel Id="hs.hs_recommendationdetail.Button2.Button.hs.hs_recommendationdetail.AddRecommendation.ToolTipDescription">
-      <Titles>
-        <Title description="Please record new recommendations for this case agreed within this discussion." languagecode="1033" />
-      </Titles>
-    </LocLabel>
-    <LocLabel Id="hs.hs_recommendationdetail.Button2.Button.hs.hs_recommendationdetail.AddRecommendation.ToolTipTitle">
       <Titles>
         <Title description="Help" languagecode="1033" />
       </Titles>
