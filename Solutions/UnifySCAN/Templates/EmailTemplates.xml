@@ -45,4 +45,34 @@
     <IntroducedVersion>1.0</IntroducedVersion>
     <isenhancededitorenabledname>No</isenhancededitorenabledname>
   </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
+    <templateid>{915a1228-2c07-ed11-82e5-002248180d76}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>112</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - Notify Referrer of Approval Status- Approved</title>
+    <description>Called by the "SCAN Send Email - Notify Referrer of Approval Status" SCAN cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
+    <templateid>{6eb7a4ee-3507-ed11-82e5-002248180d76}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>112</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - Notify Referrer of Approval Status- Returned</title>
+    <description>Called by the "SCAN Send Email - Notify Referrer of Approval Status" SCAN cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
 </EmailTemplates>

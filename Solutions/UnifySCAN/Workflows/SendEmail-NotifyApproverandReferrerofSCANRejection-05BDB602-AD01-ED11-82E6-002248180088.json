@@ -253,32 +253,110 @@
             ]
           }
         },
-        "Send_email": {
+        "Has_email_list": {
+          "actions": {
+            "Remove_duplicates_from_email_list": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "f341f493-5457-4aa6-97e6-1227c6cc2ca7"
+              },
+              "type": "Compose",
+              "inputs": "@union(variables('Email To'), variables('Email To'))"
+            },
+            "Set_Email_To": {
+              "runAfter": {
+                "Remove_duplicates_from_email_list": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Email To",
+                "value": "@outputs('Remove_duplicates_from_email_list')"
+              }
+            }
+          },
           "runAfter": {
             "Has_Agency_Approver": [
               "Succeeded"
             ]
           },
-          "metadata": {
-            "operationMetadataId": "796ce388-1969-4d21-b6b7-568be451de40"
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "81256589-0a57-4e47-8f10-c52f4b3c008e"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
           },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataserviceforapps_2",
-              "operationId": "PerformUnboundAction",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+          "expression": {
+            "greater": [
+              "@length(variables('Email To'))",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f6cdc693-2db1-45e9-859e-0a1b5a860d1d"
+          },
+          "type": "If"
+        },
+        "Send_emails": {
+          "foreach": "@variables('Email To')",
+          "actions": {
+            "ToRecipient": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "513762a3-88ea-4b87-bb37-50e749836e44"
+              },
+              "type": "Compose",
+              "inputs": "@item()"
             },
-            "parameters": {
-              "actionName": "hs_SendTemplatedEmail",
-              "item/TemplateId": "@variables('Email Template ID')",
-              "item/Sender": "@variables('Email Sender')",
-              "item/ToRecipient": "@join(variables('Email To'), ', ')",
-              "item/Regarding": "@variables('Email Regarding')",
-              "item/UseSharedMailbox": true
-            },
-            "authentication": "@parameters('$authentication')"
-          }
+            "Send_email": {
+              "runAfter": {
+                "ToRecipient": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "796ce388-1969-4d21-b6b7-568be451de40"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_2",
+                  "operationId": "PerformUnboundAction",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "actionName": "hs_SendTemplatedEmail",
+                  "item/TemplateId": "@variables('Email Template ID')",
+                  "item/Sender": "@variables('Email Sender')",
+                  "item/ToRecipient": "@outputs('ToRecipient')",
+                  "item/Regarding": "@variables('Email Regarding')",
+                  "item/UseSharedMailbox": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Has_email_list": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9bf14a84-18c7-4f5c-be43-13db99b9ce07"
+          },
+          "type": "Foreach"
         }
       },
       "outputs": {}
