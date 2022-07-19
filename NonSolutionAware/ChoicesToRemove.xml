@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<ChoicesToRemove>
+	<!--
+	<Choice name="[Name of the optionset/choice]" table="[Table/entity the optionset belongs to. Leave the table attribute blank if this is a global choice/optionset]">
+		<Option name="[Text label of the option item]" value="[Value of the option item]"/>
+	</Choice>
+	-->
+
+	<Choice name="hs_role">
+		<Option name="Agency Stakeholder Proxy" value="717710005"/>
+	</Choice>
+
+
+</ChoicesToRemove>
