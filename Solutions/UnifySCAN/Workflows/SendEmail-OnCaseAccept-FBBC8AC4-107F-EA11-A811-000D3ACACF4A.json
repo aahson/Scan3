@@ -1,16 +1,7 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataservice": {
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
-        },
-        "api": {
-          "name": "shared_commondataservice"
-        }
-      },
-      "shared_commondataserviceforapps": {
+      "shared_commondataserviceforapps_2": {
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
@@ -19,7 +10,16 @@
           "name": "shared_commondataserviceforapps"
         }
       },
-      "shared_commondataserviceforapps_1": {
+      "shared_commondataserviceforapps_3": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_71deb"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps": {
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
@@ -43,7 +43,7 @@
         }
       },
       "triggers": {
-        "When_a_record_is_created,_updated_or_deleted": {
+        "When_Case_is_Accepted": {
           "metadata": {
             "operationMetadataId": "bd9f9e7d-5c09-4db5-8e0d-eeb9c3065a0e"
           },
@@ -58,8 +58,8 @@
               "subscriptionRequest/message": 3,
               "subscriptionRequest/entityname": "incident",
               "subscriptionRequest/scope": 4,
-              "subscriptionRequest/filteringattributes": "statuscode,hs_isteammembersgenerated",
-              "subscriptionRequest/filterexpression": "statuscode eq 1 and hs_isteammembersgenerated eq true",
+              "subscriptionRequest/filteringattributes": "hs_caseacceptance",
+              "subscriptionRequest/filterexpression": "hs_caseacceptance eq 717710000 and hs_casescope eq 717710000",
               "subscriptionRequest/runas": 3
             },
             "authentication": "@parameters('$authentication')"
@@ -68,438 +68,307 @@
         }
       },
       "actions": {
-        "Condition": {
+        "Get_SCAN_team's_email_address": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "88b9b5af-824a-4cd7-9424-88a205d48079"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "teams",
+              "recordId": "@triggerOutputs()?['body/_hs_team_value']",
+              "$select": "name,_queueid_value,_hs_currentmeetingschedule_value",
+              "$expand": "queueid($select=queueid,_defaultmailbox_value,description)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Declare_Crm_Case_Url": {
+          "runAfter": {
+            "Get_SCAN_team's_email_address": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ddc4b857-8abc-4104-8c64-a6174d7a3ca5"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Crm Case Url",
+                "type": "string",
+                "value": "@{uriHost(body('Get_SCAN_team''s_email_address')?['@odata.id'])}/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf&pagetype=entityrecord&etn=incident&id="
+              }
+            ]
+          }
+        },
+        "Set_Email_Template_ID_variable": {
+          "runAfter": {
+            "Declare_Portal_Url": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "08a06c04-7232-464b-8ff8-92e9a8130156"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Template ID",
+                "type": "string",
+                "value": "1cd5ffec-2907-ed11-82e5-002248180e3c"
+              }
+            ]
+          },
+          "description": "The email template name is \"SCAN Send Email - On Case Accept\""
+        },
+        "Set_Email_Regarding_variable": {
+          "runAfter": {
+            "Set_Email_Template_ID_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1746f825-2411-4641-b641-2c2c155b9ffb"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Regarding",
+                "type": "string",
+                "value": "/incidents(@{triggerOutputs()?['body/incidentid']})"
+              }
+            ]
+          }
+        },
+        "Set_Email_Sender_variable": {
+          "runAfter": {
+            "Set_Email_Regarding_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5eb4fc9b-6641-4910-9738-a047bf362d1a"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Sender",
+                "type": "string",
+                "value": "queues(@{outputs('Get_SCAN_team''s_email_address')?['body/_queueid_value']})"
+              }
+            ]
+          }
+        },
+        "Get_Team_Memberships_for_Current_Meeting_Schedule": {
+          "runAfter": {
+            "Check_for_Agency_Referrer": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5b0d4677-c524-425c-afb3-041c7032accc"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_3",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_portalteammemberships",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_portalteammembership\">\n    <attribute name=\"hs_portalteammembershipid\" />\n    <attribute name=\"hs_name\" />\n    <attribute name=\"hs_teammeetingschedule\" />\n    <attribute name=\"hs_team\" />\n    <attribute name=\"hs_role\" />\n    <attribute name=\"hs_user\" />\n    <attribute name=\"hs_person\" />    \n    <filter type=\"and\">\n      <condition attribute=\"hs_role\" operator=\"ne\" value=\"717710008\" />\n      <condition attribute=\"hs_teammeetingschedule\" operator=\"eq\" uitype=\"hs_teammeetingplan\" value=\"@{outputs('Get_SCAN_team''s_email_address')?['body/_hs_currentmeetingschedule_value']}\" />\n<condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n    </filter>\n  </entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "description": "Get only active and exclude non attending members"
+        },
+        "Get_Email_List_from_Team_Memberships": {
+          "foreach": "@outputs('Get_Team_Memberships_for_Current_Meeting_Schedule')?['body/value']",
           "actions": {
-            "Apply_to_each": {
-              "foreach": "@outputs('List_records')?['body/value']",
+            "Check_for_Agency_User": {
               "actions": {
-                "Condition_2": {
-                  "actions": {
-                    "Get_Person": {
-                      "runAfter": {},
-                      "metadata": {
-                        "operationMetadataId": "94a26ae4-6383-4fde-ab96-9911a7079f0a"
-                      },
-                      "type": "OpenApiConnection",
-                      "inputs": {
-                        "host": {
-                          "connectionName": "shared_commondataservice",
-                          "operationId": "GetItem_V2",
-                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-                        },
-                        "parameters": {
-                          "dataset": "default.cds",
-                          "table": "contacts",
-                          "id": "@items('Apply_to_each')?['_hs_person_value']"
-                        },
-                        "authentication": "@parameters('$authentication')"
-                      },
-                      "description": "Get person record"
-                    },
-                    "Get_Shared_Mailboxes_for_Person_and_Team": {
-                      "runAfter": {
-                        "Get_Person": [
-                          "Succeeded"
-                        ]
-                      },
-                      "metadata": {
-                        "operationMetadataId": "2960cc7b-15cb-498c-afea-711ea2ba71ce"
-                      },
-                      "type": "OpenApiConnection",
-                      "inputs": {
-                        "host": {
-                          "connectionName": "shared_commondataservice",
-                          "operationId": "GetItems_V2",
-                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-                        },
-                        "parameters": {
-                          "dataset": "default.cds",
-                          "table": "hs_sharedmailboxlinks",
-                          "$filter": "_hs_person_value eq @{outputs('Get_Person')?['body/contactid']} and statecode eq 0"
-                        },
-                        "authentication": "@parameters('$authentication')"
-                      },
-                      "description": "Get current person shared mailbox link"
-                    },
-                    "Condition_5": {
-                      "actions": {
-                        "Apply_to_each_2": {
-                          "foreach": "@outputs('Get_Shared_Mailboxes_for_Person_and_Team')?['body/value']",
-                          "actions": {
-                            "Create_a_new_record": {
-                              "runAfter": {},
-                              "metadata": {
-                                "operationMetadataId": "72846035-6af6-4f3e-acf5-03f653120c90"
-                              },
-                              "type": "OpenApiConnection",
-                              "inputs": {
-                                "host": {
-                                  "connectionName": "shared_commondataserviceforapps",
-                                  "operationId": "CreateRecord",
-                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                                },
-                                "parameters": {
-                                  "entityName": "emails",
-                                  "item/activitypointer_activity_parties": [
-                                    {
-                                      "participationtypemask": 1,
-                                      "partyid@odata.bind": "queues(@{outputs('Get_record')?['body/_queueid_value']})"
-                                    },
-                                    {
-                                      "participationtypemask": 2,
-                                      "partyid@odata.bind": "queues(@{items('Apply_to_each_2')?['_hs_queue_value']})"
-                                    }
-                                  ],
-                                  "item/hs_createdbyflow": true,
-                                  "item/description": "A new case has been accepted to SCAN:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nCase Title: <A HREF=\"@{variables('PortalCaseURL')}@{triggerOutputs()?['body/incidentid']}\"> @{triggerOutputs()?['body/title']} </A><br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. \n",
-                                  "item/deliveryattempts": 0,
-                                  "item/statuscode": 1,
-                                  "item/subject": "ACCEPTED - A new SCAN case for your team has been accepted to SCAN"
-                                },
-                                "authentication": "@parameters('$authentication')"
-                              },
-                              "description": "Create an email record"
-                            },
-                            "Perform_a_bound_action": {
-                              "runAfter": {
-                                "Create_a_new_record": [
-                                  "Succeeded"
-                                ]
-                              },
-                              "metadata": {
-                                "operationMetadataId": "349ad9fb-e8c5-4808-a5ee-4fbfecd440c4"
-                              },
-                              "type": "OpenApiConnection",
-                              "inputs": {
-                                "host": {
-                                  "connectionName": "shared_commondataserviceforapps",
-                                  "operationId": "PerformBoundAction",
-                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                                },
-                                "parameters": {
-                                  "entityName": "emails",
-                                  "actionName": "Microsoft.Dynamics.CRM.SendEmail",
-                                  "recordId": "@outputs('Create_a_new_record')?['body/activityid']",
-                                  "item/IssueSend": true
-                                },
-                                "authentication": "@parameters('$authentication')"
-                              },
-                              "description": "Send an email"
-                            }
-                          },
-                          "runAfter": {},
-                          "metadata": {
-                            "operationMetadataId": "ce88e35a-7648-443b-8f21-39923c67449a"
-                          },
-                          "type": "Foreach"
-                        }
-                      },
-                      "runAfter": {
-                        "Get_Shared_Mailboxes_for_Person_and_Team": [
-                          "Succeeded"
-                        ]
-                      },
-                      "else": {
-                        "actions": {
-                          "Create_a_new_record_3": {
-                            "runAfter": {},
-                            "metadata": {
-                              "operationMetadataId": "d6d5092c-e710-41a9-bc6b-c7b849d9b9fd"
-                            },
-                            "type": "OpenApiConnection",
-                            "inputs": {
-                              "host": {
-                                "connectionName": "shared_commondataserviceforapps",
-                                "operationId": "CreateRecord",
-                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                              },
-                              "parameters": {
-                                "entityName": "emails",
-                                "item/activitypointer_activity_parties": [
-                                  {
-                                    "participationtypemask": 1,
-                                    "partyid@odata.bind": "queues(@{outputs('Get_record')?['body/_queueid_value']})"
-                                  },
-                                  {
-                                    "participationtypemask": 2,
-                                    "partyid@odata.bind": "contacts(@{items('Apply_to_each')?['_hs_person_value']})"
-                                  }
-                                ],
-                                "item/hs_createdbyflow": true,
-                                "item/description": "A new case has been accepted to SCAN:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nCase Title: <A HREF=\"@{variables('PortalCaseURL')}@{triggerOutputs()?['body/incidentid']}\"> @{triggerOutputs()?['body/title']} </A><br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. \n",
-                                "item/deliveryattempts": 0,
-                                "item/statuscode": 1,
-                                "item/subject": "ACCEPTED - A new SCAN case for your team has been accepted to SCAN"
-                              },
-                              "authentication": "@parameters('$authentication')"
-                            },
-                            "description": "Create an email record"
-                          },
-                          "Perform_a_bound_action_2": {
-                            "runAfter": {
-                              "Create_a_new_record_3": [
-                                "Succeeded"
-                              ]
-                            },
-                            "metadata": {
-                              "operationMetadataId": "410a6705-c612-402b-8260-24c10c280f20"
-                            },
-                            "type": "OpenApiConnection",
-                            "inputs": {
-                              "host": {
-                                "connectionName": "shared_commondataserviceforapps",
-                                "operationId": "PerformBoundAction",
-                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                              },
-                              "parameters": {
-                                "entityName": "emails",
-                                "actionName": "Microsoft.Dynamics.CRM.SendEmail",
-                                "recordId": "@outputs('Create_a_new_record_3')?['body/activityid']",
-                                "item/IssueSend": true
-                              },
-                              "authentication": "@parameters('$authentication')"
-                            },
-                            "description": "Send an email"
-                          }
-                        }
-                      },
-                      "expression": {
-                        "not": {
-                          "equals": [
-                            "@empty(outputs('Get_Shared_Mailboxes_for_Person_and_Team')?['body/value'])",
-                            "@true"
-                          ]
-                        }
-                      },
-                      "metadata": {
-                        "operationMetadataId": "c5cf3554-b6ad-413d-8b16-fff36aa996bb"
-                      },
-                      "type": "If"
-                    }
-                  },
+                "Add_Agency_Person_to_Email_To_list": {
                   "runAfter": {},
-                  "else": {
-                    "actions": {
-                      "Condition_3": {
-                        "actions": {
-                          "Create_a_new_record_2": {
-                            "runAfter": {},
-                            "metadata": {
-                              "operationMetadataId": "b6769013-8b81-43d7-b40a-f592395e72b6"
-                            },
-                            "type": "OpenApiConnection",
-                            "inputs": {
-                              "host": {
-                                "connectionName": "shared_commondataserviceforapps",
-                                "operationId": "CreateRecord",
-                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                              },
-                              "parameters": {
-                                "entityName": "emails",
-                                "item/activitypointer_activity_parties": [
-                                  {
-                                    "participationtypemask": 1,
-                                    "partyid@odata.bind": "queues(@{outputs('Get_record')?['body/_queueid_value']})"
-                                  },
-                                  {
-                                    "participationtypemask": 2,
-                                    "partyid@odata.bind": "systemusers(@{items('Apply_to_each')?['_hs_user_value']})"
-                                  }
-                                ],
-                                "item/hs_createdbyflow": true,
-                                "item/description": "A new case has been accepted to SCAN:<br>\nSCAN Team: @{outputs('Get_record')?['body/name']}<br>\nCase Title: <A HREF=\"@{variables('CrmCaseURL')}@{triggerOutputs()?['body/incidentid']}\"> @{triggerOutputs()?['body/title']} </A><br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. \n",
-                                "item/deliveryattempts": 0,
-                                "item/statuscode": 1,
-                                "item/subject": "ACCEPTED - A new SCAN case for your team has been accepted to SCAN"
-                              },
-                              "authentication": "@parameters('$authentication')"
-                            }
-                          },
-                          "Perform_a_bound_action_3": {
-                            "runAfter": {
-                              "Create_a_new_record_2": [
-                                "Succeeded"
-                              ]
-                            },
-                            "metadata": {
-                              "operationMetadataId": "9450af5e-4a58-461e-a327-2d97149b2e73"
-                            },
-                            "type": "OpenApiConnection",
-                            "inputs": {
-                              "host": {
-                                "connectionName": "shared_commondataserviceforapps",
-                                "operationId": "PerformBoundAction",
-                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                              },
-                              "parameters": {
-                                "entityName": "emails",
-                                "actionName": "Microsoft.Dynamics.CRM.SendEmail",
-                                "recordId": "@outputs('Create_a_new_record_2')?['body/activityid']",
-                                "item/IssueSend": true
-                              },
-                              "authentication": "@parameters('$authentication')"
-                            }
-                          }
-                        },
-                        "runAfter": {},
-                        "expression": {
-                          "not": {
-                            "equals": [
-                              "@items('Apply_to_each')?['_hs_user_value']",
-                              "@null"
-                            ]
-                          }
-                        },
-                        "metadata": {
-                          "operationMetadataId": "a5bbb08c-e91f-4021-94f7-ff16cdb93b05"
-                        },
-                        "type": "If"
-                      }
-                    }
-                  },
-                  "expression": {
-                    "not": {
-                      "equals": [
-                        "@items('Apply_to_each')?['_hs_person_value']",
-                        "@null"
-                      ]
-                    }
-                  },
                   "metadata": {
-                    "operationMetadataId": "fc426996-8d0e-4df6-8c2d-61e877eec2e1"
+                    "operationMetadataId": "750922e0-f370-41ba-ad24-07c3eb959715"
                   },
-                  "type": "If",
-                  "description": "Agency User field is not empty"
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "Email To",
+                    "value": "contacts(@{items('Get_Email_List_from_Team_Memberships')?['_hs_person_value']})"
+                  }
                 }
               },
               "runAfter": {},
-              "metadata": {
-                "operationMetadataId": "a6548167-e6cb-4ecb-af52-b4d2a34845a2"
+              "else": {
+                "actions": {
+                  "Check_for_DCSYW_User": {
+                    "actions": {
+                      "Add_DCSYW_User_to_EmailTo_List": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "e890de9b-cec7-44ad-ae23-e777af70f628"
+                        },
+                        "type": "AppendToArrayVariable",
+                        "inputs": {
+                          "name": "Email To",
+                          "value": "systemusers(@{items('Get_Email_List_from_Team_Memberships')?['_hs_user_value']})"
+                        }
+                      }
+                    },
+                    "runAfter": {},
+                    "expression": {
+                      "not": {
+                        "equals": [
+                          "@items('Get_Email_List_from_Team_Memberships')?['_hs_user_value']",
+                          "@null"
+                        ]
+                      }
+                    },
+                    "metadata": {
+                      "operationMetadataId": "ecb4a269-7642-4061-bc5e-e9bec2be6314"
+                    },
+                    "type": "If"
+                  }
+                }
               },
-              "type": "Foreach"
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@items('Get_Email_List_from_Team_Memberships')?['_hs_person_value']",
+                    "@null"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "16f4c90b-577c-4d79-8b17-681d9f46aa86"
+              },
+              "type": "If"
             }
           },
           "runAfter": {
-            "List_records": [
+            "Get_Team_Memberships_for_Current_Meeting_Schedule": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "df336625-5626-4e28-bcd5-904688300e9a"
+          },
+          "type": "Foreach"
+        },
+        "Check_for_Agency_Referrer": {
+          "actions": {
+            "Add_Agency_Referrer_to_Email_To_list": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "0e594212-4bbb-4df4-9241-bf7d0b40dfb2"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Email To",
+                "value": "contacts(@{triggerOutputs()?['body/_hs_referringuser_value']})"
+              }
+            }
+          },
+          "runAfter": {
+            "Set_Portal_Base_Url": [
               "Succeeded"
             ]
           },
           "else": {
             "actions": {
-              "Terminate": {
-                "runAfter": {},
-                "metadata": {
-                  "operationMetadataId": "49c02c51-ee7e-4a23-bead-d98f3b2ae29a"
+              "Check_for_DCSYW_Referrer": {
+                "actions": {
+                  "Add_DCSYW_Referrer_to_Email_To_List": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "ebfe7fdb-9673-4f87-be21-0a2958189918"
+                    },
+                    "type": "AppendToArrayVariable",
+                    "inputs": {
+                      "name": "Email To",
+                      "value": "systemusers(@{triggerOutputs()?['body/_hs_referringinternaluser_value']})"
+                    }
+                  }
                 },
-                "type": "Terminate",
-                "inputs": {
-                  "runStatus": "Cancelled"
-                }
+                "runAfter": {},
+                "expression": {
+                  "not": {
+                    "equals": [
+                      "@triggerOutputs()?['body/_hs_referringinternaluser_value']",
+                      "@null"
+                    ]
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "57c4cf1e-b1fe-4ca3-a1cc-4beeb4ba3b7f"
+                },
+                "type": "If"
               }
             }
           },
           "expression": {
             "not": {
               "equals": [
-                "@empty(outputs('List_records')?['body'])",
-                "@true"
+                "@triggerOutputs()?['body/_hs_referringuser_value']",
+                "@null"
               ]
             }
           },
           "metadata": {
-            "operationMetadataId": "951ae1e1-7a78-4d47-9542-83636808d6e6"
+            "operationMetadataId": "e48f15f3-ea08-4532-8bd5-4ae473cdd021"
           },
-          "type": "If",
-          "description": "Team Membership list is not empty"
+          "type": "If"
         },
-        "List_records": {
+        "Has_Email_To_list": {
+          "actions": {
+            "Remove_duplicates_from_email_list": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "f341f493-5457-4aa6-97e6-1227c6cc2ca7"
+              },
+              "type": "Compose",
+              "inputs": "@union(variables('Email To'), variables('Email To'))"
+            },
+            "Set_Email_To": {
+              "runAfter": {
+                "Remove_duplicates_from_email_list": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "050a0281-b99f-450f-9d0c-f796b0a580a4"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Email To",
+                "value": "@outputs('Remove_duplicates_from_email_list')"
+              }
+            }
+          },
           "runAfter": {
-            "Get_record_2": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "9ea00dd6-cc7d-4bbd-87b0-f206b2b9e6f0"
-          },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataservice",
-              "operationId": "GetItems_V2",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-            },
-            "parameters": {
-              "dataset": "default.cds",
-              "table": "hs_portalteammemberships",
-              "$filter": "_hs_case_value eq @{triggerOutputs()?['body/incidentid']}  and statecode eq 0"
-            },
-            "authentication": "@parameters('$authentication')"
-          },
-          "description": "Get list of Team Memberships"
-        },
-        "Get_record": {
-          "runAfter": {
-            "Condition_4": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "3a6a4032-9aad-4bae-b0dc-3fa2d75be1fa"
-          },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataservice",
-              "operationId": "GetItem_V2",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-            },
-            "parameters": {
-              "dataset": "default.cds",
-              "table": "teams",
-              "id": "@triggerOutputs()?['body/_hs_team_value']"
-            },
-            "authentication": "@parameters('$authentication')"
-          },
-          "description": "Get Team associated with this Case"
-        },
-        "Get_record_2": {
-          "runAfter": {
-            "Get_record": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "fc66908b-c7af-4e14-8546-f85bb243757c"
-          },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataservice",
-              "operationId": "GetItem_V2",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-            },
-            "parameters": {
-              "dataset": "default.cds",
-              "table": "hs_teammeetingplans",
-              "id": "@outputs('Get_record')?['body/_hs_currentmeetingschedule_value']"
-            },
-            "authentication": "@parameters('$authentication')"
-          },
-          "description": "Get current Team Meeting Schedule"
-        },
-        "Condition_4": {
-          "actions": {},
-          "runAfter": {
-            "Apply_to_each_4": [
+            "Get_Email_List_from_Team_Memberships": [
               "Succeeded"
             ]
           },
           "else": {
             "actions": {
-              "Terminate_2": {
+              "Terminate_3": {
                 "runAfter": {},
                 "metadata": {
-                  "operationMetadataId": "9b1e8f08-f45b-40eb-affd-512e14907354"
+                  "operationMetadataId": "81256589-0a57-4e47-8f10-c52f4b3c008e"
                 },
                 "type": "Terminate",
                 "inputs": {
@@ -509,146 +378,178 @@
             }
           },
           "expression": {
-            "equals": [
-              "@triggerOutputs()?['body/hs_casescope']",
-              717710000
+            "greater": [
+              "@length(variables('Email To'))",
+              0
             ]
           },
           "metadata": {
-            "operationMetadataId": "f061dc9e-bee2-4d23-b736-91a412c06e40"
+            "operationMetadataId": "79a074d5-3aed-4c2e-886e-aeccafe5f779"
           },
-          "type": "If",
-          "description": "Case scope is Family"
+          "type": "If"
         },
-        "Initialize_variable": {
-          "runAfter": {},
+        "Declare_Email_To_variable": {
+          "runAfter": {
+            "Set_Email_Sender_variable": [
+              "Succeeded"
+            ]
+          },
           "metadata": {
-            "operationMetadataId": "271ed8b9-9e66-43a3-9671-bc0e47366121"
+            "operationMetadataId": "fab22f80-5bf8-4183-9d5c-bb97f2e96074"
           },
           "type": "InitializeVariable",
           "inputs": {
             "variables": [
               {
-                "name": "PortalCaseURL",
-                "type": "string"
+                "name": "Email To",
+                "type": "array"
               }
             ]
           }
         },
-        "Initialize_variable_2": {
+        "Send_emails": {
+          "foreach": "@variables('Email To')",
+          "actions": {
+            "ToRecipient": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "513762a3-88ea-4b87-bb37-50e749836e44"
+              },
+              "type": "Compose",
+              "inputs": "@item()"
+            },
+            "Send_email": {
+              "runAfter": {
+                "Set_Case_Record_Url": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "796ce388-1969-4d21-b6b7-568be451de40"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_2",
+                  "operationId": "PerformUnboundAction",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "actionName": "hs_SendTemplatedEmail",
+                  "item/TemplateId": "@variables('Email Template ID')",
+                  "item/Sender": "@variables('Email Sender')",
+                  "item/ToRecipient": "@outputs('ToRecipient')",
+                  "item/Regarding": "@variables('Email Regarding')",
+                  "item/MailMerge": "{ \"tokens\": [\n{ \"token\": \"#RecordUrl#\", \"valStr\": \"@{outputs('Set_Case_Record_Url')}\" } ] }",
+                  "item/UseSharedMailbox": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Set_Record_Base_Url": {
+              "runAfter": {
+                "ToRecipient": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "43a43663-63b4-4fc4-9147-6dbd8892e742"
+              },
+              "type": "Compose",
+              "inputs": "@if(contains(outputs('ToRecipient'),'contacts('),variables('Portal Case Url'),variables('Crm Case Url'))"
+            },
+            "Get_Case_Title": {
+              "runAfter": {
+                "Set_Record_Base_Url": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "47073557-638e-4752-b94c-4ba1a0f82a4c"
+              },
+              "type": "Compose",
+              "inputs": "@replace(triggerOutputs()?['body/title'],'\"','\\\"')"
+            },
+            "Set_Case_Record_Url": {
+              "runAfter": {
+                "Get_Case_Title": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1a40e03b-b0f2-4d05-89cd-f8763db2b116"
+              },
+              "type": "Compose",
+              "inputs": "<a href='@{outputs('Set_Record_Base_Url')}@{triggerOutputs()?['body/incidentid']}'>@{outputs('Get_Case_Title')}</a>"
+            }
+          },
           "runAfter": {
-            "Initialize_variable": [
+            "Has_Email_To_list": [
               "Succeeded"
             ]
           },
           "metadata": {
-            "operationMetadataId": "f9822c75-5a87-4e55-99c9-1bdd24710793"
+            "operationMetadataId": "9bf14a84-18c7-4f5c-be43-13db99b9ce07"
+          },
+          "type": "Foreach"
+        },
+        "Get_Portal_URL_from_Parameters": {
+          "runAfter": {
+            "Declare_Email_To_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "97f51e3d-336a-4a79-967f-23dbc0763619"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_parameters",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_parameter\">\n    <attribute name=\"hs_parameterid\" />\n    <attribute name=\"hs_value\" />\n    <attribute name=\"hs_key\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_key\" operator=\"eq\" value=\"Portal_URL\" />\n    </filter>\n  </entity>\n</fetch>",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Declare_Portal_Url": {
+          "runAfter": {
+            "Declare_Crm_Case_Url": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4ae9f85a-979b-4c37-99d3-c3d073b91691"
           },
           "type": "InitializeVariable",
           "inputs": {
             "variables": [
               {
-                "name": "CrmCaseURL",
+                "name": "Portal Case Url",
                 "type": "string"
               }
             ]
           }
         },
-        "List_records_2": {
+        "Set_Portal_Base_Url": {
           "runAfter": {
-            "Initialize_variable_2": [
+            "Get_Portal_URL_from_Parameters": [
               "Succeeded"
             ]
           },
           "metadata": {
-            "operationMetadataId": "40102fd9-5d8e-4d95-b3d1-ac9d170e10b8"
+            "operationMetadataId": "d527a790-cf02-4377-a920-31ad9d645a41"
           },
-          "type": "OpenApiConnection",
+          "type": "SetVariable",
           "inputs": {
-            "host": {
-              "connectionName": "shared_commondataserviceforapps_1",
-              "operationId": "ListRecords",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-            },
-            "parameters": {
-              "entityName": "hs_configurations",
-              "$filter": "hs_key eq 'PortalCaseURL'"
-            },
-            "authentication": "@parameters('$authentication')"
+            "name": "Portal Case Url",
+            "value": "@{first(body('Get_Portal_URL_from_Parameters')?['value'])?['hs_value']}SCANTeamCases/SCANTeamCaseForm/?id="
           }
-        },
-        "Apply_to_each_3": {
-          "foreach": "@outputs('List_records_2')?['body/value']",
-          "actions": {
-            "Set_variable": {
-              "runAfter": {},
-              "metadata": {
-                "operationMetadataId": "f252e42d-a51d-4241-ad03-cd38c1548509"
-              },
-              "type": "SetVariable",
-              "inputs": {
-                "name": "PortalCaseURL",
-                "value": "@items('Apply_to_each_3')?['hs_value']"
-              }
-            }
-          },
-          "runAfter": {
-            "List_records_2": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "4e3ea5e0-7184-4d38-b73d-fde1ac44da07"
-          },
-          "type": "Foreach"
-        },
-        "List_records_3": {
-          "runAfter": {
-            "Apply_to_each_3": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "c0ab09ec-01a4-4b37-856f-b8fedd97993b"
-          },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataserviceforapps_1",
-              "operationId": "ListRecords",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-            },
-            "parameters": {
-              "entityName": "hs_configurations",
-              "$filter": "hs_key eq 'CrmCaseURL'"
-            },
-            "authentication": "@parameters('$authentication')"
-          }
-        },
-        "Apply_to_each_4": {
-          "foreach": "@outputs('List_records_3')?['body/value']",
-          "actions": {
-            "Set_variable_2": {
-              "runAfter": {},
-              "metadata": {
-                "operationMetadataId": "94d7bbcd-441e-455c-8cb2-0dbffc1cb33f"
-              },
-              "type": "SetVariable",
-              "inputs": {
-                "name": "CrmCaseURL",
-                "value": "@items('Apply_to_each_4')?['hs_value']"
-              }
-            }
-          },
-          "runAfter": {
-            "List_records_3": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "74f5dd6e-66fb-474d-a85c-0f65788562db"
-          },
-          "type": "Foreach"
         }
       },
       "outputs": {}
