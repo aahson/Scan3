@@ -18,7 +18,7 @@
   <SdkMessageProcessingStepImages>
     <SdkMessageProcessingStepImage Name="RDPreSaveImage">
       <SdkMessageProcessingStepImageId>{c8ccddb7-2603-ed11-82e6-002248180fed}</SdkMessageProcessingStepImageId>
-      <Attributes>hs_recommendation,hs_status,hs_statusrationale</Attributes>
+      <Attributes>hs_dcsywresponsible,hs_doeresponsible,hs_qhealthresponsible,hs_qpsresponsible,hs_recommendation,hs_status,hs_statusrationale,hs_timeframe,hs_timeframedueby</Attributes>
       <EntityAlias>RDPreSaveImage</EntityAlias>
       <ImageType>0</ImageType>
       <MessagePropertyName>Target</MessagePropertyName>
