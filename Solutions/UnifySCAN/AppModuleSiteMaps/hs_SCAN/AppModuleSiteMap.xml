@@ -31,7 +31,7 @@
           </Titles>
         </SubArea>
         <SubArea Id="NewSubArea_c6ed7fd" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="account" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
-        <SubArea Id="NewSubArea_a9ebaf25" ResourceId="SitemapDesigner.NewSubArea" Icon="/_imgs/imagestrips/transparent_spacer.gif" Url="https://apps.powerapps.com/play/bfa7f865-d063-4c8f-8f33-97073b93c26a?tenantId=95b907c2-752b-4850-88ad-86939ce522f0&amp;source=portal&amp;screenColor=rgba(0, 176, 240, 1)&amp;HideNavbar=true" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+        <SubArea Id="NewSubArea_a9ebaf25" ResourceId="SitemapDesigner.NewSubArea" Icon="/_imgs/imagestrips/transparent_spacer.gif" Url="$webresource:hs_peoplesearchhtml" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
           <Titles>
             <Title LCID="1033" Title="Person Search" />
           </Titles>

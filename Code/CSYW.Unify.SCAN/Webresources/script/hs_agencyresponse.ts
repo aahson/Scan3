@@ -6,7 +6,7 @@
             this.SetDefaultAgencyToDCSYW(executionContext);
             this.SetDCSYWUserFiedlVisibility(executionContext);
             //OnChange events
-            hs_respondingagency.addOnChange((e) => this.SetRespondingFieldsVisibility(e));
+            hs_respondingagency.addOnChange((e) => this.SetRespondingFieldsVisibility(e)); 
         }
 
         /**

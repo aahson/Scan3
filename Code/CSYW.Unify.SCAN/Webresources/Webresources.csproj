@@ -70,13 +70,25 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include=".eslintrc.js" />
     <Content Include="images\hs_add_icon.svg" />
+    <Content Include="rollup.config.js" />
     <Content Include="Web.config" />
+    <TypeScriptCompile Include="script\Common\Helpers.ts" />
+    <TypeScriptCompile Include="script\Common\FilterPersonsByAgency.ts" />
+    <TypeScriptCompile Include="script\hs_portalteammembership\Main.ts" />
+    <TypeScriptCompile Include="script\hs_portalteammembership\QuickCreate.ts" />
+    <TypeScriptCompile Include="script\hs_recommendationdetail\Main.ts" />
+    <TypeScriptCompile Include="script\hs_recommendation\Main.ts" />
+    <TypeScriptCompile Include="script\incident\RibbonCommand.ts" />
+    <TypeScriptCompile Include="types\Xrm.ts" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="package.json" />
+    <Content Include="package-lock.json" />
     <None Include="packages.config" />
     <Content Include="tsconfig.json" />
     <Content Include="README.MD" />
@@ -89,6 +101,7 @@
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="script\case_scan.ts" />
+    <TypeScriptCompile Include="script\contact\Main.ts" />
     <TypeScriptCompile Include="script\hs_agencyresponse.ts" />
     <TypeScriptCompile Include="script\hs_agendaitem.ts" />
     <TypeScriptCompile Include="script\hs_attendance\Main.ts" />
@@ -100,7 +113,6 @@
     <TypeScriptCompile Include="script\hs_outcome\QuickCreate.ts" />
     <TypeScriptCompile Include="script\hs_powerapps.ts" />
     <TypeScriptCompile Include="script\incident\incident_bpf.ts" />
-    <TypeScriptCompile Include="types\Xrm.ts" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />

@@ -173,6 +173,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Tables\email\SendTemplatedEmailBusinessLogicTest.cs" />
     <Compile Include="Tables\hs_agendaitem\AddAttendeesToAgendaItemOnCreate.cs" />
     <Compile Include="Tables\hs_conditionsaddressed\CreateConditionsAddressedOnCreate.cs" />
     <Compile Include="Tables\incident\CreateSubjectChildToReferralOnCreateTest.cs" />

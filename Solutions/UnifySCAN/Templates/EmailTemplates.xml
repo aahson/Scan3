@@ -7,8 +7,83 @@
     <subjectpresentationxml></subjectpresentationxml>
     <templatetypecode>112</templatetypecode>
     <body></body>
-    <title>Notify Approver and Referrer of SCAN Rejection</title>
+    <title>SCAN Send Email - Notify Approver and Referrer of SCAN Rejection</title>
     <description>Called by the "Send Email - Notify Approver and Referrer of SCAN Rejection" SCAN cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
+    <templateid>{d6994b14-0504-ed11-82e5-00224814ae3d}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>8</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - Notify Approver of Information Form Submission</title>
+    <description>Called by the "Send Email - Notify Approver of Information Form Submission" SCAN cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
+    <templateid>{92be1d1d-4606-ed11-82e5-002248180fcf}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>8</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - Notify of Agency Response</title>
+    <description>Called by the "Send Email - Notify of Agency Response" SCAN cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
+    <templateid>{915a1228-2c07-ed11-82e5-002248180d76}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>112</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - Notify Referrer of Approval Status- Approved</title>
+    <description>Called by the "SCAN Send Email - Notify Referrer of Approval Status" SCAN cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
+    <templateid>{6eb7a4ee-3507-ed11-82e5-002248180d76}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>112</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - Notify Referrer of Approval Status- Returned</title>
+    <description>Called by the "SCAN Send Email - Notify Referrer of Approval Status" SCAN cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
+    <templateid>{1cd5ffec-2907-ed11-82e5-002248180e3c}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>112</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - On Case Accept</title>
+    <description>Called by the "Send Email - On Case Accept" SCAN cloud flow</description>
     <presentationxml></presentationxml>
     <languagecode>1033</languagecode>
     <generationtypecode>0</generationtypecode>

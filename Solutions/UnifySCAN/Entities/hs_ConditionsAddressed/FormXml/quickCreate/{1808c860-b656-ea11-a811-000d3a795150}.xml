@@ -28,11 +28,11 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{ae928747-7e43-7513-da15-abd02db66c62}" showlabel="true" locklevel="0" ordinalvalue="10001" solutionaction="Added">
+                      <cell id="{ae928747-7e43-7513-da15-abd02db66c62}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10001" solutionaction="Added">
                         <labels>
                           <label description="Other Details" languagecode="1033" />
                         </labels>
-                        <control id="hs_details" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_details" disabled="false" />
+                        <control id="hs_details" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_details" disabled="false" uniqueid="{4941a06a-b8b9-915e-0453-9490d826da55}" />
                       </cell>
                     </row>
                   </rows>

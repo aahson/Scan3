@@ -7,6 +7,7 @@ using Microsoft.Xrm.Sdk;
 using CSYW.Unify.SCAN.EarlyBoundClasses;
 using Microsoft.Xrm.Sdk.Query;
 
+
 namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
 {
     public class AgendaItemBusinessLogic
@@ -55,7 +56,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
             tmQuery.ColumnSet = new ColumnSet(hs_PortalTeamMembership.Fields.hs_Person, hs_PortalTeamMembership.Fields.hs_Team,
                 hs_PortalTeamMembership.Fields.hs_Agency, hs_PortalTeamMembership.Fields.hs_User, hs_PortalTeamMembership.Fields.hs_Role);
             tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.hs_TeamMeetingSchedule, ConditionOperator.Equal, teamRecord.hs_CurrentMeetingSchedule.Id);
-            tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.hs_Role, ConditionOperator.NotEqual, (int) hs_Role.NonAttendingTeamMember);
+            tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.hs_Role, ConditionOperator.NotEqual, (int)hs_Role.NonAttendingTeamMember);
             tmQuery.Criteria.AddCondition(hs_PortalTeamMembership.Fields.StateCode, ConditionOperator.Equal, (int)hs_PortalTeamMembershipState.Active);
 
             var tmRecords = svc.RetrieveMultiple(tmQuery);
@@ -125,6 +126,76 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
                         attendee.hs_Incident = null;
 
                     svc.Create(attendee);
+                }
+            }
+        }
+
+        public void AddRecommendationsFromCase(EarlyBoundClasses.hs_agendaitem aItem)
+        {
+
+            Guid caseReference = aItem.hs_Case.Id;
+
+            if (caseReference != null)
+            {
+                QueryExpression query = new QueryExpression
+                {
+                    EntityName = "hs_recommendation",
+                    ColumnSet = new ColumnSet("statuscode", "hs_details", "hs_responsibleagencies", "hs_name", "hs_statusrationale",
+                                                "hs_doeresponsible", "hs_qpsresponsible", "hs_qhealthresponsible", "hs_dcsywresponsible"
+                    ),
+                    Criteria = new FilterExpression
+                    {
+                        Conditions =
+                        {
+                            new ConditionExpression
+                            {
+                                AttributeName = "hs_case",
+                                Operator = ConditionOperator.Equal,
+                                Values = { caseReference }
+                            },
+                            new ConditionExpression
+                            {
+                                AttributeName = "statuscode",
+                                Operator = ConditionOperator.NotEqual,
+                                Values = { 717710002 }
+                            },
+                            new ConditionExpression
+                            {
+                                AttributeName = "statuscode",
+                                Operator = ConditionOperator.NotEqual,
+                                Values = { 717710003 }
+                            },
+                            new ConditionExpression
+                            {
+                                AttributeName = "statuscode",
+                                Operator = ConditionOperator.NotEqual,
+                                Values = { 717710004 }
+                            }
+                        }
+                    }
+                };
+
+                EntityCollection caseRecommendations = svc.RetrieveMultiple(query);
+
+                foreach (Entity recommendation in caseRecommendations.Entities)
+                {
+                    Entity recommendationDetail = new Entity("hs_recommendationdetail");
+                    OptionSetValue rStatus = recommendation.GetAttributeValue<OptionSetValue>("statuscode");
+                    recommendationDetail.Attributes.Add("hs_status", rStatus);
+                    recommendationDetail.Attributes.Add("hs_name", recommendation.GetAttributeValue<string>("hs_name"));
+                    recommendationDetail.Attributes.Add("hs_detail", recommendation.GetAttributeValue<string>("hs_details"));
+                    recommendationDetail.Attributes.Add("hs_statusrationale", recommendation.GetAttributeValue<string>("hs_statusrationale"));
+                    recommendationDetail.Attributes.Add("hs_doeresponsible", recommendation.GetAttributeValue<bool>("hs_doeresponsible"));
+                    recommendationDetail.Attributes.Add("hs_qpsresponsible", recommendation.GetAttributeValue<bool>("hs_qpsresponsible"));
+                    recommendationDetail.Attributes.Add("hs_qhealthresponsible", recommendation.GetAttributeValue<bool>("hs_qhealthresponsible"));
+                    recommendationDetail.Attributes.Add("hs_dcsywresponsible", recommendation.GetAttributeValue<bool>("hs_dcsywresponsible"));
+
+                    //   recommendationDetail.Attributes.Add("hs_responsibleagencies", recommendation.GetAttributeValue<string>("hs_responsibleagencies"));
+                    recommendationDetail.Attributes.Add("hs_case", new EntityReference("incident", caseReference));
+                    recommendationDetail.Attributes.Add("hs_agendaitem", new EntityReference("hs_agendaitem", aItem.Id));
+                    recommendationDetail.Attributes.Add("hs_recommendation", new EntityReference("hs_recommendation", recommendation.Id));
+                    svc.Create(recommendationDetail);
+
                 }
             }
         }

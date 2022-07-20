@@ -94,7 +94,9 @@
                     console.log(success);
                 },
                 function (error) {
-                    console.log(error);
+
+                    Unify.SCAN.Common.Helpers.OpenAlertDialog("Error", error.message + "\n\n\n" + error.raw);
+
                 });
         }
        
