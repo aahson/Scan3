@@ -17,6 +17,9 @@
     <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_conditionsaddressed.CreateConditionsAddressedOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="4a0f05bc-92d7-42d1-882c-448010e17db0" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_conditionsaddressed.CreateConditionsAddressedOnCreate">
       <FriendlyName>11c7bee7-f611-4577-aa20-1a9710e3a007</FriendlyName>
     </PluginType>
+    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail.GenerateResponsibleAgenciesPreUpdate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="fc555a80-8596-48ca-b0c3-1bf93b888af6" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail.GenerateResponsibleAgenciesPreUpdate">
+      <FriendlyName>260f754e-2f5b-410c-8fa8-24078d170211</FriendlyName>
+    </PluginType>
     <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail.SetRecommendationStatusOnUpdate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="15c98228-86a5-4cd6-9a35-6b653e7a116c" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail.SetRecommendationStatusOnUpdate">
       <FriendlyName>b7de61c3-e75a-4610-9e21-07058ef281b0</FriendlyName>
     </PluginType>
