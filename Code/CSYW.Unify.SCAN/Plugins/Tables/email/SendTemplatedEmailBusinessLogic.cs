@@ -159,6 +159,14 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             SetEmailField(emailEnt, Email.Fields.Cc, ccRecipientActivityParties);
             SetEmailField(emailEnt, Email.Fields.Bcc, bccRecipientActivityParties);
 
+            // Check if there are still email recipents after the filtering, e.g. after removal of duplicates, Do Not Email persons & persons with no email address. 
+            if (emailEnt[Email.Fields.To] == null && emailEnt[Email.Fields.Cc] == null && emailEnt[Email.Fields.Bcc] == null)
+            {
+                tracingService.Trace($"Skipping because no valid email recipients were found");
+                // TODO: add another plugin action output parameter so the reason for the skip can be sent back to cloud flow.
+                return null; // Nothing to do. 
+            }
+
             ////////////////////////////////
             /// Mail merge
 
@@ -234,26 +242,25 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                     var doNotEmail = personEnt.DoNotEMail ?? false;
                     tracingService.Trace($"Is a person email recipient: fullName = {personEnt.FullName}, doNotEmail = {doNotEmail}");
 
-                    if (doNotEmail) // Person flagged as not to recieve emails.
+                    if (doNotEmail) // Person flagged as not to be sent emails.
                     {
                         tracingService.Trace($"Person is flagged as Do Not Email so excluding them from the email recipients");
                         activityPartyEnts.Remove(activityPartyEnt); // Remove the person from the email recipients.
                         continue; // Skip.
-                    } 
-                    
-                    if (useSharedMailbox) // Check for shared mailboxes. Currently this plugin only supports shared mailboxes linked to person records.
+                    }
+                     
+                    // Check for shared mailboxes. 
+                    // If a person has a shared mailbox then use that instead of their normal email address.
+                    // Currently this plugin only supports shared mailboxes linked to person records.
+                    if (useSharedMailbox)
                     {
                         var sharedMailBoxEnts = GetSharedMailBoxesForPerson(party.Id);
                         tracingService.Trace($"Found {sharedMailBoxEnts?.Count ?? 0} shared mailboxes for the person");
 
+                        int sharedMailBoxesAdded = 0;
                         if (sharedMailBoxEnts != null && sharedMailBoxEnts.Count > 0) // Person has shared mailboxes.
                         {
-                            // Use the person's share mailboxes instead of their normal email address, i.e.
-                            // remove the person from the email recipients then add the person's shared mailboxes.
-
-                            tracingService.Trace($"Person {sharedMailBoxEnts.Count} shared mailboxes so removing their normal email address from the email recipients");
-                            activityPartyEnts.Remove(activityPartyEnt); // Remove the person from the email recipients.
-
+                            // Add the person's shared mailboxes to the email list.
                             foreach (var sharedMailBoxEnt in sharedMailBoxEnts)
                             {
                                 if (sharedMailBoxEnt?.hs_Queue != null)
@@ -264,9 +271,28 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                                     Entity newActivityPartyEnt = new Entity("activityparty");
                                     newActivityPartyEnt["partyid"] = sharedMailBoxEnt.hs_Queue;
                                     activityPartyEnts.Add(newActivityPartyEnt);
+
+                                    sharedMailBoxesAdded++;
                                 }
                             }
                         }
+
+                        // Remove the person's normal email adddress from the email list if their shared mailbox was added.
+                        if (sharedMailBoxesAdded > 0)
+                        {
+                            tracingService.Trace($"Person had {sharedMailBoxesAdded} shared mailboxes added so removing their normal email address from the email recipients");
+                            activityPartyEnts.Remove(activityPartyEnt); // Remove the person from the email recipients.
+                            continue; // Nothing else to do for this email address.
+                        }
+                    }
+
+                    // Check the person has an email address (emailaddress1). If they do not then
+                    // remove the person from the email list to prevent the error message "Could not find email address for recipient of type 'Contact' with ID 'xxxx'"
+                    if (String.IsNullOrWhiteSpace(personEnt.EMailAddress1))
+                    {
+                        tracingService.Trace($"Person has no email address (emailaddress1) so excluding them from the email recipients");
+                        activityPartyEnts.Remove(activityPartyEnt); // Remove the person from the email recipients.
+                        continue; // Skip.                       
                     }
                 }
 //              else if (logicalName == "systemuser") // Is a user.
@@ -429,6 +455,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             if (instantiateTemplateResponse?.EntityCollection?.Entities == null || instantiateTemplateResponse.EntityCollection.Entities.Count == 0)
             {
                 tracingService.Trace($"Cannot instantiate email template");
+                throw new ArgumentException($"Cannot instantiate email template with id {template.Id}");
             }
             else
             {
@@ -508,7 +535,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                     {
                         Id = q.Id,
                         FullName = q.FullName,
-                        DoNotEMail = q.DoNotEMail
+                        DoNotEMail = q.DoNotEMail,
+                        EMailAddress1 = q.EMailAddress1
                     })
                 ).ToList().FirstOrDefault();
             }
@@ -594,12 +622,12 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
             foreach (var token in tokens.tokens)
             {
-                if (!String.IsNullOrWhiteSpace(token.token))
+                if (!String.IsNullOrWhiteSpace(token.token) && content.Contains(token.token))
                 {
                     tracingService.Trace($"Replacing token {token.token} with {token.valStr}");
                     content = content.Replace(token.token, token.valStr);
                 }
-            }   
+            }
             return content;
         }
 
