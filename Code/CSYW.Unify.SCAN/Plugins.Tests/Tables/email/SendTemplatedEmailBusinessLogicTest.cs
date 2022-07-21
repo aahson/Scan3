@@ -31,12 +31,6 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
     /// </summary>
     public class SendTemplatedEmailBusinessLogicTest
     {
-        private readonly IOrganizationService service;
-        private readonly ITracingService tracingService;
-        private readonly XrmFakedContext fakeContext;
-
-        private readonly SendTemplatedEmailBusinessLogic sendEmailBL;
-
         private readonly Guid TEMPLATE1_ID = new Guid("77170a20-f7e6-ec11-bb3d-0022481800c1"); // Email template "Notify Approver and Referrer of SCAN Rejection"
         private const string SENDER1 = "queues(d4522441-ddd0-ec11-a7b6-0022481800c1)";
         private const string REGARDING1 = "/incidents(289b7f79-ff87-4095-aec9-82ff54d25773)";
@@ -63,31 +57,44 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
     
         private const bool USE_SHARED_MAILBOX1 = true;
 
+        private readonly IOrganizationService service;
+        private readonly ITracingService tracingService;
+        private readonly XrmFakedContext fakeContext;
+
+        private readonly SendTemplatedEmailBusinessLogic sendEmailBL;
+        private Template template = null;
+        private Email instantiatedEmail = null;
+        private List<Entity> entitiesToPreLoad = null;
         private readonly Guid contact1Id = Guid.NewGuid();
         private readonly Guid contact2Id = Guid.NewGuid();
         private readonly Guid contact3Id = Guid.NewGuid();
         private readonly Guid contact4Id = Guid.NewGuid();
         private readonly Guid contact5Id = Guid.NewGuid();
 
-        private Template template = null;
-        private Entity_Ent entityIncident = null;
-        private Entity_Ent entityQueue = null;
-        private Entity_Ent entitySystemUser = null;
-        private Email instantiatedEmail = null;
-
-        private List<Entity> entitiesToPreLoad = null;
-
         public SendTemplatedEmailBusinessLogicTest()
         {
             entitiesToPreLoad = new List<Entity>();
+
+            ////////////////////////////////////////
+            /// Set up Fake Xrm Easy.
 
             fakeContext = new XrmFakedContext();
             var pluginContext = fakeContext.GetDefaultPluginContext();
             service = fakeContext.GetOrganizationService();
             tracingService = fakeContext.GetFakeTracingService();
 
-            /////////////////////////////
-            // Data setup
+            ////////////////////////////////////////
+            // Initialise an Email object with test data.
+
+            instantiatedEmail = new Email()
+            {
+                //ActivityId = Guid.NewGuid(),            // not set at this point.
+                Subject = SUBJECT1_INNER_XML,
+                Description = BOBY1_INNER_XML
+            };
+
+            ////////////////////////////////////////
+            // Populate the "template" table.
 
             template = new Template
             {
@@ -99,14 +106,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             };
             entitiesToPreLoad.Add(template);
 
-            instantiatedEmail = new Email()
-            {
-                //ActivityId = Guid.NewGuid(),            // not set at this point.
-                Subject = SUBJECT1_INNER_XML,
-                Description = BOBY1_INNER_XML
-            };
+            ////////////////////////////////////////
+            // Populate the "entity" table.
 
-            entityIncident = new Entity_Ent()
+            Entity_Ent entityIncident = new Entity_Ent()
             {
                 Id = Guid.NewGuid(),
                 LogicalName1 = "incident",               // Not to be confused with the OOTB LogicalName field which is "entity".
@@ -114,40 +117,100 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             };
             entitiesToPreLoad.Add(entityIncident);
 
-            entityQueue = new Entity_Ent()
+            Entity_Ent entityQueue = new Entity_Ent()
             {
                 Id = Guid.NewGuid(),
-                LogicalName1 = "queue",                 // Not to be confused with the OOTB LogicalName field which is "entity".
-                CollectionName = "queues"               // Not to be confused with the OOTB LogicalCollectionName field.
+                LogicalName1 = "queue",
+                CollectionName = "queues"
             };
             entitiesToPreLoad.Add(entityQueue);
 
-            entitySystemUser = new Entity_Ent()
+            Entity_Ent entitySystemUser = new Entity_Ent()
             {
                 Id = Guid.NewGuid(),
-                LogicalName1 = "systemuser",            // Not to be confused with the OOTB LogicalName field which is "entity".
-                CollectionName = "systemusers"          // Not to be confused with the OOTB LogicalCollectionName field.
+                LogicalName1 = "systemuser",
+                CollectionName = "systemusers"
             };
             entitiesToPreLoad.Add(entitySystemUser);
 
-            var contact = new Contact(new // trick to set the read-only field FullName.
+            Entity_Ent entityContact = new Entity_Ent()
+            {
+                Id = Guid.NewGuid(),
+                LogicalName1 = "contact",
+                CollectionName = "contacts"
+            };
+            entitiesToPreLoad.Add(entityContact);
+
+            ////////////////////////////////////
+            // Populate the "contact" table.
+
+            var contact1 = new Contact(new // the 'new' is a trick to set the read-only field FullName.
             {
                 Id = contact1Id,
-                FullName = "TestFirstName TestSurname",
-                DoNotEMail = false
+                FullName = "Test1_FirstName Test1_Surname",
+                DoNotEMail = false,
+                EMailAddress1 = "test1@acmetest.org"
             });
-            entitiesToPreLoad.Add(contact);
+            entitiesToPreLoad.Add(contact1);
 
+            var contact2 = new Contact(new
+            {
+                Id = contact2Id,
+                FullName = "Test2_FirstName Test2_Surname",
+                DoNotEMail = false,
+                EMailAddress1 = "test2@acmetest.org"
+            });
+            entitiesToPreLoad.Add(contact2);
 
-            ////////////////////////////////
+            var contact3 = new Contact(new
+            {
+                Id = contact3Id,
+                FullName = "Test3_FirstName Test3_Surname",
+                DoNotEMail = false,
+                EMailAddress1 = "test3@acmetest.org"
+            });
+            entitiesToPreLoad.Add(contact3);
+
+            var contact4 = new Contact(new
+            {
+                Id = contact4Id,
+                FullName = "Test4_FirstName Test4_Surname",
+                DoNotEMail = false,
+                EMailAddress1 = "test4@acmetest.org"
+            });
+            entitiesToPreLoad.Add(contact4);
+
+            var contact5 = new Contact(new
+            {
+                Id = contact5Id,
+                FullName = "Test5_FirstName Test5_Surname",
+                DoNotEMail = false,
+                // EMailAddress1 is defaulted to null. This will cause this person to be skipped in the plugin.
+            });
+            entitiesToPreLoad.Add(contact5);
+
+            ////////////////////////////////////
+            // Mock certain D365 Execute calls.
 
             fakeContext.AddExecutionMock<InstantiateTemplateRequest>(InstantiateTemplateResponseMock);
+
+            ////////////////////////////////////
+            // Initialise the business class
 
             sendEmailBL = new SendTemplatedEmailBusinessLogic(pluginContext, service, tracingService); // Business class being tested.
         }
 
+
+        /// <summary>
+        /// Mock the Excecute(<TemplateRequest>) calls.
+        /// </summary>
+        /// <param name="req">Ignored</param>
+        /// <returns>A TemplateResponse object as super type OrganizationResponse</returns>
         private OrganizationResponse InstantiateTemplateResponseMock(OrganizationRequest req)
         {
+            // See "Mocking unimplemented organisation requests in FakeXrmEasy"
+            //     http://www.bwmodular.org/blog/mocking-unimplemented-organisation-requests-in-fakexrmeasy
+   
             var response = new InstantiateTemplateResponse();
             response.Results["EntityCollection"] = new EntityCollection( // -> InstantiateTemplateResponse.EntityCollection
                     new List<Entity> { instantiatedEmail });
@@ -161,15 +224,21 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             Guid templateId = template.Id;
             string sender = "queues(d4522441-ddd0-ec11-a7b6-0022481800c1)";
             string regarding = "/incidents(289b7f79-ff87-4095-aec9-82ff54d25773)";
-            string toRecipient = $"systemusers({contact1Id})";
-            string ccRecipient = $"systemusers({contact1Id}), systemusers({contact1Id})"; // Test is removes this duplicate.
-            string bccRecipient = $"systemusers({contact3Id}), systemusers({contact4Id},systemusers({contact5Id})"; 
+            string toRecipient = $"contacts({contact1Id})";
+            string ccRecipient = $"contacts({contact1Id}), contacts({contact1Id})"; // Plugin will remove the duplicate.
+            string bccRecipient = $"contacts({contact1Id}), contacts({contact2Id},contacts({contact3Id})"; 
             string mailMerge = MAIL_MERGE1;
             bool useSharedMailbox = false;
-
+            
             fakeContext.Initialize(entitiesToPreLoad); // Load the prep db records.
-            Debug.WriteLine("Pre load: records: " + ConvertPreLoadedEntitiesToTraceMessage());
-    
+
+            Debug.WriteLine($"Pre load: records: {ConvertPreLoadedEntitiesToTraceMessage()}");
+            Debug.WriteLine($"sender = {sender}");
+            Debug.WriteLine($"regarding = {regarding}");
+            Debug.WriteLine($"toRecipient = {toRecipient}");
+            Debug.WriteLine($"ccRecipient = {ccRecipient}");
+            Debug.WriteLine($"bccRecipient = {bccRecipient}");
+
             // Act
             var emailId = sendEmailBL.SendEmail(
                 templateId: templateId,
@@ -188,12 +257,11 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             var emailResult = ConvertEmailToTraceMessage(email); // User friendly format.
             Debug.WriteLine("Post load: email: " + emailResult); 
 
- 
             Assert.NotNull(email.RegardingObjectId);
             //Assert.NotNull(email.Sender); // e.g. unifytestdev08scanteam@communities.qld.gov.au
             Assert.NotNull(email.From); // e.g. queue:d4522441-ddd0-ec11-a7b6-0022481800c1
             //Assert.NotNull(email.ToRecipients); // e.g. Caroline.Ferris @cyjma.qld.gov.au;
-            Assert.NotNull(email.To); // e.g systemuser:c8c623b9-59c7-ec11-a7b5-002248180fcf     
+            Assert.NotNull(email.To); // e.g contact:c8c623b9-59c7-ec11-a7b5-002248180fcf     
             Assert.NotNull(email.Cc);
             Assert.NotNull(email.Bcc);
             Assert.NotNull(email.Subject);
@@ -213,6 +281,38 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             Assert.Contains("ACME", email.Description);
 
             Debug.WriteLine("Finished");
+        }
+
+        [Fact]
+        public void PersonWithMissingEmailAddress_Positive()
+        {
+            // Arrange
+            Guid templateId = template.Id;
+            string sender = "queues(d4522441-ddd0-ec11-a7b6-0022481800c1)";
+            string regarding = "/incidents(289b7f79-ff87-4095-aec9-82ff54d25773)";
+            string toRecipient = $"contacts({contact5Id})"; // This person has no email address.
+            string ccRecipient = null;
+            string bccRecipient = null;
+            string mailMerge = null;
+            bool useSharedMailbox = false;
+
+            fakeContext.Initialize(entitiesToPreLoad); // Load the prep db records.
+
+            Debug.WriteLine("Pre load: records: " + ConvertPreLoadedEntitiesToTraceMessage());
+
+            // Act
+            var emailId = sendEmailBL.SendEmail(
+                templateId: templateId,
+                regarding: regarding,
+                sender: sender,
+                toRecipient: toRecipient,
+                ccRecipient: ccRecipient,
+                bccRecipient: bccRecipient,
+                mailMerge: mailMerge,
+                useSharedMailbox: useSharedMailbox);
+
+            // Assert
+            Assert.Null(emailId); // No email sent because person has no email address.
         }
 
         private Email GetEmail(Guid? emailId)
@@ -237,8 +337,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             return msg;
         }
 
-        // 
-        private static string ConvertActivityPartiesToTraceMessage(System.Collections.Generic.IEnumerable<Microsoft.Xrm.Sdk.Entity> activityParties)
+        /// <summary>
+        /// Convert the Activities into a string that is easy to use in a debug print.
+        /// </summary>
+        private static string ConvertActivityPartiesToTraceMessage(IEnumerable<Microsoft.Xrm.Sdk.Entity> activityParties)
         {
             string msg = "";
             if (activityParties != null && activityParties.Count() > 0)
@@ -253,6 +355,9 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             return msg;
         }
 
+        /// <summary>
+        /// Convert the records in the "entity" table into a string that is easy to use in a debug print.
+        /// </summary>
         private string ConvertPreLoadedEntitiesToTraceMessage()
         {
             var preLoadedEntities = (
