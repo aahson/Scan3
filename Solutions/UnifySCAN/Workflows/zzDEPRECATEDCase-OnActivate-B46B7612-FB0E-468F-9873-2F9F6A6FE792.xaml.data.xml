@@ -7,13 +7,12 @@
   <Mode>1</Mode>
   <Scope>4</Scope>
   <OnDemand>0</OnDemand>
-  <TriggerOnUpdateAttributeList>statecode</TriggerOnUpdateAttributeList>
   <TriggerOnCreate>0</TriggerOnCreate>
   <TriggerOnDelete>0</TriggerOnDelete>
   <AsyncAutodelete>0</AsyncAutodelete>
   <SyncWorkflowLogOnFailure>1</SyncWorkflowLogOnFailure>
-  <StateCode>1</StateCode>
-  <StatusCode>2</StatusCode>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
   <CreateStage>40</CreateStage>
   <UpdateStage>20</UpdateStage>
   <RunAs>1</RunAs>
@@ -24,12 +23,4 @@
   <LocalizedNames>
     <LocalizedName languagecode="1033" description="zz DEPRECATED Case - On Activate" />
   </LocalizedNames>
-  <labels>
-    <steplabels id="{003a53fb-d849-4cfb-968d-f5a47c8e09e0}">
-      <label languagecode="1033" description="You don't have permission to Re-activate this cancelled record." />
-    </steplabels>
-    <steplabels id="{8f914002-900a-4e4c-a806-404265bbb77f}">
-      <label languagecode="1033" description="You don't have permission to Re-activate this closed record." />
-    </steplabels>
-  </labels>
 </Workflow>
