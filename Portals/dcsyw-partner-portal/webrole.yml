@@ -4,11 +4,6 @@
   adx_webroleid: 0e180cbc-bbe0-ea11-a813-000d3a6a0b70
 - adx_anonymoususersrole: false
   adx_authenticatedusersrole: false
-  adx_description: Web Role for SCAN Approvers
-  adx_name: SCAN Approvers
-  adx_webroleid: 0ed2fc47-8f69-ea11-a811-000d3ad1972a
-- adx_anonymoususersrole: false
-  adx_authenticatedusersrole: false
   adx_description: Web Role for SCAN Core Members
   adx_name: SCAN Core Members
   adx_webroleid: 27eb6619-8f69-ea11-a811-000d3ad1972a
@@ -40,8 +35,3 @@
     All Access to Portal
   adx_name: Unify Portal Access All
   adx_webroleid: 87d35ef6-7c6f-ea11-a811-000d3ad1972a
-- adx_anonymoususersrole: false
-  adx_authenticatedusersrole: false
-  adx_description: Web Role for SCAN Contributors
-  adx_name: SCAN Contributors
-  adx_webroleid: ac431d41-8f69-ea11-a811-000d3ad1972a
