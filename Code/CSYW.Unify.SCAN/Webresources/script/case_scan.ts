@@ -44,16 +44,34 @@ namespace Unify.SCAN {
             }
         }
 
-        /**
-         * Hide Reactivate Button for all users
+        /** See 37512
+         * Hides Reactivate Button on Cancelled cases for all users
+         * Shows Reactivate Button on Resolves Cases to System Administrator, SCAN Administrator and SCAN Coordinator
          * @param executionContext the injected execution context
          */
-        public static HideReactivateButtonforall(executionContext) {
+        static DisplayReactivateButtonToUsers(executionContext) {
+
             const formContext = executionContext;
             const state = (formContext.getAttribute("statecode") != null) ?
-                formContext.getAttribute("statecode").getValue() : null;
-            if (state === '2') { //Cancelled case
+            formContext.getAttribute("statecode").getValue() : null;
+            if (state === 2) {//Hide reactivation from all when case cancelled
                 return false;
+            }
+            else {
+                var showActivatebtn = false;
+                var roles = Xrm.Utility.getGlobalContext().userSettings.roles;
+                if (roles === null) return false;
+
+                roles.forEach(function (item) {
+                    if (item.name.toLowerCase() == "system administrator" ||
+                        item.name.toLowerCase() == "_scan - administrator" ||
+                        item.name.toLowerCase() == "_scan - coordinator") {
+                        showActivatebtn = true;
+                    }
+                });
+
+                return showActivatebtn;
+
             }
         }
 
