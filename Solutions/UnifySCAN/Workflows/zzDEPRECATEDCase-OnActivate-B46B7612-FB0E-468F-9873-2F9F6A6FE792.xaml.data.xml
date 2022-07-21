@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{b46b7612-fb0e-468f-9873-2f9f6a6fe792}" Name="Case - On Activate" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <XamlFileName>/Workflows/Case-OnActivate-B46B7612-FB0E-468F-9873-2F9F6A6FE792.xaml</XamlFileName>
+<Workflow WorkflowId="{b46b7612-fb0e-468f-9873-2f9f6a6fe792}" Name="zz DEPRECATED Case - On Activate" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/zzDEPRECATEDCase-OnActivate-B46B7612-FB0E-468F-9873-2F9F6A6FE792.xaml</XamlFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>0</Category>
@@ -22,7 +22,7 @@
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>Incident</PrimaryEntity>
   <LocalizedNames>
-    <LocalizedName languagecode="1033" description="Case - On Activate" />
+    <LocalizedName languagecode="1033" description="zz DEPRECATED Case - On Activate" />
   </LocalizedNames>
   <labels>
     <steplabels id="{003a53fb-d849-4cfb-968d-f5a47c8e09e0}">
