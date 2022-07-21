@@ -349,12 +349,14 @@
     <RolePrivilege name="prvReadhs_Recommendation" level="Global" />
     <RolePrivilege name="prvReadhs_recommendationdetail" level="Global" />
     <RolePrivilege name="prvReadhs_region" level="Global" />
+    <RolePrivilege name="prvReadhs_religion" level="Global" />
     <RolePrivilege name="prvReadhs_review" level="Global" />
     <RolePrivilege name="prvReadhs_reviewtype" level="Global" />
     <RolePrivilege name="prvReadhs_scancaseprocesssubjectchild" level="Global" />
     <RolePrivilege name="prvReadhs_SharedMailboxLink" level="Global" />
     <RolePrivilege name="prvReadhs_SubjectChildCase" level="Global" />
     <RolePrivilege name="prvReadhs_TeamMeetingPlan" level="Global" />
+    <RolePrivilege name="prvReadhs_tittle" level="Global" />
     <RolePrivilege name="prvReadhs_warning" level="Global" />
     <RolePrivilege name="prvReadhs_warningtype" level="Global" />
     <RolePrivilege name="prvReadIncident" level="Global" />

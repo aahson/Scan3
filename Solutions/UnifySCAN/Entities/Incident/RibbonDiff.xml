@@ -125,7 +125,7 @@
         <SelectionCountRule AppliesTo="SelectedEntity" Minimum="1" Maximum="10" Default="true" />
       </EnableRule>
       <EnableRule Id="hs.incident.HideReactivatebuttonforCancelledReferrals">
-        <CustomRule FunctionName="Unify.SCAN.Case.HideReactivateButtonforall" Library="$webresource:hs_scan.js">
+        <CustomRule FunctionName="Unify.SCAN.Case.DisplayReactivateButtonToUsers" Library="$webresource:hs_scan.js">
           <CrmParameter Value="PrimaryControl" />
         </CustomRule>
       </EnableRule>

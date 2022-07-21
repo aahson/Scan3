@@ -89,7 +89,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             catch (FaultException<OrganizationServiceFault> ex)
             {
                 tracingService.Trace("Error: " + ex);
-                throw new InvalidPluginExecutionException("Error occurred in plugin", ex);
+                throw new InvalidPluginExecutionException($"Error: {ex.Message}", ex);
             }
             catch (Exception ex)
             {
