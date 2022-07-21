@@ -7,7 +7,7 @@
     <FormActivationState>1</FormActivationState>
     <form maxWidth="1920" solutionaction="Modified">
       <tabs>
-        <tab id="{6f170a0f-e834-403c-98b7-2faa502ed95d}" name="tab_1" showlabel="false" ordinalvalue="0">
+        <tab id="{6f170a0f-e834-403c-98b7-2faa502ed95d}" name="tab_1" showlabel="false" locklevel="0" expanded="true" ordinalvalue="0" solutionaction="Modified">
           <columns>
             <column width="33%" id="0">
               <sections>
@@ -79,30 +79,14 @@
             <column width="33%" id="1">
               <sections>
                 <section id="{5998155e-5dcb-4d56-9618-0511201a4bbc}" name="tab_1_column_2_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" ordinalvalue="0">
-                  <rows>
-                    <row>
-                      <cell id="{b2c9875d-c05c-4fac-be59-dceb308a7e06}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
-                      </cell>
-                    </row>
-                  </rows>
+                  <rows />
                 </section>
               </sections>
             </column>
             <column width="33%" id="2">
               <sections>
                 <section id="{36a739a2-680d-4ea5-aa0c-7474638a31e1}" name="tab_1_column_3_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" ordinalvalue="0">
-                  <rows>
-                    <row>
-                      <cell id="{c080c589-c2f0-47af-80da-1d6406ee172f}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
-                      </cell>
-                    </row>
-                  </rows>
+                  <rows />
                 </section>
               </sections>
             </column>

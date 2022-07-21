@@ -1,0 +1,245 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_record_is_created,_updated_or_deleted": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "hs_agendaitem",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_meetingsession,hs_agendaduration",
+              "subscriptionRequest/runas": 3,
+              "subscriptionRequest/name": "879c8586-d31d-eb11-a813-000d3a6a3e59"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "description": "Bug: 15126, HumanServicesPatchMS 1.2.2.5, Added the flow newly"
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Get_AccessToken": {
+              "runAfter": {},
+              "type": "Http",
+              "inputs": {
+                "method": "POST",
+                "uri": "https://login.microsoftonline.com/95b907c2-752b-4850-88ad-86939ce522f0/oauth2/token",
+                "headers": {
+                  "Content-Type": "application/x-www-form-urlencoded",
+                  "grant_type": "client_credentials",
+                  "resource": "https://unify-dev01.crm6.dynamics.com/"
+                },
+                "body": "grant_type=client_credentials&client_id=d8534a64-41b5-4252-afd7-64a065e7d9e7&client_secret=nXOw0ZaHM[GRPXMfBdcF.hFkdR-83E8/&resource=https://unify-dev01.crm6.dynamics.com/",
+                "authentication": {
+                  "type": "ActiveDirectoryOAuth",
+                  "tenant": "95b907c2-752b-4850-88ad-86939ce522f0",
+                  "audience": "d8534a64-41b5-4252-afd7-64a065e7d9e7",
+                  "clientId": "d8534a64-41b5-4252-afd7-64a065e7d9e7",
+                  "secret": "nXOw0ZaHM[GRPXMfBdcF.hFkdR-83E8/"
+                }
+              }
+            },
+            "Token": {
+              "runAfter": {
+                "Get_AccessToken": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@concat('Bearer ', body('Get_AccessToken')?['access_token'])"
+            },
+            "Refresh_Rollup": {
+              "runAfter": {
+                "Token": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Http",
+              "inputs": {
+                "method": "GET",
+                "uri": "https://unify-dev01.crm6.dynamics.com/api/data/v9.0/CalculateRollupField(Target=@tid,FieldName=@fn)?@tid={'@odata.id':'hs_meetingsessions(@{triggerOutputs()?['body/_hs_meetingsession_value']})'}&@fn='hs_agendaitemduration'",
+                "headers": {
+                  "Authorization": "@{outputs('Token')}",
+                  "Accept ": "application/json"
+                }
+              }
+            },
+            "Get_a_record": {
+              "runAfter": {
+                "Refresh_Rollup": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem"
+                },
+                "parameters": {
+                  "entityName": "hs_meetingsessions",
+                  "recordId": "@triggerOutputs()?['body/_hs_meetingsession_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_2": {
+              "actions": {
+                "Update_Full_Capacity": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "hs_meetingsessions",
+                      "recordId": "@triggerOutputs()?['body/_hs_meetingsession_value']",
+                      "item/hs_bookingcapacity": 717710001,
+                      "item/hs_remainingduration": "@sub(outputs('Get_a_record')?['body/hs_unbookedduration'], outputs('Get_a_record')?['body/hs_agendaitemduration'])"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_a_record": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Condition_3": {
+                    "actions": {
+                      "Update_Available_Capacity": {
+                        "runAfter": {},
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateRecord"
+                          },
+                          "parameters": {
+                            "entityName": "hs_meetingsessions",
+                            "recordId": "@triggerOutputs()?['body/_hs_meetingsession_value']",
+                            "item/hs_bookingcapacity": 717710000,
+                            "item/hs_remainingduration": "@sub(outputs('Get_a_record')?['body/hs_unbookedduration'], outputs('Get_a_record')?['body/hs_agendaitemduration'])"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    },
+                    "runAfter": {},
+                    "else": {
+                      "actions": {
+                        "Update_Overbooked": {
+                          "runAfter": {},
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateRecord"
+                            },
+                            "parameters": {
+                              "entityName": "hs_meetingsessions",
+                              "recordId": "@triggerOutputs()?['body/_hs_meetingsession_value']",
+                              "item/hs_bookingcapacity": 717710002,
+                              "item/hs_remainingduration": 0
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      }
+                    },
+                    "expression": {
+                      "greater": [
+                        "@outputs('Get_a_record')?['body/hs_unbookedduration']",
+                        "@outputs('Get_a_record')?['body/hs_agendaitemduration']"
+                      ]
+                    },
+                    "type": "If"
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@outputs('Get_a_record')?['body/hs_unbookedduration']",
+                  "@outputs('Get_a_record')?['body/hs_agendaitemduration']"
+                ]
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@empty(triggerOutputs()?['body/_hs_meetingsession_value'])",
+                  false
+                ]
+              },
+              {
+                "greater": [
+                  "@triggerOutputs()?['body/hs_agendaduration']",
+                  0
+                ]
+              }
+            ]
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

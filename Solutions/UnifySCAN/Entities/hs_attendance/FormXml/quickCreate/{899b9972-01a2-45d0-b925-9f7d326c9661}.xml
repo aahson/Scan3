@@ -40,30 +40,14 @@
             <column width="33%" id="1">
               <sections>
                 <section id="{7079a927-4e2c-4c92-83de-e5232c74a933}" name="tab_1_column_2_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" ordinalvalue="0">
-                  <rows>
-                    <row>
-                      <cell id="{ffb2b447-d2a4-4564-85b8-0a21b1d76b28}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
-                      </cell>
-                    </row>
-                  </rows>
+                  <rows />
                 </section>
               </sections>
             </column>
             <column width="33%" id="2">
               <sections>
                 <section id="{22e17c60-7490-40b0-8dbe-eb74612a1278}" name="tab_1_column_3_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" ordinalvalue="0">
-                  <rows>
-                    <row>
-                      <cell id="{c5ba1895-9cce-4d9c-b722-f8656e9f2b74}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
-                      </cell>
-                    </row>
-                  </rows>
+                  <rows />
                 </section>
               </sections>
             </column>
