@@ -3,6 +3,15 @@
   <Name LocalizedName="Relationships" OriginalName="Involved Person">hs_involvedperson</Name>
   <EntityInfo>
     <entity Name="hs_involvedperson">
+      <LocalizedNames>
+        <LocalizedName description="Relationships" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Relationships" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
       <attributes>
         <attribute PhysicalName="hs_linkedtoincidentid">
           <Type>lookup</Type>

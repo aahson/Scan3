@@ -38,7 +38,7 @@
                   <rows>
                     <row>
                       <cell showlabel="true" locklevel="0" id="{16a17e4d-dbf5-4f29-9690-9fc264e85a03}" rowspan="23" colspan="1" auto="false" labelid="{a98aa30f-72fe-492a-afc3-db86dbbba648}" ordinalvalue="10000" solutionaction="Modified">
-                        <control id="InternalAttendeeGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{bca889e5-d341-b793-6099-4e3bdbc05e1b}">
+                        <control id="InternalAttendeeGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{BCA889E5-D341-B793-6099-4E3BDBC05E1B}" solutionaction="Modified">
                           <parameters>
                             <RecordsPerPage solutionaction="Modified">20</RecordsPerPage>
                           </parameters>
@@ -47,7 +47,7 @@
                     </row>
                     <row>
                       <cell showlabel="true" locklevel="0" id="{ee9e43d1-129f-44b6-a0ba-5ef037f24b8c}" rowspan="23" colspan="1" labelid="{bf341bd6-00ed-43ba-ac11-8bbe58d627e4}" auto="false" ordinalvalue="20001" solutionaction="Modified">
-                        <control id="ExternalAttendeeGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{0ad7d313-1889-c6e9-6888-a540d6e4eb8c}">
+                        <control id="ExternalAttendeeGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{0AD7D313-1889-C6E9-6888-A540D6E4EB8C}" solutionaction="Modified">
                           <parameters>
                             <RecordsPerPage solutionaction="Modified">20</RecordsPerPage>
                           </parameters>
@@ -56,7 +56,7 @@
                     </row>
                     <row>
                       <cell showlabel="true" locklevel="0" id="{e0f9dca5-e390-471b-83bd-aac31992daff}" rowspan="23" colspan="1" auto="false" ordinalvalue="30002" solutionaction="Modified">
-                        <control id="AttendingAgencyGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{b9e5e19d-ab47-32d8-438b-07e8763739c5}">
+                        <control id="AttendingAgencyGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{B9E5E19D-AB47-32D8-438B-07E8763739C5}" solutionaction="Modified">
                           <parameters>
                             <RecordsPerPage solutionaction="Modified">20</RecordsPerPage>
                           </parameters>
@@ -66,7 +66,7 @@
                     <row>
                       <cell showlabel="true" locklevel="0" id="{9856e9a1-9192-40cb-9785-43a028ebfad5}" rowspan="23" colspan="1" auto="false" ordinalvalue="40003" solutionaction="Modified">
                         <control id="Subgrid_3" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{a8e1d12a-c810-8463-a517-2204debeebb4}" solutionaction="Removed" />
-                        <control id="subgrid_invited_stakeholders" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{a8e1d12a-c810-8463-a517-2204debeebb4}" solutionaction="Added">
+                        <control id="subgrid_invited_stakeholders" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{A8E1D12A-C810-8463-A517-2204DEBEEBB4}" solutionaction="Added">
                           <parameters>
                             <TargetEntityType>hs_attendance</TargetEntityType>
                             <ViewId>{890465AC-EB94-EA11-A812-000D3AD1972A}</ViewId>
@@ -92,7 +92,7 @@
                         <labels>
                           <label description="Observers" languagecode="1033" />
                         </labels>
-                        <control id="subgrid_invited_observers" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{b1a9eca9-a659-3264-37b3-aca53846d682}">
+                        <control id="subgrid_invited_observers" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{B1A9ECA9-A659-3264-37B3-ACA53846D682}">
                           <parameters>
                             <ViewId>{BBA36FB3-5CEF-EC11-BB3D-002248180D76}</ViewId>
                             <IsUserView>false</IsUserView>
@@ -137,7 +137,7 @@
                         <labels>
                           <label description="Recommendation Details" languagecode="1033" />
                         </labels>
-                        <control id="RecDetailsGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{e2b9088b-c338-a07e-c8bb-1dd6331d65d3}">
+                        <control id="RecDetailsGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{E2B9088B-C338-A07E-C8BB-1DD6331D65D3}">
                           <parameters>
                             <ViewId>{0454F224-85F6-EC11-82E7-0022481800C1}</ViewId>
                             <IsUserView>false</IsUserView>
@@ -275,7 +275,7 @@
             </parameters>
           </customControl>
         </controlDescription>
-        <controlDescription forControl="{bca889e5-d341-b793-6099-4e3bdbc05e1b}" solutionaction="Modified">
+        <controlDescription forControl="{BCA889E5-D341-B793-6099-4E3BDBC05E1B}" solutionaction="Modified">
           <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
             <parameters />
           </customControl>
@@ -322,7 +322,7 @@
             </parameters>
           </customControl>
         </controlDescription>
-        <controlDescription forControl="{0ad7d313-1889-c6e9-6888-a540d6e4eb8c}" solutionaction="Modified">
+        <controlDescription forControl="{0AD7D313-1889-C6E9-6888-A540D6E4EB8C}" solutionaction="Modified">
           <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
             <parameters />
           </customControl>
@@ -369,7 +369,7 @@
             </parameters>
           </customControl>
         </controlDescription>
-        <controlDescription forControl="{a8e1d12a-c810-8463-a517-2204debeebb4}" solutionaction="Modified">
+        <controlDescription forControl="{A8E1D12A-C810-8463-A517-2204DEBEEBB4}" solutionaction="Modified">
           <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
             <parameters />
           </customControl>
@@ -416,7 +416,7 @@
             </parameters>
           </customControl>
         </controlDescription>
-        <controlDescription forControl="{b1a9eca9-a659-3264-37b3-aca53846d682}" solutionaction="Added">
+        <controlDescription forControl="{B1A9ECA9-A659-3264-37B3-ACA53846D682}" solutionaction="Added">
           <customControl id="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" formFactor="0">
             <parameters>
               <ViewId>{BBA36FB3-5CEF-EC11-BB3D-002248180D76}</ViewId>
@@ -479,7 +479,7 @@
             </parameters>
           </customControl>
         </controlDescription>
-        <controlDescription forControl="{e2b9088b-c338-a07e-c8bb-1dd6331d65d3}" solutionaction="Added">
+        <controlDescription forControl="{E2B9088B-C338-A07E-C8BB-1DD6331D65D3}" solutionaction="Added">
           <customControl id="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" formFactor="0">
             <parameters>
               <ViewId>{0454F224-85F6-EC11-82E7-0022481800C1}</ViewId>

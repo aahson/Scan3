@@ -18,7 +18,7 @@
                         <labels>
                           <label description="New SG control 1579139547691" languagecode="1033" solutionaction="Modified" />
                         </labels>
-                        <control id="Subgrid_2" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{ddec8af3-89b7-408e-b98f-3a6f833f3235}" solutionaction="Modified">
+                        <control id="Subgrid_2" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{DDEC8AF3-89B7-408E-B98F-3A6F833F3235}" solutionaction="Modified">
                           <parameters>
                             <TargetEntityType solutionaction="Modified">actioncard</TargetEntityType>
                             <ViewId solutionaction="Modified">{92AFD454-0F2E-4397-A1C8-05E37C6AD699}</ViewId>
@@ -55,15 +55,7 @@
             <column width="50%" id="1">
               <sections>
                 <section name="tab_8_section_2" showlabel="false" showbar="false" locklevel="0" id="{02ee4497-88ad-0943-edb0-d08b60903ebb}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" labelid="{a5b8c0a9-9061-49bc-9e74-ca353b6d0835}" ordinalvalue="0">
-                  <rows>
-                    <row>
-                      <cell id="{60536cc3-b709-4f61-9816-1c4e80a40623}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
-                      </cell>
-                    </row>
-                  </rows>
+                  <rows />
                 </section>
               </sections>
             </column>
@@ -75,7 +67,7 @@
       </Navigation>
       <controlDescriptions>
         <controlDescription forControl="{767809AB-50C9-4E52-D8BA-B38B426A2433}" solutionaction="Removed" />
-        <controlDescription forControl="{ddec8af3-89b7-408e-b98f-3a6f833f3235}" solutionaction="Added">
+        <controlDescription forControl="{DDEC8AF3-89B7-408E-B98F-3A6F833F3235}" solutionaction="Added">
           <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="2">
             <parameters />
           </customControl>
