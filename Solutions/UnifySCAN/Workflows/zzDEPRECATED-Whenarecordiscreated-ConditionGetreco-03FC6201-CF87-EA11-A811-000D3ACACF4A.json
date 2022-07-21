@@ -3,7 +3,9 @@
     "connectionReferences": {
       "shared_commondataservice_1": {
         "runtimeSource": "embedded",
-        "connection": {},
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+        },
         "api": {
           "name": "shared_commondataservice"
         }
