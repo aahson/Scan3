@@ -1,0 +1,1581 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedsharepointonline_ff935"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      },
+      "shared_onedriveforbusiness": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_onedriveforbusinesscr"
+        },
+        "api": {
+          "name": "shared_onedriveforbusiness"
+        }
+      },
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataservice": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_41085"
+        },
+        "api": {
+          "name": "shared_commondataservice"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_sharepointonline_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedsharepointonline_ff935"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Note_get_created": {
+          "metadata": {
+            "operationMetadataId": "d8df98e7-f67e-48b7-b789-26aa9d6ade07"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "annotation",
+              "subscriptionRequest/scope": 4
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Create_new_folder": {
+              "runAfter": {
+                "Set_variable": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "504844b2-c330-4157-9519-cf5b1b2618dd"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "CreateNewFolder",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "https://communitiesqld.sharepoint.com/sites/unify-dev08",
+                  "table": "96585ba7-1a86-4dec-a92e-bc1e3fad0640",
+                  "parameters/path": "@{outputs('Create_New_Attachment_Record')?['body/hs_name']}_@{replace(variables('varGuidAttachmentReocrd'),'-','')}"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Set_variable": {
+              "runAfter": {
+                "Create_New_Attachment_Record": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "36bf190c-4f98-4a45-8cdb-922fffb5a3a7"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "varGuidAttachmentReocrd",
+                "value": "@{toUpper(outputs('Create_New_Attachment_Record')?['body/hs_attachmentid'])}"
+              }
+            },
+            "Delay": {
+              "runAfter": {
+                "Create_new_folder": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "139c93ca-e409-4500-8517-92d0efb88f88"
+              },
+              "type": "Wait",
+              "inputs": {
+                "interval": {
+                  "count": 10,
+                  "unit": "Second"
+                }
+              }
+            },
+            "Create_file_in_onedrive": {
+              "runAfter": {
+                "Delay": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9a28c915-29be-47fd-aa0c-44863976c047"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_onedriveforbusiness",
+                  "operationId": "CreateFile",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness"
+                },
+                "parameters": {
+                  "folderPath": "/",
+                  "name": "@{rand(1,99999)}_@{triggerOutputs()?['body/filename']}",
+                  "body": "@base64ToBinary(triggerOutputs()?['body/documentbody'])"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runtimeConfiguration": {
+                "contentTransfer": {
+                  "transferMode": "Chunked"
+                }
+              }
+            },
+            "Create_converted_PDF_to_Sharepoint": {
+              "runAfter": {
+                "Delay_5": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "25ab96dc-fd60-4f3a-a208-52867fc12508"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "CreateFile",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "https://communitiesqld.sharepoint.com/sites/unify-dev08",
+                  "folderPath": "/hs_attachment/@{outputs('Create_New_Attachment_Record')?['body/hs_name']}_@{replace(variables('varGuidAttachmentReocrd'),'-','')}",
+                  "name": "@replace(triggerOutputs()?['body/filename'],'docx','pdf')",
+                  "body": "@outputs('Convert_file')?['body']"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runtimeConfiguration": {
+                "contentTransfer": {
+                  "transferMode": "Chunked"
+                }
+              }
+            },
+            "Get_a_row": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "6b5996ed-64bb-4024-af03-7cafc36a17c8"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidents",
+                  "recordId": "@triggerOutputs()?['body/_objectid_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_New_Attachment_Record": {
+              "runAfter": {
+                "Condition_8": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6078d786-50b6-4bce-9837-6befc8afec03"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataservice",
+                  "operationId": "PostItem_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                },
+                "parameters": {
+                  "dataset": "default.cds",
+                  "table": "hs_attachments",
+                  "item/hs_name": "@variables('Attachment Name')",
+                  "item/_hs_attachmenttype_value": "b1b4727c-1164-ea11-a811-000d3acacf4a",
+                  "item/_hs_case_value": "@triggerOutputs()?['body/_objectid_value']",
+                  "item/_ownerid_type": ""
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_8": {
+              "actions": {
+                "Set_variable_20": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "26d5b410-7d1e-420b-a261-b5c565a20dd9"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Attachment Name",
+                    "value": "SCAN Team Referral Approved"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_a_row": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Condition_9": {
+                    "actions": {
+                      "Set_variable_21": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "ef1f14ab-f1be-49fc-824b-2957d5bff96d"
+                        },
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "Attachment Name",
+                          "value": "SCAN Team Referral Accepted"
+                        }
+                      }
+                    },
+                    "runAfter": {},
+                    "else": {
+                      "actions": {
+                        "Set_variable_22": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "608afbce-0a07-4640-8f58-3fa915db9a21"
+                          },
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "Attachment Name",
+                            "value": "SCAN Team On Demand - Referral"
+                          }
+                        }
+                      }
+                    },
+                    "expression": {
+                      "equals": [
+                        "@triggerOutputs()?['body/filename']",
+                        "SCAN Team Referral Accepted.docx"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "5c09f209-5913-485e-9b41-1cad65787cc8"
+                    },
+                    "type": "If"
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/filename']",
+                  "SCAN Team Referral Approved.docx"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "5f3dc59b-4b4d-40bd-ab3c-4e8840396c46"
+              },
+              "type": "If"
+            },
+            "Delay_4": {
+              "runAfter": {
+                "Create_file_in_onedrive": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "4a9ced0d-6380-4a32-bfd4-c46846ab644f"
+              },
+              "type": "Wait",
+              "inputs": {
+                "interval": {
+                  "count": 10,
+                  "unit": "Second"
+                }
+              }
+            },
+            "Delay_5": {
+              "runAfter": {
+                "Convert_file": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "df2cba12-8b14-4811-ab79-22a42c2754d3"
+              },
+              "type": "Wait",
+              "inputs": {
+                "interval": {
+                  "count": 10,
+                  "unit": "Second"
+                }
+              }
+            },
+            "Convert_file": {
+              "runAfter": {
+                "Delay_4": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6a6f08ae-1b65-40f0-a64c-97e0f928c34e"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_onedriveforbusiness",
+                  "operationId": "ConvertFile",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness"
+                },
+                "parameters": {
+                  "id": "@outputs('Create_file_in_onedrive')?['body/Id']",
+                  "type": "PDF"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Delete_file": {
+              "runAfter": {
+                "Create_converted_PDF_to_Sharepoint": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "fab0bb2a-1cb1-414d-adcf-74fa2fa5ab4c"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_onedriveforbusiness",
+                  "operationId": "DeleteFile",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness"
+                },
+                "parameters": {
+                  "id": "@outputs('Create_file_in_onedrive')?['body/Id']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_variable_2": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Condition_2": {
+                "actions": {
+                  "Get_a_record": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "bc597d1d-dcba-41f5-806f-c4920bf3a681"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "hs_informationrecords",
+                        "recordId": "@triggerOutputs()?['body/_objectid_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Condition_3": {
+                    "actions": {
+                      "Switch": {
+                        "runAfter": {},
+                        "cases": {
+                          "Case": {
+                            "case": "SCAN Team Information.pdf",
+                            "actions": {
+                              "Set_variable_10": {
+                                "runAfter": {},
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Attachment Name",
+                                  "value": "SCAN Team Information"
+                                }
+                              }
+                            }
+                          },
+                          "Case_2": {
+                            "case": "SCAN Team Information - GS.pdf",
+                            "actions": {
+                              "Set_variable_3": {
+                                "runAfter": {},
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Attachment Name",
+                                  "value": "SCAN Team Information - GS"
+                                }
+                              }
+                            }
+                          },
+                          "Case_3": {
+                            "case": "SCAN Team Quarterly Report.pdf",
+                            "actions": {
+                              "Set_variable_4": {
+                                "runAfter": {},
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Attachment Name",
+                                  "value": "SCAN Team Quarterly Report"
+                                }
+                              }
+                            }
+                          },
+                          "Case_4": {
+                            "case": "SCAN Team Information.docx",
+                            "actions": {
+                              "Set_variable_12": {
+                                "runAfter": {},
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Attachment Name",
+                                  "value": "SCAN Team Information"
+                                }
+                              }
+                            }
+                          },
+                          "Case_5": {
+                            "case": "SCAN Team Information - GS.docx",
+                            "actions": {
+                              "Set_variable_13": {
+                                "runAfter": {},
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Attachment Name",
+                                  "value": "SCAN Team Information - GS"
+                                }
+                              }
+                            }
+                          },
+                          "Case_6": {
+                            "case": "SCAN Team Quarterly Report.docx",
+                            "actions": {
+                              "Set_variable_14": {
+                                "runAfter": {},
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "Attachment Name",
+                                  "value": "SCAN Team Quarterly Report"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "default": {
+                          "actions": {}
+                        },
+                        "expression": "@triggerOutputs()?['body/filename']",
+                        "metadata": {
+                          "operationMetadataId": "cd96b95d-6285-47e2-a73c-218e28e6159d"
+                        },
+                        "type": "Switch"
+                      },
+                      "Create_new_folder_2": {
+                        "runAfter": {
+                          "Set_variable_2": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "149d6a39-f857-4960-96bc-af7fab485736"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_sharepointonline",
+                            "operationId": "CreateNewFolder",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                          },
+                          "parameters": {
+                            "dataset": "https://communitiesqld.sharepoint.com/sites/unify-dev08",
+                            "table": "dd34ba29-b710-457a-a365-909cb816e4aa",
+                            "parameters/path": "@{outputs('Create_New_Attachment_Record_2')?['body/hs_name']}_@{replace(variables('varGuidAttachmentReocrd'), '-', '')}"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "Set_variable_2": {
+                        "runAfter": {
+                          "Create_New_Attachment_Record_2": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "b0bbf35b-edf9-4009-9d5e-14029937d085"
+                        },
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "varGuidAttachmentReocrd",
+                          "value": "@{toUpper(outputs('Create_New_Attachment_Record_2')?['body/hs_attachmentid'])}"
+                        }
+                      },
+                      "Condition_6": {
+                        "actions": {
+                          "Create_converted_PDF_to_Sharepoint_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "5b70491b-ce50-4ec4-bc2e-099943e30679"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_sharepointonline",
+                                "operationId": "CreateFile",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                              },
+                              "parameters": {
+                                "dataset": "https://communitiesqld.sharepoint.com/sites/unify-dev08",
+                                "folderPath": "/hs_attachment/@{outputs('Create_New_Attachment_Record_2')?['body/hs_name']}_@{replace(variables('varGuidAttachmentReocrd'), '-', '')}",
+                                "name": "@triggerOutputs()?['body/filename']",
+                                "body": "@base64ToBinary(triggerOutputs()?['body/documentbody'])"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            },
+                            "runtimeConfiguration": {
+                              "contentTransfer": {
+                                "transferMode": "Chunked"
+                              }
+                            }
+                          }
+                        },
+                        "runAfter": {
+                          "Create_new_folder_2": [
+                            "Succeeded"
+                          ]
+                        },
+                        "else": {
+                          "actions": {
+                            "Delay_2": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "4ea82870-ca9c-4eb7-9b73-7ebbe2115163"
+                              },
+                              "type": "Wait",
+                              "inputs": {
+                                "interval": {
+                                  "count": 10,
+                                  "unit": "Second"
+                                }
+                              }
+                            },
+                            "Create_Converted_PDF_to_Sharepoint_4": {
+                              "runAfter": {
+                                "Delay_7": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "6faa168b-543b-46c9-bbe1-897294ece5b4"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_sharepointonline_1",
+                                  "operationId": "CreateFile",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                },
+                                "parameters": {
+                                  "dataset": "https://communitiesqld.sharepoint.com/sites/unify-dev08",
+                                  "folderPath": "/hs_attachment/@{outputs('Create_New_Attachment_Record_2')?['body/hs_name']}_@{replace(variables('varGuidAttachmentReocrd'), '-', '')}",
+                                  "name": "@replace(triggerOutputs()?['body/filename'],'docx','pdf')",
+                                  "body": "@outputs('Convert_file_2')?['body']"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              },
+                              "runtimeConfiguration": {
+                                "contentTransfer": {
+                                  "transferMode": "Chunked"
+                                }
+                              }
+                            },
+                            "Create_file": {
+                              "runAfter": {
+                                "Delay_2": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "80b441f0-990d-4cac-bbf4-6c3dc1a12661"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_onedriveforbusiness",
+                                  "operationId": "CreateFile",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness"
+                                },
+                                "parameters": {
+                                  "folderPath": "/",
+                                  "name": "@{rand(1,99999)}_@{triggerOutputs()?['body/filename']}",
+                                  "body": "@base64ToBinary(triggerOutputs()?['body/documentbody'])"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              },
+                              "runtimeConfiguration": {
+                                "contentTransfer": {
+                                  "transferMode": "Chunked"
+                                }
+                              }
+                            },
+                            "Delay_6": {
+                              "runAfter": {
+                                "Create_file": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "70a21bc0-767b-4de8-9fa4-0e6a11898fbb"
+                              },
+                              "type": "Wait",
+                              "inputs": {
+                                "interval": {
+                                  "count": 10,
+                                  "unit": "Second"
+                                }
+                              }
+                            },
+                            "Delay_7": {
+                              "runAfter": {
+                                "Convert_file_2": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "9f71513b-99bd-422c-85b6-2de90b2bb21b"
+                              },
+                              "type": "Wait",
+                              "inputs": {
+                                "interval": {
+                                  "count": 10,
+                                  "unit": "Second"
+                                }
+                              }
+                            },
+                            "Convert_file_2": {
+                              "runAfter": {
+                                "Delay_6": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "777380f2-b85f-4782-8e74-f57601c96954"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_onedriveforbusiness",
+                                  "operationId": "ConvertFile",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness"
+                                },
+                                "parameters": {
+                                  "id": "@outputs('Create_file')?['body/Id']",
+                                  "type": "PDF"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            },
+                            "Delete_file_2": {
+                              "runAfter": {
+                                "Create_Converted_PDF_to_Sharepoint_4": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "591875b1-94ac-415f-ab14-115900b7cba8"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_onedriveforbusiness",
+                                  "operationId": "DeleteFile",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness"
+                                },
+                                "parameters": {
+                                  "id": "@outputs('Create_file')?['body/Id']"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          }
+                        },
+                        "expression": {
+                          "or": [
+                            {
+                              "equals": [
+                                "@triggerOutputs()?['body/filename']",
+                                "SCAN Team Information.pdf"
+                              ]
+                            },
+                            {
+                              "equals": [
+                                "@triggerOutputs()?['body/filename']",
+                                "SCAN Team Information - GS.pdf"
+                              ]
+                            },
+                            {
+                              "equals": [
+                                "@triggerOutputs()?['body/filename']",
+                                "SCAN Team Quarterly Report.pdf"
+                              ]
+                            }
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "a7d17f76-f922-4f18-93f5-7916a5b1ca05"
+                        },
+                        "type": "If"
+                      },
+                      "Create_New_Attachment_Record_2": {
+                        "runAfter": {
+                          "Switch": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "80248d0a-2242-43b6-b600-c655b87bdd97"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataservice",
+                            "operationId": "PostItem_V2",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                          },
+                          "parameters": {
+                            "dataset": "default.cds",
+                            "table": "hs_attachments",
+                            "item/hs_name": "@variables('Attachment Name')",
+                            "item/_hs_attachmenttype_value": "b1b4727c-1164-ea11-a811-000d3acacf4a",
+                            "item/_ownerid_type": "",
+                            "item/_hs_informationrecord_value": "@outputs('Get_a_record')?['body/hs_informationrecordid']"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    },
+                    "runAfter": {
+                      "Get_a_record": [
+                        "Succeeded"
+                      ]
+                    },
+                    "else": {
+                      "actions": {
+                        "Terminate": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "267d6003-f7e8-4116-b745-d99311e7d2d0"
+                          },
+                          "type": "Terminate",
+                          "inputs": {
+                            "runStatus": "Cancelled"
+                          }
+                        }
+                      }
+                    },
+                    "expression": {
+                      "not": {
+                        "equals": [
+                          "@outputs('Get_a_record')?['body/hs_informationrecordid']",
+                          "@null"
+                        ]
+                      }
+                    },
+                    "metadata": {
+                      "operationMetadataId": "5db6da9a-fb7b-4d96-b366-2726178e8f92"
+                    },
+                    "type": "If"
+                  }
+                },
+                "runAfter": {},
+                "else": {
+                  "actions": {
+                    "Condition_4": {
+                      "actions": {
+                        "Get_a_record_2": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "6b3fe085-b910-40eb-b6d1-72ee373eb934"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "GetItem",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "hs_agendaitems",
+                              "recordId": "@triggerOutputs()?['body/_objectid_value']"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "Condition_5": {
+                          "actions": {
+                            "Switch_2": {
+                              "runAfter": {},
+                              "cases": {
+                                "Case": {
+                                  "case": "SCAN Team Business Meeting Agenda.pdf",
+                                  "actions": {
+                                    "Set_variable_11": {
+                                      "runAfter": {},
+                                      "type": "SetVariable",
+                                      "inputs": {
+                                        "name": "Attachment Name",
+                                        "value": "SCAN Team Business Meeting Agenda"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Case_2": {
+                                  "case": "SCAN Team Business Meeting Minutes.pdf",
+                                  "actions": {
+                                    "Set_variable_6": {
+                                      "runAfter": {},
+                                      "type": "SetVariable",
+                                      "inputs": {
+                                        "name": "Attachment Name",
+                                        "value": "SCAN Team Business Meeting Minutes"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Case_3": {
+                                  "case": "SCAN Team Form 3 Minutes.pdf",
+                                  "actions": {
+                                    "Set_variable_7": {
+                                      "runAfter": {},
+                                      "type": "SetVariable",
+                                      "inputs": {
+                                        "name": "Attachment Name",
+                                        "value": "SCAN Team Form 3 Minutes"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Case_4": {
+                                  "case": "SCAN Team Minutes - For Review.pdf",
+                                  "actions": {
+                                    "Set_variable_8": {
+                                      "runAfter": {},
+                                      "type": "SetVariable",
+                                      "inputs": {
+                                        "name": "Attachment Name",
+                                        "value": "SCAN Team Minutes - For Review"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Case_5": {
+                                  "case": "SCAN Team Minutes Finalised.pdf",
+                                  "actions": {
+                                    "Set_variable_9": {
+                                      "runAfter": {},
+                                      "type": "SetVariable",
+                                      "inputs": {
+                                        "name": "Attachment Name",
+                                        "value": "SCAN Team Minutes Finalised"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Case_6": {
+                                  "case": "SCAN Team Business Meeting Agenda.docx",
+                                  "actions": {
+                                    "Set_variable_15": {
+                                      "runAfter": {},
+                                      "type": "SetVariable",
+                                      "inputs": {
+                                        "name": "Attachment Name",
+                                        "value": "SCAN Team Business Meeting Agenda"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Case_7": {
+                                  "case": "SCAN Team Business Meeting Minutes.docx",
+                                  "actions": {
+                                    "Set_variable_16": {
+                                      "runAfter": {},
+                                      "type": "SetVariable",
+                                      "inputs": {
+                                        "name": "Attachment Name",
+                                        "value": "SCAN Team Business Meeting Minutes"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Case_8": {
+                                  "case": "SCAN Team Form 3 Minutes.docx",
+                                  "actions": {
+                                    "Set_variable_17": {
+                                      "runAfter": {},
+                                      "type": "SetVariable",
+                                      "inputs": {
+                                        "name": "Attachment Name",
+                                        "value": "SCAN Team Form 3 Minutes"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Case_9": {
+                                  "case": "SCAN Team Minutes - For Review.docx",
+                                  "actions": {
+                                    "Set_variable_18": {
+                                      "runAfter": {},
+                                      "type": "SetVariable",
+                                      "inputs": {
+                                        "name": "Attachment Name",
+                                        "value": "SCAN Team Minutes - For Review"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Case_10": {
+                                  "case": "SCAN Team Minutes Finalised.docx",
+                                  "actions": {
+                                    "Set_variable_19": {
+                                      "runAfter": {},
+                                      "type": "SetVariable",
+                                      "inputs": {
+                                        "name": "Attachment Name",
+                                        "value": "SCAN Team Minutes Finalised"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "default": {
+                                "actions": {}
+                              },
+                              "expression": "@triggerOutputs()?['body/filename']",
+                              "metadata": {
+                                "operationMetadataId": "d238f3b3-d926-484d-a9c4-3d25891487e0"
+                              },
+                              "type": "Switch"
+                            },
+                            "Create_new_folder_3": {
+                              "runAfter": {
+                                "Set_variable_5": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "860fd984-e03f-466c-8c21-36a4294a6146"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_sharepointonline",
+                                  "operationId": "CreateNewFolder",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                },
+                                "parameters": {
+                                  "dataset": "https://communitiesqld.sharepoint.com/sites/unify-dev08",
+                                  "table": "dd34ba29-b710-457a-a365-909cb816e4aa",
+                                  "parameters/path": "@{outputs('Create_New_Attachment_Record_5')?['body/hs_name']}_@{replace(variables('varGuidAttachmentReocrd'), '-', '')}"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            },
+                            "Set_variable_5": {
+                              "runAfter": {
+                                "Create_New_Attachment_Record_5": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "2b8a2459-c613-4718-ae21-131a5cf47e28"
+                              },
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "varGuidAttachmentReocrd",
+                                "value": "@{toUpper(outputs('Create_New_Attachment_Record_5')?['body/hs_attachmentid'])}"
+                              }
+                            },
+                            "Condition_7": {
+                              "actions": {
+                                "Create_converted_PDF_to_Sharepoint_3": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "2aa52a4c-b732-4244-9dde-59ce7f37cf56"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_sharepointonline",
+                                      "operationId": "CreateFile",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                    },
+                                    "parameters": {
+                                      "dataset": "https://communitiesqld.sharepoint.com/sites/unify-dev08",
+                                      "folderPath": "/hs_attachment/@{outputs('Create_New_Attachment_Record_5')?['body/hs_name']}_@{replace(variables('varGuidAttachmentReocrd'), '-', '')}",
+                                      "name": "@triggerOutputs()?['body/filename']",
+                                      "body": "@base64ToBinary(triggerOutputs()?['body/documentbody'])"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  },
+                                  "runtimeConfiguration": {
+                                    "contentTransfer": {
+                                      "transferMode": "Chunked"
+                                    }
+                                  }
+                                }
+                              },
+                              "runAfter": {
+                                "Create_new_folder_3": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "else": {
+                                "actions": {
+                                  "Delay_3": {
+                                    "runAfter": {},
+                                    "metadata": {
+                                      "operationMetadataId": "cfc2ae76-7a63-42d7-98f8-05eb590068c1"
+                                    },
+                                    "type": "Wait",
+                                    "inputs": {
+                                      "interval": {
+                                        "count": 10,
+                                        "unit": "Second"
+                                      }
+                                    }
+                                  },
+                                  "Create_file_2": {
+                                    "runAfter": {
+                                      "Delay_3": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "b7340bff-8b45-4725-96df-ee8cacee76a2"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_onedriveforbusiness",
+                                        "operationId": "CreateFile",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness"
+                                      },
+                                      "parameters": {
+                                        "folderPath": "/",
+                                        "name": "@{rand(1,99999)}_@{triggerOutputs()?['body/filename']}",
+                                        "body": "@base64ToBinary(triggerOutputs()?['body/documentbody'])"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    },
+                                    "runtimeConfiguration": {
+                                      "contentTransfer": {
+                                        "transferMode": "Chunked"
+                                      }
+                                    }
+                                  },
+                                  "Create_file_3": {
+                                    "runAfter": {
+                                      "Delay_9": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "45f50e79-d6c3-4ae4-9320-e83874c4e058"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_sharepointonline_1",
+                                        "operationId": "CreateFile",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                                      },
+                                      "parameters": {
+                                        "dataset": "https://communitiesqld.sharepoint.com/sites/unify-dev08",
+                                        "folderPath": "/hs_attachment/@{outputs('Create_New_Attachment_Record_5')?['body/hs_name']}_@{replace(variables('varGuidAttachmentReocrd'),'-','')}",
+                                        "name": "@replace(triggerOutputs()?['body/filename'],'docx','pdf')",
+                                        "body": "@outputs('Convert_file_3')?['body']"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    },
+                                    "runtimeConfiguration": {
+                                      "contentTransfer": {
+                                        "transferMode": "Chunked"
+                                      }
+                                    }
+                                  },
+                                  "Delay_8": {
+                                    "runAfter": {
+                                      "Create_file_2": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "8a6e62db-5bdd-4b8b-bf64-8520cb0dd49b"
+                                    },
+                                    "type": "Wait",
+                                    "inputs": {
+                                      "interval": {
+                                        "count": 10,
+                                        "unit": "Second"
+                                      }
+                                    }
+                                  },
+                                  "Delay_9": {
+                                    "runAfter": {
+                                      "Convert_file_3": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "2f1e441c-2e27-4990-b597-bd4bdc067090"
+                                    },
+                                    "type": "Wait",
+                                    "inputs": {
+                                      "interval": {
+                                        "count": 10,
+                                        "unit": "Second"
+                                      }
+                                    }
+                                  },
+                                  "Convert_file_3": {
+                                    "runAfter": {
+                                      "Delay_8": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "1fa46e28-c20d-4b29-b6d0-07e7ed9dedd6"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_onedriveforbusiness",
+                                        "operationId": "ConvertFile",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness"
+                                      },
+                                      "parameters": {
+                                        "id": "@outputs('Create_file_2')?['body/Id']",
+                                        "type": "PDF"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  },
+                                  "Delete_file_3": {
+                                    "runAfter": {
+                                      "Create_file_3": [
+                                        "Succeeded"
+                                      ]
+                                    },
+                                    "metadata": {
+                                      "operationMetadataId": "6c1dcf45-f578-4ee2-9282-b9e99ac969c9"
+                                    },
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "connectionName": "shared_onedriveforbusiness",
+                                        "operationId": "DeleteFile",
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness"
+                                      },
+                                      "parameters": {
+                                        "id": "@outputs('Create_file_2')?['body/Id']"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  }
+                                }
+                              },
+                              "expression": {
+                                "or": [
+                                  {
+                                    "equals": [
+                                      "@triggerOutputs()?['body/filename']",
+                                      "SCAN Team Business Meeting Agenda.pdf"
+                                    ]
+                                  },
+                                  {
+                                    "equals": [
+                                      "@triggerOutputs()?['body/filename']",
+                                      "SCAN Team Business Meeting Minutes.pdf"
+                                    ]
+                                  },
+                                  {
+                                    "equals": [
+                                      "@triggerOutputs()?['body/filename']",
+                                      "SCAN Team Form 3 Minutes.pdf"
+                                    ]
+                                  },
+                                  {
+                                    "equals": [
+                                      "@triggerOutputs()?['body/filename']",
+                                      "SCAN Team Minutes - For Review.pdf"
+                                    ]
+                                  },
+                                  {
+                                    "equals": [
+                                      "@triggerOutputs()?['body/filename']",
+                                      "SCAN Team Minutes Finalised.pdf"
+                                    ]
+                                  }
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "95dd34b6-e87b-43fb-9e46-16a61d3d70cf"
+                              },
+                              "type": "If"
+                            },
+                            "Create_New_Attachment_Record_5": {
+                              "runAfter": {
+                                "Switch_2": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "77fbbb33-de38-44e4-867e-791d1650c351"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataservice",
+                                  "operationId": "PostItem_V2",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                                },
+                                "parameters": {
+                                  "dataset": "default.cds",
+                                  "table": "hs_attachments",
+                                  "item/hs_name": "@variables('Attachment Name')",
+                                  "item/_hs_attachmenttype_value": "b1b4727c-1164-ea11-a811-000d3acacf4a",
+                                  "item/_ownerid_type": "",
+                                  "item/_hs_agendaitem_value": "@outputs('Get_a_record_2')?['body/hs_agendaitemid']"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            }
+                          },
+                          "runAfter": {
+                            "Get_a_record_2": [
+                              "Succeeded"
+                            ]
+                          },
+                          "else": {
+                            "actions": {
+                              "Terminate_2": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "07d3a810-10a0-4b32-8ddc-41e5571f82a7"
+                                },
+                                "type": "Terminate",
+                                "inputs": {
+                                  "runStatus": "Cancelled"
+                                }
+                              }
+                            }
+                          },
+                          "expression": {
+                            "not": {
+                              "equals": [
+                                "@outputs('Get_a_record_2')?['body/hs_agendaitemid']",
+                                "@null"
+                              ]
+                            }
+                          },
+                          "metadata": {
+                            "operationMetadataId": "fad89931-8a4c-4ef5-b0c4-044092ac0ac9"
+                          },
+                          "type": "If"
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Terminate_3": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "29435efc-4e05-4bba-8d24-fa23bdd1356b"
+                            },
+                            "type": "Terminate",
+                            "inputs": {
+                              "runStatus": "Cancelled"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "and": [
+                          {
+                            "not": {
+                              "equals": [
+                                "@triggerOutputs()?['body/filename']",
+                                "@null"
+                              ]
+                            }
+                          },
+                          {
+                            "or": [
+                              {
+                                "equals": [
+                                  "@triggerOutputs()?['body/filename']",
+                                  "SCAN Team Business Meeting Agenda.pdf"
+                                ]
+                              },
+                              {
+                                "equals": [
+                                  "@triggerOutputs()?['body/filename']",
+                                  "SCAN Team Business Meeting Minutes.pdf"
+                                ]
+                              },
+                              {
+                                "equals": [
+                                  "@triggerOutputs()?['body/filename']",
+                                  "SCAN Team Form 3 Minutes.pdf"
+                                ]
+                              },
+                              {
+                                "equals": [
+                                  "@triggerOutputs()?['body/filename']",
+                                  "SCAN Team Minutes - For Review.pdf"
+                                ]
+                              },
+                              {
+                                "equals": [
+                                  "@triggerOutputs()?['body/filename']",
+                                  "SCAN Team Minutes Finalised.pdf"
+                                ]
+                              },
+                              {
+                                "equals": [
+                                  "@triggerOutputs()?['body/filename']",
+                                  "SCAN Team Business Meeting Agenda.docx"
+                                ]
+                              },
+                              {
+                                "equals": [
+                                  "@triggerOutputs()?['body/filename']",
+                                  "SCAN Team Business Meeting Minutes.docx"
+                                ]
+                              },
+                              {
+                                "equals": [
+                                  "@triggerOutputs()?['body/filename']",
+                                  "SCAN Team Form 3 Minutes.docx"
+                                ]
+                              },
+                              {
+                                "equals": [
+                                  "@triggerOutputs()?['body/filename']",
+                                  "SCAN Team Minutes - For Review.docx"
+                                ]
+                              },
+                              {
+                                "equals": [
+                                  "@triggerOutputs()?['body/filename']",
+                                  "SCAN Team Minutes Finalised.docx"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "a911cfb2-0778-4291-b0f5-0289091f7a8b"
+                      },
+                      "type": "If"
+                    }
+                  }
+                },
+                "expression": {
+                  "and": [
+                    {
+                      "not": {
+                        "equals": [
+                          "@triggerOutputs()?['body/filename']",
+                          "@null"
+                        ]
+                      }
+                    },
+                    {
+                      "or": [
+                        {
+                          "equals": [
+                            "@triggerOutputs()?['body/filename']",
+                            "SCAN Team Information.pdf"
+                          ]
+                        },
+                        {
+                          "equals": [
+                            "@triggerOutputs()?['body/filename']",
+                            "SCAN Team Information - GS.pdf"
+                          ]
+                        },
+                        {
+                          "equals": [
+                            "@triggerOutputs()?['body/filename']",
+                            "SCAN Team Quarterly Report.pdf"
+                          ]
+                        },
+                        {
+                          "equals": [
+                            "@triggerOutputs()?['body/filename']",
+                            "SCAN Team Information.docx"
+                          ]
+                        },
+                        {
+                          "equals": [
+                            "@triggerOutputs()?['body/filename']",
+                            "SCAN Team Information - GS.docx"
+                          ]
+                        },
+                        {
+                          "equals": [
+                            "@triggerOutputs()?['body/filename']",
+                            "SCAN Team Quarterly Report.docx"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "3ccc0f21-28a6-42d1-826d-e3c371988c7f"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/filename']",
+                    "@null"
+                  ]
+                }
+              },
+              {
+                "or": [
+                  {
+                    "equals": [
+                      "@triggerOutputs()?['body/filename']",
+                      "SCAN Team Referral Approved.docx"
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@triggerOutputs()?['body/filename']",
+                      "SCAN Team Referral Accepted.docx"
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@triggerOutputs()?['body/filename']",
+                      "SCAN Team On Demand - Referral.docx"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e6354d4c-fb5f-4f86-aaad-09cfc555121f"
+          },
+          "type": "If"
+        },
+        "Initialize_variable": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "20b85558-db79-4eb1-bcfd-100d4f47b4e6"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varGuidAttachmentReocrd",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_variable_2": {
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fa76ea7e-b432-4330-9278-972cffc752b3"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Attachment Name",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}
