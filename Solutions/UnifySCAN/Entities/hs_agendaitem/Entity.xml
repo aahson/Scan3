@@ -3,6 +3,15 @@
   <Name LocalizedName="Agenda Item" OriginalName="Agenda Item">hs_agendaitem</Name>
   <EntityInfo>
     <entity Name="hs_agendaitem">
+      <LocalizedNames>
+        <LocalizedName description="Agenda Item" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Agenda Items" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
       <attributes>
         <attribute PhysicalName="hs_childparenttobeinformedcomments">
           <Type>nvarchar</Type>
@@ -89,6 +98,7 @@
           <LogicalName>hs_sourceagendaitemid</LogicalName>
           <RequiredLevel>none</RequiredLevel>
           <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+          <ImeMode>auto</ImeMode>
           <ValidForUpdateApi>1</ValidForUpdateApi>
           <ValidForReadApi>1</ValidForReadApi>
           <ValidForCreateApi>1</ValidForCreateApi>

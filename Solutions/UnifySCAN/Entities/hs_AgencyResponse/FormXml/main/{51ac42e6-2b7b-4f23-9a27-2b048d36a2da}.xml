@@ -75,25 +75,7 @@
         </tab>
       </tabs>
       <footer id="{7d0a4261-fd20-43b9-b11c-e6ead8f8ec41}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
-        <rows>
-          <row>
-            <cell id="{c2e3db4e-375b-42b3-a666-6b8a41d7d7f5}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
-              <labels>
-                <label description="" languagecode="1033" />
-              </labels>
-            </cell>
-            <cell id="{633b5c5a-6c21-463e-a586-7d7de7705466}" showlabel="false" ordinalvalue="20001" solutionaction="Added">
-              <labels>
-                <label description="" languagecode="1033" />
-              </labels>
-            </cell>
-            <cell id="{b39a9be0-95bd-4a55-88fa-75140d7f1f55}" showlabel="false" ordinalvalue="30002" solutionaction="Added">
-              <labels>
-                <label description="" languagecode="1033" />
-              </labels>
-            </cell>
-          </row>
-        </rows>
+        <rows />
       </footer>
       <DisplayConditions Order="0" FallbackForm="true">
         <Role Id="{564DCD6B-575F-EA11-A811-000D3ACACF4A}" solutionaction="Added" />
@@ -103,10 +85,9 @@
         <Role Id="{B8A54985-5D5F-EA11-A811-000D3ACACF4A}" solutionaction="Added" />
         <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" solutionaction="Added" />
         <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" solutionaction="Added" />
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" solutionaction="Added" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" solutionaction="Added" />
       </DisplayConditions>
-      <Navigation>
-        <NavBar />
-      </Navigation>
       <formLibraries solutionaction="Added">
         <Library name="hs_scan.js" libraryUniqueId="{dd59d86a-51a8-2802-45ec-1bd5875360a7}" />
       </formLibraries>

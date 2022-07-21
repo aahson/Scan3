@@ -1,0 +1,323 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Attendance_proxy_is_updated_Person_or_user_": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hs_attendance",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_proxiedby,hs_internaluserproxy",
+              "subscriptionRequest/name": "64964066-2844-eb11-a812-000d3ad1972a"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_Agenda_Item": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "parameters": {
+              "entityName": "hs_agendaitems",
+              "recordId": "@triggerOutputs()?['body/_hs_agendaitem_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Update_Attendance_status_to_Substitute_by_proxy": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord"
+                },
+                "parameters": {
+                  "entityName": "hs_attendances",
+                  "recordId": "@triggerOutputs()?['body/hs_attendanceid']",
+                  "item/hs_statusdetail": 717710006
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "List_records": {
+              "runAfter": {
+                "Update_Attendance_status_to_Substitute_by_proxy": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "hs_attendances",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_attendance\">\n    <attribute name=\"hs_attendanceid\" />\n    <attribute name=\"hs_name\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_agendaitem\" operator=\"eq\" value='@{triggerOutputs()?['body/_hs_agendaitem_value']}' />\n      <condition attribute=\"hs_person\" operator=\"eq\" value='@{triggerOutputs()?['body/_hs_proxiedby_value']}' />\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n    </filter>\n  </entity>\n</fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_2": {
+              "actions": {
+                "Create_a_new_record": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "hs_attendances",
+                      "item/hs_attendancerole": 717710003,
+                      "item/hs_attendancefor": 717710000,
+                      "item/hs_Person@odata.bind": "/contacts(@{triggerOutputs()?['body/_hs_proxiedby_value']})",
+                      "item/hs_Agency@odata.bind": "/accounts(@{triggerOutputs()?['body/_hs_agency_value']})",
+                      "item/hs_AgendaItem@odata.bind": "/hs_agendaitems(@{triggerOutputs()?['body/_hs_agendaitem_value']})",
+                      "item/hs_statusdetail": 717710000,
+                      "item/hs_automaticallycreated": false,
+                      "item/hs_Team@odata.bind": "/teams(@{triggerOutputs()?['body/_hs_team_value']})"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Set_variable": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "equals": [
+                  "@variables('Count_Of_Duplicate')",
+                  0
+                ]
+              },
+              "type": "If"
+            },
+            "Set_variable": {
+              "runAfter": {
+                "List_records": [
+                  "Succeeded"
+                ]
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Count_Of_Duplicate",
+                "value": "@length(body('List_records')?['value'])"
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Condition_3": {
+                "actions": {
+                  "Update_Attendance_status_to_substituted_by_proxy_-_User": {
+                    "runAfter": {},
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateRecord"
+                      },
+                      "parameters": {
+                        "entityName": "hs_attendances",
+                        "recordId": "@triggerOutputs()?['body/hs_attendanceid']",
+                        "item/hs_statusdetail": 717710006
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "List_records_2": {
+                    "runAfter": {
+                      "Update_Attendance_status_to_substituted_by_proxy_-_User": [
+                        "Succeeded"
+                      ]
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "ListRecords"
+                      },
+                      "parameters": {
+                        "entityName": "hs_attendances",
+                        "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_attendance\">\n    <attribute name=\"hs_attendanceid\" />\n    <attribute name=\"hs_name\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_agendaitem\" operator=\"eq\" value='@{triggerOutputs()?['body/_hs_agendaitem_value']}' />\n      <condition attribute=\"hs_attendinguser\" operator=\"eq\" value='@{triggerOutputs()?['body/_hs_internaluserproxy_value']}' />\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n    </filter>\n  </entity>\n</fetch>"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Set_variable_2": {
+                    "runAfter": {
+                      "List_records_2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "Count_Of_Duplicate",
+                      "value": "@length(body('List_records_2')?['value'])"
+                    }
+                  },
+                  "Condition_4": {
+                    "actions": {
+                      "Create_Attendance_for_Proxy_User": {
+                        "runAfter": {},
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "CreateRecord"
+                          },
+                          "parameters": {
+                            "entityName": "hs_attendances",
+                            "item/hs_attendancerole": "@triggerOutputs()?['body/hs_attendancerole']",
+                            "item/hs_attendancefor": 717710001,
+                            "item/hs_AttendingUser@odata.bind": "/systemusers(@{triggerOutputs()?['body/_hs_internaluserproxy_value']})",
+                            "item/hs_Agency@odata.bind": "/accounts(@{triggerOutputs()?['body/_hs_agency_value']})",
+                            "item/hs_AgendaItem@odata.bind": "/hs_agendaitems(@{triggerOutputs()?['body/_hs_agendaitem_value']})",
+                            "item/hs_statusdetail": 717710000,
+                            "item/hs_automaticallycreated": false,
+                            "item/hs_Team@odata.bind": "/teams(@{triggerOutputs()?['body/_hs_team_value']})"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    },
+                    "runAfter": {
+                      "Set_variable_2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "expression": {
+                      "equals": [
+                        "@variables('Count_Of_Duplicate')",
+                        0
+                      ]
+                    },
+                    "type": "If"
+                  }
+                },
+                "runAfter": {},
+                "expression": {
+                  "and": [
+                    {
+                      "not": {
+                        "equals": [
+                          "@triggerOutputs()?['body/_hs_internaluserproxy_value']",
+                          "@null"
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "equals": [
+                          "@triggerOutputs()?['body/_hs_attendinguser_value']",
+                          "@null"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_hs_proxiedby_value']",
+                    "@null"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_hs_person_value']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "type": "If"
+        },
+        "Initialize_variable": {
+          "runAfter": {
+            "Get_Agenda_Item": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Count_Of_Duplicate",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

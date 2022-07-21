@@ -21,7 +21,6 @@
       <getstartedpanecontentenabled>True</getstartedpanecontentenabled>
       <ispresenceenabled>True</ispresenceenabled>
       <isautosaveenabled>True</isautosaveenabled>
-      <globalhelpurl></globalhelpurl>
       <globalhelpurlenabled>False</globalhelpurlenabled>
       <globalappendurlparametersenabled>False</globalappendurlparametersenabled>
       <istextwrapenabled>True</istextwrapenabled>
@@ -43,16 +42,37 @@
   <EntityDataProviders />
   <connectionreferences>
     <connectionreference connectionreferencelogicalname="hs_onedriveforbusinesscr">
-      <connectionreferencedisplayname>One Drive For Business Connection Reference</connectionreferencedisplayname>
+      <connectionreferencedisplayname>One Drive For Business SCAN</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness</connectorid>
-      <description>Connection Reference for One Drive for Business</description>
+      <description>One Drive for Business SCAN</description>
       <iscustomizable>1</iscustomizable>
       <statecode>0</statecode>
       <statuscode>1</statuscode>
     </connectionreference>
-    <connectionreference connectionreferencelogicalname="hs_sharedcommondataservice_5a5a0"></connectionreference>
-    <connectionreference connectionreferencelogicalname="hs_sharedcommondataserviceforapps_53ef3"></connectionreference>
-    <connectionreference connectionreferencelogicalname="hs_sharedsharepointonline_ff935"></connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedcommondataservice_5a5a0">
+      <connectionreferencedisplayname>Common Data Service (legacy) SCAN</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataservice</connectorid>
+      <description>Common Data Service (legacy) SCAN</description>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedcommondataserviceforapps_53ef3">
+      <connectionreferencedisplayname>Common Data Service (current environment) SCAN</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
+      <description>Common Data Service (current environment) SCAN</description>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedsharepointonline_ff935">
+      <connectionreferencedisplayname>SharePoint Online SCAN</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_sharepointonline</connectorid>
+      <description>SharePoint Online SCAN</description>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
   </connectionreferences>
   <Languages>
     <Language>1033</Language>

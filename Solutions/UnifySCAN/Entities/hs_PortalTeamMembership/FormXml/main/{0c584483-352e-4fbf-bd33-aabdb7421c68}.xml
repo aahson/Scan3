@@ -30,6 +30,24 @@
           </columns>
         </tab>
       </tabs>
+      <header id="{3f7b6c05-44c5-4d4a-b807-35f3910fa429}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{219ec370-2b2c-463a-9d0f-917d0364f8d8}" showlabel="false" ordinalvalue="10000" solutionaction="Removed" />
+            <cell id="{980ae4cb-3fea-41f0-b50e-2a75973fa04a}" showlabel="false" ordinalvalue="20001" solutionaction="Removed" />
+            <cell id="{160f6e37-e8e4-47b2-a383-157e0dd74d16}" showlabel="false" ordinalvalue="30002" solutionaction="Removed" />
+          </row>
+        </rows>
+      </header>
+      <footer id="{5f8030ca-857a-4714-a737-63b5f8a2a795}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{1c94b8c9-57c5-407f-af51-82a40d5fc8ac}" showlabel="false" ordinalvalue="10000" solutionaction="Removed" />
+            <cell id="{810199bd-99cc-4f0b-b468-f5aac3b9f17d}" showlabel="false" ordinalvalue="20001" solutionaction="Removed" />
+            <cell id="{e95076ae-77f4-47bc-898a-ede2f23e4def}" showlabel="false" ordinalvalue="30002" solutionaction="Removed" />
+          </row>
+        </rows>
+      </footer>
       <Navigation solutionaction="Added">
         <NavBar />
         <NavBarAreas>

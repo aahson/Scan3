@@ -1,0 +1,231 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataservice_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+        },
+        "api": {
+          "name": "shared_commondataservice"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Agenda_Item:_Meeting_Session_is_Updated": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataservice_1",
+              "operationId": "SubscribeOnUpdatedItems",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+            },
+            "parameters": {
+              "dataset": "default.cds",
+              "table": "hs_agendaitems",
+              "scope": "Organization",
+              "subscriptionRequest/AttributeFilters": [
+                "hs_duration"
+              ]
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Set_Current_Line_Number": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "CurrentLineNum",
+                "type": "integer",
+                "value": "@triggerOutputs()?['body/hs_linenumber']"
+              }
+            ]
+          }
+        },
+        "Set_This_Item_New_Duration": {
+          "runAfter": {
+            "Condition": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "CurrentDuration",
+                "type": "integer",
+                "value": "@triggerOutputs()?['body/hs_duration']"
+              }
+            ]
+          }
+        },
+        "Condition_2": {
+          "actions": {
+            "Set_variable": {
+              "runAfter": {},
+              "type": "SetVariable",
+              "inputs": {
+                "name": "CurrentLineNum",
+                "value": 40
+              }
+            }
+          },
+          "runAfter": {
+            "Set_Current_Line_Number": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "less": [
+              "@variables('CurrentLineNum')",
+              1
+            ]
+          },
+          "type": "If"
+        },
+        "Condition_3": {
+          "actions": {
+            "Get_Items_from_Previous_Meeting_Session": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataservice_1",
+                  "operationId": "GetItems_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                },
+                "parameters": {
+                  "dataset": "default.cds",
+                  "table": "hs_agendaitems",
+                  "$filter": "_hs_meetingsession_value eq @{triggerOutputs()?['body/_hs_meetingsession_value']} and hs_linenumber gt @{variables('CurrentLineNum')}",
+                  "$orderby": "hs_linenumber asc"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Update_Each_Item_that_is_lower_on_Agenda": {
+              "foreach": "@outputs('Get_Items_from_previous_Meeting_Session')?['body/value']",
+              "actions": {
+                "Update_a_record": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataservice_1",
+                      "operationId": "PatchItem_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                    },
+                    "parameters": {
+                      "dataset": "default.cds",
+                      "table": "hs_agendaitems",
+                      "id": "@items('Update_Each_Item_that_is_lower_on_Agenda')?['hs_agendaitemid']",
+                      "item/hs_starttime": "@variables('CurrentStart')",
+                      "item/_ownerid_type": ""
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Set_Next_Start_Time": {
+                  "runAfter": {
+                    "Update_a_record": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "CurrentStart",
+                    "value": "@{addminutes(outputs('Update_a_record')?['body/hs_starttime'],outputs('Update_a_record')?['body/hs_duration'])}"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Items_from_Previous_Meeting_Session": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "Set_Next_Item_Start_Time": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_meetingsession_value']",
+                "@null"
+              ]
+            }
+          },
+          "type": "If"
+        },
+        "Set_Next_Item_Start_Time": {
+          "runAfter": {
+            "Set_This_Item_New_Duration": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "CurrentStart",
+                "type": "string",
+                "value": "@{addminutes(triggerOutputs()?['body/hs_starttime'],triggerOutputs()?['body/hs_duration'])}"
+              }
+            ]
+          }
+        },
+        "Condition": {
+          "actions": {},
+          "runAfter": {
+            "Condition_2": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/hs_starttime']",
+                "@null"
+              ]
+            }
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

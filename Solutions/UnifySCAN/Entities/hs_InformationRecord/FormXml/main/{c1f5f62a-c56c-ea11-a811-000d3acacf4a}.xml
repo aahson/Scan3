@@ -34,6 +34,9 @@
           </columns>
         </tab>
       </tabs>
+      <footer id="{f55960ae-0fe3-4320-af12-1c122242766d}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows />
+      </footer>
     </form>
     <LocalizedNames>
       <LocalizedName description="SCAN Team Information Form" languagecode="1033" />

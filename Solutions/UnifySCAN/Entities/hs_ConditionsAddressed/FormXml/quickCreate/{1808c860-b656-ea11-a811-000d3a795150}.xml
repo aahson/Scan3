@@ -24,7 +24,7 @@
                         <labels>
                           <label description="Condition Types" languagecode="1033" />
                         </labels>
-                        <control id="hs_conditiontypes" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="hs_conditiontypes" disabled="false" uniqueid="{c464393e-bbb9-37ad-dde3-a8c7bee85e0e}" />
+                        <control id="hs_conditiontypes" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="hs_conditiontypes" disabled="false" uniqueid="{C464393E-BBB9-37AD-DDE3-A8C7BEE85E0E}" />
                       </cell>
                     </row>
                     <row>
@@ -60,13 +60,6 @@
                     <row>
                       <cell id="07C04A4E-A482-45CC-BAB7-7FCA3CD02938" labelid="{c2168361-e74d-4780-abb3-12fcd6574ec3}" ordinalvalue="10000" solutionaction="Removed" />
                     </row>
-                    <row>
-                      <cell id="{223652e3-8761-9dd8-8e87-8ea2be7ac79a}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
-                      </cell>
-                    </row>
                   </rows>
                 </section>
               </sections>
@@ -79,7 +72,7 @@
         <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" solutionaction="Modified" />
       </DisplayConditions>
       <controlDescriptions solutionaction="Added">
-        <controlDescription forControl="{c464393e-bbb9-37ad-dde3-a8c7bee85e0e}">
+        <controlDescription forControl="{C464393E-BBB9-37AD-DDE3-A8C7BEE85E0E}">
           <customControl id="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}">
             <parameters>
               <datafieldname>hs_conditiontypes</datafieldname>
