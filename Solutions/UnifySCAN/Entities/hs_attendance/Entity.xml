@@ -3,6 +3,15 @@
   <Name LocalizedName="Attendance" OriginalName="Attendance">hs_attendance</Name>
   <EntityInfo>
     <entity Name="hs_attendance">
+      <LocalizedNames>
+        <LocalizedName description="Attendance" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Attendance" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
       <attributes>
         <attribute PhysicalName="hs_linkedtoincidentid">
           <Type>lookup</Type>
@@ -10,6 +19,7 @@
           <LogicalName>hs_linkedtoincidentid</LogicalName>
           <RequiredLevel>none</RequiredLevel>
           <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+          <ImeMode>auto</ImeMode>
           <ValidForUpdateApi>1</ValidForUpdateApi>
           <ValidForReadApi>1</ValidForReadApi>
           <ValidForCreateApi>1</ValidForCreateApi>

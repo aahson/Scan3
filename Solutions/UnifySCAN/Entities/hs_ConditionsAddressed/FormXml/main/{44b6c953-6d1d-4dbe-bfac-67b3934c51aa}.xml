@@ -40,6 +40,23 @@
           </columns>
         </tab>
       </tabs>
+      <header id="{c3428cd4-03f4-4318-8469-59c748fd2675}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{ed85b9ac-f331-43ed-b4cd-0451521272a0}" showlabel="false" ordinalvalue="10000" solutionaction="Removed" />
+            <cell id="{a061d9c6-9d97-402c-a716-046ad5ea1811}" ordinalvalue="10000" solutionaction="Modified" />
+          </row>
+        </rows>
+      </header>
+      <footer id="{027e4bbb-6173-4241-ba53-10519ce1040f}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{a49890a2-e8c3-4871-b88d-04539b58bc59}" showlabel="false" ordinalvalue="10000" solutionaction="Removed" />
+            <cell id="{b41226b1-c60f-4ba6-b227-ce1c5cd47227}" showlabel="false" ordinalvalue="20001" solutionaction="Removed" />
+            <cell id="{d442fd05-10b1-4f97-a482-e28a3bdec200}" showlabel="false" ordinalvalue="30002" solutionaction="Removed" />
+          </row>
+        </rows>
+      </footer>
       <Navigation solutionaction="Added">
         <NavBar />
         <NavBarAreas>

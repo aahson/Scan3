@@ -3,6 +3,15 @@
   <Name LocalizedName="Condition Addressed" OriginalName="Condition Addressed">hs_ConditionsAddressed</Name>
   <EntityInfo>
     <entity Name="hs_ConditionsAddressed">
+      <LocalizedNames>
+        <LocalizedName description="Condition Addressed" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Conditions Addressed" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
       <attributes>
         <attribute PhysicalName="hs_AgendaItem">
           <Type>lookup</Type>
@@ -114,6 +123,7 @@
           <LogicalName>hs_linkedtoagendaitemid</LogicalName>
           <RequiredLevel>none</RequiredLevel>
           <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+          <ImeMode>auto</ImeMode>
           <ValidForUpdateApi>1</ValidForUpdateApi>
           <ValidForReadApi>1</ValidForReadApi>
           <ValidForCreateApi>1</ValidForCreateApi>
