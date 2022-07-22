@@ -10,11 +10,9 @@
     <layoutxml>
       <grid name="resultset" jump="hs_name" select="1" preview="1" icon="1">
         <row name="result" id="hs_recommendationdetailid">
-          <cell name="hs_agendaitem" width="100" />
-          <cell name="hs_status" width="100" />
-          <cell name="a_ac5acb3a82f6ec1182e70022481800c1.hs_meetingsession" width="100" disableSorting="1" />
-          <cell name="a_ac5acb3a82f6ec1182e70022481800c1.hs_meetingsessiondate" width="100" disableSorting="1" />
-          <cell name="hs_statusrationale" width="100" disableSorting="1" />
+          <cell name="hs_agendaitem" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_status" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_statusrationale" width="300" disableSorting="1" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
         </row>
       </grid>
     </layoutxml>
@@ -26,10 +24,6 @@
           <attribute name="hs_agendaitem" />
           <attribute name="hs_statusrationale" />
           <attribute name="hs_status" />
-          <link-entity alias="a_ac5acb3a82f6ec1182e70022481800c1" name="hs_agendaitem" from="hs_agendaitemid" to="hs_agendaitem" link-type="outer" visible="false">
-            <attribute name="hs_meetingsessiondate" />
-            <attribute name="hs_meetingsession" />
-          </link-entity>
           <attribute name="hs_recommendationdetailid" />
         </entity>
       </fetch>
