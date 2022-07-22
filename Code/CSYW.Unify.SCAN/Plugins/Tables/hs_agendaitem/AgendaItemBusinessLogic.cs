@@ -141,7 +141,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
                 {
                     EntityName = "hs_recommendation",
                     ColumnSet = new ColumnSet("statuscode", "hs_details", "hs_responsibleagencies", "hs_name", "hs_statusrationale",
-                                                "hs_doeresponsible", "hs_qpsresponsible", "hs_qhealthresponsible", "hs_dcsywresponsible"
+                                                "hs_doeresponsible", "hs_qpsresponsible", "hs_qhealthresponsible", "hs_dcsywresponsible",
+                                                "hs_timeframe","hs_timeframedueby","hs_originatingagendaitem"
                     ),
                     Criteria = new FilterExpression
                     {
@@ -189,8 +190,12 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
                     recommendationDetail.Attributes.Add("hs_qpsresponsible", recommendation.GetAttributeValue<bool>("hs_qpsresponsible"));
                     recommendationDetail.Attributes.Add("hs_qhealthresponsible", recommendation.GetAttributeValue<bool>("hs_qhealthresponsible"));
                     recommendationDetail.Attributes.Add("hs_dcsywresponsible", recommendation.GetAttributeValue<bool>("hs_dcsywresponsible"));
-
-                    //   recommendationDetail.Attributes.Add("hs_responsibleagencies", recommendation.GetAttributeValue<string>("hs_responsibleagencies"));
+                    recommendationDetail.Attributes.Add("hs_timeframe", recommendation.GetAttributeValue<bool>("hs_timeframe"));
+                    if (recommendation.Contains("hs_timeframedueby"))
+                    {
+                        recommendationDetail.Attributes.Add("hs_timeframedueby", recommendation.GetAttributeValue<DateTime>("hs_timeframedueby"));
+                    }
+                    recommendationDetail.Attributes.Add("hs_originatingagendaitem", recommendation.GetAttributeValue<EntityReference>("hs_originatingagendaitem"));
                     recommendationDetail.Attributes.Add("hs_case", new EntityReference("incident", caseReference));
                     recommendationDetail.Attributes.Add("hs_agendaitem", new EntityReference("hs_agendaitem", aItem.Id));
                     recommendationDetail.Attributes.Add("hs_recommendation", new EntityReference("hs_recommendation", recommendation.Id));
