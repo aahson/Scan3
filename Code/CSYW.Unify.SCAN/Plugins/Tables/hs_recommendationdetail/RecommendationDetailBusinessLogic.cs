@@ -117,6 +117,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail
             if (rdItem.hs_Recommendation == null)
             {
                 rdItem.hs_Recommendation = new EntityReference("hs_recommendation", CreateParentRecommendation(rdItem));
+                rdItem.hs_originatingagendaitem = rdItem.hs_AgendaItem;
             }
             rdItem.hs_ResponsibleAgencies = GetResponsibleAgenciesString((bool)rdItem.hs_doeresponsible, (bool)rdItem.hs_qpsresponsible, (bool)rdItem.hs_qhealthresponsible, (bool)rdItem.hs_dcsywresponsible);
 
