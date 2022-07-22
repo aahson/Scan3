@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{0390cc17-ea53-eb11-a812-000d3a6b5014}" Name="Involved Person - Remove Duplicate Involved Person Record" Description="User Story 20211 - HumanServicesR6MS - 1.2.9.5 - Jan 15,2021" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <JsonFileName>/Workflows/InvolvedPerson-RemoveDuplicateInvolvedPersonRecord-0390CC17-EA53-EB11-A812-000D3A6B5014.json</JsonFileName>
+<Workflow WorkflowId="{0390cc17-ea53-eb11-a812-000d3a6b5014}" Name="zz DEPRECATED Involved Person - Remove Duplicate Involved Person Record" Description="User Story 20211 - HumanServicesR6MS - 1.2.9.5 - Jan 15,2021" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/zzDEPRECATEDInvolvedPerson-RemoveDuplicateInvolved-0390CC17-EA53-EB11-A812-000D3A6B5014.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>5</Category>
@@ -11,15 +11,15 @@
   <TriggerOnDelete>0</TriggerOnDelete>
   <AsyncAutodelete>0</AsyncAutodelete>
   <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
-  <StateCode>1</StateCode>
-  <StatusCode>2</StatusCode>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
   <RunAs>1</RunAs>
   <IsTransacted>1</IsTransacted>
   <IntroducedVersion>1.2.9.5</IntroducedVersion>
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>none</PrimaryEntity>
   <LocalizedNames>
-    <LocalizedName languagecode="1033" description="Involved Person - Remove Duplicate Involved Person Record" />
+    <LocalizedName languagecode="1033" description="zz DEPRECATED Involved Person - Remove Duplicate Involved Person Record" />
   </LocalizedNames>
   <Descriptions>
     <Description languagecode="1033" description="User Story 20211 - HumanServicesR6MS - 1.2.9.5 - Jan 15,2021" />
