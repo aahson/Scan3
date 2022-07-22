@@ -7,7 +7,33 @@
     <FormActivationState>1</FormActivationState>
     <form headerdensity="HighWithControls" shownavigationbar="true" showImage="false" maxWidth="1920">
       <tabs>
-        <tab verticallayout="true" id="{e23420bb-ae55-4435-9d52-d19c8645f0bb}" IsUserDefined="1" visible="true" expanded="false" ordinalvalue="0" solutionaction="Modified" />
+        <tab verticallayout="true" id="{e23420bb-ae55-4435-9d52-d19c8645f0bb}" IsUserDefined="1" visible="true" expanded="true" ordinalvalue="0" solutionaction="Modified">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{b5d912fc-e4b7-4506-9c2b-aaff05db3429}" name="null_section_4" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{30127ebc-ffd8-4866-a7b7-397dc75ab67a}" showlabel="true" locklevel="0" ordinalvalue="10006" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{fee8172e-c46d-4cf2-9e7a-0fb9b7ce1ea9}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{ed12db3f-496f-4dab-8574-853dc06fff2e}" showlabel="true" locklevel="0" ordinalvalue="10008" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{53addcdf-b258-488c-9a6b-eba62c725022}" showlabel="true" locklevel="0" ordinalvalue="10006" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{5f78f282-abe7-4548-9f12-c4eebd1ecd21}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Modified" />
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
         <tab name="HistoryTab" id="{497c3840-bb97-a78a-b443-7a77402ed5e6}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="false" ordinalvalue="1" solutionaction="Added">
           <labels>
             <label description="History" languagecode="1033" />
@@ -48,7 +74,7 @@
                     </row>
                     <row />
                     <row />
-                    <row />
+                    <row height="auto" />
                   </rows>
                 </section>
               </sections>
@@ -57,8 +83,29 @@
         </tab>
       </tabs>
       <footer id="{0035e1e3-c3e8-4d33-9c74-ba615d0c4410}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
-        <rows />
+        <rows>
+          <row>
+            <cell id="{37657f27-7820-4171-88bd-b5d9b97c142f}" ordinalvalue="10000" solutionaction="Added">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{7c430b11-c58a-49a7-bca6-fd1cf11906c0}" ordinalvalue="20001" solutionaction="Added">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{11ec3bf6-d152-43ee-b12c-eeb4406c5f78}" ordinalvalue="30002" solutionaction="Added">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
       </footer>
+      <Navigation>
+        <NavBar />
+      </Navigation>
       <controlDescriptions solutionaction="Added" />
       <formLibraries solutionaction="Added">
         <Library name="hs_scan.js" libraryUniqueId="{41428e4c-d223-0e75-d3d4-8934a2e96ea5}" />

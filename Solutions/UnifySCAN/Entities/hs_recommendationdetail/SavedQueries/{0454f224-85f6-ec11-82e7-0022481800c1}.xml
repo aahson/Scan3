@@ -14,7 +14,8 @@
           <cell name="hs_status" width="100" />
           <cell name="hs_statusrationale" width="200" disableSorting="1" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="hs_responsibleagencies" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
-          <cell name="a_8097185782f6ec1182e70022481800c1.hs_timeframedueby" width="150" disableSorting="1" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_timeframedueby" width="100" />
+          <cell name="hs_originatingagendaitem" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="hs_recommendation" width="25" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
         </row>
       </grid>
@@ -23,15 +24,14 @@
     <fetchxml>
       <fetch version="1.0" output-format="xml-platform" mapping="logical">
         <entity name="hs_recommendationdetail">
-          <link-entity alias="a_8097185782f6ec1182e70022481800c1" name="hs_recommendation" from="hs_recommendationid" to="hs_recommendation" link-type="outer" visible="false">
-            <attribute name="hs_timeframedueby" />
-          </link-entity>
           <order attribute="hs_status" descending="false" />
           <attribute name="hs_status" />
           <attribute name="hs_statusrationale" />
           <attribute name="hs_responsibleagencies" />
           <attribute name="hs_recommendation" />
           <attribute name="hs_detail" />
+          <attribute name="hs_timeframedueby" />
+          <attribute name="hs_originatingagendaitem" />
           <attribute name="hs_recommendationdetailid" />
         </entity>
       </fetch>

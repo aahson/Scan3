@@ -128,6 +128,14 @@
                       </cell>
                     </row>
                     <row>
+                      <cell id="{eae092ed-bb01-9e08-be51-b63eb5bd8591}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Originating Agenda Item" languagecode="1033" />
+                        </labels>
+                        <control id="hs_originatingagendaitem" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_originatingagendaitem" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
                       <cell id="{6246d6c9-7076-d43e-8a11-7d5a2168a6c2}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="Case" languagecode="1033" />
