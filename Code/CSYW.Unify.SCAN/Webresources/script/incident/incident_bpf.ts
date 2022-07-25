@@ -2,16 +2,54 @@ namespace Unify.SCAN.Incident {
 
     export class BPF {
         public static OnLoad(executionContext) {
-            let formContext: Xrm.FormContext = executionContext.getFormContext(); 
+            let formContext: Xrm.FormContext = executionContext.getFormContext();
 
             // Initialise fields as required
-            BPF.SetFieldsRequiredOrNotRequired(true, formContext); 
-            
+            BPF.SetFieldsRequiredOrNotRequired(true, formContext);
+            BPF.SetReferralRejectionReasonVisibility(executionContext);
+
             /** 
              * See Bug 43398 - SCAN - Cancelling referral shows unnecessary mandatory field errors
              */
             formContext.data.process.addOnStageSelected(BPF.StageSelectedEvent);
             formContext.data.process.addOnPreStageChange(BPF.PreStageChangeEvent);
+            //Field on change events of BPF
+            let header_process_hs_caseacceptance: Xrm.Controls.OptionSetControl = formContext.getControl('header_process_hs_caseacceptance');
+            header_process_hs_caseacceptance.getAttribute().addOnChange(BPF.SetReferralRejectionReasonVisibility);
+            header_process_hs_caseacceptance.getAttribute().addOnChange(BPF.ClearReferralRejectionReason);
+        }
+
+        /**
+         * Set visibility and requirement level on 'Referral Rejection Reason' field. Only display if Case is rejected.
+         * @param executionContext the injected execution context
+         */
+        private static SetReferralRejectionReasonVisibility(executionContext: Xrm.Events.EventContext): void {
+            const formContext = executionContext.getFormContext();
+            const REJECTED = 717710001;
+            let hs_caseacceptance: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute('hs_caseacceptance');
+            let header_process_hs_caseacceptancedetails: Xrm.Controls.StringControl = formContext.getControl('header_process_hs_caseacceptancedetails');
+            if (hs_caseacceptance.getValue() === REJECTED) {
+                header_process_hs_caseacceptancedetails.setVisible(true);
+                header_process_hs_caseacceptancedetails.getAttribute().setRequiredLevel('required');
+            } else {
+                header_process_hs_caseacceptancedetails.getAttribute().setRequiredLevel('none');
+                header_process_hs_caseacceptancedetails.setVisible(false);
+            }
+        }
+
+        /**
+         * This function will trigger on chnage of hs_caseacceptance field on BPF
+         * Clear 'Referral Rejection Reason' field,if Case is not rejected.
+         * @param executionContext the injected execution context
+         */
+        private static ClearReferralRejectionReason(executionContext: Xrm.Events.EventContext): void {
+            const formContext = executionContext.getFormContext();
+            const REJECTED = 717710001;
+            let hs_caseacceptance: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute('hs_caseacceptance');
+            let header_process_hs_caseacceptancedetails: Xrm.Controls.StringControl = formContext.getControl('header_process_hs_caseacceptancedetails');
+            if (hs_caseacceptance.getValue() !== REJECTED) {
+                header_process_hs_caseacceptancedetails.getAttribute().setValue(null);
+            }
         }
 
         /**
@@ -60,10 +98,14 @@ namespace Unify.SCAN.Incident {
         private static SetFieldsRequiredOrNotRequired(setAsRequired: boolean, formContext: Xrm.FormContext) {
             let hs_approvingcorememberrepresentative: Xrm.Controls.LookupControl = formContext.getControl("header_process_hs_approvingcorememberrepresentative");
             let hs_submitforapproval: Xrm.Controls.LookupControl = formContext.getControl("header_process_hs_submitforapproval");
+            let hs_approvingperson: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approvingperson");
 
             if (!!setAsRequired) {
-                // The Case is not being cancelled. Ensure the 'Approving User' field is required
-                hs_approvingcorememberrepresentative.getAttribute().setRequiredLevel('required');
+                //Check for Agency Approver field contains data
+                if (hs_approvingperson.getValue() === null) {
+                    // The Case is not being cancelled. Ensure the 'Approving User' field is required
+                    hs_approvingcorememberrepresentative.getAttribute().setRequiredLevel('required');
+                }
 
                 // The Case is not being cancelled. Ensure the 'Submit for Approval' field is required
                 hs_submitforapproval.getAttribute().setRequiredLevel('required');
@@ -110,4 +152,3 @@ namespace Unify.SCAN.Incident {
         }
     }
 }
-    

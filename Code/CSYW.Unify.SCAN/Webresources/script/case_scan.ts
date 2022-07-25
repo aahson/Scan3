@@ -10,8 +10,7 @@ namespace Unify.SCAN {
          */
         public static OnLoad(executionContext: Xrm.Events.EventContext): void {
             const formContext = executionContext.getFormContext();
-            this.SetReferralRejectionVisibility(executionContext);
-            formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptance')?.getAttribute()?.addOnChange(this.SetReferralRejectionVisibility);
+
             this.SetPersonId(executionContext);
 
             window.onunload = this.FormOnUnload;
@@ -22,26 +21,8 @@ namespace Unify.SCAN {
         /**
          * Remove session variable used to populate this form.
          */
-        private static FormOnUnload() : void {
+        private static FormOnUnload(): void {
             sessionStorage.removeItem('personDetails');
-        }
-
-        /**
-         * Set visibility on 'Referral Rejection' field.
-         * @param executionContext the injected execution context
-         */
-        private static SetReferralRejectionVisibility(executionContext: Xrm.Events.EventContext): void {
-            const formContext = executionContext.getFormContext();
-            const REJECTED = 717710001;
-            const caseAcceptance = formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptance')?.getAttribute()?.getValue();
-            if (caseAcceptance === REJECTED) {
-                formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptancedetails')?.setVisible(true);
-                formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptancedetails')?.getAttribute()?.setRequiredLevel('required');
-            } else {
-                formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptancedetails')?.getAttribute()?.setRequiredLevel('none');
-                formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptancedetails')?.getAttribute()?.setValue(null);
-                formContext?.getControl<Xrm.Controls.StandardControl>('header_process_hs_caseacceptancedetails')?.setVisible(false);
-            }
         }
 
         /** See 37512
@@ -53,7 +34,7 @@ namespace Unify.SCAN {
 
             const formContext = executionContext;
             const state = (formContext.getAttribute("statecode") != null) ?
-            formContext.getAttribute("statecode").getValue() : null;
+                formContext.getAttribute("statecode").getValue() : null;
             if (state === 2) {//Hide reactivation from all when case cancelled
                 return false;
             }
