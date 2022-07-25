@@ -123,29 +123,14 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail
 
         }
 
-        public bool CheckAgencyResponsible(string agency, string agenciesList)
-        {
-            if (agenciesList==null)
-            {
-                return false;
-            }
-            else
-            { 
-                if (agenciesList.IndexOf(agency) > -1)
-                    return true;
-                else
-                    return false;
-            }
-        
-        }
-
         public void GenerateResponsibleAgencies(EarlyBoundClasses.hs_recommendationdetail rdItem, string currentResponsibleAgencies)
         {
             bool DOE = false, QPS = false, QH = false, DCSYW = false;
-            DOE = rdItem.Contains("hs_doeresponsible") ? (bool)rdItem.hs_doeresponsible : CheckAgencyResponsible("DOE", currentResponsibleAgencies);
-            QPS = rdItem.Contains("hs_qpsresponsible") ? (bool)rdItem.hs_qpsresponsible : CheckAgencyResponsible("QPS", currentResponsibleAgencies);
-            QH = rdItem.Contains("hs_qhealthresponsible") ? (bool)rdItem.hs_qhealthresponsible : CheckAgencyResponsible("QHealth", currentResponsibleAgencies);
-            DCSYW = rdItem.Contains("hs_dcsywresponsible") ? (bool)rdItem.hs_dcsywresponsible : CheckAgencyResponsible("DCSYW", currentResponsibleAgencies);
+
+            DOE = rdItem.Contains("hs_doeresponsible") ? (bool)rdItem.hs_doeresponsible : currentResponsibleAgencies==null? false: currentResponsibleAgencies.Contains("DOE");
+            QPS = rdItem.Contains("hs_qpsresponsible") ? (bool)rdItem.hs_qpsresponsible : currentResponsibleAgencies == null ? false : currentResponsibleAgencies.Contains("QPS");
+            QH = rdItem.Contains("hs_qhealthresponsible") ? (bool)rdItem.hs_qhealthresponsible : currentResponsibleAgencies == null ? false : currentResponsibleAgencies.Contains("QHealth");
+            DCSYW = rdItem.Contains("hs_dcsywresponsible") ? (bool)rdItem.hs_dcsywresponsible : currentResponsibleAgencies == null ? false : currentResponsibleAgencies.Contains("DCSYW");
             rdItem.hs_ResponsibleAgencies = GetResponsibleAgenciesString(DOE, QPS, QH, DCSYW);
 
 
