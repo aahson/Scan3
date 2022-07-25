@@ -62,6 +62,19 @@
   adx_type: 100000000
   adx_useattributedescriptionproperty: true
 - adx_adddescription: false
+  adx_attributelogicalname: hs_modifiedbyfromportalid
+  adx_entityform: c3ddf695-5636-ea11-a813-000d3a795fc7
+  adx_entityformforcreate: c3ddf695-5636-ea11-a813-000d3a795fc7
+  adx_entityformmetadataid: ddecc758-a20b-ed11-b83d-0022481514ae
+  adx_fieldisrequired: false
+  adx_ignoredefaultvalue: false
+  adx_onsavefromattribute: contactid
+  adx_onsavetype: 100000002
+  adx_randomizeoptionsetvalues: false
+  adx_setvalueonsave: true
+  adx_type: 100000000
+  adx_useattributedescriptionproperty: true
+- adx_adddescription: false
   adx_attributelogicalname: hs_referralcriteria
   adx_entityform: c3ddf695-5636-ea11-a813-000d3a795fc7
   adx_entityformforcreate: c3ddf695-5636-ea11-a813-000d3a795fc7
