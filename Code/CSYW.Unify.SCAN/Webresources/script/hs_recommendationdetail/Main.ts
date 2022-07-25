@@ -22,11 +22,11 @@ namespace Unify.SCAN.RecommendationDetail {
                         fieldsToDisable = ["hs_detail", "hs_status", "hs_statusrationale",
                             "hs_timeframe", "hs_timeframedueby", "hs_qpsresponsible",
                             "hs_dcsywresponsible", "hs_doeresponsible", "hs_qhealthresponsible",
-                            "hs_recommendation", "hs_agendaitem", "hs_responsibleagencies"];
+                            "hs_recommendation", "hs_agendaitem", "hs_responsibleagencies", "hs_originatingagendaitem"];
                     }
                     else {
 
-                        fieldsToDisable = ["hs_agendaitem", "hs_case", "hs_responsibleagencies"];
+                        fieldsToDisable = ["hs_agendaitem", "hs_case", "hs_responsibleagencies","hs_originatingagendaitem"];
 
                     }
                     var recDetail = formContext.data.entity;

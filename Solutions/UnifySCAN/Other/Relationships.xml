@@ -4,6 +4,7 @@
   <EntityRelationship Name="business_unit_hs_recommendationdetail" />
   <EntityRelationship Name="hs_ConditionsAddressed_AgendaItem_hs_agen" />
   <EntityRelationship Name="hs_hs_agendaitem_hs_recommendationdetail_AgendaItem" />
+  <EntityRelationship Name="hs_hs_agendaitem_hs_recommendationdetail_originatingagendaitem" />
   <EntityRelationship Name="hs_hs_agendaitem_sourceagendaitemid_hs_agend" />
   <EntityRelationship Name="hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddresseda" />
   <EntityRelationship Name="hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedb" />
