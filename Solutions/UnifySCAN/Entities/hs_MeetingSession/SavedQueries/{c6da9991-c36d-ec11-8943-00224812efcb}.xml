@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{c6da9991-c36d-ec11-8943-00224812efcb}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" preview="1" icon="1">
+        <row name="result" id="hs_meetingsessionid">
+          <cell name="hs_name" width="300" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_startdatetime" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_enddatetime" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_locationaddress" width="300" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_bookingcapacity" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_remainingduration" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_meetingsessiontype" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="hs_meetingsession">
+          <attribute name="hs_name" />
+          <attribute name="hs_startdatetime" />
+          <attribute name="hs_remainingduration" />
+          <attribute name="hs_meetingsessiontype" />
+          <attribute name="hs_locationaddress" />
+          <attribute name="hs_enddatetime" />
+          <attribute name="hs_bookingcapacity" />
+          <order attribute="hs_startdatetime" descending="true" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+            <condition attribute="ownerid" operator="eq-useroruserhierarchyandteams" />
+          </filter>
+          <attribute name="hs_meetingsessionid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Meeting Sessions for my Team" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
