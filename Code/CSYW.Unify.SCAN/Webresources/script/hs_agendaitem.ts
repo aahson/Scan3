@@ -146,7 +146,7 @@
             var recId = recommendation.getValue()[0].id.slice(1, -1);
             var meetingMinutesStatus = parent.Xrm.Page.getAttribute("hs_meetingminutesstatus").getValue();
             
-            if (meetingMinutesStatus == "717710002")//Finalized Minutes
+            if (meetingMinutesStatus === 717710002)//Finalized Minutes
             {
                 fieldsToDisable = ["hs_recommendation", "hs_responsibleagencies",
                     "hs_detail", "hs_status", "hs_statusrationale"];
@@ -165,8 +165,8 @@
 
                 var statuscode = result["statuscode"];
                 var statuscode_formatted = result["statuscode@OData.Community.Display.V1.FormattedValue"];
-                if (statuscode === "717710002" ||
-                    statuscode === "717710003" || statuscode === "717710004") {
+                if (statuscode === 717710002 ||
+                    statuscode === 717710003 || statuscode === 717710004) {
                     var confirmationMessage = "This recommendation has been marked as '" + statuscode_formatted + "' in either" +
                         " this or another agenda item.";
                     var alertStrings = {
