@@ -86,15 +86,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
                 context.OutputParameters["EmailId"] = emailId?.ToString();
             }
-            catch (FaultException<OrganizationServiceFault> ex)
-            {
-                tracingService.Trace("Error: " + ex);
-                throw new InvalidPluginExecutionException($"Error: {ex.Message}", ex);
-            }
             catch (Exception ex)
             {
                 tracingService.Trace("Error: " + ex);
-                throw;
+                throw new InvalidPluginExecutionException($"Error occurred in plugin {nameof(SendTemplatedEmailAction)}: {ex.Message}", ex);
             }
         }
     }
