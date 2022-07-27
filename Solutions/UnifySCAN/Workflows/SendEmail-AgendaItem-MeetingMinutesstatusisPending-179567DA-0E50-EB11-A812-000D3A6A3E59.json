@@ -9,6 +9,15 @@
         "api": {
           "name": "shared_commondataserviceforapps"
         }
+      },
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
       }
     },
     "definition": {
@@ -44,12 +53,17 @@
               "subscriptionRequest/filterexpression": "hs_meetingminutesstatus eq 717710003"
             },
             "authentication": "@parameters('$authentication')"
-          }
+          },
+          "description": "717710003 = Pending Complete"
         }
       },
       "actions": {
         "Get_Active_Attendance_Coordinators": {
-          "runAfter": {},
+          "runAfter": {
+            "Get_SCAN_team's_email_address": [
+              "Succeeded"
+            ]
+          },
           "metadata": {
             "operationMetadataId": "b6dd9829-c628-4942-9bc1-091f0cba9487"
           },
@@ -67,120 +81,343 @@
             "authentication": "@parameters('$authentication')"
           }
         },
-        "Condition": {
+        "Get_SCAN_team's_email_address": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "88b9b5af-824a-4cd7-9424-88a205d48079"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "teams",
+              "recordId": "@triggerOutputs()?['body/_hs_team_value']",
+              "$select": "name,_queueid_value",
+              "$expand": "queueid($select=queueid,_defaultmailbox_value,description)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Set_Email_Template_ID_variable": {
+          "runAfter": {
+            "Get_Active_Attendance_Coordinators": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "08a06c04-7232-464b-8ff8-92e9a8130156"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Template ID",
+                "type": "string",
+                "value": "16928905-4a0d-ed11-b83d-002248151f1f"
+              }
+            ]
+          },
+          "description": "Email template name is \"SCAN Send Email - Agenda Item - Meeting Minutes status is Pending Completed\""
+        },
+        "Set_Email_Sender_variable": {
+          "runAfter": {
+            "Set_Email_Regarding_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5eb4fc9b-6641-4910-9738-a047bf362d1a"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Sender",
+                "type": "string",
+                "value": "queues(@{outputs('Get_SCAN_team''s_email_address')?['body/_queueid_value']})"
+              }
+            ]
+          }
+        },
+        "Declare_Email_To_variable": {
+          "runAfter": {
+            "Set_Email_Sender_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fab22f80-5bf8-4183-9d5c-bb97f2e96074"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email To",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Get_email_list_from_attendences": {
+          "foreach": "@outputs('Get_Active_Attendance_Coordinators')?['body/value']",
           "actions": {
-            "Get_Agenda_Scan_Team": {
+            "Add_Attending_DCSYW_User_ID_of_Coordinator_to_email_list": {
               "runAfter": {},
               "metadata": {
-                "operationMetadataId": "cbd78447-3f51-4498-bca6-709d58d3130e"
+                "operationMetadataId": "915fe05f-fd41-44f9-a525-a2a0748974f8"
               },
-              "type": "OpenApiConnection",
+              "type": "AppendToArrayVariable",
               "inputs": {
-                "host": {
-                  "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "GetItem",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                },
-                "parameters": {
-                  "entityName": "teams",
-                  "recordId": "@triggerOutputs()?['body/_hs_team_value']"
-                },
-                "authentication": "@parameters('$authentication')"
+                "name": "Email To",
+                "value": "systemusers(@{items('Get_email_list_from_attendences')?['_hs_attendinguser_value']})"
               }
-            },
-            "Apply_to_each": {
-              "foreach": "@outputs('Get_Active_Attendance_Coordinators')?['body/value']",
-              "actions": {
-                "Create_Email": {
-                  "runAfter": {},
-                  "metadata": {
-                    "operationMetadataId": "b0067c8f-4d95-401a-8ddd-0d7c918b023f"
-                  },
-                  "type": "OpenApiConnection",
-                  "inputs": {
-                    "host": {
-                      "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "CreateRecord",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                    },
-                    "parameters": {
-                      "entityName": "emails",
-                      "item/activitypointer_activity_parties": [
-                        {
-                          "participationtypemask": 1,
-                          "partyid@odata.bind": "queues(@{outputs('Get_Agenda_Scan_Team')?['body/_queueid_value']})"
-                        },
-                        {
-                          "participationtypemask": 2,
-                          "partyid@odata.bind": "systemusers(@{items('Apply_to_each')?['_hs_attendinguser_value']})"
-                        }
-                      ],
-                      "item/hs_createdbyflow": true,
-                      "item/description": "DRAFT MINUTES TO BE REVIEWED - Minutes for a SCAN meeting are available for coordinator review: <br>\nMinutes Status : Pending Complete <br>\nSCAN Team: @{outputs('Get_Agenda_Scan_Team')?['body/name']} <br>\nAgenda Item: <a href=@{variables('varRecordUrl')}>@{triggerOutputs()?['body/hs_name']}</a><br>\nAgenda Item Date: @{convertFromUtc(triggerOutputs()?['body/hs_starttime'], 'E. Australia Standard Time','dd/MM/yyyy')}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
-                      "item/deliveryattempts": 0,
-                      "item/regardingobjectid_hs_agendaitem_email@odata.bind": "hs_agendaitems(@{triggerOutputs()?['body/hs_agendaitemid']})",
-                      "item/statuscode": 1,
-                      "item/subject": "DRAFT MINUTES TO BE REVIEWED - Minutes for a SCAN meeting are available for coordinator review"
-                    },
-                    "authentication": "@parameters('$authentication')"
-                  }
-                },
-                "Perform_a_bound_action": {
-                  "runAfter": {
-                    "Create_Email": [
-                      "Succeeded"
-                    ]
-                  },
-                  "metadata": {
-                    "operationMetadataId": "0a17fd8f-47b7-4d41-a32a-25cf6e073e68"
-                  },
-                  "type": "OpenApiConnection",
-                  "inputs": {
-                    "host": {
-                      "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "PerformBoundAction",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                    },
-                    "parameters": {
-                      "entityName": "emails",
-                      "actionName": "Microsoft.Dynamics.CRM.SendEmail",
-                      "recordId": "@outputs('Create_Email')?['body/activityid']",
-                      "item/IssueSend": true
-                    },
-                    "authentication": "@parameters('$authentication')"
-                  }
-                }
+            }
+          },
+          "runAfter": {
+            "Set_Agenda_Item_Url_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fcab7d0f-adcc-4e8a-b3a0-0d927d47ff24"
+          },
+          "type": "Foreach"
+        },
+        "Check_has_email_addresses": {
+          "actions": {
+            "Remove_duplicates_from_email_list": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "f341f493-5457-4aa6-97e6-1227c6cc2ca7"
               },
+              "type": "Compose",
+              "inputs": "@union(variables('Email To'), variables('Email To'))"
+            },
+            "Set_Email_To": {
               "runAfter": {
-                "Get_Agenda_Scan_Team": [
+                "Remove_duplicates_from_email_list": [
                   "Succeeded"
                 ]
               },
               "metadata": {
-                "operationMetadataId": "fcab7d0f-adcc-4e8a-b3a0-0d927d47ff24"
+                "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
               },
-              "type": "Foreach"
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Email To",
+                "value": "@outputs('Remove_duplicates_from_email_list')"
+              }
+            },
+            "Get_SCAN_Team_name": {
+              "runAfter": {
+                "Set_Email_To": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "be8f9ad0-e911-4a18-b813-eb811ccb66fa"
+              },
+              "type": "Compose",
+              "inputs": "@replace(outputs('Get_SCAN_team''s_email_address')?['body/name'], '\"', '\\\"')"
+            },
+            "Add_SCAN_Team_to_Mail_Merge": {
+              "runAfter": {
+                "Get_Agenda_Item_Start_Date": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6263cd8d-6a07-4ee9-9bbd-1167352838f5"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": {
+                  "token": "#SCANTeam#",
+                  "valStr": "@{outputs('Get_SCAN_Team_name')}"
+                }
+              }
+            },
+            "Get_Agenda_Item_url": {
+              "runAfter": {
+                "Get_SCAN_Team_name": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "92534fc6-df82-4b11-8c26-92c70d6d810e"
+              },
+              "type": "Compose",
+              "inputs": "@string(xml(variables('Agenda Item Url')))"
+            },
+            "Get_Agenda_Item_Start_Date": {
+              "runAfter": {
+                "Get_Agenda_Item_url": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "92534fc6-df82-4b11-8c26-92c70d6d810e"
+              },
+              "type": "Compose",
+              "inputs": "@convertFromUtc(triggerOutputs()?['body/hs_starttime'], 'E. Australia Standard Time', 'dd/MM/yyyy')"
+            },
+            "Add_Agenda_Item_Url_to_Mail_Merge": {
+              "runAfter": {
+                "Add_SCAN_Team_to_Mail_Merge": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9c207456-5829-4f5d-91f0-ecd1bc7b5d84"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": {
+                  "token": "#AgendaItem_Url#",
+                  "valStr": "@{outputs('Get_Agenda_Item_url')}"
+                }
+              }
+            },
+            "Add_Agenda_Item_Start_Date_to_Mail_Merge": {
+              "runAfter": {
+                "Add_Agenda_Item_Url_to_Mail_Merge": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9c207456-5829-4f5d-91f0-ecd1bc7b5d84"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": {
+                  "token": "#AgendaItem_StartDate#",
+                  "valStr": "@{outputs('Get_Agenda_Item_Start_Date')}"
+                }
+              }
+            },
+            "MailMerge": {
+              "runAfter": {
+                "Add_Agenda_Item_Start_Date_to_Mail_Merge": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0837650d-1cc5-4221-8b2d-21baf312245b"
+              },
+              "type": "Compose",
+              "inputs": "@concat('{ \"tokens\": [', string(join(variables('Mail Merge'), ', ')), '] }')"
             }
           },
           "runAfter": {
-            "Set_Record_Url": [
+            "Get_email_list_from_attendences": [
               "Succeeded"
             ]
           },
+          "else": {
+            "actions": {
+              "Cancel_because_no_emails_addresses": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "45054b33-16b1-4450-ab53-7d69033eff36"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
           "expression": {
-            "equals": [
-              "@empty(outputs('Get_Active_Attendance_Coordinators')?['body'])",
-              "@false"
+            "greater": [
+              "@length(variables('Email To'))",
+              0
             ]
           },
           "metadata": {
-            "operationMetadataId": "429afaf1-f4a3-470a-a104-13317ded1661"
+            "operationMetadataId": "f6cdc693-2db1-45e9-859e-0a1b5a860d1d"
           },
           "type": "If"
         },
-        "Set_Record_Url": {
+        "Send_emails": {
+          "foreach": "@variables('Email To')",
+          "actions": {
+            "ToRecipient": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "513762a3-88ea-4b87-bb37-50e749836e44"
+              },
+              "type": "Compose",
+              "inputs": "@item()"
+            },
+            "Send_email": {
+              "runAfter": {
+                "ToRecipient": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "796ce388-1969-4d21-b6b7-568be451de40"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_2",
+                  "operationId": "PerformUnboundAction",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "actionName": "hs_SendTemplatedEmail",
+                  "item/TemplateId": "@variables('Email Template ID')",
+                  "item/Sender": "@variables('Email Sender')",
+                  "item/ToRecipient": "@outputs('ToRecipient')",
+                  "item/Regarding": "@variables('Email Regarding')",
+                  "item/MailMerge": "@outputs('MailMerge')",
+                  "item/UseSharedMailbox": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
           "runAfter": {
-            "Get_Active_Attendance_Coordinators": [
+            "Check_has_email_addresses": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9bf14a84-18c7-4f5c-be43-13db99b9ce07"
+          },
+          "type": "Foreach"
+        },
+        "Set_Email_Regarding_variable": {
+          "runAfter": {
+            "Set_Email_Template_ID_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1746f825-2411-4641-b641-2c2c155b9ffb"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Regarding",
+                "type": "string",
+                "value": "hs_agendaitems(@{triggerOutputs()?['body/hs_agendaitemid']})"
+              }
+            ]
+          }
+        },
+        "Set_Agenda_Item_Url_variable": {
+          "runAfter": {
+            "Declare_Mail_Merge_variable": [
               "Succeeded"
             ]
           },
@@ -191,9 +428,29 @@
           "inputs": {
             "variables": [
               {
-                "name": "varRecordUrl",
+                "name": "Agenda Item Url",
                 "type": "string",
-                "value": "https://@{uriHost(body('Get_Active_Attendance_Coordinators')?['@odata.context'])}/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf&pagetype=entityrecord&etn=hs_agendaitem&id=@{triggerOutputs()?['body/hs_agendaitemid']}"
+                "value": "<a href=\"https://@{uriHost(body('Get_Active_Attendance_Coordinators')?['@odata.context'])}/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf&#38;pagetype=entityrecord&#38;etn=hs_agendaitem&#38;id=@{triggerOutputs()?['body/hs_agendaitemid']}\">@{replace(replace(replace(replace(triggerOutputs()?['body/hs_name'],'&','&#x26;'),'\"','&#x22;'),'<','&#x3C;'),'>','&#x3E;')}</a>"
+              }
+            ]
+          }
+        },
+        "Declare_Mail_Merge_variable": {
+          "runAfter": {
+            "Declare_Email_To_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2d4b2eae-aea8-4a3c-b263-4b9b23e705d4"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Mail Merge",
+                "type": "array",
+                "value": []
               }
             ]
           }
