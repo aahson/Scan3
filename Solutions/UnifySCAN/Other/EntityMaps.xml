@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityMaps xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityMap>
+    <EntitySource>hs_agendaitem</EntitySource>
+    <EntityTarget>hs_informationrecord</EntityTarget>
+    <AttributeMaps>
+      <AttributeMap>
+        <AttributeSource>hs_familyname</AttributeSource>
+        <AttributeTarget>hs_familyname</AttributeTarget>
+      </AttributeMap>
+    </AttributeMaps>
+  </EntityMap>
+</EntityMaps>
