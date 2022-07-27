@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8f424161-ae6e-ea11-a811-000d3ad1972a}</formid>
+    <IntroducedVersion>0.0.1.12</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form enablerelatedinformation="false" shownavigationbar="true" hasmargin="false" headerdensity="HighWithControls" relatedInformationCollapsed="false" showImage="false" maxWidth="1920">
+      <tabs showlabels="true">
+        <tab name="general" verticallayout="true" id="{564b9a08-4626-46f5-8bd8-3d31e17a8873}" IsUserDefined="0" labelid="{19746994-46c6-4be7-b6da-8b76abfab352}" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="Referral_Details" id="07ab84e9-6664-48c5-965c-c999a1d3afcc" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{b13ca1c7-1a29-4c1a-b66b-a562d5b6a6c5}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{2dc26b94-9e02-4301-9515-15b85ffc9add}" showlabel="true" locklevel="0" labelid="{f646a156-bede-493b-8991-62d3ebe6002a}" ordinalvalue="10012" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{1ed18a39-d22f-40a5-a191-6dfd5c88901d}" showlabel="true" locklevel="0" labelid="{9a1487e0-3105-4f0a-9c4c-a575efac4606}" ordinalvalue="10013" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{343ebc6d-597a-4908-b8f5-02d5321bf575}" showlabel="true" locklevel="0" labelid="{db270535-536d-4433-8298-3e517afed57a}" ordinalvalue="10014" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{c8124c2c-b5b5-4a0c-b330-521416170c75}" showlabel="true" locklevel="0" labelid="{05ec6cd6-ab6d-4ab8-aabf-1933e753336c}" ordinalvalue="10015" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{ac56b5cb-8074-4b63-bd58-c4b9b57c9b97}" showlabel="true" locklevel="0" labelid="{053671b8-b083-457f-a6f8-8f551f381742}" ordinalvalue="10016" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{74ee52cc-112b-9e02-2dbe-2b60159baaca}" showlabel="true" locklevel="0" ordinalvalue="10011" solutionaction="Added">
+                        <labels>
+                          <label description="On behalf of" languagecode="1033" />
+                        </labels>
+                        <control id="hs_onbehalfof" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_onbehalfof" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_16" id="9aea4a98-8beb-4a87-9ab2-594307da6824" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="3">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="documents_section" showlabel="false" showbar="false" locklevel="0" id="{b288e4d9-8c19-318d-acbd-c0e91026b400}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="2" solutionaction="Added">
+                  <labels>
+                    <label description="Documents" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{61614366-d27c-eac8-2b66-256854100810}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="Documents" languagecode="1033" />
+                        </labels>
+                        <control id="hs_attachmentsgrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="hs_attachmentsgrid" disabled="false" uniqueid="{6e616b80-a88b-3412-8d7a-672c39a8db78}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="CaseAssessments" id="{23a6bbd4-7622-55d0-7170-bd60c471e9a5}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="false" labelid="{95286e29-bc53-4d0c-8179-3fcae2616622}" visible="false" ordinalvalue="4" solutionaction="Modified" />
+        <tab name="tab_10" id="{5d7d547d-48d8-6ba5-20ab-039593078214}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="false" labelid="{56593e96-f9a6-4bbf-aea7-174496c6e3be}" visible="false" ordinalvalue="5" solutionaction="Modified" />
+      </tabs>
+      <Navigation>
+        <NavBar />
+      </Navigation>
+      <controlDescriptions>
+        <controlDescription forControl="{6e616b80-a88b-3412-8d7a-672c39a8db78}" solutionaction="Added">
+          <customControl id="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}">
+            <parameters>
+              <datafieldname>hs_attachmentsgrid</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="hs_Unify.PCFControls.RelatedAttachmentsGrid">
+            <parameters>
+              <sampleProperty>hs_attachmentsgrid</sampleProperty>
+              <incidentid type="SingleLine.Text">incidentid</incidentid>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="hs_Unify.PCFControls.RelatedAttachmentsGrid">
+            <parameters>
+              <sampleProperty>hs_attachmentsgrid</sampleProperty>
+              <incidentid type="SingleLine.Text">incidentid</incidentid>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="hs_Unify.PCFControls.RelatedAttachmentsGrid">
+            <parameters>
+              <sampleProperty>hs_attachmentsgrid</sampleProperty>
+              <incidentid type="SingleLine.Text">incidentid</incidentid>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team Case Form - Portal" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="SCAN Case Form for Unify" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
