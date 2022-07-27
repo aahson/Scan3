@@ -25,9 +25,10 @@
           <attribute name="statuscode" />
           <attribute name="hs_details" />
           <attribute name="hs_responsibleagencies" />
-          <order attribute="statuscode" descending="false" />
+          <order attribute="createdon" />
           <attribute name="hs_statusrationale" />
           <attribute name="hs_originatingagendaitem" />
+          <attribute name="createdon" />
           <attribute name="hs_recommendationid" />
         </entity>
       </fetch>
