@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{5f371c3a-af6e-ea11-a811-000d3ad1972a}</formid>
+    <IntroducedVersion>0.0.1.12</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form enablerelatedinformation="false" shownavigationbar="true" hasmargin="false" headerdensity="HighWithControls" relatedInformationCollapsed="false" showImage="false" maxWidth="1920">
+      <tabs showlabels="true">
+        <tab name="general" verticallayout="true" id="{564b9a08-4626-46f5-8bd8-3d31e17a8873}" IsUserDefined="0" labelid="{86b55a99-8ed4-45f2-8b94-c2cee2e5c694}" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="Subject_Details" id="1f807be1-6ccf-4d64-9a47-76144257f527" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115" labelid="{8d72d0e9-e282-4c7d-bf8e-82e7445b5c7c}" ordinalvalue="2">
+                  <rows>
+                    <row>
+                      <cell id="{76147fa0-4e08-4f49-853b-25cd2bdf1267}" showlabel="true" locklevel="0" ordinalvalue="20013" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{0f9e7bf3-84ec-421c-bc82-f4fb57b820b8}" showlabel="true" locklevel="0" ordinalvalue="20013" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{27ae0a83-f594-4ac2-801e-90b732b71d12}" ordinalvalue="20015" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{76c6fad2-d3fd-4e4e-a2dd-bb22765bb88e}" ordinalvalue="20017" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{987fecd2-a8f6-48c0-afab-e7e2912d51a0}" ordinalvalue="20019" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{71e1db2d-537b-7c1b-2899-a5288a4ce6d0}" showlabel="false" ordinalvalue="20021" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{16d20900-d8dc-8ee0-c1a1-68645cee06ca}" showlabel="false" ordinalvalue="20023" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <Navigation>
+        <NavBar />
+      </Navigation>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team Subject Child Form - Portal" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="SCAN Case Form for Unify" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
