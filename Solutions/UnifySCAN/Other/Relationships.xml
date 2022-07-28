@@ -19,6 +19,9 @@
   <EntityRelationship Name="hs_incident_hs_recommendationdetail_Case" />
   <EntityRelationship Name="hs_incident_incident_linkedtoincidentid" />
   <EntityRelationship Name="hs_incident_modifiedbyfromportalid_contact" />
+  <EntityRelationship Name="hs_InformationRecord_Agency_Account" />
+  <EntityRelationship Name="hs_InformationRecord_Case_Incident" />
+  <EntityRelationship Name="hs_InformationRecord_Team_Team" />
   <EntityRelationship Name="hs_systemuser_hs_agencyresponse_respondingdcsywuserid" />
   <EntityRelationship Name="lk_hs_recommendationdetail_createdby" />
   <EntityRelationship Name="lk_hs_recommendationdetail_modifiedby" />
