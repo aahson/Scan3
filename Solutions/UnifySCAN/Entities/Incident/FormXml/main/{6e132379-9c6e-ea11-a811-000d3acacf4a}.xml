@@ -337,7 +337,17 @@
             <column width="100%" id="0">
               <sections>
                 <section name="tab_17_section_1" id="385c225d-0620-4b8a-ad00-88f8ad5e180d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" height="auto" ordinalvalue="0">
-                  <rows />
+                  <rows>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{16b266e6-e044-4de7-8b96-87cc6441581e}" rowspan="5" colspan="1" labelid="{ce44ab13-be1a-4d36-853a-87eb1cba1df0}" auto="true" ordinalvalue="10000">
+                        <control id="Subgrid_6" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{3ed7abdd-6d37-5018-e5c6-17ee81b706d1}">
+                          <parameters>
+                            <RecordsPerPage solutionaction="Modified">20</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
                 </section>
               </sections>
             </column>
@@ -348,13 +358,43 @@
             <column width="100%" id="0">
               <sections>
                 <section name="tab_18_section_1" id="87cb601f-e9c3-4fc0-a0c1-39905f7a84cb" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" height="auto" ordinalvalue="0">
-                  <rows />
+                  <rows>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{05d01b40-e899-4739-b0cd-7301e36378d8}" rowspan="5" colspan="1" labelid="{afc970e8-e9e0-4c9a-852f-d6e50a89a536}" auto="true" ordinalvalue="10000">
+                        <control id="Subgrid_7" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{44ab425b-de64-1d70-945c-1db8c5ad0785}">
+                          <parameters>
+                            <RecordsPerPage solutionaction="Modified">20</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
                 </section>
               </sections>
             </column>
           </columns>
         </tab>
-        <tab name="Completion_Tab" id="756ba2d3-327f-455c-b3f0-196ca1121f9c" IsUserDefined="0" locklevel="0" showlabel="true" labelid="{b6325e57-0463-4e23-8c01-40d2f1e25b0e}" expanded="true" ordinalvalue="5" solutionaction="Modified" />
+        <tab name="Completion_Tab" id="756ba2d3-327f-455c-b3f0-196ca1121f9c" IsUserDefined="0" locklevel="0" showlabel="true" labelid="{b6325e57-0463-4e23-8c01-40d2f1e25b0e}" expanded="true" ordinalvalue="5" solutionaction="Modified">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="Case_Transfer" id="19d3ce94-5364-4b94-9687-644d226c529a" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="3">
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{3c737e13-90ea-4ad2-997a-8ca3a883d2b2}" rowspan="1" colspan="1" ordinalvalue="10001">
+                        <control id="Subgrid_8" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage solutionaction="Added">20</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
         <tab name="Team_Tab" id="2f260a14-b0af-4cdb-81c1-ad8dad659cfa" IsUserDefined="0" locklevel="0" showlabel="true" visible="false" expanded="false" ordinalvalue="6" solutionaction="Modified" />
         <tab name="ApprovalsConsent" id="{49c8ba5a-c8cb-d473-d595-657e72317931}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="false" labelid="{ee55e3c6-c7b8-4e97-b663-643217429f5a}" visible="false" ordinalvalue="7" solutionaction="Modified" />
         <tab name="CaseAssessments" id="{23a6bbd4-7622-55d0-7170-bd60c471e9a5}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="false" labelid="{9ea51448-ef6e-4318-a503-361d18ee8ee8}" visible="false" ordinalvalue="8" solutionaction="Modified" />
