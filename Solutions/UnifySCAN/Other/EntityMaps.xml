@@ -5,8 +5,20 @@
     <EntityTarget>hs_informationrecord</EntityTarget>
     <AttributeMaps>
       <AttributeMap>
+        <AttributeSource>hs_case</AttributeSource>
+        <AttributeTarget>hs_case</AttributeTarget>
+      </AttributeMap>
+      <AttributeMap>
         <AttributeSource>hs_familyname</AttributeSource>
         <AttributeTarget>hs_familyname</AttributeTarget>
+      </AttributeMap>
+      <AttributeMap>
+        <AttributeSource>hs_referringagency</AttributeSource>
+        <AttributeTarget>hs_agency</AttributeTarget>
+      </AttributeMap>
+      <AttributeMap>
+        <AttributeSource>hs_team</AttributeSource>
+        <AttributeTarget>hs_team</AttributeTarget>
       </AttributeMap>
     </AttributeMaps>
   </EntityMap>
