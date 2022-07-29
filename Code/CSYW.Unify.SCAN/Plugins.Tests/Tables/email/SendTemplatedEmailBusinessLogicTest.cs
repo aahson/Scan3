@@ -384,7 +384,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
                         , ""valStr"": """ + case_hrefTextJsonEncoded_RecordUrlCRM + @"""
                     },
                     {     ""token"": ""#CasePortalReadRecordUrl#""
-                        , ""type"": ""RecordUrlPortal""s
+                        , ""type"": ""RecordUrlPortal""
                         , ""id"": ""incidents(b38d4087-9e8a-4022-92fa-916295fb3c81)""
                         , ""valStr"": """ + case_hrefTextJsonEncoded_RecordUrlPortal + @"""
                     },
