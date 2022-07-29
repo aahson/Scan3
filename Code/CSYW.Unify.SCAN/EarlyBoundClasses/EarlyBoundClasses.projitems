@@ -93,6 +93,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_language_hs_LanguageUse.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_MeetingMinutesStatus.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_notifier_hs_TypeofAbuseInportal.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_ParameterType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_parameter_StatusCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_policecontact_hs_rationaleforwhbailrefusal.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_policecontact_hs_Reasonforwatchhousebailrefusal.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_PortalTeamMembership_StatusCode.cs" />
@@ -156,6 +158,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_agendaitem.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_attendance.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_ConditionsAddressed.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_parameter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_PortalTeamMembership.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_Recommendation.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_recommendationdetail.cs" />

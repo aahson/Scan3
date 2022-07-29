@@ -9,7 +9,9 @@ using CSYW.Unify.SCAN.EarlyBoundClasses;
 using CSYW.Unify.SCAN.Plugins.Tables.email;
 using Microsoft.Crm.Sdk.Messages;
 using System.Reflection;
+using System.Web;
 
+///  -> CSYW.Unify.SCAN.Plugins.Tables.email
 namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
 {
     /// <summary>
@@ -31,23 +33,40 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
     /// </summary>
     public class SendTemplatedEmailBusinessLogicTest
     {
+        private const string SCAN_APP_BASE_URL = "https://unify-dev08.crm6.dynamics.com/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf";
+        private const string PORTAL_BASE_URL = "https://unifydev8partnerportal.powerappsportals.com/";
+
         private readonly Guid TEMPLATE1_ID = new Guid("77170a20-f7e6-ec11-bb3d-0022481800c1"); // Email template "Notify Approver and Referrer of SCAN Rejection"
         private const string SENDER1 = "queues(d4522441-ddd0-ec11-a7b6-0022481800c1)";
-        private const string REGARDING1 = "/incidents(289b7f79-ff87-4095-aec9-82ff54d25773)";
-        private const string TO_RECIPIENT1 = "systemusers(c8c623b9-59c7-ec11-a7b5-002248180fcf)";
+ //     private Guid incidentId1 = new Guid("289b7f79-ff87-4095-aec9-82ff54d25773");
+        private const string REGARDING1 ="/incidents(289b7f79-ff87-4095-aec9-82ff54d25773)";
         private const string SUBJECT1_INNER_XML = @" 
                     <div data-wrapper=""true"" style=""font-size:9pt;font-family:'Segoe UI','Helvetica Neue',sans-serif;"">
                         REFERRAL REJECTED - A SCAN referral has been rejected by #REJECTION_USER#
                     </div>
                     ";
         private const string BOBY1_INNER_XML = @" 
+                <html>
                     <div>
                         A referral you approved has been rejected by a Coordinator:
                         <br/>
                         SCAN Team: #SCAN_TEAM_NAME#
                         <br/>
-                        Case Title #CASE_TITLE#
+                        Case Title: #CASE_TITLE#
+                        <br/>
                     </div>
+                    <div>
+                        CaseReadRecordUrl: #CaseReadRecordUrl#
+                        <br/>
+                        CasePortalReadRecordUrl: #CasePortalReadRecordUrl#
+                        <br/>
+                        CasePortalEditRecordUrl: #CasePortalEditRecordUrl#
+                        <br/>
+                        AgendaItemReadRecordUrl: #AgendaItemReadRecordUrl#
+                        <br/>
+                        AgendaItemPortalReadRecordUrl: #AgendaItemPortalReadRecordUrl#
+                    </div>
+                </html>
                     ";
         private const string MAIL_MERGE1 = @"{ ""tokens"": [
                     { ""token"": ""#REJECTION_USER#"", ""valStr"": ""RejectionUser1"" },                                        
@@ -70,6 +89,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
         private readonly Guid contact3Id = Guid.NewGuid();
         private readonly Guid contact4Id = Guid.NewGuid();
         private readonly Guid contact5Id = Guid.NewGuid();
+
+        private string toRecipient1 = null;
 
         public SendTemplatedEmailBusinessLogicTest()
         {
@@ -109,7 +130,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             ////////////////////////////////////////
             // Populate the "entity" table.
 
-            Entity_Ent entityIncident = new Entity_Ent()
+            var entityIncident = new Entity_Ent()
             {
                 Id = Guid.NewGuid(),
                 LogicalName1 = "incident",               // Not to be confused with the OOTB LogicalName field which is "entity".
@@ -117,7 +138,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             };
             entitiesToPreLoad.Add(entityIncident);
 
-            Entity_Ent entityQueue = new Entity_Ent()
+            var entityQueue = new Entity_Ent()
             {
                 Id = Guid.NewGuid(),
                 LogicalName1 = "queue",
@@ -125,7 +146,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             };
             entitiesToPreLoad.Add(entityQueue);
 
-            Entity_Ent entitySystemUser = new Entity_Ent()
+            var entitySystemUser = new Entity_Ent()
             {
                 Id = Guid.NewGuid(),
                 LogicalName1 = "systemuser",
@@ -133,7 +154,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             };
             entitiesToPreLoad.Add(entitySystemUser);
 
-            Entity_Ent entityContact = new Entity_Ent()
+            var entityContact = new Entity_Ent()
             {
                 Id = Guid.NewGuid(),
                 LogicalName1 = "contact",
@@ -141,8 +162,84 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
             };
             entitiesToPreLoad.Add(entityContact);
 
+            var entityHsParameter = new Entity_Ent()
+            {
+                Id = Guid.NewGuid(),
+                LogicalName1 = "hs_parameter",
+                CollectionName = "hs_parameters"
+            };
+            entitiesToPreLoad.Add(entityHsParameter);
+
+            var entityHsAgendaItem = new Entity_Ent()
+            {
+                Id = Guid.NewGuid(),
+                LogicalName1 = "hs_agendaitem",
+                CollectionName = "hs_agendaitems"
+            };
+            entitiesToPreLoad.Add(entityHsAgendaItem);
+
+            ////////////////////////////////////
+            // Populate the "hs_parameter" table.
+
+            var paramSCANAppBaseUrl = new hs_parameter() 
+            {
+                Id = Guid.NewGuid(),
+                hs_name = "SCAN_APP_BASE_URL",
+                hs_Value = SCAN_APP_BASE_URL,
+                hs_type = hs_ParameterType.BaseURL 
+            };
+            entitiesToPreLoad.Add(paramSCANAppBaseUrl);
+
+            var paramPortalBaseUrl = new hs_parameter()
+            {
+                Id = Guid.NewGuid(),
+                hs_name = "Portal_URL",
+                hs_Key = "Portal_URL",
+                hs_Value = PORTAL_BASE_URL,
+                hs_type = hs_ParameterType.BaseURL
+            };
+            entitiesToPreLoad.Add(paramPortalBaseUrl);
+
+            var param_SCAN_APP_BASE_URL = new hs_parameter()
+            {
+                Id = Guid.NewGuid(),
+                hs_name = "SCAN_APP_BASE_URL",
+                hs_Value = "https://unify-dev08.crm6.dynamics.com/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf",
+                hs_type = hs_ParameterType.BaseURL
+            };
+            entitiesToPreLoad.Add(param_SCAN_APP_BASE_URL);
+
+            var param_SCAN_PORTAL_URL_FORM_EDIT_incident = new hs_parameter()
+            {
+                Id = Guid.NewGuid(),
+                hs_name = "SCAN_PORTAL_URL_FORM_EDIT_incident",
+                hs_Value = "SCAN_Team_Draft_Referral_List/SCAN_Team_Draft_Referral_Form_Edit",
+                hs_type = hs_ParameterType.BaseURL
+            };
+            entitiesToPreLoad.Add(param_SCAN_PORTAL_URL_FORM_EDIT_incident);
+
+            var param_SCAN_PORTAL_URL_FORM_READ_hs_agendaitem = new hs_parameter()
+            {
+                Id = Guid.NewGuid(),
+                hs_name = "SCAN_PORTAL_URL_FORM_READ_hs_agendaitem",
+                hs_Value = "SCAN_Team_Meeting_List/SCAN_Team_Meeting_Read/SCAN_Team_Agenda_Item_Read",
+                hs_type = hs_ParameterType.BaseURL
+            };
+            entitiesToPreLoad.Add(param_SCAN_PORTAL_URL_FORM_READ_hs_agendaitem);
+
+            var param_SCAN_PORTAL_URL_FORM_READ_incident = new hs_parameter()
+            {
+                Id = Guid.NewGuid(),
+                hs_name = "SCAN_PORTAL_URL_FORM_READ_incident",
+                hs_Value = "SCANTeamCases/SCANTeamCaseForm",
+                hs_type = hs_ParameterType.BaseURL
+            };
+            entitiesToPreLoad.Add(param_SCAN_PORTAL_URL_FORM_READ_incident);
+
             ////////////////////////////////////
             // Populate the "contact" table.
+
+            toRecipient1 = $"contacts({contact1Id})";
 
             var contact1 = new Contact(new // the 'new' is a trick to set the read-only field FullName.
             {
@@ -222,8 +319,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
         {
             // Arrange
             Guid templateId = template.Id;
-            string sender = "queues(d4522441-ddd0-ec11-a7b6-0022481800c1)";
-            string regarding = "/incidents(289b7f79-ff87-4095-aec9-82ff54d25773)";
+            string sender = SENDER1;
+            string regarding = REGARDING1;
             string toRecipient = $"contacts({contact1Id})";
             string ccRecipient = $"contacts({contact1Id}), contacts({contact1Id})"; // Plugin will remove the duplicate.
             string bccRecipient = $"contacts({contact1Id}), contacts({contact2Id},contacts({contact3Id})"; 
@@ -284,12 +381,129 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
         }
 
         [Fact]
-        public void PersonWithMissingEmailAddress_Positive()
+        public void RecordUrlToken_Postive()
         {
             // Arrange
             Guid templateId = template.Id;
-            string sender = "queues(d4522441-ddd0-ec11-a7b6-0022481800c1)";
-            string regarding = "/incidents(289b7f79-ff87-4095-aec9-82ff54d25773)";
+            string sender = SENDER1;
+            string regarding = REGARDING1;
+            string toRecipient = toRecipient1;
+            string ccRecipient = null;
+            string bccRecipient = null;
+            bool useSharedMailbox = false;
+
+            string case_hrefText = @"CASE: Colorado - SCAN Review - & "" < > 10/08/2022"; // Includes some special HTML characters. 
+            string case_hrefTextJsonEncoded = System.Web.HttpUtility.JavaScriptStringEncode(case_hrefText);
+            string case_hrefTextHtmlEncoded = HttpUtility.HtmlEncode(case_hrefText);
+
+            string agendaItem_hrefText = @"AGENDA ITEM: TestAgendaItem1 - SCAN Review - & "" < > 10/08/2022"; // Includes some special HTML characters. 
+            string agendaItem_hrefTextJsonEncoded = System.Web.HttpUtility.JavaScriptStringEncode(agendaItem_hrefText); // e.g. "AGENDA ITEM: TestAgendaItem1 - SCAN Review - \\u0026 \\\" \\u003c \\u003e 10/08/2022"
+            string agendaItem_hrefTextHtmlEncoded = HttpUtility.HtmlEncode(agendaItem_hrefText); // "AGENDA ITEM: TestAgendaItem1 - SCAN Review - &amp; &quot; &lt; &gt; 10/08/2022"
+
+            var case_hrefTextJsonEncoded_RecordUrlCRM = "RecordUrlCRM: " + case_hrefTextJsonEncoded;
+            var case_hrefTextJsonEncoded_RecordUrlPortal = "RecordUrlPortal: " + case_hrefTextJsonEncoded;
+            var case_hrefTextJsonEncoded_EditRecordUrlPortal = "EditRecordUrlPortal: " + case_hrefTextJsonEncoded;
+            var case_hrefTextHtmlEncoded_RecordUrlCRM = "RecordUrlCRM: " + case_hrefTextHtmlEncoded;
+            var case_hrefTextHtmlEncoded_RecordUrlPortal = "RecordUrlPortal: " + case_hrefTextHtmlEncoded;
+            var case_hrefTextHtmlEncoded_EditRecordUrlPortal = "EditRecordUrlPortal: " + case_hrefTextHtmlEncoded;
+
+            var agendaItem_hrefTextJsonEncoded_RecordUrlCRM = "RecordUrlCRM: " + agendaItem_hrefTextJsonEncoded;
+            var agendaItem_hrefTextJsonEncoded_RecordUrlPortal = "RecordUrlPortal: " + agendaItem_hrefTextJsonEncoded;
+            var agendaItem_hrefTextHtmlEncoded_RecordUrlCRM = "RecordUrlCRM: " + agendaItem_hrefTextHtmlEncoded;
+            var agendaItem_hrefTextHtmlEncoded_RecordUrlPortal = "RecordUrlPortal: " + agendaItem_hrefTextHtmlEncoded;
+
+            // Test token types RecordUrlCRM , RecordUrlPortal and EditRecordUrlPortal.
+            string mailMerge = @"{ ""tokens"": [
+                    {     ""token"": ""#CaseReadRecordUrl#""
+                        , ""type"": ""RecordUrlCRM""
+                        , ""id"": ""incidents(12b97007-8c88-4c78-a121-f27b6424264b)""
+                        , ""valStr"": """ + case_hrefTextJsonEncoded_RecordUrlCRM + @"""
+                    },
+                    {     ""token"": ""#CasePortalReadRecordUrl#""
+                        , ""type"": ""RecordUrlPortal""
+                        , ""id"": ""incidents(b38d4087-9e8a-4022-92fa-916295fb3c81)""
+                        , ""valStr"": """ + case_hrefTextJsonEncoded_RecordUrlPortal + @"""
+                    },
+                    {     ""token"": ""#CasePortalEditRecordUrl#""
+                        , ""type"": ""EditRecordUrlPortal""
+                        , ""id"": ""incidents(a808984f-5841-46b9-b43f-12a18b908792)""
+                        , ""valStr"": """ + case_hrefTextJsonEncoded_EditRecordUrlPortal + @"""
+                    },
+                    {     ""token"": ""#AgendaItemReadRecordUrl#""
+                        , ""type"": ""RecordUrlCRM""
+                        , ""id"": ""hs_agendaitems(58de9e73-510d-ed11-b83c-002248181d77)""
+                        , ""valStr"": """ + agendaItem_hrefTextJsonEncoded_RecordUrlCRM + @"""
+                    },
+                    {     ""token"": ""#AgendaItemPortalReadRecordUrl#""
+                        , ""type"": ""RecordUrlPortal""
+                        , ""id"": ""hs_agendaitems(92ced117-510d-ed11-b83c-002248181588)""
+                        , ""valStr"": """ + agendaItem_hrefTextJsonEncoded_RecordUrlPortal + @"""
+                    }
+            ] }"; 
+            
+            
+            fakeContext.Initialize(entitiesToPreLoad); // Load the prep db records.
+
+            Debug.WriteLine($"Pre load: records: {ConvertPreLoadedEntitiesToTraceMessage()}");
+            Debug.WriteLine($"sender = {sender}");
+            Debug.WriteLine($"regarding = {regarding}");
+            Debug.WriteLine($"toRecipient = {toRecipient}");
+            Debug.WriteLine($"mailMerge = {mailMerge}");
+
+            // Act
+            var emailId = sendEmailBL.SendEmail(
+                templateId: templateId,
+                regarding: regarding,
+                sender: sender,
+                toRecipient: toRecipient,
+                ccRecipient: ccRecipient,
+                bccRecipient: bccRecipient,
+                mailMerge: mailMerge,
+                useSharedMailbox: useSharedMailbox);
+
+            // Assert
+            Assert.NotNull(emailId);
+            var email = GetEmail(emailId);
+
+            var emailResult = ConvertEmailToTraceMessage(email); // User friendly format.
+            Debug.WriteLine("Post load: email: " + emailResult);
+
+            Debug.WriteLine("template.Body = " + template.Body);
+            Debug.WriteLine("email.Description = " + email.Description);
+
+            // Check mail merge, i.e. token replacements.
+            Assert.Contains(SCAN_APP_BASE_URL, email.Description);
+            Assert.Contains(PORTAL_BASE_URL, email.Description);
+            Assert.Contains(case_hrefTextHtmlEncoded_RecordUrlCRM, email.Description);
+            Assert.Contains(case_hrefTextHtmlEncoded_RecordUrlPortal, email.Description);
+            Assert.Contains(case_hrefTextHtmlEncoded_EditRecordUrlPortal, email.Description);
+            Assert.Contains(agendaItem_hrefTextHtmlEncoded_RecordUrlCRM, email.Description);
+            Assert.Contains(agendaItem_hrefTextHtmlEncoded_RecordUrlPortal, email.Description);
+
+            var expectedHtmlBlock =
+                  @"<div>
+                        CaseReadRecordUrl: <a href=""https://unify-dev08.crm6.dynamics.com/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf&amp;pagetype=entityrecord&amp;etn=incident&amp;id=12b97007-8c88-4c78-a121-f27b6424264b"">RecordUrlCRM: CASE: Colorado - SCAN Review - &amp; &quot; &lt; &gt; 10/08/2022</a>
+                        <br/>
+                        CasePortalReadRecordUrl: <a href=""https://unifydev8partnerportal.powerappsportals.com/SCANTeamCases/SCANTeamCaseForm/?id=b38d4087-9e8a-4022-92fa-916295fb3c81"">RecordUrlPortal: CASE: Colorado - SCAN Review - &amp; &quot; &lt; &gt; 10/08/2022</a>
+                        <br/>
+                        CasePortalEditRecordUrl: <a href=""https://unifydev8partnerportal.powerappsportals.com/SCAN_Team_Draft_Referral_List/SCAN_Team_Draft_Referral_Form_Edit/?id=a808984f-5841-46b9-b43f-12a18b908792"">EditRecordUrlPortal: CASE: Colorado - SCAN Review - &amp; &quot; &lt; &gt; 10/08/2022</a>
+                        <br/>
+                        AgendaItemReadRecordUrl: <a href=""https://unify-dev08.crm6.dynamics.com/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf&amp;pagetype=entityrecord&amp;etn=hs_agendaitem&amp;id=58de9e73-510d-ed11-b83c-002248181d77"">RecordUrlCRM: AGENDA ITEM: TestAgendaItem1 - SCAN Review - &amp; &quot; &lt; &gt; 10/08/2022</a>
+                        <br/>
+                        AgendaItemPortalReadRecordUrl: <a href=""https://unifydev8partnerportal.powerappsportals.com/SCAN_Team_Meeting_List/SCAN_Team_Meeting_Read/SCAN_Team_Agenda_Item_Read/?id=92ced117-510d-ed11-b83c-002248181588"">RecordUrlPortal: AGENDA ITEM: TestAgendaItem1 - SCAN Review - &amp; &quot; &lt; &gt; 10/08/2022</a>
+                    </div";
+            Assert.Contains(expectedHtmlBlock, email.Description);
+
+            Debug.WriteLine("Finished");
+        }
+
+        [Fact]
+        public void PersonWithMissingEmailAddress_Negative()
+        {
+            // Arrange
+            Guid templateId = template.Id;
+            string sender = SENDER1;
+            string regarding = REGARDING1;
             string toRecipient = $"contacts({contact5Id})"; // This person has no email address.
             string ccRecipient = null;
             string bccRecipient = null;
