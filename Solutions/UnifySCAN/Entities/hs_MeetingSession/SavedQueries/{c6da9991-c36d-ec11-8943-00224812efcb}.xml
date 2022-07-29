@@ -9,11 +9,10 @@
       <grid name="resultset" jump="hs_name" select="1" preview="1" icon="1">
         <row name="result" id="hs_meetingsessionid">
           <cell name="hs_name" width="300" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_agendaitemscount" width="100" />
           <cell name="hs_startdatetime" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="hs_enddatetime" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="hs_locationaddress" width="300" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
-          <cell name="hs_bookingcapacity" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
-          <cell name="hs_remainingduration" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="hs_meetingsessiontype" width="100" />
         </row>
       </grid>
@@ -24,16 +23,15 @@
         <entity name="hs_meetingsession">
           <attribute name="hs_name" />
           <attribute name="hs_startdatetime" />
-          <attribute name="hs_remainingduration" />
           <attribute name="hs_meetingsessiontype" />
           <attribute name="hs_locationaddress" />
           <attribute name="hs_enddatetime" />
-          <attribute name="hs_bookingcapacity" />
           <order attribute="hs_startdatetime" descending="true" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="1" />
             <condition attribute="ownerid" operator="eq-useroruserhierarchyandteams" />
           </filter>
+          <attribute name="hs_agendaitemscount" />
           <attribute name="hs_meetingsessionid" />
         </entity>
       </fetch>
