@@ -163,16 +163,13 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{cd89a92c-b843-4d05-9fb5-2f71f410f7ee}" showlabel="false" locklevel="0" rowspan="5" ordinalvalue="10000">
+                      <cell id="{cd89a92c-b843-4d05-9fb5-2f71f410f7ee}" showlabel="false" locklevel="0" rowspan="2" ordinalvalue="10000">
                         <labels>
                           <label description="Stakeholder Prompt Text" languagecode="1033" />
                         </labels>
                         <control id="hs_stakeholderprompttext" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_stakeholderprompttext" disabled="true" />
                       </cell>
                     </row>
-                    <row />
-                    <row />
-                    <row />
                     <row />
                     <row>
                       <cell showlabel="false" locklevel="0" id="{786d8f0e-cb85-4e39-a832-bbd396c6660e}" rowspan="6" colspan="1" labelid="{3e693387-444f-4e12-b7f8-7d67bb5d8fd0}" auto="false" ordinalvalue="10001">
@@ -200,11 +197,6 @@
                         </control>
                       </cell>
                     </row>
-                    <row />
-                    <row />
-                    <row />
-                    <row />
-                    <row />
                   </rows>
                 </section>
                 <section name="Case_Items" id="7a5485c0-5bff-470c-a3f0-612ebf0360cc" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ace36d0f-7642-4b3a-8fdd-7761ea4f2931}" ordinalvalue="5" solutionaction="Added">
