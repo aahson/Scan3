@@ -47,8 +47,9 @@
       <field displayname="Type" name="hs_type" type="optionsetvalue" customfield="true" />
       <field displayname="Value" name="hs_value" type="string" customfield="true" />
     </fields>
-    <filter>  &lt;filter type="and"&gt;
-      &lt;condition attribute="hs_key" operator="eq" value="DCSYW_Organisation_id" /&gt;
+    <filter>  &lt;filter type="or"&gt;
+       &lt;condition attribute="hs_key" operator="eq" value="DCSYW_Organisation_Id" /&gt;
+        &lt;condition attribute="hs_key" operator="eq" value="Sharepoint_Site_URL" /&gt;
     &lt;/filter&gt;</filter>
   </entity>
   <entity name="hs_addressedconditiontype" displayname="Addressed Condition Type" etc="10788" primaryidfield="hs_addressedconditiontypeid" primarynamefield="hs_name" disableplugins="false">
