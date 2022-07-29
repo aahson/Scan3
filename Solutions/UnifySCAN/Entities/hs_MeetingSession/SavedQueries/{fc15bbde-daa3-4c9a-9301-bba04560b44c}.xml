@@ -9,11 +9,10 @@
       <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
         <row name="result" id="hs_meetingsessionid">
           <cell name="hs_name" width="300" />
+          <cell name="hs_agendaitemscount" width="100" />
           <cell name="hs_startdatetime" width="148" />
           <cell name="hs_enddatetime" width="163" />
           <cell name="hs_locationaddress" width="300" />
-          <cell name="hs_bookingcapacity" width="160" />
-          <cell name="hs_remainingduration" width="201" />
           <cell name="hs_meetingsessiontype" width="100" />
         </row>
       </grid>
@@ -22,7 +21,6 @@
     <fetchxml>
       <fetch version="1.0" mapping="logical">
         <entity name="hs_meetingsession">
-          <attribute name="hs_meetingsessionid" />
           <attribute name="hs_name" />
           <attribute name="hs_startdatetime" />
           <attribute name="hs_enddatetime" />
@@ -31,9 +29,9 @@
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
-          <attribute name="hs_remainingduration" />
-          <attribute name="hs_bookingcapacity" />
           <attribute name="hs_locationaddress" />
+          <attribute name="hs_agendaitemscount" />
+          <attribute name="hs_meetingsessionid" />
         </entity>
       </fetch>
     </fetchxml>
