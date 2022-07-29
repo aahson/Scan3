@@ -31,15 +31,15 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		InactiveCompleted = 2,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("In Progress", 2, "#0000ff")]
-		InProgress = 717710000,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("New", 1, "#0000ff")]
 		New = 1,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("No Longer Required", 4, "#0000ff")]
 		NoLongerRequired = 717710003,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Ongoing", 2, "#0000ff")]
+		Ongoing = 717710000,
 	}
 }

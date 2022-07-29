@@ -5,7 +5,7 @@
 //     Changes to this file may cause incorrect behavior and will be lost if
 //     the code is regenerated.
 // </auto-generated>
-// Created via this command line: "C:\Users\talal\AppData\Roaming\MscrmTools\XrmToolBox\Plugins\DLaB.EarlyBoundGenerator\crmsvcutil.exe" /url:"https://unify-dev08.api.crm6.dynamics.com" /namespace:"CSYW.Unify.SCAN.EarlyBoundClasses" /SuppressGeneratedCodeAttribute /out:"C:\Unify-Scan\Code\CSYW.Unify.SCAN\EarlyBoundClasses\Tables\CrmServiceContext.cs" /servicecontextname:"CrmServiceContext" /codecustomization:"DLaB.CrmSvcUtilExtensions.Entity.CustomizeCodeDomService,DLaB.CrmSvcUtilExtensions" /codegenerationservice:"DLaB.CrmSvcUtilExtensions.Entity.CustomCodeGenerationService,DLaB.CrmSvcUtilExtensions" /codewriterfilter:"DLaB.CrmSvcUtilExtensions.Entity.CodeWriterFilterService,DLaB.CrmSvcUtilExtensions" /namingservice:"DLaB.CrmSvcUtilExtensions.NamingService,DLaB.CrmSvcUtilExtensions" /metadataproviderservice:"DLaB.CrmSvcUtilExtensions.Entity.MetadataProviderService,DLaB.CrmSvcUtilExtensions" /username:"tshahid@communities.qld.gov.au" /password:"**********" 
+// Created via this command line: "C:\Users\mkennish\AppData\Roaming\MscrmTools\XrmToolBox\Plugins\DLaB.EarlyBoundGenerator\crmsvcutil.exe" /url:"https://unify-dev08.api.crm6.dynamics.com" /namespace:"CSYW.Unify.SCAN.EarlyBoundClasses" /SuppressGeneratedCodeAttribute /out:"C:\Dev\Unify_SCAN\Code\CSYW.Unify.SCAN\EarlyBoundClasses\Tables\CrmServiceContext.cs" /servicecontextname:"CrmServiceContext" /codecustomization:"DLaB.CrmSvcUtilExtensions.Entity.CustomizeCodeDomService,DLaB.CrmSvcUtilExtensions" /codegenerationservice:"DLaB.CrmSvcUtilExtensions.Entity.CustomCodeGenerationService,DLaB.CrmSvcUtilExtensions" /codewriterfilter:"DLaB.CrmSvcUtilExtensions.Entity.CodeWriterFilterService,DLaB.CrmSvcUtilExtensions" /namingservice:"DLaB.CrmSvcUtilExtensions.NamingService,DLaB.CrmSvcUtilExtensions" /metadataproviderservice:"DLaB.CrmSvcUtilExtensions.Entity.MetadataProviderService,DLaB.CrmSvcUtilExtensions" 
 //------------------------------------------------------------------------------
 
 [assembly: Microsoft.Xrm.Sdk.Client.ProxyTypesAssemblyAttribute()]
@@ -42,6 +42,90 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.Email"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.Email> EmailSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.Email>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.Entity_Ent"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.Entity_Ent> Entity_EntSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.Entity_Ent>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem> hs_agendaitemSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_agendaitem>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_attendance"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_attendance> hs_attendanceSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_attendance>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed> hs_ConditionsAddressedSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_ConditionsAddressed>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_parameter"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_parameter> hs_parameterSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_parameter>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_PortalTeamMembership"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_PortalTeamMembership> hs_PortalTeamMembershipSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_PortalTeamMembership>();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation"/> entities.
 		/// </summary>
 		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_Recommendation> hs_RecommendationSet
@@ -62,6 +146,66 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			get
 			{
 				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_SharedMailboxLink"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_SharedMailboxLink> hs_SharedMailboxLinkSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_SharedMailboxLink>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_TeamMeetingPlan"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_TeamMeetingPlan> hs_TeamMeetingPlanSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_TeamMeetingPlan>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.Incident"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.Incident> IncidentSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.Team"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.Team> TeamSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.Team>();
+			}
+		}
+		
+		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.Template"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.Template> TemplateSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.Template>();
 			}
 		}
 	}

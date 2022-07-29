@@ -32,10 +32,48 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
     /// 
     ///     MailMerge
     ///         The tokens and their values to substitute in the email template, e.g. 
-    ///              { "tokens": [
-    ///              	{ "token": "#TotalCost#", "valStr": "182.50" },                                        
-    ///              	{ "token": "#SCAN_TEAM_NAME#", "valStr": "Cairns SCAN" }         ] }  
-    ///              	
+    ///             {
+    ///               "tokens": [
+    ///                 {
+    ///                   "token": "#TotalCost#",
+    ///                   "valStr": "182.50"
+    ///                 },
+    ///                 {
+    ///                   "token": "#SCAN_TEAM_NAME#",
+    ///                   "valStr": "Cairns SCAN"
+    ///                 },
+    ///                 {
+    ///                   "token": "#CaseReadRecordUrl#",
+    ///                   "type": "RecordUrlCRM",
+    ///                   "id": "incidents(12b97007-8c88-4c78-a121-f27b6424264b)",
+    ///                   "valStr": "SampleCaseTest1"
+    ///                 },
+    ///                 {
+    ///                   "token": "#CasePortalReadRecordUrl#",
+    ///                   "type": "RecordUrlPortal",
+    ///                   "id": "incidents(b38d4087-9e8a-4022-92fa-916295fb3c81)",
+    ///                   "valStr": "SampleCaseTest2"
+    ///                 },
+    ///                 {
+    ///                   "token": "#CasePortalEditRecordUrl#",
+    ///                   "type": "EditRecordUrlPortal",
+    ///                   "id": "incidents(a808984f-5841-46b9-b43f-12a18b908792)",
+    ///                   "valStr": "SampleCaseTest3"
+    ///                 },
+    ///                 {
+    ///                   "token": "#AgendaItemReadRecordUrl#",
+    ///                   "type": "RecordUrlCRM",
+    ///                   "id": "hs_agendaitems(58de9e73-510d-ed11-b83c-002248181d77)",
+    ///                   "valStr": "SampleAgendaItemTest1"
+    ///                 },
+    ///                 {
+    ///                   "token": "#AgendaItemPortalReadRecordUrl#",
+    ///                   "type": "RecordUrlPortal",
+    ///                   "id": "hs_agendaitems(92ced117-510d-ed11-b83c-002248181588)",
+    ///                   "valStr": "SampleAgendaItemTest2"
+    ///                 }
+    ///               ]
+    ///             }
     ///     UseSharedMailbox
     ///         Indicates if it should look for shared mailboxes on the email recipients. Defaults to false.
     ///         
@@ -50,7 +88,36 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
     /// </summary>
     public class SendTemplatedEmailAction : IPlugin
     {
-        public void Execute(IServiceProvider serviceProvider)
+                            {     ""token"": ""#CaseReadRecordUrl#""
+                        , ""type"": ""RecordUrlCRM""
+                        , ""id"": ""incidents(12b97007-8c88-4c78-a121-f27b6424264b)""
+                        , ""valStr"": """ + case_hrefTextJsonEncoded_RecordUrlCRM + @"""
+                    },
+                    {     ""token"": ""#CasePortalReadRecordUrl#""
+                        , ""type"": ""RecordUrlPortal""
+                        , ""id"": ""incidents(b38d4087-9e8a-4022-92fa-916295fb3c81)""
+                        , ""valStr"": """ + case_hrefTextJsonEncoded_RecordUrlPortal + @"""
+                    },
+                    {
+    ""token"": ""#CasePortalEditRecordUrl#""
+                        , ""type"": ""EditRecordUrlPortal""
+                        , ""id"": ""incidents(a808984f - 5841 - 46b9 - b43f - 12a18b908792)""
+                        , ""valStr"": """ + case_hrefTextJsonEncoded_EditRecordUrlPortal + @"""
+                    },
+                    {
+    ""token"": ""#AgendaItemReadRecordUrl#""
+                        , ""type"": ""RecordUrlCRM""
+                        , ""id"": ""hs_agendaitems(58de9e73 - 510d - ed11 - b83c - 002248181d77)""
+                        , ""valStr"": """ + agendaItem_hrefTextJsonEncoded_RecordUrlCRM + @"""
+                    },
+                    {
+    ""token"": ""#AgendaItemPortalReadRecordUrl#""
+                        , ""type"": ""RecordUrlPortal""
+                        , ""id"": ""hs_agendaitems(92ced117 - 510d - ed11 - b83c - 002248181588)""
+                        , ""valStr"": """ + agendaItem_hrefTextJsonEncoded_RecordUrlPortal + @"""
+                    }
+
+public void Execute(IServiceProvider serviceProvider)
         {
             ITracingService tracingService = (ITracingService)serviceProvider.GetService(typeof(ITracingService));
             IPluginExecutionContext context = (IPluginExecutionContext)serviceProvider.GetService(typeof(IPluginExecutionContext));

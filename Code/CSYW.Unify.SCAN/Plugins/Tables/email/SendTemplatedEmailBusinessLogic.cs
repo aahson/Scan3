@@ -9,6 +9,7 @@ using Microsoft.Xrm.Sdk.Client;
 using System.Runtime.Serialization.Json;
 using System.IO;
 using System.Text;
+using System.Web;
 
 namespace CSYW.Unify.SCAN.Plugins.Tables.email
 {
@@ -32,6 +33,16 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         private readonly IPluginExecutionContext context;
         private readonly IOrganizationService service;
         private readonly ITracingService tracingService;
+        private const string CRM_APP_BASE_URL_PARAMETER_NAME = "SCAN_APP_BASE_URL"; // TODO: make this more flexible if this class is shared with other apps.
+        private const string PORTAL_BASE_URL_PARAMETER_NAME = "Portal_URL";
+
+        // TODO: Move these into hs_parameter.
+        private const string PORTAL_READ_CASE_FORM_PAGE = "SCANTeamCases/SCANTeamCaseForm"; // "Home > Active SCAN Team Cases > SCAN Team Case" Portal form.
+        private const string PORTAL_READ_AGENDA_ITEM_FORM_PAGE = "SCAN_Team_Meeting_List/SCAN_Team_Meeting_Read/SCAN_Team_Agenda_Item_Read"; // "Home > Meeting Sessions > SCAN Team Meeting > SCAN Team Agenda Item" Portal form
+        private const string PORTAL_EDIT_REFERRAL_FORM_PAGE = "SCAN_Team_Draft_Referral_List/SCAN_Team_Draft_Referral_Form_Edit";  // "Home > My SCAN Team Referrals > SCAN Team Referral" Portal form
+
+        private string crmAppBaseUrl = null;
+        private string portalBaseUrl = null;
 
         /// <summary>
         /// Constructor for the generic email. 
@@ -60,9 +71,48 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         /// <param name="ccRecipient">The CC email recipients, e.g. 'systemusers(9b04f9ce-5bc7-ec11-a7b5-0022481800c1), queues(12532441-ddd0-ec11-a7b6-0022481800c1)'</param>
         /// <param name="bccRecipient">The BCC email recipients, e.g. 'systemusers(9b04f9ce-5bc7-ec11-a7b5-0022481800c1), queues(12532441-ddd0-ec11-a7b6-0022481800c1)'</param>
         /// <param name="mailMerge">The tokens and their values to substitute in the email template, e.g. 
-        ///     { "tokens": [
-        ///     	{ "token": "#TotalCost#", "valStr": "182.50" },                                       
-        ///     	{ "token": "#SCAN_TEAM_NAME#", "valStr": "Cairns SCAN" }         ] }  
+        ///             {
+        ///               "tokens": [
+        ///                 {
+        ///                   "token": "#TotalCost#",
+        ///                   "valStr": "182.50"
+        ///                 },
+        ///                 {
+        ///                   "token": "#SCAN_TEAM_NAME#",
+        ///                   "valStr": "Cairns SCAN"
+        ///                 },
+        ///                 {
+        ///                   "token": "#CaseReadRecordUrl#",
+        ///                   "type": "RecordUrlCRM",
+        ///                   "id": "incidents(12b97007-8c88-4c78-a121-f27b6424264b)",
+        ///                   "valStr": "SampleCaseTest1"
+        ///                 },
+        ///                 {
+        ///                   "token": "#CasePortalReadRecordUrl#",
+        ///                   "type": "RecordUrlPortal",
+        ///                   "id": "incidents(b38d4087-9e8a-4022-92fa-916295fb3c81)",
+        ///                   "valStr": "SampleCaseTest2"
+        ///                 },
+        ///                 {
+        ///                   "token": "#CasePortalEditRecordUrl#",
+        ///                   "type": "EditRecordUrlPortal",
+        ///                   "id": "incidents(a808984f-5841-46b9-b43f-12a18b908792)",
+        ///                   "valStr": "SampleCaseTest3"
+        ///                 },
+        ///                 {
+        ///                   "token": "#AgendaItemReadRecordUrl#",
+        ///                   "type": "RecordUrlCRM",
+        ///                   "id": "hs_agendaitems(58de9e73-510d-ed11-b83c-002248181d77)",
+        ///                   "valStr": "SampleAgendaItemTest1"
+        ///                 },
+        ///                 {
+        ///                   "token": "#AgendaItemPortalReadRecordUrl#",
+        ///                   "type": "RecordUrlPortal",
+        ///                   "id": "hs_agendaitems(92ced117-510d-ed11-b83c-002248181588)",
+        ///                   "valStr": "SampleAgendaItemTest2"
+        ///                 }
+        ///               ]
+        ///             }
         /// </param>
         /// <param name="useSharedMailbox">Indicates if it should look for shared mailboxes on the email recipients. Defaults to false.</param>
         /// <returns>The generated email guid.</returns>
@@ -76,7 +126,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             //string target, // Future functionality
             string mailMerge,
             bool useSharedMailbox)
-        { 
+        {
 
             ////////////////////////////////
             /// Mandatory parameter check
@@ -101,7 +151,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
             ////////////////////////////////
             /// Get the email template
-            
+
             // Find the email template with the matching templateId.
             var emailTemplateEnt = GetTemplate(templateId); // Search 'template' entity.
             if (emailTemplateEnt == null)
@@ -117,12 +167,12 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             // Get the regarding object's Entity Reference.
             // The regardingObjectEntRef.LogicalName is likely to be same as templatetypecode, e.g. "incident" for Case.
             var regardingObjectEntRef = GetEntityReferenceForRegardingObject(regarding);
-            if (!String.IsNullOrWhiteSpace(regarding) && 
+            if (!String.IsNullOrWhiteSpace(regarding) &&
                 (regardingObjectEntRef == null || regardingObjectEntRef.LogicalName == null || regardingObjectEntRef.Id == null || regardingObjectEntRef.Id == default))
             {
                 throw new ArgumentException($"Invalid format for Regarding {regarding}");
             }
-            
+
             ////////////////////////////////
             /// Get email record to create
 
@@ -140,7 +190,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
             ////////////////////////////////
             /// Set the from, to, cc & bcc email fields.
-            
+
             // Convert the email lists (odata csv format) into Entity References and remove duplicates.
             var senderActivityParties = ConvertOdataToActivityParties(sender);
             var toRecipientActivityParties = ConvertOdataToActivityParties(toRecipient);
@@ -181,7 +231,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
             emailEnt.OwnerId = new EntityReference("systemuser", context.UserId);
 
-            tracingService.Trace($"Creating email record");  
+            tracingService.Trace($"Creating email record");
             Guid emailId = service.Create(emailEnt);
             tracingService.Trace($"Created email record {emailId}");
 
@@ -191,7 +241,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             /// Send the email
 
             SendEmail(emailId);
-            
+
             return emailId;
         }
 
@@ -223,11 +273,11 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         void ProcessEmailRecipients(List<Entity> activityPartyEnts, bool useSharedMailbox)
         {
             if (activityPartyEnts == null || activityPartyEnts.Count == 0) return; // Nothing to do.
-            
+
             tracingService.Trace($"Processing {activityPartyEnts?.Count} email recipients. useSharedMailbox = {useSharedMailbox}");
 
             foreach (var activityPartyEnt in activityPartyEnts.ToList()) // Uses a copy of the list- allows for removals.
-            { 
+            {
                 var party = activityPartyEnt.Contains("partyid") ? activityPartyEnt.GetAttributeValue<EntityReference>("partyid") : null;
                 var logicalName = party?.LogicalName;
                 tracingService.Trace($"Processing email recipient {logicalName}({party?.Id})");
@@ -248,7 +298,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                         activityPartyEnts.Remove(activityPartyEnt); // Remove the person from the email recipients.
                         continue; // Skip.
                     }
-                     
+
                     // Check for shared mailboxes. 
                     // If a person has a shared mailbox then use that instead of their normal email address.
                     // Currently this plugin only supports shared mailboxes linked to person records.
@@ -295,10 +345,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                         continue; // Skip.                       
                     }
                 }
-//              else if (logicalName == "systemuser") // Is a user.
-//              {
-//                  // There are currently no special requirements for users.
-//              }
+                //              else if (logicalName == "systemuser") // Is a user.
+                //              {
+                //                  // There are currently no special requirements for users.
+                //              }
             }
         }
 
@@ -365,7 +415,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                 activityPartyEnt["partyid"] = entityReference;
                 activityPartyEnts.Add(activityPartyEnt);
             }
-            return activityPartyEnts; 
+            return activityPartyEnts;
         }
 
         /// <summary>
@@ -505,7 +555,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
             var subject = emailEnt["subject"] as string;
             var description = emailEnt["description"] as string;
-            
+
             // Update tokens in email subject.
             tracingService.Trace("Updating tokens in email subject");
             subject = ReplaceTokens(subject, replacementTokens);
@@ -516,6 +566,45 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
 
             emailEnt["subject"] = subject;
             emailEnt["description"] = description;
+        }
+
+        /// <summary>
+        /// Maps the token type to the TokenType enum.
+        /// Blank defaults to Text.
+        /// </summary>
+        /// <param name="tokenTypeStr">For example, "Text", "LocalDate", " LocalDateTime, "RecordUrlCRM", "RecordUrlPortal" and "EditRecordUrlPortal"</param>
+        /// <returns>The corresponding TokenType enum. If not match then null.</returns>
+        private TokenType? MapTokenType(string tokenTypeStr)
+        {
+            TokenType? tokenTypeEnum;
+            if (string.IsNullOrWhiteSpace(tokenTypeStr)) return TokenType.Text;
+
+            tokenTypeStr = tokenTypeStr.ToLower().Trim();
+            switch (tokenTypeStr)
+            {
+                case "text":
+                    tokenTypeEnum = TokenType.Text;
+                    break;
+                case "localdate":
+                    tokenTypeEnum = TokenType.LocalDate;
+                    break;
+                case "localdatetime":
+                    tokenTypeEnum = TokenType.LocalDateTime;
+                    break;
+                case "recordurlcrm":
+                    tokenTypeEnum = TokenType.RecordUrlCRM;
+                    break;
+                case "recordurlportal":
+                    tokenTypeEnum = TokenType.RecordUrlPortal;
+                    break;
+                case "editrecordurlportal":
+                    tokenTypeEnum = TokenType.EditRecordUrlPortal;
+                    break; 
+                default:
+                    tokenTypeEnum = null;
+                    break;
+            }
+            return tokenTypeEnum;
         }
 
         /// <summary>
@@ -577,7 +666,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             string logicalName = null;
             using (var ctx = new OrganizationServiceContext(service))
             {
-                logicalName = (  
+                logicalName = (
                     from q in ctx.CreateQuery<Entity_Ent>()
                     where q.CollectionName == collectionName // Not to be confused with the OOTB LogicalCollectionName field.
                     select q.LogicalName1  // Not to be confused with the OOTB LogicalName field.
@@ -603,7 +692,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                     {
                         Id = q.Id,
                         TemplateTypeCode = q.TemplateTypeCode,
-                        Title = q.Title, 
+                        Title = q.Title,
                         Subject = q.Subject,
                         Body = q.Body
                     }
@@ -613,22 +702,205 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         }
 
         /// <summary>
-        /// Simple token replacement into the specified content.
+        /// Apply token replacement to the specified content.
         /// </summary>
-        /// <returns>The content with token replacement</returns>
+        /// <returns>The content after the token replacement</returns>
         private string ReplaceTokens(string content, MailMerge tokens)
         {
             if (String.IsNullOrWhiteSpace(content) || tokens == null || tokens.tokens.Length == 0) return content; // Nothing to do.
 
             foreach (var token in tokens.tokens)
             {
-                if (!String.IsNullOrWhiteSpace(token.token) && content.Contains(token.token))
+                if (String.IsNullOrWhiteSpace(token.token) || !content.Contains(token.token)) continue;
+
+                var tokenType = MapTokenType(token.type);
+                if (tokenType == null)
                 {
-                    tracingService.Trace($"Replacing token {token.token} with {token.valStr}");
-                    content = content.Replace(token.token, token.valStr);
+                    throw new ArgumentException($"Unknown token type {token.type} for token {token.token}");
+                }
+                tracingService.Trace($"Processing token {token.token}");
+
+                switch (tokenType)
+                {
+                    case TokenType.Text: // Simple text replacement.
+                        tracingService.Trace($"Replacing token with {token.valStr}");
+                        content = content.Replace(token.token, token.valStr);
+                        break;
+                    case TokenType.RecordUrlCRM:
+                        var crmAppRecordUrl = GetRecordUrlForCRMApp(token);
+                        tracingService.Trace($"Replacing token with {crmAppRecordUrl}");
+                        content = content.Replace(token.token, crmAppRecordUrl);
+                        break;
+                    case TokenType.RecordUrlPortal:
+                        var portalRecordUrl = GetRecordUrlForPortal(token);
+                        tracingService.Trace($"Replacing token with {portalRecordUrl}");
+                        content = content.Replace(token.token, portalRecordUrl);
+                        break;
+                    case TokenType.EditRecordUrlPortal:
+                        var portalEditRecordUrl = GetEditRecordUrlForPortal(token);
+                        tracingService.Trace($"Replacing token with {portalEditRecordUrl}");
+                        content = content.Replace(token.token, portalEditRecordUrl);
+                        break; 
+                    default:
+                        tracingService.Trace($"Skipping: token type {token.type} is currently not supported");
+                        break;
                 }
             }
             return content;
+        }
+
+        private string GetRecordUrlForCRMApp(Token token)
+        {
+            var baseUrl = GetCRMAppBaseUrl();
+
+            // Get the text to show the user in the link, e.g. "Colorado - SCAN Review - 10/08/2022"
+            var hrefText = token.valStr ?? "";
+            hrefText = HttpUtility.HtmlEncode(hrefText);
+
+            // Convert token.id to an entity reference, e.g 
+            //      hs_agendaitems(755246e8-eff0-ec11-bb3e-002248180ece)
+            //      -> hs_agendaitem 755246e8-eff0-ec11-bb3e-002248180ece
+            var recordEntRef = ConvertTokenIdToEntityReference(token.id);
+            if (recordEntRef == null) throw new ArgumentException($"Missing id for token {token.token}");
+            tracingService.Trace($"Token id mapped to entity reference {recordEntRef.LogicalName}({recordEntRef.Id})");
+
+            // Build up the href, e.g.
+            //      <a href="https://unify-dev08.crm6.dynamics.com/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf&amp;pagetype=entityrecord&amp;etn=hs_agendaitem&amp;id=755246e8-eff0-ec11-bb3e-002248180ece">Colorado - SCAN Review - 10/08/2022</a>
+            var recordUrl = $"<a href=\"{baseUrl}&amp;pagetype=entityrecord&amp;etn={recordEntRef.LogicalName}&amp;id={recordEntRef.Id}\">{hrefText}</a>";
+            return recordUrl; 
+        }
+
+        private string GetRecordUrlForPortal(Token token)
+        {
+            var baseUrl = GetPortalBaseUrl();
+
+            // Get the text to show the user in the link, e.g. "Colorado - SCAN Review - 10/08/2022"
+            var hrefText = token.valStr ?? "";
+            hrefText = HttpUtility.HtmlEncode(hrefText);
+
+            // Convert token.id to an entity reference, e.g 
+            //      hs_agendaitems(755246e8-eff0-ec11-bb3e-002248180ece)
+            //      -> hs_agendaitem 755246e8-eff0-ec11-bb3e-002248180ece
+            var recordEntRef = ConvertTokenIdToEntityReference(token.id);
+            if (recordEntRef == null) throw new ArgumentException($"Missing id for token {token.token}");
+            tracingService.Trace($"Token id mapped to entity reference {recordEntRef.LogicalName}({recordEntRef.Id})");
+
+            // Get the associated portal form.
+            var formPage = "";
+            var logicalName = recordEntRef.LogicalName;
+            switch(logicalName)
+            {
+                case "incident":
+                    formPage = PORTAL_READ_CASE_FORM_PAGE;
+                    break;
+                case "hs_agendaitem":
+                    formPage = PORTAL_READ_AGENDA_ITEM_FORM_PAGE;
+                    break;
+                default:
+                    tracingService.Trace($"Skipping: entity {logicalName} is not currently supported for portal record urls");
+                    break;
+            }
+
+            // Build up the href, e.g.
+            //      <a href="https://unifydev8partnerportal.powerappsportals.com/SCANTeamCases/SCANTeamCaseForm/?id=f11bf241-bcbd-44d2-8f24-d723268a5fec">45659_SCAN Team Case_Department of Child Safety, Youth and Women_28/07/2022 11:00 AM</a>
+            var recordUrl = $"<a href=\"{baseUrl}/{formPage}/?id={recordEntRef.Id}\">{hrefText}</a>";
+            return recordUrl;
+        }
+
+        private string GetEditRecordUrlForPortal(Token token)
+        {
+            var baseUrl = GetPortalBaseUrl();
+
+            // Get the text to show the user in the link, e.g. "Colorado - SCAN Review - 10/08/2022"
+            var hrefText = token.valStr ?? "";
+            hrefText = HttpUtility.HtmlEncode(hrefText);
+
+            // Convert token.id to an entity reference, e.g 
+            //      hs_agendaitems(755246e8-eff0-ec11-bb3e-002248180ece)
+            //      -> hs_agendaitem 755246e8-eff0-ec11-bb3e-002248180ece
+            var recordEntRef = ConvertTokenIdToEntityReference(token.id);
+            if (recordEntRef == null) throw new ArgumentException($"Missing id for token {token.token}");
+            tracingService.Trace($"Token id mapped to entity reference {recordEntRef.LogicalName}({recordEntRef.Id})");
+
+            // Get the associated portal edit form.
+            var formPage = "";
+            var logicalName = recordEntRef.LogicalName;
+            switch (logicalName)
+            {
+                case "incident":
+                    formPage = PORTAL_EDIT_REFERRAL_FORM_PAGE; // Yes, this is what the Case maps to.
+                    break;
+            }
+
+            // Build up the href, e.g.
+            //  <a href="https://unifydev8partnerportal.powerappsportals.com/SCAN_Team_Draft_Referral_List/SCAN_Team_Draft_Referral_Form_Edit/?id=a808984f-5841-46b9-b43f-12a18b908792">Sample1</a>
+            var recordUrl = $"<a href=\"{baseUrl}/{formPage}/?id={recordEntRef.Id}\">{hrefText}</a>";
+            return recordUrl;
+        }
+
+        private EntityReference ConvertTokenIdToEntityReference(string tokenId)
+        {
+            // Convert token.id to an entity reference.
+            if (String.IsNullOrWhiteSpace(tokenId)) return null;
+
+            var odataStr = tokenId.Trim().ToLower();
+            var entityReferences = ConvertOdataToEntityReferences(odataStr);
+            if (entityReferences != null || entityReferences.Count > 0)
+            {
+                return entityReferences[0];
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Get the base url for the D365 CRM app.
+        /// The value is cached for performance reasons.
+        /// </summary>
+        /// <returns>For example, SCAN app in Dev08 has "https://unify-dev08.crm6.dynamics.com/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf"</returns>
+        private string GetCRMAppBaseUrl()
+        {
+            if (crmAppBaseUrl == null) // Only retrieve if it's not already cached.
+            {
+                crmAppBaseUrl = GetBaseUrl(CRM_APP_BASE_URL_PARAMETER_NAME);
+            }
+
+            return crmAppBaseUrl;
+        }
+
+        /// <summary>
+        /// Get the base url for the D365 Portal.
+        /// The value is cached for performance reasons.
+        /// </summary>
+        /// <returns>For example, Portal in Dev08 has "https://unifydev8partnerportal.powerappsportals.com/"</returns>
+        private string GetPortalBaseUrl()
+        {
+            if (portalBaseUrl == null) // Only retrieve if it's not already cached.
+            {
+                portalBaseUrl = GetBaseUrl(PORTAL_BASE_URL_PARAMETER_NAME);
+            }
+
+            return portalBaseUrl;
+        }
+
+        private string GetBaseUrl(string parameterName)
+        {
+            if (string.IsNullOrWhiteSpace(parameterName)) return null;
+
+            // Get the hs_value from the hs_parameter record.
+            if (!Utility.GetParameter(service, parameterName,
+                out string hs_value,
+                out _,
+                out _))
+            {
+                throw new ArgumentException($"Cannot find hs_parameter record with hs_name = {parameterName}");
+            }
+            if (String.IsNullOrWhiteSpace(hs_value)) throw new ArgumentException($"Missing hs_value for hs_parameter record with hs_name = {parameterName}");
+            hs_value = hs_value.Trim();
+
+            // Strip off the / character at the end of the url, if it exists.
+            if (hs_value.EndsWith("/")) hs_value = hs_value.Remove(hs_value.Length - 1, 1);
+
+            return hs_value;
         }
 
         /*
@@ -666,6 +938,16 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         */
     }
 
+    enum TokenType
+    {
+        Text,
+        LocalDate,
+        LocalDateTime,
+        RecordUrlCRM,
+        RecordUrlPortal,
+        EditRecordUrlPortal,
+    }
+
     /// <summary>
     /// Holds the deserialised mail merge token replacements.
     /// </summary>
@@ -679,11 +961,27 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
     [DataContract(Name = "token")]
     public class Token
     {
+        /// <summary>
+        /// For example, "#AgendaItemRecordUrl#"
+        /// </summary>
         [DataMember(Name = "token")]
         public string token;
+
+        /// <summary>
+        /// Default is "Text".
+        /// For example, "Text", "LocalDate", " LocalDateTime, "RecordUrlCRM", "RecordUrlPortal" and "EditRecordUrlPortal".
+        /// Corresponds to the TokenType enum.
+        /// </summary>
+        [DataMember(Name = "type")]
+        public string type;
+
+        /// <summary>
+        /// For example, "hs_agendaitems(755246e8-eff0-ec11-bb3e-002248180ece)"
+        /// </summary>
+        [DataMember(Name = "id")]
+        public string id;
 
         [DataMember(Name = "valStr")]
         public string valStr;
     }
-
 }

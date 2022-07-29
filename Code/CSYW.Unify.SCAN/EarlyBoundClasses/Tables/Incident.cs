@@ -145,6 +145,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string hs_laststatusreason = "hs_laststatusreason";
 			public const string hs_linkedtoincidentid = "hs_linkedtoincidentid";
 			public const string hs_ManagingCSSC = "hs_managingcssc";
+			public const string hs_modifiedbyfromportalid = "hs_modifiedbyfromportalid";
 			public const string hs_mostrecentcasecloseddate = "hs_mostrecentcasecloseddate";
 			public const string hs_mostrecentcasecloseteam = "hs_mostrecentcasecloseteam";
 			public const string hs_NotApprovedComments = "hs_notapprovedcomments";
@@ -263,6 +264,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string hs_incident_hs_Team_team = "hs_incident_hs_Team_team";
 			public const string hs_incident_hs_TransferReceivingTeam_team = "hs_incident_hs_TransferReceivingTeam_team";
 			public const string Referencinghs_incident_incident_linkedtoincidentid = "hs_incident_incident_linkedtoincidentid";
+			public const string hs_incident_modifiedbyfromportalid_contact = "hs_incident_modifiedbyfromportalid_contact";
 			public const string hs_Incident_ReferringUser_Contact = "hs_Incident_ReferringUser_Contact";
 			public const string incident_customer_contacts = "incident_customer_contacts";
 			public const string Referencingincident_existingcase = "incident_existingcase";
@@ -2440,6 +2442,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("hs_ManagingCSSC");
 				this.SetAttributeValue("hs_managingcssc", value);
 				this.OnPropertyChanged("hs_ManagingCSSC");
+			}
+		}
+		
+		/// <summary>
+		/// The purpose of this field is to capture who modified the record from portal. Similar to Modified By field of CRM
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_modifiedbyfromportalid")]
+		public Microsoft.Xrm.Sdk.EntityReference hs_modifiedbyfromportalid
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("hs_modifiedbyfromportalid");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_modifiedbyfromportalid");
+				this.SetAttributeValue("hs_modifiedbyfromportalid", value);
+				this.OnPropertyChanged("hs_modifiedbyfromportalid");
 			}
 		}
 		
@@ -5078,6 +5100,27 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 				this.OnPropertyChanging("Referencinghs_incident_incident_linkedtoincidentid");
 				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Incident>("hs_incident_incident_linkedtoincidentid", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
 				this.OnPropertyChanged("Referencinghs_incident_incident_linkedtoincidentid");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_incident_modifiedbyfromportalid_contact
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_modifiedbyfromportalid")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_incident_modifiedbyfromportalid_contact")]
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Contact hs_incident_modifiedbyfromportalid_contact
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_incident_modifiedbyfromportalid_contact", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_incident_modifiedbyfromportalid_contact");
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Contact>("hs_incident_modifiedbyfromportalid_contact", null, value);
+				this.OnPropertyChanged("hs_incident_modifiedbyfromportalid_contact");
 			}
 		}
 		
