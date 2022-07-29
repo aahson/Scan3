@@ -26,13 +26,6 @@ hs_case_entityname.value = 'incident';
 hs_case.value=data.Agenda[i].hs_case_id;
 hs_case_name.value=data.Agenda[i].hs_case_name;
 
-const hs_agency_entityname = document.querySelector('#hs_agency_entityname'); 
-const hs_agency = document.querySelector('#hs_agency'); 
-const hs_agency_name = document.querySelector('#hs_agency_name'); 
-hs_agency_entityname.value="account";
-hs_agency.value=data.Agenda[i].hs_referringagency_id;
-hs_agency_name.value=data.Agenda[i].hs_referringagency_name;
-
 const hs_team_entityname = document.querySelector('#hs_team_entityname'); 
 const hs_team = document.querySelector('#hs_team'); 
 const hs_team_name = document.querySelector('#hs_team_name'); 
