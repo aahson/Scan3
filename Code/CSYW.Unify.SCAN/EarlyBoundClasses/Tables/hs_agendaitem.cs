@@ -1570,6 +1570,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N hs_hs_agendaitem_hs_recommendationdetail_originatingagendaitem
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_agendaitem_hs_recommendationdetail_originatingagendaitem")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail> hs_hs_agendaitem_hs_recommendationdetail_originatingagendaitem
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_hs_agendaitem_hs_recommendationdetail_originatingagendaitem", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_hs_agendaitem_hs_recommendationdetail_originatingagendaitem");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_recommendationdetail>("hs_hs_agendaitem_hs_recommendationdetail_originatingagendaitem", null, value);
+				this.OnPropertyChanged("hs_hs_agendaitem_hs_recommendationdetail_originatingagendaitem");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N hs_hs_agendaitem_sourceagendaitemid_hs_agend
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_agendaitem_sourceagendaitemid_hs_agend", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
