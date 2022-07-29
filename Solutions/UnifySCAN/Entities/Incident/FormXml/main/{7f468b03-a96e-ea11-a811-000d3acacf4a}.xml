@@ -104,13 +104,6 @@
                         </labels>
                       </cell>
                     </row>
-                    <row>
-                      <cell id="{460c3c2c-3306-e212-e40d-2a7764bbbaa8}" showlabel="false" ordinalvalue="20023" solutionaction="Added">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
-                      </cell>
-                    </row>
                   </rows>
                 </section>
                 <section name="Subject_Children" id="4337d8b3-95e9-4887-8d3e-83676e6ab51b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{2f3774b4-d9de-43a0-b300-d1ea1053ccc9}" ordinalvalue="2" solutionaction="Modified">
@@ -377,49 +370,6 @@
                         </control>
                       </cell>
                     </row>
-                    <row />
-                    <row />
-                    <row />
-                    <row />
-                    <row />
-                    <row />
-                    <row>
-                      <cell id="{86cea168-48b1-ac84-7093-b262d5e73c98}" showlabel="true" rowspan="15" auto="false" colspan="1" locklevel="0" labelid="{ba6cf14f-9a46-44c5-b79f-8bc4db7a5fb1}" ordinalvalue="10001">
-                        <labels>
-                          <label description="Timeline" languagecode="1033" />
-                        </labels>
-                        <control id="notescontrol" classid="{06375649-c143-495e-a496-c962e5b4488e}" uniqueid="{7a917208-d4eb-857d-d1ad-98db7a077e55}" disabled="false">
-                          <parameters>
-                            <UClientUniqueName>Timeline</UClientUniqueName>
-                            <UClientModules>Activities</UClientModules>
-                            <UClientDefaultModuleForCreateExperience>Posts</UClientDefaultModuleForCreateExperience>
-                            <UClientShowFilterPane>true</UClientShowFilterPane>
-                            <UClientExpandFilterPane>false</UClientExpandFilterPane>
-                            <UClientOrderBy>descending</UClientOrderBy>
-                            <UClientRecordPerPage>10</UClientRecordPerPage>
-                            <UClientActivities>appointment,email,phonecall,task</UClientActivities>
-                            <UClientSortActivitiesByValue>modifiedon</UClientSortActivitiesByValue>
-                            <UClientDisplayActivityHeaderUsing>defaultformat</UClientDisplayActivityHeaderUsing>
-                            <UClientCreateActivityUsing>quickcreateform</UClientCreateActivityUsing>
-                            <UClientDisplayActivityUsing>defaultfields</UClientDisplayActivityUsing>
-                            <DefaultTabId>ActivitiesTab</DefaultTabId>
-                            <OrderByActivityWall>descending</OrderByActivityWall>
-                            <SortActivityWall>modifiedon</SortActivityWall>
-                            <EmailConversationView>true</EmailConversationView>
-                            <ShowArticleTab>false</ShowArticleTab>
-                            <SelectDefaultLanguage>00000000-0000-0000-0000-000000000000</SelectDefaultLanguage>
-                          </parameters>
-                        </control>
-                      </cell>
-                    </row>
-                    <row />
-                    <row />
-                    <row />
-                    <row />
-                    <row />
-                    <row />
-                    <row />
-                    <row />
                     <row />
                     <row />
                     <row />

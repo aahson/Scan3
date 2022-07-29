@@ -39,6 +39,15 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_7" id="b86b8df1-2a13-4003-9113-5e7a268914c9" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="2">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="general_section_8_2" id="0f5e121c-689d-44eb-98b7-ca59fdc0086c" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="1" solutionaction="Removed" />
+              </sections>
+            </column>
+          </columns>
+        </tab>
         <tab name="tab_15" id="756ba2d3-327f-455c-b3f0-196ca1121f9c" IsUserDefined="0" locklevel="0" showlabel="true" labelid="{51cb31a8-fec2-42f4-9606-c7eca2bb0791}" ordinalvalue="3">
           <columns>
             <column width="100%" id="0">
