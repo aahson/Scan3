@@ -33,16 +33,16 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
         private readonly IPluginExecutionContext context;
         private readonly IOrganizationService service;
         private readonly ITracingService tracingService;
-        private const string CRM_APP_BASE_URL_PARAMETER_NAME = "SCAN_APP_BASE_URL"; // TODO: make this more flexible if this class is shared with other apps.
-        private const string PORTAL_BASE_URL_PARAMETER_NAME = "Portal_URL";
 
-        // TODO: Move these into hs_parameter.
-        private const string PORTAL_READ_CASE_FORM_PAGE = "SCANTeamCases/SCANTeamCaseForm"; // "Home > Active SCAN Team Cases > SCAN Team Case" Portal form.
-        private const string PORTAL_READ_AGENDA_ITEM_FORM_PAGE = "SCAN_Team_Meeting_List/SCAN_Team_Meeting_Read/SCAN_Team_Agenda_Item_Read"; // "Home > Meeting Sessions > SCAN Team Meeting > SCAN Team Agenda Item" Portal form
-        private const string PORTAL_EDIT_REFERRAL_FORM_PAGE = "SCAN_Team_Draft_Referral_List/SCAN_Team_Draft_Referral_Form_Edit";  // "Home > My SCAN Team Referrals > SCAN Team Referral" Portal form
+        private const string CRM_APP_BASE_URL_PARAMETER_NAME    = "SCAN_APP_BASE_URL"; // TODO: make this more flexible if this class is shared with other apps.
+        private const string PORTAL_BASE_URL_PARAMETER_NAME     = "Portal_URL";
+        private const string SCAN_PORTAL_URL_FORM               = "SCAN_PORTAL_URL_FORM_";
+        private const string SCAN_PORTAL_URL_FORM_EDIT          = "SCAN_PORTAL_URL_FORM_EDIT_";
+        private const string SCAN_PORTAL_URL_FORM_READ          = "SCAN_PORTAL_URL_FORM_READ_";
 
         private string crmAppBaseUrl = null;
         private string portalBaseUrl = null;
+        private Dictionary<string, string> portalFormBaseUrls = null;
 
         /// <summary>
         /// Constructor for the generic email. 
@@ -728,16 +728,22 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
                         break;
                     case TokenType.RecordUrlCRM:
                         var crmAppRecordUrl = GetRecordUrlForCRMApp(token);
+                        if (String.IsNullOrWhiteSpace(crmAppRecordUrl)) continue;
+
                         tracingService.Trace($"Replacing token with {crmAppRecordUrl}");
                         content = content.Replace(token.token, crmAppRecordUrl);
                         break;
                     case TokenType.RecordUrlPortal:
-                        var portalRecordUrl = GetRecordUrlForPortal(token);
+                        var portalRecordUrl = GetRecordUrlForPortal(token, isEditForm: false);
+                        if (String.IsNullOrWhiteSpace(portalRecordUrl)) continue;
+
                         tracingService.Trace($"Replacing token with {portalRecordUrl}");
                         content = content.Replace(token.token, portalRecordUrl);
                         break;
                     case TokenType.EditRecordUrlPortal:
-                        var portalEditRecordUrl = GetEditRecordUrlForPortal(token);
+                        var portalEditRecordUrl = GetRecordUrlForPortal(token, isEditForm: true);
+                        if (String.IsNullOrWhiteSpace(portalEditRecordUrl)) continue;
+
                         tracingService.Trace($"Replacing token with {portalEditRecordUrl}");
                         content = content.Replace(token.token, portalEditRecordUrl);
                         break; 
@@ -770,14 +776,15 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             return recordUrl; 
         }
 
-        private string GetRecordUrlForPortal(Token token)
+        private string GetRecordUrlForPortal(Token token, bool isEditForm)
         {
             var baseUrl = GetPortalBaseUrl();
+            var portalFormUrls = GetPortalFormUrls();
 
             // Get the text to show the user in the link, e.g. "Colorado - SCAN Review - 10/08/2022"
             var hrefText = token.valStr ?? "";
             hrefText = HttpUtility.HtmlEncode(hrefText);
-
+    
             // Convert token.id to an entity reference, e.g 
             //      hs_agendaitems(755246e8-eff0-ec11-bb3e-002248180ece)
             //      -> hs_agendaitem 755246e8-eff0-ec11-bb3e-002248180ece
@@ -786,54 +793,18 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             tracingService.Trace($"Token id mapped to entity reference {recordEntRef.LogicalName}({recordEntRef.Id})");
 
             // Get the associated portal form.
-            var formPage = "";
             var logicalName = recordEntRef.LogicalName;
-            switch(logicalName)
+            var paramBaseName = isEditForm ? SCAN_PORTAL_URL_FORM_EDIT : SCAN_PORTAL_URL_FORM_READ;
+            var paramName = paramBaseName + recordEntRef.LogicalName;
+            if (!portalFormUrls.TryGetValue(paramName, out string formPage) || String.IsNullOrWhiteSpace(formPage))
             {
-                case "incident":
-                    formPage = PORTAL_READ_CASE_FORM_PAGE;
-                    break;
-                case "hs_agendaitem":
-                    formPage = PORTAL_READ_AGENDA_ITEM_FORM_PAGE;
-                    break;
-                default:
-                    tracingService.Trace($"Skipping: entity {logicalName} is not currently supported for portal record urls");
-                    break;
+                tracingService.Trace($"Skipping: Cannot find a hs_parameter {paramBaseName} record for entity {logicalName}");
+                return null;
             }
 
             // Build up the href, e.g.
-            //      <a href="https://unifydev8partnerportal.powerappsportals.com/SCANTeamCases/SCANTeamCaseForm/?id=f11bf241-bcbd-44d2-8f24-d723268a5fec">45659_SCAN Team Case_Department of Child Safety, Youth and Women_28/07/2022 11:00 AM</a>
-            var recordUrl = $"<a href=\"{baseUrl}/{formPage}/?id={recordEntRef.Id}\">{hrefText}</a>";
-            return recordUrl;
-        }
-
-        private string GetEditRecordUrlForPortal(Token token)
-        {
-            var baseUrl = GetPortalBaseUrl();
-
-            // Get the text to show the user in the link, e.g. "Colorado - SCAN Review - 10/08/2022"
-            var hrefText = token.valStr ?? "";
-            hrefText = HttpUtility.HtmlEncode(hrefText);
-
-            // Convert token.id to an entity reference, e.g 
-            //      hs_agendaitems(755246e8-eff0-ec11-bb3e-002248180ece)
-            //      -> hs_agendaitem 755246e8-eff0-ec11-bb3e-002248180ece
-            var recordEntRef = ConvertTokenIdToEntityReference(token.id);
-            if (recordEntRef == null) throw new ArgumentException($"Missing id for token {token.token}");
-            tracingService.Trace($"Token id mapped to entity reference {recordEntRef.LogicalName}({recordEntRef.Id})");
-
-            // Get the associated portal edit form.
-            var formPage = "";
-            var logicalName = recordEntRef.LogicalName;
-            switch (logicalName)
-            {
-                case "incident":
-                    formPage = PORTAL_EDIT_REFERRAL_FORM_PAGE; // Yes, this is what the Case maps to.
-                    break;
-            }
-
-            // Build up the href, e.g.
-            //  <a href="https://unifydev8partnerportal.powerappsportals.com/SCAN_Team_Draft_Referral_List/SCAN_Team_Draft_Referral_Form_Edit/?id=a808984f-5841-46b9-b43f-12a18b908792">Sample1</a>
+            //      <a href="https://unifydev8partnerportal.powerappsportals.com/SCANTeamCases/SCANTeamCaseForm/?id=f11bf241-bcbd-44d2-8f24-d723268a5fec">Sample1</a>
+            //      <a href="https://unifydev8partnerportal.powerappsportals.com/SCAN_Team_Draft_Referral_List/SCAN_Team_Draft_Referral_Form_Edit/?id=a808984f-5841-46b9-b43f-12a18b908792">Sample2</a>
             var recordUrl = $"<a href=\"{baseUrl}/{formPage}/?id={recordEntRef.Id}\">{hrefText}</a>";
             return recordUrl;
         }
@@ -882,6 +853,27 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             return portalBaseUrl;
         }
 
+        private Dictionary<string, string> GetPortalFormUrls()
+        { 
+            if (portalFormBaseUrls == null) // Only retrieve if it's not already cached.
+            {
+                var portalFormBaseUrlParams = GetParametersThatStartWith(SCAN_PORTAL_URL_FORM);
+                portalFormBaseUrls = new Dictionary<string, string>();
+                foreach(var portalFormBaseUrlParam in portalFormBaseUrlParams)
+                {
+                    var hs_name = portalFormBaseUrlParam.hs_name;
+                    var hs_value = portalFormBaseUrlParam.hs_Value ?? string.Empty;
+                    if (!String.IsNullOrWhiteSpace(hs_name) && !portalFormBaseUrls.ContainsKey(hs_name))
+                    {
+                        portalFormBaseUrls.Add(hs_name, hs_value);
+                    }
+                }
+            }
+
+            return portalFormBaseUrls;
+        }
+        
+
         private string GetBaseUrl(string parameterName)
         {
             if (string.IsNullOrWhiteSpace(parameterName)) return null;
@@ -903,39 +895,24 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.email
             return hs_value;
         }
 
-        /*
-        private Entity GetEmailFromTemplate(Entity template)
+        public List<hs_parameter> GetParametersThatStartWith(string parameterName)
         {
-            tracingService.Trace($"Instantiating email template {template}");
+            if (string.IsNullOrWhiteSpace(parameterName)) return new List<hs_parameter>();
 
-            Entity email = new Entity("email");
-            email["subject"] = template.Contains("subject") ? template.GetAttributeValue<string>("subject") : null;
-            email["description"] = template.Contains("body") ? template.GetAttributeValue<string>("body") : null;
-            return email;
-        }
-        */
-
-        /* Commented out because it's not required if an email has been instantiated from a template. 
-        /// <summary>
-        /// Get the actual subject/boby from the template xml, i.e. from template.subject or template.boby. 
-        /// </summary>
-        /// <param name="content">For example, content from template.subject or template.boby</param>
-        /// <param name="attributeName"></param>
-        /// <returns>For example, <![CDATA[<div>...</div>]]></returns>
-        private static string UnwrapperEmailTemplateXml(string content)
-        {
-            var data = string.Empty;
-            if (!string.IsNullOrEmpty(content))
+            using (var ctx = new OrganizationServiceContext(service))
             {
-                XDocument document = XDocument.Parse(content);
-
-                // Get the xml element with the attribute "match", e.g. <xsl:template match=""/data"">...</xsl>
-                XElement element = document.Descendants().Where(ele => ele.Attributes().Any(attr => attr.Name == "match")).FirstOrDefault();
-                if (element != null) data = element.Value; // e.g. <![CDATA[<div>...</div>]]>
+                return (
+                    from q in ctx.CreateQuery<hs_parameter>()
+                    where q.hs_name != null &&
+                          q.hs_name.StartsWith(parameterName)
+                    select new hs_parameter
+                    {
+                        hs_name = q.hs_name,
+                        hs_Value = q.hs_Value,
+                    }
+                ).ToList();
             }
-            return data;
         }
-        */
     }
 
     enum TokenType

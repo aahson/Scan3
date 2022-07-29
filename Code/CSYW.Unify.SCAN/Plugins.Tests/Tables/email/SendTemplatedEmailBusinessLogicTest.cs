@@ -199,7 +199,43 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.email
                 hs_type = hs_ParameterType.BaseURL
             };
             entitiesToPreLoad.Add(paramPortalBaseUrl);
-                   
+
+            var param_SCAN_APP_BASE_URL = new hs_parameter()
+            {
+                Id = Guid.NewGuid(),
+                hs_name = "SCAN_APP_BASE_URL",
+                hs_Value = "https://unify-dev08.crm6.dynamics.com/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf",
+                hs_type = hs_ParameterType.BaseURL
+            };
+            entitiesToPreLoad.Add(param_SCAN_APP_BASE_URL);
+
+            var param_SCAN_PORTAL_URL_FORM_EDIT_incident = new hs_parameter()
+            {
+                Id = Guid.NewGuid(),
+                hs_name = "SCAN_PORTAL_URL_FORM_EDIT_incident",
+                hs_Value = "SCAN_Team_Draft_Referral_List/SCAN_Team_Draft_Referral_Form_Edit",
+                hs_type = hs_ParameterType.BaseURL
+            };
+            entitiesToPreLoad.Add(param_SCAN_PORTAL_URL_FORM_EDIT_incident);
+
+            var param_SCAN_PORTAL_URL_FORM_READ_hs_agendaitem = new hs_parameter()
+            {
+                Id = Guid.NewGuid(),
+                hs_name = "SCAN_PORTAL_URL_FORM_READ_hs_agendaitem",
+                hs_Value = "SCAN_Team_Meeting_List/SCAN_Team_Meeting_Read/SCAN_Team_Agenda_Item_Read",
+                hs_type = hs_ParameterType.BaseURL
+            };
+            entitiesToPreLoad.Add(param_SCAN_PORTAL_URL_FORM_READ_hs_agendaitem);
+
+            var param_SCAN_PORTAL_URL_FORM_READ_incident = new hs_parameter()
+            {
+                Id = Guid.NewGuid(),
+                hs_name = "SCAN_PORTAL_URL_FORM_READ_incident",
+                hs_Value = "SCANTeamCases/SCANTeamCaseForm",
+                hs_type = hs_ParameterType.BaseURL
+            };
+            entitiesToPreLoad.Add(param_SCAN_PORTAL_URL_FORM_READ_incident);
+
             ////////////////////////////////////
             // Populate the "contact" table.
 

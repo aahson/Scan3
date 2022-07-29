@@ -1,5 +1,5 @@
 
-<entities xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" timestamp="2022-07-29T02:48:06.5086418Z">
+<entities xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" timestamp="2022-07-29T10:11:50.3542668Z">
   <entity name="team" displayname="Team">
     <records>
       <record id="7f5888fa-796d-ea11-a811-000d3ad199c8">
@@ -23,6 +23,30 @@
         <field name="hs_parameterid" value="894e9e1c-620d-ed11-b83d-0022481514ae" />
         <field name="hs_type" value="717710001" />
         <field name="hs_value" value="https://communitiesqld.sharepoint.com/sites/unify-sit03" />
+      </record>
+      <record id="a853f9c4-1e0e-ed11-b83d-002248151600">
+        <field name="hs_name" value="SCAN_APP_BASE_URL" />
+        <field name="hs_parameterid" value="a853f9c4-1e0e-ed11-b83d-002248151600" />
+        <field name="hs_type" value="717710001" />
+        <field name="hs_value" value="https://unify-sit03.crm6.dynamics.com/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf" />
+      </record>
+      <record id="7f8126c5-210f-ed11-b83d-00224815192a">
+        <field name="hs_name" value="SCAN_PORTAL_URL_FORM_READ_incident" />
+        <field name="hs_parameterid" value="7f8126c5-210f-ed11-b83d-00224815192a" />
+        <field name="hs_type" value="717710001" />
+        <field name="hs_value" value="SCANTeamCases/SCANTeamCaseForm" />
+      </record>
+      <record id="fa152cc3-210f-ed11-b83d-002248151bb4">
+        <field name="hs_name" value="SCAN_PORTAL_URL_FORM_READ_hs_agendaitem" />
+        <field name="hs_parameterid" value="fa152cc3-210f-ed11-b83d-002248151bb4" />
+        <field name="hs_type" value="717710001" />
+        <field name="hs_value" value="SCAN_Team_Meeting_List/SCAN_Team_Meeting_Read/SCAN_Team_Agenda_Item_Read" />
+      </record>
+      <record id="1069b6c5-210f-ed11-b83d-002248151f1f">
+        <field name="hs_name" value="SCAN_PORTAL_URL_FORM_EDIT_incident" />
+        <field name="hs_parameterid" value="1069b6c5-210f-ed11-b83d-002248151f1f" />
+        <field name="hs_type" value="717710001" />
+        <field name="hs_value" value="SCAN_Team_Draft_Referral_List/SCAN_Team_Draft_Referral_Form_Edit" />
       </record>
       <record id="e329e5e1-d5f8-ec11-82e7-002248180fcf">
         <field name="hs_key" value="DCSYW_Organisation_Id" />
