@@ -32,6 +32,21 @@
   </emailtemplate>
   <emailtemplate>
     <IsCustomizable>1</IsCustomizable>
+    <templateid>{a08946f0-700e-ed11-b83d-002248151f1f}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>8</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - Completed Meeting Minutes</title>
+    <description>Called by the "Send Email - Completed Meeting Minutes" SCAN cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
     <templateid>{77170a20-f7e6-ec11-bb3d-0022481800c1}</templateid>
     <subject></subject>
     <subjectpresentationxml></subjectpresentationxml>
