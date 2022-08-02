@@ -31,6 +31,7 @@
             </column>
           </columns>
         </tab>
+        <tab name="tracking" id="{1287656a-8b47-4586-b095-031e7da39cab}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" availableforphone="false" ordinalvalue="1" solutionaction="Removed" />
       </tabs>
       <formLibraries>
         <Library name="hs_scan.js" libraryUniqueId="{e3dde337-95c5-7434-97e7-1cedd7096b6d}" solutionaction="Added" />
