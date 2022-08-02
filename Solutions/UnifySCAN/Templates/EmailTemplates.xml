@@ -62,6 +62,21 @@
   </emailtemplate>
   <emailtemplate>
     <IsCustomizable>1</IsCustomizable>
+    <templateid>{36e45cef-0912-ed11-b83d-002248151f1f}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>8</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - Information Form Not Submitted 1/3 Days Prior to Meeting</title>
+    <description>Called by the "Send Email - Information Form Not Submitted 1/3 Days Prior to Meeting" SCAN cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
     <templateid>{77170a20-f7e6-ec11-bb3d-0022481800c1}</templateid>
     <subject></subject>
     <subjectpresentationxml></subjectpresentationxml>
