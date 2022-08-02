@@ -290,6 +290,21 @@
             <column width="50%" id="1" solutionaction="Removed" />
           </columns>
         </tab>
+        <tab name="Information_Tab" id="75bc45a4-f4da-4dbb-8f04-8340ef84b4e8" IsUserDefined="0" locklevel="0" showlabel="true" labelid="{34ba20bb-c61c-48fb-b3c9-84ae9ae5d1c6}" expanded="false" ordinalvalue="1">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="Summary_Information" id="37e61217-5b17-4f4e-ac70-cafc074e5385" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" height="auto" labelid="{e02a9313-3cc3-43ee-bc6e-4f6c895ad3d0}" ordinalvalue="2">
+                  <rows>
+                    <row>
+                      <cell id="{abe25655-e233-47f4-b834-1ad582a2056e}" showlabel="false" locklevel="0" rowspan="2" ordinalvalue="10000" solutionaction="Modified" />
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
         <tab name="tab_17" id="2e15eca3-b11e-4b31-9f60-f7106872c165" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" ordinalvalue="2">
           <columns>
             <column width="100%" id="0">
