@@ -3,7 +3,7 @@
   <savedquery>
     <isquickfindquery>0</isquickfindquery>
     <isprivate>0</isprivate>
-    <isdefault>1</isdefault>
+    <isdefault>0</isdefault>
     <savedqueryid>{1dee10b8-2c1e-eb11-a813-000d3a6a3e59}</savedqueryid>
     <layoutxml>
       <grid name="resultset" jump="hs_name" select="1" preview="1" icon="1">
