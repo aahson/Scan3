@@ -11,6 +11,7 @@
         }
       },
       "shared_commondataserviceforapps_1": {
+        "impersonation": {},
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
@@ -20,6 +21,7 @@
         }
       },
       "shared_commondataserviceforapps": {
+        "impersonation": {},
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
@@ -50,16 +52,17 @@
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
               "connectionName": "shared_commondataserviceforapps",
-              "operationId": "SubscribeWebhookTrigger",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+              "operationId": "SubscribeWebhookTrigger"
             },
             "parameters": {
               "subscriptionRequest/message": 3,
               "subscriptionRequest/entityname": "hs_teammeetingplan",
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "hs_autocreatemeetings",
-              "subscriptionRequest/filterexpression": "hs_autocreatemeetings eq true"
+              "subscriptionRequest/filterexpression": "hs_autocreatemeetings eq true",
+              "subscriptionRequest/name": "e12a0b95-3660-ea11-a811-000d3ad1972a"
             },
             "authentication": "@parameters('$authentication')"
           }
@@ -78,9 +81,9 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
                       "connectionName": "shared_commondataservice_1",
-                      "operationId": "PatchItem_V2",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                      "operationId": "PatchItem_V2"
                     },
                     "parameters": {
                       "dataset": "default.cds",
@@ -104,9 +107,9 @@
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
                         "connectionName": "shared_commondataservice_1",
-                        "operationId": "GetItem_V2",
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                        "operationId": "GetItem_V2"
                       },
                       "parameters": {
                         "dataset": "default.cds",
@@ -126,9 +129,9 @@
                         "type": "OpenApiConnection",
                         "inputs": {
                           "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
                             "connectionName": "shared_commondataservice_1",
-                            "operationId": "GetItem_V2",
-                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                            "operationId": "GetItem_V2"
                           },
                           "parameters": {
                             "dataset": "default.cds",
@@ -150,9 +153,9 @@
                         "type": "OpenApiConnection",
                         "inputs": {
                           "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                             "connectionName": "shared_commondataserviceforapps_1",
-                            "operationId": "ListRecords",
-                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            "operationId": "ListRecords"
                           },
                           "parameters": {
                             "entityName": "hs_teammeetingplans",
@@ -173,9 +176,9 @@
                             "type": "OpenApiConnection",
                             "inputs": {
                               "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
                                 "connectionName": "shared_commondataservice_1",
-                                "operationId": "PatchItem_V2",
-                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                                "operationId": "PatchItem_V2"
                               },
                               "parameters": {
                                 "dataset": "default.cds",
@@ -200,9 +203,9 @@
                             "type": "OpenApiConnection",
                             "inputs": {
                               "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
                                 "connectionName": "shared_commondataservice_1",
-                                "operationId": "PatchItem_V2",
-                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                                "operationId": "PatchItem_V2"
                               },
                               "parameters": {
                                 "dataset": "default.cds",
@@ -270,9 +273,9 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
                   "connectionName": "shared_commondataservice_1",
-                  "operationId": "PatchItem_V2",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                  "operationId": "PatchItem_V2"
                 },
                 "parameters": {
                   "dataset": "default.cds",
@@ -295,9 +298,9 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
                   "connectionName": "shared_commondataservice_1",
-                  "operationId": "PatchItem_V2",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                  "operationId": "PatchItem_V2"
                 },
                 "parameters": {
                   "dataset": "default.cds",
@@ -394,7 +397,7 @@
         },
         "RecurrenceNumber": {
           "runAfter": {
-            "Switch": [
+            "Switch_on_Frequency": [
               "Succeeded"
             ]
           },
@@ -412,7 +415,7 @@
             ]
           }
         },
-        "Switch": {
+        "Switch_on_Frequency": {
           "runAfter": {
             "Set_Frequency_Unit": [
               "Succeeded"
@@ -577,9 +580,9 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
                   "connectionName": "shared_commondataservice_1",
-                  "operationId": "PostItem_V2",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                  "operationId": "PostItem_V2"
                 },
                 "parameters": {
                   "dataset": "default.cds",
@@ -674,7 +677,7 @@
         },
         "Set_End_Date": {
           "runAfter": {
-            "Switch_2": [
+            "Switch_on_Schedule_Until": [
               "Succeeded"
             ]
           },
@@ -711,32 +714,6 @@
             ]
           }
         },
-        "Set_Schedule_to_Complete_Autocreation": {
-          "runAfter": {
-            "Do_until": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "67d4d338-b775-41f9-a236-211af4ef4dd9"
-          },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataservice_1",
-              "operationId": "PatchItem_V2",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-            },
-            "parameters": {
-              "dataset": "default.cds",
-              "table": "hs_teammeetingplans",
-              "id": "@triggerOutputs()?['body/hs_teammeetingplanid']",
-              "item/hs_autocreationstatus": true,
-              "item/_ownerid_type": ""
-            },
-            "authentication": "@parameters('$authentication')"
-          }
-        },
         "Set_Meeting_End_DateTime": {
           "runAfter": {
             "Set_Meeting_Start_DateTime": [
@@ -757,17 +734,17 @@
             ]
           }
         },
-        "Switch_2": {
+        "Switch_on_Schedule_Until": {
           "runAfter": {
             "Set_End_Interval": [
               "Succeeded"
             ]
           },
           "cases": {
-            "Case": {
+            "1_Month": {
               "case": 717710000,
               "actions": {
-                "Set_variable": {
+                "Set_End_Interval_TASK01": {
                   "runAfter": {},
                   "type": "SetVariable",
                   "inputs": {
@@ -777,10 +754,10 @@
                 }
               }
             },
-            "Case_2": {
+            "2_Months": {
               "case": 717710001,
               "actions": {
-                "Set_variable_2": {
+                "Set_End_Interval_TASK02": {
                   "runAfter": {},
                   "type": "SetVariable",
                   "inputs": {
@@ -790,15 +767,41 @@
                 }
               }
             },
-            "Case_3": {
+            "3_Months": {
               "case": 717710002,
               "actions": {
-                "Set_variable_3": {
+                "Set_End_Interval_TASK03": {
                   "runAfter": {},
                   "type": "SetVariable",
                   "inputs": {
                     "name": "EndInterval",
                     "value": 3
+                  }
+                }
+              }
+            },
+            "6_Months": {
+              "case": 717710003,
+              "actions": {
+                "Set_End_Interval_TASK04": {
+                  "runAfter": {},
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "EndInterval",
+                    "value": 6
+                  }
+                }
+              }
+            },
+            "12_Months": {
+              "case": 717710004,
+              "actions": {
+                "Set_End_Interval_TASK05": {
+                  "runAfter": {},
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "EndInterval",
+                    "value": 12
                   }
                 }
               }
@@ -823,9 +826,9 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
                   "connectionName": "shared_commondataservice_1",
-                  "operationId": "GetItems_V2",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                  "operationId": "GetItems_V2"
                 },
                 "parameters": {
                   "dataset": "default.cds",
@@ -847,9 +850,9 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
                       "connectionName": "shared_commondataservice_1",
-                      "operationId": "PatchItem_V2",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                      "operationId": "PatchItem_V2"
                     },
                     "parameters": {
                       "dataset": "default.cds",
@@ -937,7 +940,7 @@
             }
           },
           "runAfter": {
-            "Condition": [
+            "Check_Location_B_contains_data": [
               "Succeeded"
             ]
           },
@@ -994,7 +997,7 @@
             ]
           }
         },
-        "Condition": {
+        "Check_Location_B_contains_data": {
           "actions": {
             "Set_True": {
               "runAfter": {},
@@ -1040,6 +1043,30 @@
             "operationMetadataId": "73c33bd1-9292-4ed7-882e-65ec30de336e"
           },
           "type": "If"
+        },
+        "Set_Autocreation_to_Complete": {
+          "runAfter": {
+            "Do_until": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3a236b55-d59b-4b48-b2ea-77def93c0f17"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "UpdateRecord"
+            },
+            "parameters": {
+              "entityName": "hs_teammeetingplans",
+              "recordId": "@triggerOutputs()?['body/hs_teammeetingplanid']",
+              "item/hs_autocreationstatus": true
+            },
+            "authentication": "@parameters('$authentication')"
+          }
         }
       },
       "outputs": {}
