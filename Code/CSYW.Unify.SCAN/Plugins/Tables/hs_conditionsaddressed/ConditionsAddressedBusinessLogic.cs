@@ -26,6 +26,9 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_conditionsaddressed
         {
             if (target.hs_conditiontypes != null)
             {
+                //Storing other detials to a variable as first condition is not other we are setting other detials to empty 
+                var otherConditionDetails = target.hs_Details;
+                
                 var selectedConditions = Extensions.EntityExtensions.Deserialize<Extensions.NtoNLookupJSON>(target.hs_conditiontypes);
                 foreach (var condition in selectedConditions)
                 {
@@ -42,7 +45,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_conditionsaddressed
                         newCon.hs_AgendaItem = target.hs_AgendaItem;
                         newCon.hs_ConditionType = new EntityReference(condition._etn, Guid.Parse(condition._id));
                         if (condition._name.Contains("Other"))
-                            newCon.hs_Details = target.hs_Details;
+                            newCon.hs_Details = otherConditionDetails;
 
                         svc.Create(newCon);
                     }                    
