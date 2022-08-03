@@ -76,6 +76,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.hs_conditionsaddressed
                 "{\"_etn\":\"hs_addressedconditiontype\",\"_id\":\"1cad4649-d25d-ea11-a811-000d3ad0702d\",\"_name\":\"Unborn child - pregnant woman requires support\"}," +
                 "{\"_etn\":\"hs_addressedconditiontype\",\"_id\":\"03ad4649-d25d-ea11-a811-000d3ad0702d\",\"_name\":\"Other, please specify\"}" +
                 "]";
+            target.hs_Details = "Other test";
             entities.Add(target);
             context.Initialize(entities);
 
@@ -84,9 +85,9 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.hs_conditionsaddressed
 
             //Assert
             var conditions = (from t in context.CreateQuery("hs_conditionsaddressed").Cast<hs_ConditionsAddressed>()
-                             //where t.hs_AgendaItem != null && t.Id != target.Id
                              select t).ToList();
             Assert.Equal(8, conditions.Count);
+            Assert.Equal("Other test", conditions[7].hs_Details);
         }
 
         [Fact]
