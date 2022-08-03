@@ -34,6 +34,22 @@
                     </row>
                   </rows>
                 </section>
+                <section name="CaseInformationSection" id="fe17f59a-0c64-4c12-b3c6-8121b5aaa35f" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{c0328436-1010-4618-ba90-1f38fe610a07}" ordinalvalue="1">
+                  <rows>
+                    <row>
+                      <cell id="{76ac28a7-62df-417a-b9ea-85b69bf66d41}" showlabel="true" locklevel="0" labelid="{ea897df9-ce53-4914-be48-68489310899e}" ordinalvalue="10004" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{2c23a176-3a53-440e-be28-fb4d8b49c548}" showlabel="true" locklevel="0" labelid="{84d6da8d-5614-482e-a7ce-088fffc3e2e8}" ordinalvalue="10005" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{ac574727-9c00-4367-9344-013afb38c288}" showlabel="true" locklevel="0" labelid="{56239b67-b75c-4c01-8442-c33275f46567}" ordinalvalue="10006" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{6a3982d2-921b-4762-a7d7-6a1bb8f70e3b}" showlabel="true" locklevel="0" labelid="{a052f0b7-51bd-4dda-a4d8-ff559ef2c5cc}" ordinalvalue="10007" solutionaction="Removed" />
+                    </row>
+                  </rows>
+                </section>
                 <section name="{24d60563-4223-4555-b73f-ab13863c3a13}_section_6" id="06c72b07-9d82-40f9-b48a-0768cfd9134d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{a398ad7d-85b1-4c83-afa2-95ab4045fdc3}" ordinalvalue="3">
                   <rows>
                     <row>
