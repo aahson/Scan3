@@ -5,12 +5,15 @@
 
             // See Bug 25541: SCAN - Meeting session dropdown doesn't filter by SCAN team
             Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_team", "hs_meetingsession");
-            
+
             //On change events
             let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedofscanreferralcode");
             hs_childparenttobeinformedofscanreferralcode.addOnChange((e) => AgendaItem.SetChildParentCommentsNotification(e));
             let hs_childparenttobeinformedcomments: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedcomments");
             hs_childparenttobeinformedcomments.addOnChange((e) => AgendaItem.ClearNotification(e));
+            let hs_agendatype: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_agendatype");
+            hs_agendatype.addOnChange((e) => AgendaItem.SetVisibilityRecommendationsGrid(e));
+
         }
 
         /**
@@ -67,7 +70,7 @@
          */
         public static ClearNotification(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
-            let hs_childparenttobeinformedcomments: Xrm.Controls.StringControl = formContext.getControl("hs_childparenttobeinformedcomments");           
+            let hs_childparenttobeinformedcomments: Xrm.Controls.StringControl = formContext.getControl("hs_childparenttobeinformedcomments");
 
             //Commenst field contains data clear notification
             if (hs_childparenttobeinformedcomments.getAttribute().getValue()) {
@@ -145,7 +148,7 @@
             var recommendation = formContext.getAttribute("hs_recommendation");
             var recId = recommendation.getValue()[0].id.slice(1, -1);
             var meetingMinutesStatus = parent.Xrm.Page.getAttribute("hs_meetingminutesstatus").getValue();
-            
+
             if (meetingMinutesStatus === 717710002)//Finalized Minutes
             {
                 fieldsToDisable = ["hs_recommendation", "hs_responsibleagencies",
@@ -193,6 +196,28 @@
             if (state === 717710002) {
                 return false;
             }
+        }
+
+        /*
+         * 
+         * User story 18628: This function checks the type of Agenda item and hides Recommendations grid
+         * 
+         */
+        public static SetVisibilityRecommendationsGrid(executionContext) {
+            const formContext = executionContext.getFormContext();
+            const PLANNINGDISCUSSION = 717710008;
+            const type = (formContext.getAttribute("hs_agendatype") != null) ?
+                formContext.getAttribute("hs_agendatype").getValue() : null;
+            let tabObj = formContext.ui.tabs.get("meeting_minutes");
+            let sectionObj = tabObj.sections.get("RecommendationSection");
+            if (type === PLANNINGDISCUSSION) {//Hide Grid 
+
+                sectionObj.setVisible(false);
+            }
+            else {
+                sectionObj.setVisible(true);
+            }
+
         }
 
 
