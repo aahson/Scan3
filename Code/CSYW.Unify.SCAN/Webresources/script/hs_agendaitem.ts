@@ -13,6 +13,7 @@
             hs_childparenttobeinformedcomments.addOnChange((e) => AgendaItem.ClearNotification(e));
             let hs_agendatype: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_agendatype");
             hs_agendatype.addOnChange((e) => AgendaItem.SetVisibilityRecommendationsGrid(e));
+            this.SetVisibilityRecommendationsGrid(executionContext);
 
         }
 
