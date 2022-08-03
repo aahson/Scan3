@@ -107,6 +107,21 @@
   </emailtemplate>
   <emailtemplate>
     <IsCustomizable>1</IsCustomizable>
+    <templateid>{f548e5c1-cc12-ed11-b83d-002248151f1f}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>112</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - Notify Approver of Submission</title>
+    <description>Called by the "Send Email - Notify Approver of Submission" SCAN cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
     <templateid>{92be1d1d-4606-ed11-82e5-002248180fcf}</templateid>
     <subject></subject>
     <subjectpresentationxml></subjectpresentationxml>
