@@ -2,7 +2,7 @@
 <WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <WebResourceId>{732382d2-b828-eb11-a813-000d3ad1972a}</WebResourceId>
   <Name>hs_InformationRecordValidations</Name>
-  <DisplayName>Information Record Validations</DisplayName>
+  <DisplayName>zz DEPRECATED Information Record Validations</DisplayName>
   <Description>All the validations regarding Information Record</Description>
   <LanguageCode>1033</LanguageCode>
   <WebResourceType>3</WebResourceType>
