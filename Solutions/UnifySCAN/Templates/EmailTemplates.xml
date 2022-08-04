@@ -210,4 +210,19 @@
     <IntroducedVersion>1.0</IntroducedVersion>
     <isenhancededitorenabledname>No</isenhancededitorenabledname>
   </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
+    <templateid>{d6746591-ce13-ed11-b83d-002248151f1f}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>8</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - Unfinalised Minutes after 5 days</title>
+    <description>Called by the "Send Email - Unfinalised Minutes after 5 days" cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
 </EmailTemplates>
