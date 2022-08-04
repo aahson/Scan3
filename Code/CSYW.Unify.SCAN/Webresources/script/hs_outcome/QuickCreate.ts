@@ -44,7 +44,7 @@ namespace Unify.SCAN.Outcome {
                         var notification = "A SCAN team meeting, with a full quorum, must be convened no longer than 2"+
                             " business days after the Case Planning Discussion to review the discussion and form SCAN " +
                             "team recommendations"
-                        formContext.ui.setFormNotification(notification, "ERROR",2);
+                        formContext.ui.setFormNotification(notification, "ERROR","2");
                     }
                 },
                 function (error) {
