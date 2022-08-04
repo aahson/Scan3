@@ -137,6 +137,21 @@
   </emailtemplate>
   <emailtemplate>
     <IsCustomizable>1</IsCustomizable>
+    <templateid>{cebf5640-a713-ed11-b83d-002248151f1f}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>8</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - Notify DCSYW Non-Facilitating Users 7 Days Prior to Agenda</title>
+    <description>Called by the "Send Email - Notify DCSYW Non-Facilitating Users 7 Days Prior to Agenda cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
     <templateid>{92be1d1d-4606-ed11-82e5-002248180fcf}</templateid>
     <subject></subject>
     <subjectpresentationxml></subjectpresentationxml>
