@@ -11,5 +11,17 @@
             }
         );
     }
+
+    export function CurrentUserHasRole(roleName: string): boolean {
+        let hasRole = false;
+        let roles = Xrm.Utility.getGlobalContext().userSettings.roles;
+        roles.forEach(x => {
+            if (x.name === roleName) {
+                hasRole = true;
+                return;
+            }
+        });
+        return hasRole;
+    }
 }
 
