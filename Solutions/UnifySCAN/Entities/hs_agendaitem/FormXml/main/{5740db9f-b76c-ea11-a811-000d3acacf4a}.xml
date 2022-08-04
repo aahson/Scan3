@@ -14,6 +14,11 @@
                 <section showlabel="true" showbar="false" IsUserDefined="0" id="{c8f4d453-def3-4e83-813c-50ff92c08373}" name="Schedule" labelid="{9b900ad3-274f-419f-a3af-0b8c144af58c}" ordinalvalue="0">
                   <rows>
                     <row>
+                      <cell id="{75f77c95-fe43-4e4a-a597-36a7c7c02ce4}" showlabel="true" locklevel="0" labelid="{b2f4c8cf-2b28-465f-903f-dec01525f645}" ordinalvalue="10002">
+                        <control id="hs_agendatype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hs_agendatype" disabled="false" uniqueid="{4657d23b-0ea9-759e-7500-3a67ee6685a6}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                    <row>
                       <cell id="{6a0d5a33-9969-4a96-8fa6-2d8d376d484d}" showlabel="true" locklevel="0" labelid="{404ae88f-f412-494a-b87d-a0088c848112}" ordinalvalue="10004">
                         <control id="hs_team" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_team" disabled="false" uniqueid="{4c83793b-e4e9-9956-05b5-bae243ddeace}" solutionaction="Modified" />
                       </cell>
