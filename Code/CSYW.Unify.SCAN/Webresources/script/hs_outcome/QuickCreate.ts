@@ -37,7 +37,7 @@ namespace Unify.SCAN.Outcome {
                 function success(result) {
                     console.log(result);
                     // Columns
-                    var hs_agendaitemid = result["hs_agendaitemid"]; // Guid
+                    
                     var hs_agendatype = result["hs_agendatype"]; // Choice
                  
                     if (hs_agendatype == PLANNINGDISCUSSION) {
