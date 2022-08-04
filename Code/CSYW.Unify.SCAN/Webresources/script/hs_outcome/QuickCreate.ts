@@ -39,7 +39,7 @@ namespace Unify.SCAN.Outcome {
                     // Columns
                     var hs_agendaitemid = result["hs_agendaitemid"]; // Guid
                     var hs_agendatype = result["hs_agendatype"]; // Choice
-                  //  var hs_agendatype_formatted = result["hs_agendatype@OData.Community.Display.V1.FormattedValue"];
+                 
                     if (hs_agendatype == PLANNINGDISCUSSION) {
                         var notification = "A SCAN team meeting, with a full quorum, must be convened no longer than 2"+
                             " business days after the Case Planning Discussion to review the discussion and form SCAN " +
