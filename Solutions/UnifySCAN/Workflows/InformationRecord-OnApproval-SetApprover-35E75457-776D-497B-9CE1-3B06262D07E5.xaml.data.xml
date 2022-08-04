@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{35e75457-776d-497b-9ce1-3b06262d07e5}" Name="Information Form - On Approval" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <XamlFileName>/Workflows/InformationForm-OnApproval-35E75457-776D-497B-9CE1-3B06262D07E5.xaml</XamlFileName>
+<Workflow WorkflowId="{35e75457-776d-497b-9ce1-3b06262d07e5}" Name="Information Record - On Approval - Set Approver" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/InformationRecord-OnApproval-SetApprover-35E75457-776D-497B-9CE1-3B06262D07E5.xaml</XamlFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>0</Category>
@@ -12,8 +12,8 @@
   <TriggerOnDelete>0</TriggerOnDelete>
   <AsyncAutodelete>0</AsyncAutodelete>
   <SyncWorkflowLogOnFailure>1</SyncWorkflowLogOnFailure>
-  <StateCode>0</StateCode>
-  <StatusCode>1</StatusCode>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
   <CreateStage>40</CreateStage>
   <UpdateStage>40</UpdateStage>
   <RunAs>1</RunAs>
@@ -22,6 +22,6 @@
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>hs_InformationRecord</PrimaryEntity>
   <LocalizedNames>
-    <LocalizedName languagecode="1033" description="Information Form - On Approval" />
+    <LocalizedName languagecode="1033" description="Information Record - On Approval - Set Approver" />
   </LocalizedNames>
 </Workflow>
