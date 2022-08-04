@@ -1,0 +1,113 @@
+function onLoadApproverRoleCheck(executionContext) {
+    "use strict";
+    var formContext = executionContext.getFormContext();
+    var userSettings = Xrm.Utility.getGlobalContext().userSettings;
+    // Get Logged In User Security Roles
+    var loggedInUsersecurityRolesGuidArray = userSettings.securityRoles;
+    var totalSecurityRolesArray = new Array();
+    var rolesOutputText = "";
+
+    if (loggedInUsersecurityRolesGuidArray.length > 0) {
+        Xrm.WebApi.retrieveMultipleRecords("role", "?$select=name,roleid&$filter=contains(name,'_SCAN%')").then(
+            function success(result) {
+                if (result.entities.length > 0) {
+                    // Push Role Names and Role Ids to Array
+                    for (var rolesCount = 0; rolesCount < result.entities.length; rolesCount++) {
+                        totalSecurityRolesArray.push({
+                            RoleName: result.entities[rolesCount].name,
+                            RoleId: result.entities[rolesCount].roleid
+                        });
+                    }
+
+                    rolesOutputText = userSettings.userName + " has the below Security Roles\n------------------------------------\n";
+
+                    // Compare the User Security Roles with Total Security Roles
+                    for (var userSecurityRolesCounter = 0; userSecurityRolesCounter < loggedInUsersecurityRolesGuidArray.length; userSecurityRolesCounter++) {
+                        for (var totalsecurityRolesCounter = 0; totalsecurityRolesCounter < totalSecurityRolesArray.length; totalsecurityRolesCounter++) {
+                            if (totalSecurityRolesArray[totalsecurityRolesCounter].RoleId.toLowerCase() == loggedInUsersecurityRolesGuidArray[userSecurityRolesCounter].toLowerCase()) {
+                                rolesOutputText += totalSecurityRolesArray[totalsecurityRolesCounter].RoleName + "\n";
+                                if (totalSecurityRolesArray[totalsecurityRolesCounter].RoleName == '_SCAN - Child Safety Officer') {
+                                    console.log(totalSecurityRolesArray[totalsecurityRolesCounter].RoleName);
+                                    formContext.getControl("hs_approve").setDisabled(true);
+                                    formContext.getControl("hs_returntosubmitter").setDisabled(true);
+                                    formContext.getControl("hs_approvalcomments").setDisabled(true);
+                                    formContext.getControl("hs_approvingexternaluser").setDisabled(true);
+                                    formContext.getControl("hs_approveddate").setDisabled(true);
+                                    break;
+                                }
+
+                            }
+                        }
+                    }
+                }
+
+                // Show User Roles
+                //console.log(rolesOutputText);
+            },
+            function (error) {
+                console.log(error.message);
+            });
+    }
+}
+
+function formOnLoadSetPromptText(executionContext) {
+    var formContext = executionContext.getFormContext();
+    var formType = formContext.ui.getFormType();
+    //If formtype is Create, set information related fields on form     
+    if (formType == 1) {
+        var req = new XMLHttpRequest();
+        var CI = "Cultural Information";
+        var ISP = "Information Summary Prompt";
+        var IS = "Invited Stakeholders";
+        req.open("GET", Xrm.Page.context.getClientUrl() + "/api/data/v9.1/hs_formsubmissionpromptreferenceses?$select=hs_name,hs_prompttext&$filter=hs_name eq '" + CI + "' or  hs_name eq  '" + ISP + "' or hs_name eq '" + IS + "'", true);
+        req.setRequestHeader("OData-MaxVersion", "4.0");
+        req.setRequestHeader("OData-Version", "4.0");
+        req.setRequestHeader("Accept", "application/json");
+        req.setRequestHeader("Content-Type", "application/json; charset=utf-8");
+        req.setRequestHeader("Prefer", "odata.include-annotations=\"*\"");
+        req.onreadystatechange = function () {
+            if (this.readyState === 4) {
+                req.onreadystatechange = null;
+                if (this.status === 200) {
+                    var results = JSON.parse(this.response);
+                    for (var i = 0; i < results.value.length; i++) {
+                        var hs_name = results.value[i].hs_name;
+                        var hs_prompttext = results.value[i].hs_prompttext;
+                        console.log(name);
+                        if (hs_name == CI) {
+                            formContext.getAttribute("hs_culturalprompttext").setValue(hs_prompttext);
+                        }
+                        else if (hs_name == ISP) {
+                            formContext.getAttribute("hs_informationsummaryprompt").setValue(hs_prompttext);
+                        }
+                        else if (hs_name == IS) {
+                            formContext.getAttribute("hs_stakeholderprompttext").setValue(hs_prompttext);
+                        }
+                    }
+                } else {
+                    console.log(this.statusText);
+                }
+            }
+        };
+        req.send();
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,260 +1,262 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ImportExportXml version="9.2.22063.184" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-	<SolutionManifest>
-		<UniqueName>UnifySCAN</UniqueName>
-		<LocalizedNames>
-			<LocalizedName description="Unify SCAN" languagecode="1033" />
-		</LocalizedNames>
-		<Descriptions>
-			<Description description="Solution containing SCAN product components." languagecode="1033" />
-		</Descriptions>
-		<Version>1.0.0.6</Version>
-		<Managed>2</Managed>
-		<Publisher>
-			<UniqueName>humanservices</UniqueName>
-			<LocalizedNames>
-				<LocalizedName description="Human Services" languagecode="1033" />
-			</LocalizedNames>
-			<Descriptions />
-			<EMailAddress xsi:nil="true"></EMailAddress>
-			<SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
-			<CustomizationPrefix>hs</CustomizationPrefix>
-			<CustomizationOptionValuePrefix>71771</CustomizationOptionValuePrefix>
-			<Addresses>
-				<Address>
-					<AddressNumber>1</AddressNumber>
-					<AddressTypeCode>1</AddressTypeCode>
-					<City xsi:nil="true"></City>
-					<County xsi:nil="true"></County>
-					<Country xsi:nil="true"></Country>
-					<Fax xsi:nil="true"></Fax>
-					<FreightTermsCode xsi:nil="true"></FreightTermsCode>
-					<ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
-					<Latitude xsi:nil="true"></Latitude>
-					<Line1 xsi:nil="true"></Line1>
-					<Line2 xsi:nil="true"></Line2>
-					<Line3 xsi:nil="true"></Line3>
-					<Longitude xsi:nil="true"></Longitude>
-					<Name xsi:nil="true"></Name>
-					<PostalCode xsi:nil="true"></PostalCode>
-					<PostOfficeBox xsi:nil="true"></PostOfficeBox>
-					<PrimaryContactName xsi:nil="true"></PrimaryContactName>
-					<ShippingMethodCode>1</ShippingMethodCode>
-					<StateOrProvince xsi:nil="true"></StateOrProvince>
-					<Telephone1 xsi:nil="true"></Telephone1>
-					<Telephone2 xsi:nil="true"></Telephone2>
-					<Telephone3 xsi:nil="true"></Telephone3>
-					<TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
-					<UPSZone xsi:nil="true"></UPSZone>
-					<UTCOffset xsi:nil="true"></UTCOffset>
-					<UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
-				</Address>
-				<Address>
-					<AddressNumber>2</AddressNumber>
-					<AddressTypeCode>1</AddressTypeCode>
-					<City xsi:nil="true"></City>
-					<County xsi:nil="true"></County>
-					<Country xsi:nil="true"></Country>
-					<Fax xsi:nil="true"></Fax>
-					<FreightTermsCode xsi:nil="true"></FreightTermsCode>
-					<ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
-					<Latitude xsi:nil="true"></Latitude>
-					<Line1 xsi:nil="true"></Line1>
-					<Line2 xsi:nil="true"></Line2>
-					<Line3 xsi:nil="true"></Line3>
-					<Longitude xsi:nil="true"></Longitude>
-					<Name xsi:nil="true"></Name>
-					<PostalCode xsi:nil="true"></PostalCode>
-					<PostOfficeBox xsi:nil="true"></PostOfficeBox>
-					<PrimaryContactName xsi:nil="true"></PrimaryContactName>
-					<ShippingMethodCode>1</ShippingMethodCode>
-					<StateOrProvince xsi:nil="true"></StateOrProvince>
-					<Telephone1 xsi:nil="true"></Telephone1>
-					<Telephone2 xsi:nil="true"></Telephone2>
-					<Telephone3 xsi:nil="true"></Telephone3>
-					<TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
-					<UPSZone xsi:nil="true"></UPSZone>
-					<UTCOffset xsi:nil="true"></UTCOffset>
-					<UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
-				</Address>
-			</Addresses>
-		</Publisher>
-		<RootComponents>
-			<RootComponent type="1" schemaName="account" behavior="1" />
-			<RootComponent type="1" schemaName="contact" behavior="2" />
-			<RootComponent type="1" schemaName="hs_agencyresponse" behavior="1" />
-			<RootComponent type="1" schemaName="hs_agendaitem" behavior="1" />
-			<RootComponent type="1" schemaName="hs_attendance" behavior="1" />
-			<RootComponent type="1" schemaName="hs_conditionsaddressed" behavior="1" />
-			<RootComponent type="1" schemaName="hs_informationrecord" behavior="1" />
-			<RootComponent type="1" schemaName="hs_involvedperson" behavior="1" />
-			<RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
-			<RootComponent type="1" schemaName="hs_outcome" behavior="1" />
-			<RootComponent type="1" schemaName="hs_portalteammembership" behavior="1" />
-			<RootComponent type="1" schemaName="hs_recommendation" behavior="1" />
-			<RootComponent type="1" schemaName="hs_recommendationdetail" behavior="0" />
-			<RootComponent type="1" schemaName="hs_teammeetingplan" behavior="1" />
-			<RootComponent type="1" schemaName="incident" behavior="2" />
-			<RootComponent type="1" schemaName="new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" behavior="0" />
-			<RootComponent type="1" schemaName="systemuser" behavior="1" />
-			<RootComponent type="9" schemaName="hs_agreementwithcontent" behavior="0" />
-			<RootComponent type="9" schemaName="hs_attendancestatus" behavior="0" />
-			<RootComponent type="9" schemaName="hs_meetingminutesstatus" behavior="0" />
-			<RootComponent type="9" schemaName="hs_recommendationdetailsstatus" behavior="0" />
-			<RootComponent type="9" schemaName="hs_role" behavior="0" />
-			<RootComponent type="9" schemaName="hs_yesnoonly" behavior="0" />
-			<RootComponent type="9" schemaName="hs_scheduleuntil" behavior="0" />
-			<RootComponent type="20" id="{564dcd6b-575f-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="20" id="{69e714e7-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="20" id="{b8a54985-5d5f-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="20" id="{c6ff40f3-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{02103830-288d-47d6-93d7-2b5bca1088df}" behavior="0" />
-			<RootComponent type="29" id="{0390cc17-ea53-eb11-a812-000d3a6b5014}" behavior="0" />
-			<RootComponent type="29" id="{03fc6201-cf87-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{05bdb602-ad01-ed11-82e6-002248180088}" behavior="0" />
-			<RootComponent type="29" id="{08963ddb-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{0b2c1172-f4e4-4241-8c05-c243a48d18aa}" behavior="0" />
-			<RootComponent type="29" id="{0c7988ae-8541-4c3e-b998-01e12bbb020e}" behavior="0" />
-			<RootComponent type="29" id="{0f395e1d-732c-48ea-b3cc-d38a97e89b43}" behavior="0" />
-			<RootComponent type="29" id="{0f89d189-c661-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{17473872-4d99-431e-baeb-d14d9219f927}" behavior="0" />
-			<RootComponent type="29" id="{179439af-013e-eb11-a813-000d3a6a3e59}" behavior="0" />
-			<RootComponent type="29" id="{179567da-0e50-eb11-a812-000d3a6a3e59}" behavior="0" />
-			<RootComponent type="29" id="{18c2b7b3-903e-eb11-a813-000d3a6a3e59}" behavior="0" />
-			<RootComponent type="29" id="{193c3637-927f-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{2229df1c-fb42-42a5-8f29-874a7e9be280}" behavior="0" />
-			<RootComponent type="29" id="{255dc8d1-4740-eb11-a813-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{2667f8a6-8e12-eb11-a813-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{289f2288-80ca-4a4e-af64-b0949a7f52d7}" behavior="0" />
-			<RootComponent type="29" id="{2a8715c7-eb7f-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{2b34ab0d-853f-eb11-a813-000d3a6a3e59}" behavior="0" />
-			<RootComponent type="29" id="{2e80843e-ac94-ea11-a812-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{2f75f6c6-7585-eb11-a812-000d3acabdb1}" behavior="0" />
-			<RootComponent type="29" id="{3308775b-dd64-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{331dc6bd-fe7f-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{33d57059-74bf-ea11-a812-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{3622645f-c1be-4e08-937a-e7d4784740a6}" behavior="0" />
-			<RootComponent type="29" id="{39ab0595-b03b-eb11-a813-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{4124b18a-770e-41bc-b1c3-fdc213a05fe2}" behavior="0" />
-			<RootComponent type="29" id="{45ad24ef-a0a8-4418-9ffb-f0e508a6743c}" behavior="0" />
-			<RootComponent type="29" id="{48071218-7da2-4510-83b1-e5b4acae6485}" behavior="0" />
-			<RootComponent type="29" id="{4e421bca-877f-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{4fad995e-2d46-4034-9275-d3bd3aa2f1af}" behavior="0" />
-			<RootComponent type="29" id="{5094bbb3-0421-eb11-a813-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{52bfe8e1-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{5a92a9fe-d9a1-49a6-bf7c-478f2ce21854}" behavior="0" />
-			<RootComponent type="29" id="{60e31d7c-737f-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{61a712c1-fc7f-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{63604b7b-fd7d-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{64964066-2844-eb11-a812-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{6639d202-eedc-45c5-866d-4955222c5b73}" behavior="0" />
-			<RootComponent type="29" id="{69d726b0-039c-ea11-a812-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{6ceb070b-7472-eb11-a812-000d3acba19b}" behavior="0" />
-			<RootComponent type="29" id="{70875c97-2c8d-eb11-b1ac-000d3a6b2dbd}" behavior="0" />
-			<RootComponent type="29" id="{719b4011-9061-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{723f68b9-f585-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{7407fb1f-e9eb-ec11-bb3d-002248180a07}" behavior="0" />
-			<RootComponent type="29" id="{77f6a067-a0f5-ec11-82e7-002248180fcf}" behavior="0" />
-			<RootComponent type="29" id="{787957a9-8e12-eb11-a813-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{7b6321c4-4c40-eb11-a813-000d3a6a3e59}" behavior="0" />
-			<RootComponent type="29" id="{7c3f68b9-f585-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{7df29143-fc7f-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{8684f541-aa7f-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{879c8586-d31d-eb11-a813-000d3a6a3e59}" behavior="0" />
-			<RootComponent type="29" id="{88c84f29-5c88-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{891f12e3-f07f-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{8bd6479f-3782-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{8c6d9671-ff33-eb11-a813-000d3a6a3e59}" behavior="0" />
-			<RootComponent type="29" id="{8df95825-04c2-ea11-a812-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{969a97c9-f87d-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{a4857edb-0486-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{a523c623-e539-eb11-a813-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{a779d134-4172-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{a7ac8caf-ba69-eb11-a812-000d3acb6bce}" behavior="0" />
-			<RootComponent type="29" id="{ac0a5448-da77-4723-85d1-cda8e7f3dc7d}" behavior="0" />
-			<RootComponent type="29" id="{b02de838-9f14-eb11-a813-000d3a6a3e59}" behavior="0" />
-			<RootComponent type="29" id="{b14641a2-ef53-eb11-a812-000d3a6b5014}" behavior="0" />
-			<RootComponent type="29" id="{b1d11593-9322-eb11-a813-000d3a6a3e59}" behavior="0" />
-			<RootComponent type="29" id="{b46b7612-fb0e-468f-9873-2f9f6a6fe792}" behavior="0" />
-			<RootComponent type="29" id="{b50d6eca-d500-ed11-82e6-002248180fed}" behavior="0" />
-			<RootComponent type="29" id="{b663de03-f57f-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{b91b52c8-0e04-ed11-82e6-002248180fcf}" behavior="0" />
-			<RootComponent type="29" id="{bb4aeff7-e966-49cc-a9dd-25c155118757}" behavior="0" />
-			<RootComponent type="29" id="{bc2415f6-c387-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{c0a7252e-4a80-4652-9731-5e5c1ad8988f}" behavior="0" />
-			<RootComponent type="29" id="{c5c9cce1-9c51-eb11-a812-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{c84df8cd-2733-40a4-8fae-6b0dc1cd417f}" behavior="0" />
-			<RootComponent type="29" id="{cc005bae-1faa-ea11-a812-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{cc3e6ddc-3282-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{cec1472d-fefc-4ba0-b11a-244113be9b6d}" behavior="0" />
-			<RootComponent type="29" id="{cf40ebf6-4061-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{d4602ea5-f485-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{d9e30500-57f9-4c4a-9042-9cbd641c9c41}" behavior="0" />
-			<RootComponent type="29" id="{dae8d93c-6f4e-eb11-a812-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{db98240c-8499-ea11-a812-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{dfdd0946-9767-eb11-a812-000d3a6a144a}" behavior="0" />
-			<RootComponent type="29" id="{e02ce2bb-9d9f-41a9-a72f-a26ffda8d05f}" behavior="0" />
-			<RootComponent type="29" id="{e095a45a-b760-eb11-a812-000d3a6a4357}" behavior="0" />
-			<RootComponent type="29" id="{e0cf76ec-5d14-eb11-a813-000d3a6a3e59}" behavior="0" />
-			<RootComponent type="29" id="{e12a0b95-3660-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{e1ef228c-207f-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{e3418f2d-5cd6-ea11-a813-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{e5c9bd4a-a70d-4e7a-9790-9c7788a4eb0f}" behavior="0" />
-			<RootComponent type="29" id="{e7ab40dc-b971-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{e87305a9-5b62-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{f1d001d3-6b83-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{f260c78f-fc7e-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{f3edb4c0-a8b8-4f13-a549-109aebfccbe6}" behavior="0" />
-			<RootComponent type="29" id="{f6eb9caa-7a14-eb11-a813-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{f7219355-e1c4-ea11-a812-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{f820beb3-f9b6-4900-b28b-7a3a5b7ae2d2}" behavior="0" />
-			<RootComponent type="29" id="{f829b06c-d77f-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{fa26098f-997f-ea11-a811-000d3ad1972a}" behavior="0" />
-			<RootComponent type="29" id="{fb761f8d-dae5-ea11-a817-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{fbaecd56-d203-ed11-82e6-002248180176}" behavior="0" />
-			<RootComponent type="29" id="{fbb1d0fe-a299-ea11-a812-000d3acacf4a}" behavior="0" />
-			<RootComponent type="29" id="{fbbc8ac4-107f-ea11-a811-000d3acacf4a}" behavior="0" />
-			<RootComponent type="36" id="{16928905-4a0d-ed11-b83d-002248151f1f}" behavior="0" />
-			<RootComponent type="29" id="{7d8b970c-f886-4076-af82-7df7f8b95a34}" behavior="0" />
-			<RootComponent type="36" id="{1cd5ffec-2907-ed11-82e5-002248180e3c}" behavior="0" />
-			<RootComponent type="36" id="{36e45cef-0912-ed11-b83d-002248151f1f}" behavior="0" />
-			<RootComponent type="36" id="{58174b1b-4811-ed11-b83d-002248151f1f}" behavior="0" />
-			<RootComponent type="36" id="{6888769a-a60c-ed11-b83d-002248151f1f}" behavior="0" />
-			<RootComponent type="36" id="{6eb7a4ee-3507-ed11-82e5-002248180d76}" behavior="0" />
-			<RootComponent type="36" id="{77170a20-f7e6-ec11-bb3d-0022481800c1}" behavior="0" />
-			<RootComponent type="36" id="{915a1228-2c07-ed11-82e5-002248180d76}" behavior="0" />
-			<RootComponent type="36" id="{92be1d1d-4606-ed11-82e5-002248180fcf}" behavior="0" />
-			<RootComponent type="36" id="{a08946f0-700e-ed11-b83d-002248151f1f}" behavior="0" />
-			<RootComponent type="36" id="{d6994b14-0504-ed11-82e5-00224814ae3d}" behavior="0" />
-			<RootComponent type="36" id="{dcd22fde-1913-ed11-b83d-002248151f1f}" behavior="0" />
-			<RootComponent type="36" id="{f548e5c1-cc12-ed11-b83d-002248151f1f}" behavior="0" />
-			<RootComponent type="60" id="{0a3d957b-d7c1-ea11-a812-000d3acacf4a}" behavior="0" />
-			<RootComponent type="60" id="{2ebfb5e3-e3c7-ea11-a812-000d3acacf4a}" behavior="0" />
-			<RootComponent type="60" id="{55d83a91-2b6e-ea11-a811-000d3ad1cf6f}" behavior="0" />
-			<RootComponent type="60" id="{689bc12a-6536-ea11-a813-000d3a795fc7}" behavior="0" />
-			<RootComponent type="60" id="{6becfa2a-6436-ea11-a813-000d3a795fc7}" behavior="0" />
-			<RootComponent type="61" schemaName="hs_add_icon.svg" behavior="0" />
-			<RootComponent type="61" schemaName="hs_scan.js" behavior="0" />
-			<RootComponent type="61" schemaName="hs_TeamMemberships" behavior="0" />
-			<RootComponent type="62" schemaName="hs_SCAN" behavior="0" />
-			<RootComponent type="66" schemaName="hs_Unify.PCFControls.RelatedAttachmentsGrid" behavior="0" />
-			<RootComponent type="80" schemaName="hs_SCAN" behavior="0" />
-			<RootComponent type="91" id="{8e22a8d1-a3b6-4d31-b5db-fffecde35617}" schemaName="CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" behavior="0" />
-			<RootComponent type="92" id="{02d2d10d-adfd-ec11-82e6-002248180422}" behavior="0" />
-			<RootComponent type="92" id="{0d30218c-bdfc-ec11-82e6-0022481803b8}" behavior="0" />
-			<RootComponent type="92" id="{29315f53-fef2-ec11-bb3d-002248180176}" behavior="0" />
-			<RootComponent type="92" id="{34ecc0e2-0c07-ed11-82e5-002248180088}" behavior="0" />
-			<RootComponent type="92" id="{69bcbcb5-31fc-ec11-82e6-002248180176}" behavior="0" />
-			<RootComponent type="92" id="{abd08756-cc07-ed11-82e5-002248180d76}" behavior="0" />
-			<RootComponent type="92" id="{c0145459-5002-ed11-82e6-002248180e41}" behavior="0" />
-			<RootComponent type="92" id="{df6da62e-32f6-ec11-82e7-0022481800c1}" behavior="0" />
-			<RootComponent type="92" id="{fb8099a4-31f6-ec11-82e7-002248180fcf}" behavior="0" />
-		</RootComponents>
-		<MissingDependencies>
-			<MissingDependency>
-				<Required type="62" schemaName="hs_SCAN" solution="HumanServices (1.2.0.1)" />
-				<Dependent type="62" schemaName="hs_SCAN" />
-			</MissingDependency>
-		</MissingDependencies>
-	</SolutionManifest>
+  <SolutionManifest>
+    <UniqueName>UnifySCAN</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="Unify SCAN" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Solution containing SCAN product components." languagecode="1033" />
+    </Descriptions>
+    <Version>1.0.0.6</Version>
+    <Managed>2</Managed>
+    <Publisher>
+      <UniqueName>humanservices</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="Human Services" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions />
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>hs</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>71771</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="account" behavior="1" />
+      <RootComponent type="1" schemaName="contact" behavior="2" />
+      <RootComponent type="1" schemaName="hs_agencyresponse" behavior="1" />
+      <RootComponent type="1" schemaName="hs_agendaitem" behavior="1" />
+      <RootComponent type="1" schemaName="hs_attendance" behavior="1" />
+      <RootComponent type="1" schemaName="hs_conditionsaddressed" behavior="1" />
+      <RootComponent type="1" schemaName="hs_informationrecord" behavior="1" />
+      <RootComponent type="1" schemaName="hs_involvedperson" behavior="1" />
+      <RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
+      <RootComponent type="1" schemaName="hs_outcome" behavior="1" />
+      <RootComponent type="1" schemaName="hs_portalteammembership" behavior="1" />
+      <RootComponent type="1" schemaName="hs_recommendation" behavior="1" />
+      <RootComponent type="1" schemaName="hs_recommendationdetail" behavior="0" />
+      <RootComponent type="1" schemaName="hs_teammeetingplan" behavior="1" />
+      <RootComponent type="1" schemaName="incident" behavior="2" />
+      <RootComponent type="1" schemaName="new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" behavior="0" />
+      <RootComponent type="1" schemaName="systemuser" behavior="1" />
+      <RootComponent type="9" schemaName="hs_agreementwithcontent" behavior="0" />
+      <RootComponent type="9" schemaName="hs_attendancestatus" behavior="0" />
+      <RootComponent type="9" schemaName="hs_meetingminutesstatus" behavior="0" />
+      <RootComponent type="9" schemaName="hs_recommendationdetailsstatus" behavior="0" />
+      <RootComponent type="9" schemaName="hs_role" behavior="0" />
+      <RootComponent type="9" schemaName="hs_yesnoonly" behavior="0" />
+      <RootComponent type="9" schemaName="hs_scheduleuntil" behavior="0" />
+      <RootComponent type="20" id="{564dcd6b-575f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="20" id="{69e714e7-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="20" id="{b8a54985-5d5f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="20" id="{c6ff40f3-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{02103830-288d-47d6-93d7-2b5bca1088df}" behavior="0" />
+      <RootComponent type="29" id="{0390cc17-ea53-eb11-a812-000d3a6b5014}" behavior="0" />
+      <RootComponent type="29" id="{03fc6201-cf87-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{05bdb602-ad01-ed11-82e6-002248180088}" behavior="0" />
+      <RootComponent type="29" id="{08963ddb-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{0b2c1172-f4e4-4241-8c05-c243a48d18aa}" behavior="0" />
+      <RootComponent type="29" id="{0c7988ae-8541-4c3e-b998-01e12bbb020e}" behavior="0" />
+      <RootComponent type="29" id="{0f395e1d-732c-48ea-b3cc-d38a97e89b43}" behavior="0" />
+      <RootComponent type="29" id="{0f89d189-c661-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{17473872-4d99-431e-baeb-d14d9219f927}" behavior="0" />
+      <RootComponent type="29" id="{179439af-013e-eb11-a813-000d3a6a3e59}" behavior="0" />
+      <RootComponent type="29" id="{179567da-0e50-eb11-a812-000d3a6a3e59}" behavior="0" />
+      <RootComponent type="29" id="{18c2b7b3-903e-eb11-a813-000d3a6a3e59}" behavior="0" />
+      <RootComponent type="29" id="{193c3637-927f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{2229df1c-fb42-42a5-8f29-874a7e9be280}" behavior="0" />
+      <RootComponent type="29" id="{255dc8d1-4740-eb11-a813-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{2667f8a6-8e12-eb11-a813-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{289f2288-80ca-4a4e-af64-b0949a7f52d7}" behavior="0" />
+      <RootComponent type="29" id="{2a8715c7-eb7f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{2b34ab0d-853f-eb11-a813-000d3a6a3e59}" behavior="0" />
+      <RootComponent type="29" id="{2e80843e-ac94-ea11-a812-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{2f75f6c6-7585-eb11-a812-000d3acabdb1}" behavior="0" />
+      <RootComponent type="29" id="{3308775b-dd64-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{331dc6bd-fe7f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{33d57059-74bf-ea11-a812-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{3622645f-c1be-4e08-937a-e7d4784740a6}" behavior="0" />
+      <RootComponent type="29" id="{39ab0595-b03b-eb11-a813-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{4124b18a-770e-41bc-b1c3-fdc213a05fe2}" behavior="0" />
+      <RootComponent type="29" id="{45ad24ef-a0a8-4418-9ffb-f0e508a6743c}" behavior="0" />
+      <RootComponent type="29" id="{48071218-7da2-4510-83b1-e5b4acae6485}" behavior="0" />
+      <RootComponent type="29" id="{4e421bca-877f-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{4fad995e-2d46-4034-9275-d3bd3aa2f1af}" behavior="0" />
+      <RootComponent type="29" id="{5094bbb3-0421-eb11-a813-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{52bfe8e1-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{5a92a9fe-d9a1-49a6-bf7c-478f2ce21854}" behavior="0" />
+      <RootComponent type="29" id="{60e31d7c-737f-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{61a712c1-fc7f-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{63604b7b-fd7d-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{64964066-2844-eb11-a812-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{6639d202-eedc-45c5-866d-4955222c5b73}" behavior="0" />
+      <RootComponent type="29" id="{69d726b0-039c-ea11-a812-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{6ceb070b-7472-eb11-a812-000d3acba19b}" behavior="0" />
+      <RootComponent type="29" id="{70875c97-2c8d-eb11-b1ac-000d3a6b2dbd}" behavior="0" />
+      <RootComponent type="29" id="{719b4011-9061-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{723f68b9-f585-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{7407fb1f-e9eb-ec11-bb3d-002248180a07}" behavior="0" />
+      <RootComponent type="29" id="{77f6a067-a0f5-ec11-82e7-002248180fcf}" behavior="0" />
+      <RootComponent type="29" id="{787957a9-8e12-eb11-a813-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{7b6321c4-4c40-eb11-a813-000d3a6a3e59}" behavior="0" />
+      <RootComponent type="29" id="{7c3f68b9-f585-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{7df29143-fc7f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{8684f541-aa7f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{879c8586-d31d-eb11-a813-000d3a6a3e59}" behavior="0" />
+      <RootComponent type="29" id="{88c84f29-5c88-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{891f12e3-f07f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{8bd6479f-3782-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{8c6d9671-ff33-eb11-a813-000d3a6a3e59}" behavior="0" />
+      <RootComponent type="29" id="{8df95825-04c2-ea11-a812-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{969a97c9-f87d-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{a4857edb-0486-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{a523c623-e539-eb11-a813-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{a779d134-4172-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{a7ac8caf-ba69-eb11-a812-000d3acb6bce}" behavior="0" />
+      <RootComponent type="29" id="{ac0a5448-da77-4723-85d1-cda8e7f3dc7d}" behavior="0" />
+      <RootComponent type="29" id="{b02de838-9f14-eb11-a813-000d3a6a3e59}" behavior="0" />
+      <RootComponent type="29" id="{b14641a2-ef53-eb11-a812-000d3a6b5014}" behavior="0" />
+      <RootComponent type="29" id="{b1d11593-9322-eb11-a813-000d3a6a3e59}" behavior="0" />
+      <RootComponent type="29" id="{b46b7612-fb0e-468f-9873-2f9f6a6fe792}" behavior="0" />
+      <RootComponent type="29" id="{b50d6eca-d500-ed11-82e6-002248180fed}" behavior="0" />
+      <RootComponent type="29" id="{b663de03-f57f-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{b91b52c8-0e04-ed11-82e6-002248180fcf}" behavior="0" />
+      <RootComponent type="29" id="{bb4aeff7-e966-49cc-a9dd-25c155118757}" behavior="0" />
+      <RootComponent type="29" id="{bc2415f6-c387-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{c0a7252e-4a80-4652-9731-5e5c1ad8988f}" behavior="0" />
+      <RootComponent type="29" id="{c5c9cce1-9c51-eb11-a812-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{c84df8cd-2733-40a4-8fae-6b0dc1cd417f}" behavior="0" />
+      <RootComponent type="29" id="{cc005bae-1faa-ea11-a812-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{cc3e6ddc-3282-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{cec1472d-fefc-4ba0-b11a-244113be9b6d}" behavior="0" />
+      <RootComponent type="29" id="{cf40ebf6-4061-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{d4602ea5-f485-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{d9e30500-57f9-4c4a-9042-9cbd641c9c41}" behavior="0" />
+      <RootComponent type="29" id="{dae8d93c-6f4e-eb11-a812-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{db98240c-8499-ea11-a812-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{dfdd0946-9767-eb11-a812-000d3a6a144a}" behavior="0" />
+      <RootComponent type="29" id="{e02ce2bb-9d9f-41a9-a72f-a26ffda8d05f}" behavior="0" />
+      <RootComponent type="29" id="{e095a45a-b760-eb11-a812-000d3a6a4357}" behavior="0" />
+      <RootComponent type="29" id="{e0cf76ec-5d14-eb11-a813-000d3a6a3e59}" behavior="0" />
+      <RootComponent type="29" id="{e12a0b95-3660-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{e1ef228c-207f-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{e3418f2d-5cd6-ea11-a813-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{e5c9bd4a-a70d-4e7a-9790-9c7788a4eb0f}" behavior="0" />
+      <RootComponent type="29" id="{e7ab40dc-b971-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{e87305a9-5b62-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{f1d001d3-6b83-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{f260c78f-fc7e-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{f3edb4c0-a8b8-4f13-a549-109aebfccbe6}" behavior="0" />
+      <RootComponent type="29" id="{f6eb9caa-7a14-eb11-a813-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{f7219355-e1c4-ea11-a812-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{f820beb3-f9b6-4900-b28b-7a3a5b7ae2d2}" behavior="0" />
+      <RootComponent type="29" id="{f829b06c-d77f-ea11-a811-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{fa26098f-997f-ea11-a811-000d3ad1972a}" behavior="0" />
+      <RootComponent type="29" id="{fb761f8d-dae5-ea11-a817-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{fbaecd56-d203-ed11-82e6-002248180176}" behavior="0" />
+      <RootComponent type="29" id="{fbb1d0fe-a299-ea11-a812-000d3acacf4a}" behavior="0" />
+      <RootComponent type="29" id="{fbbc8ac4-107f-ea11-a811-000d3acacf4a}" behavior="0" />
+	  <RootComponent type="29" id="{35e75457-776d-497b-9ce1-3b06262d07e5}" behavior="0" />	  
+      <RootComponent type="29" id="{7d8b970c-f886-4076-af82-7df7f8b95a34}" behavior="0" />
+      <RootComponent type="36" id="{16928905-4a0d-ed11-b83d-002248151f1f}" behavior="0" />
+      <RootComponent type="36" id="{1cd5ffec-2907-ed11-82e5-002248180e3c}" behavior="0" />
+      <RootComponent type="36" id="{36e45cef-0912-ed11-b83d-002248151f1f}" behavior="0" />
+      <RootComponent type="36" id="{58174b1b-4811-ed11-b83d-002248151f1f}" behavior="0" />
+      <RootComponent type="36" id="{6888769a-a60c-ed11-b83d-002248151f1f}" behavior="0" />
+      <RootComponent type="36" id="{6eb7a4ee-3507-ed11-82e5-002248180d76}" behavior="0" />
+      <RootComponent type="36" id="{77170a20-f7e6-ec11-bb3d-0022481800c1}" behavior="0" />
+      <RootComponent type="36" id="{915a1228-2c07-ed11-82e5-002248180d76}" behavior="0" />
+      <RootComponent type="36" id="{92be1d1d-4606-ed11-82e5-002248180fcf}" behavior="0" />
+      <RootComponent type="36" id="{a08946f0-700e-ed11-b83d-002248151f1f}" behavior="0" />
+      <RootComponent type="36" id="{d6994b14-0504-ed11-82e5-00224814ae3d}" behavior="0" />
+      <RootComponent type="36" id="{dcd22fde-1913-ed11-b83d-002248151f1f}" behavior="0" />
+      <RootComponent type="36" id="{f548e5c1-cc12-ed11-b83d-002248151f1f}" behavior="0" />
+      <RootComponent type="60" id="{0a3d957b-d7c1-ea11-a812-000d3acacf4a}" behavior="0" />
+      <RootComponent type="60" id="{2ebfb5e3-e3c7-ea11-a812-000d3acacf4a}" behavior="0" />
+      <RootComponent type="60" id="{55d83a91-2b6e-ea11-a811-000d3ad1cf6f}" behavior="0" />
+      <RootComponent type="60" id="{689bc12a-6536-ea11-a813-000d3a795fc7}" behavior="0" />
+      <RootComponent type="60" id="{6becfa2a-6436-ea11-a813-000d3a795fc7}" behavior="0" />
+      <RootComponent type="61" schemaName="hs_add_icon.svg" behavior="0" />
+      <RootComponent type="61" schemaName="hs_scan.js" behavior="0" />
+      <RootComponent type="61" schemaName="hs_TeamMemberships" behavior="0" />
+	  <RootComponent type="61" schemaName="hs_InformationRecordValidations" behavior="0" />
+      <RootComponent type="62" schemaName="hs_SCAN" behavior="0" />
+      <RootComponent type="66" schemaName="hs_Unify.PCFControls.RelatedAttachmentsGrid" behavior="0" />
+      <RootComponent type="80" schemaName="hs_SCAN" behavior="0" />
+      <RootComponent type="91" id="{8e22a8d1-a3b6-4d31-b5db-fffecde35617}" schemaName="CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" behavior="0" />
+      <RootComponent type="92" id="{02d2d10d-adfd-ec11-82e6-002248180422}" behavior="0" />
+      <RootComponent type="92" id="{0d30218c-bdfc-ec11-82e6-0022481803b8}" behavior="0" />
+      <RootComponent type="92" id="{29315f53-fef2-ec11-bb3d-002248180176}" behavior="0" />
+      <RootComponent type="92" id="{34ecc0e2-0c07-ed11-82e5-002248180088}" behavior="0" />
+      <RootComponent type="92" id="{69bcbcb5-31fc-ec11-82e6-002248180176}" behavior="0" />
+      <RootComponent type="92" id="{abd08756-cc07-ed11-82e5-002248180d76}" behavior="0" />
+      <RootComponent type="92" id="{c0145459-5002-ed11-82e6-002248180e41}" behavior="0" />
+      <RootComponent type="92" id="{df6da62e-32f6-ec11-82e7-0022481800c1}" behavior="0" />
+      <RootComponent type="92" id="{fb8099a4-31f6-ec11-82e7-002248180fcf}" behavior="0" />
+    </RootComponents>
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="62" schemaName="hs_SCAN" solution="HumanServices (1.2.0.1)" />
+        <Dependent type="62" schemaName="hs_SCAN" />
+      </MissingDependency>
+    </MissingDependencies>
+  </SolutionManifest>
 </ImportExportXml>
