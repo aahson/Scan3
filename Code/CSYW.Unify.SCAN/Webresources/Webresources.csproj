@@ -76,6 +76,7 @@
     <Content Include="Web.config" />
     <TypeScriptCompile Include="script\Common\Helpers.ts" />
     <TypeScriptCompile Include="script\Common\FilterPersonsByAgency.ts" />
+    <TypeScriptCompile Include="script\hs_informationrecord.ts" />
     <TypeScriptCompile Include="script\hs_portalteammembership\Main.ts" />
     <TypeScriptCompile Include="script\hs_portalteammembership\QuickCreate.ts" />
     <TypeScriptCompile Include="script\hs_recommendationdetail\Main.ts" />
