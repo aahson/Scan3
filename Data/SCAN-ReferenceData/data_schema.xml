@@ -65,4 +65,12 @@
       <field displayname="Status" name="statecode" type="state" />
     </fields>
   </entity>
+  <entity name="hs_outcometype" displayname="Outcome Type" etc="10863" primaryidfield="hs_outcometypeid" primarynamefield="hs_name" disableplugins="false">
+    <fields>
+      <field displayname="Outcome Type" name="hs_name" type="string" customfield="true" />
+      <field displayname="Outcome Category" name="hs_outcomecategory" type="optionsetvalue" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+  </entity>
 </entities>
