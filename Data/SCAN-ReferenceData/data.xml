@@ -242,4 +242,63 @@
     </records>
     <m2mrelationships />
   </entity>
+  <entity name="hs_outcometype" displayname="Outcome Type">
+    <records>
+      <record id="01910b67-8c78-ea11-a811-000d3acacf4a">
+        <field name="hs_name" value="CCR Consult - remain a CCR with no recommendations for action" />
+        <field name="hs_outcomecategory" value="717710007" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="1" />
+      </record>
+      <record id="48cdb96e-d25d-ea11-a811-000d3ad0702d">
+        <field name="hs_name" value="Case to be closed" />
+        <field name="hs_outcomecategory" value="717710007" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="1" />
+      </record>
+      <record id="4acdb96e-d25d-ea11-a811-000d3ad0702d">
+        <field name="hs_name" value="Case to be escalated" />
+        <field name="hs_outcomecategory" value="717710007" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="1" />
+      </record>
+      <record id="4ccdb96e-d25d-ea11-a811-000d3ad0702d">
+        <field name="hs_name" value="Case to be reviewed" />
+        <field name="hs_outcomecategory" value="717710007" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="1" />
+      </record>
+      <record id="4ecdb96e-d25d-ea11-a811-000d3ad0702d">
+        <field name="hs_name" value="Case to be transferred" />
+        <field name="hs_outcomecategory" value="717710007" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="1" />
+      </record>
+      <record id="50cdb96e-d25d-ea11-a811-000d3ad0702d">
+        <field name="hs_name" value="CCR Consult - refer back to Child Safety intake to be reassessed" />
+        <field name="hs_outcomecategory" value="717710007" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="1" />
+      </record>
+      <record id="52cdb96e-d25d-ea11-a811-000d3ad0702d">
+        <field name="hs_name" value="CCR Consult - remain a CCR with recommendations for action by other agencies" />
+        <field name="hs_outcomecategory" value="717710007" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="1" />
+      </record>
+      <record id="d2ff6d25-3c11-ed11-b83d-002248151af8">
+        <field name="hs_name" value="Rescheduled Referral following CPD" />
+        <field name="hs_outcomecategory" value="717710007" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="1" />
+      </record>
+      <record id="e7ecba2f-3c11-ed11-b83d-002248151af8">
+        <field name="hs_name" value="Rescheduled Review following CPD" />
+        <field name="hs_outcomecategory" value="717710007" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="1" />
+      </record>
+    </records>
+    <m2mrelationships />
+  </entity>
 </entities>
