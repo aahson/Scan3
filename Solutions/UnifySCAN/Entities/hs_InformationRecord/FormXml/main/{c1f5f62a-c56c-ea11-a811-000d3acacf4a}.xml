@@ -33,10 +33,69 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_2" id="a964f82a-bf8a-4f14-bfb5-79af9e66cf7c" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="2">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="tab_2_section_3" id="431d82e8-6d41-4c60-bb57-138d64dfd746" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="1">
+                  <rows>
+                    <row>
+                      <cell id="{078c555c-6aad-45a1-8a6c-1f391da00753}" showlabel="true" locklevel="0" labelid="{c069abd6-137f-4fd4-b359-111a0cb369b9}" ordinalvalue="10005">
+                        <control id="hs_approveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hs_approveddate" disabled="true" uniqueid="{e4bb2732-e2d9-4867-6e88-ad0c9a7a3ea7}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
       </tabs>
+      <header id="{5284945c-c23f-43ee-9561-f176a8b0057a}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{284966af-c3f2-423e-91cf-78b5422507d4}" showlabel="false" ordinalvalue="20004" solutionaction="Modified" />
+            <cell id="{5f87f07b-a0c0-4dff-88b0-f7039fa3287b}" showlabel="false" ordinalvalue="30005" solutionaction="Modified" />
+          </row>
+        </rows>
+      </header>
       <footer id="{f55960ae-0fe3-4320-af12-1c122242766d}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
-        <rows />
+        <rows>
+          <row>
+            <cell id="{ffc3d436-5e47-4d15-868c-647294d43e5a}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{10df2297-58ed-4f6e-9061-9d4c0ea514d2}" showlabel="false" ordinalvalue="20001" solutionaction="Added">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{cc6292d1-55fc-4d8e-bf15-7493b1c2292b}" showlabel="false" ordinalvalue="30002" solutionaction="Added">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
       </footer>
+      <Navigation>
+        <NavBar />
+      </Navigation>
+      <formLibraries>
+        <Library name="hs_InformationRecordValidations" libraryUniqueId="{1668e152-99c1-763a-1220-899e648c9990}" solutionaction="Removed" />
+        <Library name="hs_scan.js" libraryUniqueId="{a3636a70-d217-5773-936d-78ebaa1c406c}" solutionaction="Added" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="onLoadApproverRoleCheck" libraryName="hs_InformationRecordValidations" handlerUniqueId="{65d22d3b-ba81-57be-3014-111499a6de39}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Removed" />
+            <Handler functionName="formOnLoadSetPromptText" libraryName="hs_InformationRecordValidations" handlerUniqueId="{4d699304-1777-997d-4ede-d7bbc2b22885}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="1" solutionaction="Removed" />
+            <Handler functionName="Unify.SCAN.InformationRecord.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{e036ec50-8b95-8266-4c23-da16b93ab2d3}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Added" />
+          </Handlers>
+        </event>
+      </events>
     </form>
     <LocalizedNames>
       <LocalizedName description="SCAN Team Information Form" languagecode="1033" />
