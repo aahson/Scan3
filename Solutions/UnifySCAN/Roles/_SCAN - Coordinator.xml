@@ -387,7 +387,7 @@
     <RolePrivilege name="prvWritehs_assessment" level="Basic" />
     <RolePrivilege name="prvWritehs_attachment" level="Basic" />
     <RolePrivilege name="prvWritehs_attendance" level="Global" />
-    <RolePrivilege name="prvWritehs_ConditionsAddressed" level="Basic" />
+    <RolePrivilege name="prvWritehs_ConditionsAddressed" level="Local" />
     <RolePrivilege name="prvWritehs_disability" level="Basic" />
     <RolePrivilege name="prvWritehs_ethnicity" level="Basic" />
     <RolePrivilege name="prvWritehs_gender" level="Basic" />
