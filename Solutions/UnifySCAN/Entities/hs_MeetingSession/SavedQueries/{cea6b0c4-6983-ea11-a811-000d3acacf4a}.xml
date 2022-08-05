@@ -19,23 +19,24 @@
     </layoutxml>
     <querytype>0</querytype>
     <fetchxml>
-      <fetch version="1.0" mapping="logical" distinct="true">
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
         <entity name="hs_meetingsession">
           <attribute name="hs_name" />
           <attribute name="hs_meetingsessiontype" />
           <attribute name="hs_startdatetime" />
           <attribute name="hs_enddatetime" />
           <attribute name="hs_location" />
-          <order attribute="hs_startdatetime" descending="false" />
           <attribute name="hs_agendaitemscount" />
-          <attribute name="hs_meetingsessionid" />
+          <order attribute="hs_startdatetime" descending="false" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
             <filter type="or">
               <condition attribute="hs_startdatetime" operator="last-x-days" value="15" />
               <condition attribute="hs_startdatetime" operator="next-x-weeks" value="6" />
             </filter>
+            <condition attribute="ownerid" operator="eq-useroruserhierarchyandteams" />
           </filter>
+          <attribute name="hs_meetingsessionid" />
         </entity>
       </fetch>
     </fetchxml>
