@@ -2,6 +2,21 @@
 <EmailTemplates xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <emailtemplate>
     <IsCustomizable>1</IsCustomizable>
+    <templateid>{84c58c8b-aa14-ed11-b83d-002248151f1f}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>8</templatetypecode>
+    <body></body>
+    <title>SCAN Appointment - Add Attendees</title>
+    <description>Called by the "Appointment - Add Attendees" cloud flow</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
     <templateid>{6888769a-a60c-ed11-b83d-002248151f1f}</templateid>
     <subject></subject>
     <subjectpresentationxml></subjectpresentationxml>
