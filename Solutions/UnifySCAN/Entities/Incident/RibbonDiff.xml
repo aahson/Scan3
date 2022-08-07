@@ -7,6 +7,11 @@
         <Button Alt="$LocLabels:hs.incident.AddRelevantPeople.Button.Alt" Command="hs.incident.AddRelevantPeople.Command" Id="hs.incident.AddRelevantPeople.Button" Image32by32="/_imgs/ribbon/newrecord32.png" Image16by16="/_imgs/ribbon/New_16.png" LabelText="$LocLabels:hs.incident.AddRelevantPeople.Button.LabelText" Sequence="6" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.incident.AddRelevantPeople.Button.ToolTipTitle" ToolTipDescription="$LocLabels:hs.incident.AddRelevantPeople.Button.ToolTipDescription" ModernImage="New" />
       </CommandUIDefinition>
     </CustomAction>
+    <CustomAction Id="hs.incident.PersonSearch.Button.CustomAction" Location="Mscrm.Form.incident.MainTab.Save.Controls._children" Sequence="51">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:hs.incident.PersonSearch.Button.Alt" Command="hs.incident.PersonSearch.Command" Id="hs.incident.PersonSearch.Button" Image32by32="/_imgs/ribbon/SaveAsCompleted_32.png" Image16by16="/_imgs/ribbon/MarkAsComplete_16.png" LabelText="$LocLabels:hs.incident.PersonSearch.Button.LabelText" Sequence="51" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.incident.PersonSearch.Button.ToolTipTitle" ToolTipDescription="$LocLabels:hs.incident.PersonSearch.Button.ToolTipDescription" ModernImage="$webresource:Service/_imgs/Controls/EmbeddedKnowledgeSearch/EmbeddedKnowledgeSearch.svg" />
+      </CommandUIDefinition>
+    </CustomAction>
     <CustomAction Id="hs.Mscrm.Form.incident.Reactivate.CustomAction" Location="Mscrm.Form.incident.MainTab.Save.Controls._children" Sequence="47">
       <CommandUIDefinition>
         <Button Alt="$LocLabels:Mscrm.Form.incident.Reactivate.Alt" Command="Mscrm.Form.incident.Reactivate" Id="Mscrm.Form.incident.Reactivate" Image32by32="$webresource:Service/_imgs/ribbon/ReactivateCase_32.png" Image16by16="$webresource:Service/_imgs/ribbon/ReactivateCase_16.png" LabelText="$LocLabels:Mscrm.Form.incident.Reactivate.LabelText" Sequence="47" TemplateAlias="o1" ToolTipTitle="$LocLabels:Mscrm.Form.incident.Reactivate.ToolTipTitle" ToolTipDescription="$LocLabels:Mscrm.Form.incident.Reactivate.ToolTipDescription" ModernImage="ReactivateCase" />
@@ -50,6 +55,15 @@
           <CrmParameter Value="SelectedControlSelectedItemReferences" />
           <CrmParameter Value="SelectedEntityTypeCode" />
           <StringParameter Value="D9E30500-57F9-4C4A-9042-9CBD641C9C41" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="hs.incident.PersonSearch.Command">
+      <EnableRules />
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="Unify.SCAN.Incident.RibbonCommand.PeopleSearch" Library="$webresource:hs_scan.js">
+          <CrmParameter Value="PrimaryControl" />
         </JavaScriptFunction>
       </Actions>
     </CommandDefinition>
@@ -227,6 +241,26 @@
     <LocLabel Id="hs.incident.AddRelevantPeople.Button.ToolTipTitle">
       <Titles>
         <Title description="Add Relevant People" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.incident.PersonSearch.Button.Alt">
+      <Titles>
+        <Title description="Person Search" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.incident.PersonSearch.Button.LabelText">
+      <Titles>
+        <Title description="Person Search" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.incident.PersonSearch.Button.ToolTipDescription">
+      <Titles>
+        <Title description="Person Search" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.incident.PersonSearch.Button.ToolTipTitle">
+      <Titles>
+        <Title description="Person Search" languagecode="1033" />
       </Titles>
     </LocLabel>
     <LocLabel Id="Mscrm.Form.incident.Reactivate.Alt">
