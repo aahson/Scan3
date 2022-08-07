@@ -42,8 +42,8 @@
          * @param primaryControl the control which invoked this Javascript function
          */
         public static PeopleSearch(primaryControl: Xrm.FormContext): void {
-            const parentIncidentId = (Xrm.Page.data.entity.getId() as string).replace('{', '').replace('}', '');
-
+            const parentIncidentId = (primaryControl.data.entity.getId() as string).replace('{', '').replace('}', '');
+            
             // set preconditions to check prior to preforming People Search to fill in Portal record
             // 1. Subject Child on Referral must not be linked
             // 2. ICMS Person ID on Referral must not be set
