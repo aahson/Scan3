@@ -25,7 +25,7 @@
                         if (!!personId) {
                             this.PreloadPeopleDetail(personId, parentIncidentId, shellCaseId);
                         } else {
-                            console.error("Unable to find the ICMS Person Id record on this grid row");
+                            console.error('Unable to find the ICMS Person Id record on this grid row');
                         }
                     }
                 } else if (selectedRows !== undefined && selectedRows !== null && selectedRows.getLength() > 1){
@@ -35,6 +35,57 @@
                     this.OpenPopup(null, parentIncidentId, null);
                 }
             }
+        }
+
+        /**
+         * Handles the 'People Search' button that is invoked from the Main Incident Form's Ribbon Command 
+         * @param primaryControl the control which invoked this Javascript function
+         */
+        public static PeopleSearch(primaryControl: Xrm.FormContext): void {
+            const parentIncidentId = (primaryControl.data.entity.getId() as string).replace('{', '').replace('}', '');
+            
+            // set preconditions to check prior to preforming People Search to fill in Portal record
+            // 1. Subject Child on Referral must not be linked
+            // 2. ICMS Person ID on Referral must not be set
+            const subjectChild = primaryControl.getAttribute('hs_subjectchild'); 
+            const isSubjectChildPopulated = !!subjectChild.getValue() && (subjectChild.getValue() as Array<any>).length > 0; 
+            const icmsPersonId = primaryControl.getAttribute('hs_personid');
+            const isIcmsPersonIdPopulated = !!icmsPersonId.getValue() && icmsPersonId.getValue() !== '';
+
+            if (isSubjectChildPopulated || isIcmsPersonIdPopulated) {
+                const errorMsg = "This function is unavailable if the referral's subject child has been populated";
+                console.error(errorMsg);
+                Xrm.Navigation.openAlertDialog({ confirmButtonLabel: 'OK', text: errorMsg }, { height: 120, width: 260 }).then((_) => {});
+                return;
+            }
+
+            const pageInput = {
+                pageType: 'webresource',
+                webresourceName: 'hs_peoplesearchhtml',
+            } as any;
+
+            const navigationOptions = {
+                target: 2, // 2 is for opening the page as a dialog.
+                width: 1000, // default is px. can be specified in % as well.
+                height: 960, // min is 960 to allow 80px for nav bars
+                position: 1 // Specify 1 to open the dialog in centre; 2 to open the dialog on the side. Default is 1 (centre).
+            } as any;
+
+            sessionStorage.setItem('recId', parentIncidentId);
+            sessionStorage.setItem('SearchEntityType', 'hs_scan');
+            sessionStorage.setItem('SearchMode', 'PopulatePortalReferral');
+
+            Xrm.Navigation.navigateTo(pageInput, navigationOptions).then(
+                () => {
+                    sessionStorage.removeItem('recId');
+                    sessionStorage.removeItem('SearchEntityType');
+                    sessionStorage.removeItem('SearchMode');
+                    Xrm.Page.data.refresh(false).then(() => { });
+                },
+                (e: Error) => {
+                    console.error(e);
+                }
+            );
         }
 
         /**
@@ -113,7 +164,7 @@
                 position: 1 // Specify 1 to open the dialog in centre; 2 to open the dialog on the side. Default is 1 (centre).
             } as any;
 
-            sessionStorage.setItem("recId", parentIncidentId);
+            sessionStorage.setItem('recId', parentIncidentId);
             sessionStorage.setItem('SearchEntityType', 'hs_scan');
 
             Xrm.Navigation.navigateTo(pageInput, navigationOptions).then(
