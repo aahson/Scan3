@@ -59,7 +59,7 @@
             const searchTermPostcode = primaryControl.getAttribute('hs_postcodetext')?.getValue();
             const gender = primaryControl.getAttribute('hs_genderreference')?.getValue();
             let searchTermGender = undefined;
-            if (gender.length > 0) {
+            if (!!gender && gender.length > 0) {
                 searchTermGender = gender[0].name;
             }
 
