@@ -77,6 +77,9 @@ namespace Unify.SCAN.Incident {
             // Add on change events
             let hs_cancelreferral: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_cancelreferral");
             hs_cancelreferral.addOnChange((e) => BPF.HandleCancelReferralFieldChange(executionContext));
+
+            let hs_submitforapproval: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_submitforapproval");
+            hs_submitforapproval.addOnChange((e) => BPF.HandleSubmitForApprovalFieldChange(executionContext));
         }
 
         /**
@@ -99,6 +102,29 @@ namespace Unify.SCAN.Incident {
             // When 'cancelReferralValue' is true, set fields as not required. When false, set as required
             BPF.SetFieldsRequiredOrNotRequired(!cancelReferralValue, formContext);
         }
+
+        /**
+         * When the 'Submit for Approval' fiel in the BPF step 'New Referral' is set to 'Yes', the field 
+         * 'hs_approvingcorememberrepresentative' (DCSYW Approver) should be set to required. When it is 'No', the field 
+         * 'hs_approvingcorememberrepresentative' (DCSYW Approver) should be set to not required.
+         * @param e
+         */
+        private static HandleSubmitForApprovalFieldChange(e) {
+            let formContext: Xrm.FormContext = e.getFormContext();
+
+            let hs_submitforapproval: Xrm.Controls.LookupControl = formContext.getControl("header_process_hs_submitforapproval");
+            if (!hs_submitforapproval || !hs_submitforapproval.getAttribute()) {
+                return;
+            }
+
+            // If the option to 'Submit For Approval' is 'Yes', set the field 'hs_approvingcorememberrepresentative' as required
+            let submitForApprovalValue = hs_submitforapproval.getAttribute().getValue();
+
+            // Get the 'DCSYW Approver' field
+            let dcsywApproverField: Xrm.Controls.LookupControl = formContext.getControl("hs_approvingcorememberrepresentative");
+            dcsywApproverField.getAttribute().setRequiredLevel(!!submitForApprovalValue ? 'required' : 'none');
+        }
+
 
         /**
          * Set the default view to be used in the 'Case - SCAN Team Case Form' fom
