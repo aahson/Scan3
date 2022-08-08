@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{ae79ec99-53e6-ea11-a817-000d3acacf4a}</WebResourceId>
+  <Name>hs_Case.LockFieldsByRole</Name>
+  <DisplayName>SCAN Case Lock Fields By Role</DisplayName>
+  <Description>JS that locks fields of the SCAN Case Record depending on the user role.</Description>
+  <WebResourceType>3</WebResourceType>
+  <IntroducedVersion>1.1.0.8</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <DependencyXml>&lt;Dependencies&gt;&lt;Dependency componentType="WebResource"/&gt;&lt;/Dependencies&gt;</DependencyXml>
+  <FileName>/WebResources/hs_CaseLockFieldsByRoleAE79EC99-53E6-EA11-A817-000D3ACACF4A</FileName>
+</WebResource>
