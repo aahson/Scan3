@@ -48,14 +48,7 @@
             const lastName = primaryControl.getAttribute('hs_childsurname')?.getValue();
 
             const searchTerm = `${!!firstName ? firstName : ''} ${!!lastName ? lastName : ''}`.trim();
-
-            if (!!firstName && !!lastName) {
-                const errorMsg = "This function is unavailable if the referral's subject child name is not filled";
-                console.error(errorMsg);
-                Xrm.Navigation.openAlertDialog({ confirmButtonLabel: 'OK', text: errorMsg }, { height: 120, width: 260 }).then((_) => { });
-                return;
-            }
-
+            
             const pageInput = {
                 pageType: 'webresource',
                 webresourceName: 'hs_peoplesearchhtml',
