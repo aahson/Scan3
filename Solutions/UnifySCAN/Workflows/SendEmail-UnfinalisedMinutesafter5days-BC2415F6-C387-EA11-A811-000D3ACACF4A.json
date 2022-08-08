@@ -366,7 +366,7 @@
           "type": "Wait",
           "inputs": {
             "until": {
-              "timestamp": "@{addMinutes(utcNow(), 5)}"
+              "timestamp": "@{addHours(utcNow(), 5)}"
             }
           }
         },
