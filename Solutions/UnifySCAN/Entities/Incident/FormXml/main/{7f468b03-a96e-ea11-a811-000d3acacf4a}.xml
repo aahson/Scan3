@@ -397,6 +397,8 @@
             <column width="50%" id="1" solutionaction="Removed" />
           </columns>
         </tab>
+        <tab name="Completion_Tab" id="756ba2d3-327f-455c-b3f0-196ca1121f9c" IsUserDefined="0" locklevel="0" showlabel="true" labelid="{f955eabc-e7ef-4329-9ff7-5ca42cd4c30f}" visible="false" ordinalvalue="2" solutionaction="Modified" />
+        <tab name="Team_Tab" id="72efd9b9-ca07-475a-a4f0-9622671f4c9e" IsUserDefined="0" locklevel="0" showlabel="true" visible="false" ordinalvalue="3" solutionaction="Modified" />
         <tab name="FieldService" id="{56868698-240e-5b49-3ed3-487c78cab12b}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="false" labelid="{fc4a6d72-7fe6-4042-8a17-29c8121ae6d4}" visible="false" ordinalvalue="11">
           <columns>
             <column width="50%" id="1">
