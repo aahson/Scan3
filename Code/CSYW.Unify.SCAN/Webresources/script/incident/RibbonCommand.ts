@@ -28,7 +28,7 @@
                             console.error('Unable to find the ICMS Person Id record on this grid row');
                         }
                     }
-                } else if (selectedRows !== undefined && selectedRows !== null && selectedRows.getLength() > 1){
+                } else if (selectedRows !== undefined && selectedRows !== null && selectedRows.getLength() > 1) {
                     console.error('You should not be able to select more than one row in the grid and perform this operation');
                 } else {
                     // Open pop-up to perform a Person Search
@@ -43,19 +43,16 @@
          */
         public static PeopleSearch(primaryControl: Xrm.FormContext): void {
             const parentIncidentId = (primaryControl.data.entity.getId() as string).replace('{', '').replace('}', '');
-            
-            // set preconditions to check prior to preforming People Search to fill in Portal record
-            // 1. Subject Child on Referral must not be linked
-            // 2. ICMS Person ID on Referral must not be set
-            const subjectChild = primaryControl.getAttribute('hs_subjectchild'); 
-            const isSubjectChildPopulated = !!subjectChild.getValue() && (subjectChild.getValue() as Array<any>).length > 0; 
-            const icmsPersonId = primaryControl.getAttribute('hs_personid');
-            const isIcmsPersonIdPopulated = !!icmsPersonId.getValue() && icmsPersonId.getValue() !== '';
 
-            if (isSubjectChildPopulated || isIcmsPersonIdPopulated) {
-                const errorMsg = "This function is unavailable if the referral's subject child has been populated";
+            const firstName = primaryControl.getAttribute('hs_childfirstname')?.getValue();
+            const lastName = primaryControl.getAttribute('hs_childsurname')?.getValue();
+
+            const searchTerm = `${!!firstName ? firstName : ''} ${!!lastName ? lastName : ''}`.trim();
+
+            if (!!firstName && !!lastName) {
+                const errorMsg = "This function is unavailable if the referral's subject child name is not filled";
                 console.error(errorMsg);
-                Xrm.Navigation.openAlertDialog({ confirmButtonLabel: 'OK', text: errorMsg }, { height: 120, width: 260 }).then((_) => {});
+                Xrm.Navigation.openAlertDialog({ confirmButtonLabel: 'OK', text: errorMsg }, { height: 120, width: 260 }).then((_) => { });
                 return;
             }
 
@@ -74,12 +71,15 @@
             sessionStorage.setItem('recId', parentIncidentId);
             sessionStorage.setItem('SearchEntityType', 'hs_scan');
             sessionStorage.setItem('SearchMode', 'PopulatePortalReferral');
+            sessionStorage.setItem('SearchTerm', searchTerm);
+
 
             Xrm.Navigation.navigateTo(pageInput, navigationOptions).then(
                 () => {
                     sessionStorage.removeItem('recId');
                     sessionStorage.removeItem('SearchEntityType');
                     sessionStorage.removeItem('SearchMode');
+                    sessionStorage.removeItem('SearchTerm');
                     Xrm.Page.data.refresh(false).then(() => { });
                 },
                 (e: Error) => {
@@ -139,10 +139,10 @@
          * @param parentIncidentId the Incident Id of the parent Case
          * @param shellIncidentId the Incident Id of the child/shell Case
          */
-        private static OpenPopup(personId: string, parentIncidentId: string, shellIncidentId: string) : void {
+        private static OpenPopup(personId: string, parentIncidentId: string, shellIncidentId: string): void {
             if (!!personId && !!parentIncidentId) {
                 this.OpenMultiSelect(parentIncidentId, shellIncidentId);
-            } else if (!!parentIncidentId){
+            } else if (!!parentIncidentId) {
                 this.OpenPeopleSearch(parentIncidentId);
             }
         }
