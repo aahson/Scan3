@@ -65,7 +65,7 @@
       <field displayname="Status" name="statecode" type="state" />
     </fields>
   </entity>
-  <entity name="hs_outcometype" displayname="Outcome Type" etc="10863" primaryidfield="hs_outcometypeid" primarynamefield="hs_name" disableplugins="false">
+  <entity name="hs_outcometype" displayname="Outcome Type" etc="10863" primaryidfield="hs_outcometypeid" primarynamefield="hs_name" disableplugins="false" skipupdate="true">
     <fields>
       <field displayname="Outcome Type" name="hs_name" type="string" customfield="true" />
       <field displayname="Outcome Category" name="hs_outcomecategory" type="optionsetvalue" customfield="true" />
