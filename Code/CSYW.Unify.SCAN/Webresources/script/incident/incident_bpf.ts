@@ -5,7 +5,7 @@ namespace Unify.SCAN.Incident {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
 
             // Initialise fields as required
-            BPF.SetFieldsRequiredOrNotRequired(true, formContext);
+            BPF.InitialiseRequiredFieldsForNewReferral(formContext);
             BPF.SetReferralRejectionReasonVisibility(executionContext);
             BPF.SetDefaultView(formContext);
 
@@ -57,13 +57,54 @@ namespace Unify.SCAN.Incident {
             }
         }
 
+        private static InitialiseRequiredFieldsForNewReferral(formContext: Xrm.FormContext) {
+            let cancelReferralValue = BPF.GetBooleanFieldValue("header_process_hs_cancelreferral", formContext);
+            let submitForApprovalValue = BPF.GetBooleanFieldValue("header_process_hs_submitforapproval", formContext);
+
+            // If Submit for Approval is Yes then make Approving User and Submit for Approval, mandatory
+            if (!!submitForApprovalValue) {
+                BPF.SetBooleanFieldValue('header_process_hs_approvingcorememberrepresentative', true, formContext);
+                BPF.SetBooleanFieldValue('header_process_hs_submitforapproval', true, formContext);
+            }
+            else if (!!cancelReferralValue) {
+                // If Cancel Referral is Yes then set Approving User and Submit for Approval to not required
+                BPF.SetBooleanFieldValue('header_process_hs_approvingcorememberrepresentative', false, formContext);
+                BPF.SetBooleanFieldValue('header_process_hs_submitforapproval', false, formContext);
+            }
+            // If neither are 'Yes' (true) then do nothing. All fields will not be required.
+            // Listener 'PreStageChangeEvent' will prevent 'Next Stage >' from moving to the next step.
+        }
+
+        /**
+         * Utility method to get the current boolean value of a field
+         * @param fieldName
+         * @param formContext
+         */
+        private static GetBooleanFieldValue(fieldName: string, formContext: Xrm.FormContext) {
+            let field: Xrm.Controls.LookupControl = formContext.getControl(fieldName);
+            return !!field && !!field.getAttribute() ? field.getAttribute().getValue() : false;
+        }
+
+        /**
+         * Utility method to set the boolean value of a field
+         * @param fieldName
+         * @param isRequired
+         * @param formContext
+         */
+        private static SetBooleanFieldValue(fieldName: string, isRequired: boolean, formContext: Xrm.FormContext) {
+            let field: Xrm.Controls.LookupControl = formContext.getControl(fieldName);
+            if (!!field && !!field.getAttribute()) {
+                field.getAttribute().setRequiredLevel(!!isRequired ? 'required' : 'none');
+            }
+        }
+
         /**
          * When a new SCAN Referral (Incident) is saved, the BPF step 'New Referral' has an option 
          * 'Cancel Referral'. When this is set to 'Yes' we should make the 'hs_approvingcorememberrepresentative' 
          * and the 'hs_submitforapproval' fields not required. When it is 'No', these fields should be required.
          * This method will create an 'on change' event handler to listen to changes to the hs_cancelreferral field.
          * Method 'HandleCancelReferralFieldChange' will be invoked on change.
-         * @param executionContext 
+         * @param executionContext
          */
         private static StageSelectedEvent(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
@@ -85,22 +126,18 @@ namespace Unify.SCAN.Incident {
         /**
          * When a new SCAN Referral (Incident) is saved, the BPF step 'New Referral' has an option 
          * 'Cancel Referral'. When this is set to 'Yes' we should make the 'hs_approvingcorememberrepresentative' 
-         * and the 'hs_submitforapproval' fields not required. When it is 'No', these fields should be required.
+         * and the 'hs_submitforapproval' fields not required. When it is 'No' we do not change required status.
          * @param e
          */
         private static HandleCancelReferralFieldChange(e) {
             let formContext: Xrm.FormContext = e.getFormContext();
-            // let hs_cancelreferral: Xrm.Attributes.LookupAttribute = e.getEventSource();
-            let hs_cancelreferral: Xrm.Controls.LookupControl = formContext.getControl("header_process_hs_cancelreferral");
-            if (!hs_cancelreferral || !hs_cancelreferral.getAttribute()) {
-                return;
+
+            // When 'cancelReferralValue' is true, set fields as not required. When false, take no action
+            let cancelReferralValue = BPF.GetBooleanFieldValue("header_process_hs_cancelreferral", formContext);
+            if (!!cancelReferralValue) {
+                BPF.SetBooleanFieldValue('header_process_hs_approvingcorememberrepresentative', false, formContext);
+                BPF.SetBooleanFieldValue('header_process_hs_submitforapproval', false, formContext);
             }
-
-            // If the option to 'Cancel the Referral' is 'Yes', hide the 'Next Stage >' button as pressing this now will result in error
-            let cancelReferralValue = hs_cancelreferral.getAttribute().getValue();
-
-            // When 'cancelReferralValue' is true, set fields as not required. When false, set as required
-            BPF.SetFieldsRequiredOrNotRequired(!cancelReferralValue, formContext);
         }
 
         /**
@@ -112,17 +149,9 @@ namespace Unify.SCAN.Incident {
         private static HandleSubmitForApprovalFieldChange(e) {
             let formContext: Xrm.FormContext = e.getFormContext();
 
-            let hs_submitforapproval: Xrm.Controls.LookupControl = formContext.getControl("header_process_hs_submitforapproval");
-            if (!hs_submitforapproval || !hs_submitforapproval.getAttribute()) {
-                return;
-            }
-
-            // If the option to 'Submit For Approval' is 'Yes', set the field 'hs_approvingcorememberrepresentative' as required
-            let submitForApprovalValue = hs_submitforapproval.getAttribute().getValue();
-
-            // Get the 'DCSYW Approver' field
-            let dcsywApproverField: Xrm.Controls.LookupControl = formContext.getControl("hs_approvingcorememberrepresentative");
-            dcsywApproverField.getAttribute().setRequiredLevel(!!submitForApprovalValue ? 'required' : 'none');
+            let submitForApproval = BPF.GetBooleanFieldValue("header_process_hs_submitforapproval", formContext);
+            BPF.SetBooleanFieldValue('header_process_hs_approvingcorememberrepresentative', !!submitForApproval, formContext);
+            BPF.SetBooleanFieldValue('header_process_hs_submitforapproval', !!submitForApproval, formContext);
         }
 
 
@@ -137,32 +166,6 @@ namespace Unify.SCAN.Incident {
             }
         }
 
-        private static SetFieldsRequiredOrNotRequired(setAsRequired: boolean, formContext: Xrm.FormContext) {
-            let hs_approvingcorememberrepresentative: Xrm.Controls.LookupControl = formContext.getControl("header_process_hs_approvingcorememberrepresentative");
-            let hs_submitforapproval: Xrm.Controls.LookupControl = formContext.getControl("header_process_hs_submitforapproval");
-            let hs_approvingperson: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approvingperson");
-
-            if (!!setAsRequired) {
-                //Check for Agency Approver field contains data
-                if (hs_approvingperson.getValue() === null && hs_approvingcorememberrepresentative!== undefined && hs_approvingcorememberrepresentative !== null) {
-                    // The Case is not being cancelled. Ensure the 'Approving User' field is required
-                    hs_approvingcorememberrepresentative.getAttribute().setRequiredLevel('required');
-                }
-
-                // The Case is not being cancelled. Ensure the 'Submit for Approval' field is required
-                if (hs_submitforapproval !== undefined && hs_submitforapproval !== null) {
-                    hs_submitforapproval.getAttribute().setRequiredLevel('required');
-                }
-                
-            } else {
-                // The Case is being cancelled. Ensure the 'Approving User' field is not required
-                hs_approvingcorememberrepresentative.getAttribute().setRequiredLevel('none');
-
-                // The Case is being cancelled. Ensure the 'Submit for Approval' field is not required
-                hs_submitforapproval.getAttribute().setRequiredLevel('none');
-            }
-        }
-
         /**
          * When a person selects the 'Next Stage >' button off the 'New Referral' stage, we need 
          * to prevent the stage change when the field 'hs_cancelreferral' is yes. That is, the 
@@ -170,6 +173,10 @@ namespace Unify.SCAN.Incident {
          * other fields from being 'required', the stage would navigate and then the below error 
          * would be thrown as the process is already marked as inactive;
          *      'Invalid stage transition. Stage transition is not allowed on inactive processes.'
+         * In addition to this, as we now (#45834) need to support saving when the approving user is blank, 
+         * essentially all fields are not mandatory initially. We toggle mandatory status when Submit for Approval 
+         * or Cancel Referral values change. Due to this, if both Submit for Approval and also Cancel Referral are 'No' 
+         * then also prevent going to the next stage.
          * @param executionContext
          */
         private static PreStageChangeEvent(executionContext) {
@@ -187,11 +194,15 @@ namespace Unify.SCAN.Incident {
             }
 
             // Check the person has selected to cancel the referral
-            let hs_cancelreferral: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_cancelreferral");
-            let cancelReferralValue = hs_cancelreferral.getValue();
-
+            let cancelReferralValue = BPF.GetBooleanFieldValue("hs_cancelreferral", formContext);
             if (!!cancelReferralValue) {
                 // The referral is cancelled. Prevent stage change.
+                executionContext.getEventArgs().preventDefault();
+            }
+
+            let submitForApprovalValue = BPF.GetBooleanFieldValue("hs_submitforapproval", formContext);
+            if (!submitForApprovalValue) {
+                // Both cancel and submit are No. Prevent moving on
                 executionContext.getEventArgs().preventDefault();
             }
         }
