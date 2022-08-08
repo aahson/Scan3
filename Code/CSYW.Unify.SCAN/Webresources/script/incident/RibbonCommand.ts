@@ -46,9 +46,25 @@
 
             const firstName = primaryControl.getAttribute('hs_childfirstname')?.getValue();
             const lastName = primaryControl.getAttribute('hs_childsurname')?.getValue();
+            const searchTermName = `${!!firstName ? firstName : ''} ${!!lastName ? lastName : ''}`.trim();
+            const searchTermPersonId = primaryControl.getAttribute('hs_personid')?.getValue();
+            let dob = primaryControl.getAttribute('hs_birthdate')?.getValue();
+            let searchTermDateOfBirth = '';
+            if (!!dob) {
+                searchTermDateOfBirth = dob.toISOString();
+            }
 
-            const searchTerm = `${!!firstName ? firstName : ''} ${!!lastName ? lastName : ''}`.trim();
-            
+            const searchTermStreetAddress = primaryControl.getAttribute('hs_streetaddress')?.getValue();
+            const searchTermSuburb = primaryControl.getAttribute('hs_suburbtown')?.getValue();
+            const searchTermPostcode = primaryControl.getAttribute('hs_postcodetext')?.getValue();
+            const gender = primaryControl.getAttribute('hs_genderreference')?.getValue();
+            let searchTermGender = undefined;
+            if (gender.length > 0) {
+                searchTermGender = gender[0].name;
+            }
+
+            const searchTermEstimatedAge = primaryControl.getAttribute('hs_estimatedage')?.getValue();
+
             const pageInput = {
                 pageType: 'webresource',
                 webresourceName: 'hs_peoplesearchhtml',
@@ -64,15 +80,27 @@
             sessionStorage.setItem('recId', parentIncidentId);
             sessionStorage.setItem('SearchEntityType', 'hs_scan');
             sessionStorage.setItem('SearchMode', 'PopulatePortalReferral');
-            sessionStorage.setItem('SearchTerm', searchTerm);
-
+            sessionStorage.setItem('SearchTermName', searchTermName);
+            sessionStorage.setItem('SearchTermPersonId', searchTermPersonId);
+            sessionStorage.setItem('SearchTermDateOfBirth', searchTermDateOfBirth);
+            sessionStorage.setItem('SearchTermStreetAddress', searchTermStreetAddress);
+            sessionStorage.setItem('SearchTermSuburb', searchTermSuburb);
+            sessionStorage.setItem('SearchTermPostcode', searchTermPostcode);
+            sessionStorage.setItem('SearchTermGender', searchTermGender);
+            sessionStorage.setItem('SearchTermEstimatedAge', searchTermEstimatedAge);
 
             Xrm.Navigation.navigateTo(pageInput, navigationOptions).then(
                 () => {
                     sessionStorage.removeItem('recId');
                     sessionStorage.removeItem('SearchEntityType');
                     sessionStorage.removeItem('SearchMode');
-                    sessionStorage.removeItem('SearchTerm');
+                    sessionStorage.removeItem('SearchTermName');
+                    sessionStorage.removeItem('SearchTermDateOfBirth');
+                    sessionStorage.removeItem('SearchTermStreetAddress');
+                    sessionStorage.removeItem('SearchTermSuburb');
+                    sessionStorage.removeItem('SearchTermPostcode');
+                    sessionStorage.removeItem('SearchTermGender');
+                    sessionStorage.removeItem('SearchTermEstimatedAge');
                     Xrm.Page.data.refresh(false).then(() => { });
                 },
                 (e: Error) => {
