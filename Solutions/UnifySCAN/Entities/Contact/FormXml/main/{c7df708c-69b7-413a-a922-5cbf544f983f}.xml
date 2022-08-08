@@ -7,14 +7,398 @@
     <FormActivationState>1</FormActivationState>
     <form shownavigationbar="true" showImage="false" maxWidth="1920" headerdensity="HighWithControls">
       <tabs>
-        <tab name="Profile" id="{6d745b65-431b-d959-40bb-baade6e62745}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" labelid="{0e144932-cff0-4d9b-aa42-5749ce6a450b}" visible="false" ordinalvalue="1">
+        <tab name="SUMMARY_TAB" id="{13c118dd-d4ad-48ee-8087-d35f5b5f2490}" IsUserDefined="0" showlabel="false" expanded="true" locklevel="0" labelid="{d82d46e9-4d90-455b-a0de-0b4aec6f3e85}" ordinalvalue="0">
+          <columns>
+            <column width="50%" id="0">
+              <sections>
+                <section name="PersonDetails" id="4e52d413-d1e4-48b3-aa68-137d0f504e77" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="2" solutionaction="Removed" />
+                <section name="SUMMARY_TAB_section_15" showlabel="false" showbar="false" locklevel="0" id="{5b738632-3de9-5d68-9e0c-523588427e77}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{44645c3b-869d-4330-8448-aae46bfa515f}" visible="false" ordinalvalue="2" solutionaction="Modified" />
+                <section name="EventIDSection" showlabel="false" showbar="false" locklevel="0" id="{8a087969-bd57-d60b-c65a-9d057a817b20}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{32771243-8937-4a30-a742-38627ed75078}" visible="false" ordinalvalue="3" solutionaction="Added">
+                  <labels>
+                    <label description="IDs" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{68379084-e487-4582-a158-dfd91f71eb11}" rowspan="1" colspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="Alerts" languagecode="1033" />
+                        </labels>
+                        <control id="Alerts_Grid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <TargetEntityType>hs_warning</TargetEntityType>
+                            <ViewId>{C3DFFC85-25AA-4E6E-9D43-EE8438329FEB}</ViewId>
+                            <ViewIds>{C3DFFC85-25AA-4E6E-9D43-EE8438329FEB}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_contact_hs_warning_Person</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5ce80117-d283-5a4d-ba3a-7c3b11eebd2a}" showlabel="true" colspan="1" auto="false" rowspan="7" labelid="{2e317460-b4c0-4263-8b58-1adc74d50e5a}" ordinalvalue="10001">
+                        <labels>
+                          <label description="IDs" languagecode="1033" />
+                        </labels>
+                        <control id="PersonIDs" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{56003a63-a72e-dbb7-ae31-9ba095633ac8}">
+                          <parameters>
+                            <ViewId>{D2273298-7DDA-E911-A812-000D3A794392}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>hs_contact_hs_id_Person</RelationshipName>
+                            <TargetEntityType>hs_id</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{5D5748C6-AE6C-465C-83DC-0A93C1CCD435},{D2273298-7DDA-E911-A812-000D3A794392}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{cbca3c45-a5c9-4d84-9705-d6252120da88}" rowspan="1" colspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="Case Type and Child Protection Orders " languagecode="1033" />
+                        </labels>
+                        <control id="Subgrid_6" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <TargetEntityType>hs_order</TargetEntityType>
+                            <ViewId>{EE886E6F-E55B-43FA-8C79-96DD2AA7C079}</ViewId>
+                            <ViewIds>{EE886E6F-E55B-43FA-8C79-96DD2AA7C079}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_contact_hs_order_Person</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="SUMMARY_TAB_section_11_2" showlabel="false" showbar="false" locklevel="0" id="{50082ca6-ba88-4fd6-9692-916c7bd9eed0}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{ab0cfb5f-3884-4320-a409-abc4174eca1c}" visible="false" ordinalvalue="4" solutionaction="Added">
+                  <labels>
+                    <label description="TIMELINE" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{754eb055-3142-4ca6-b929-aa672dcd0a75}" colspan="1" rowspan="10" showlabel="false" locklevel="0" labelid="{9323d999-bed7-4faa-b1c4-37aff3cb49b9}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Conversation Tabs" languagecode="1033" />
+                        </labels>
+                        <control id="notescontrol" classid="{06375649-c143-495e-a496-c962e5b4488e}" disabled="false" uniqueid="{0a010d5c-3c1d-2c76-0e3b-cab79074bc44}">
+                          <parameters>
+                            <UClientUniqueName>Timeline</UClientUniqueName>
+                            <UClientModules>Activities,Notes</UClientModules>
+                            <UClientDefaultModuleForCreateExperience>Notes</UClientDefaultModuleForCreateExperience>
+                            <UClientShowFilterPane>true</UClientShowFilterPane>
+                            <UClientExpandFilterPane>false</UClientExpandFilterPane>
+                            <UClientOrderBy>descending</UClientOrderBy>
+                            <UClientRecordPerPage>10</UClientRecordPerPage>
+                            <UClientSortActivitiesByValue>modifiedon</UClientSortActivitiesByValue>
+                            <UClientDisplayActivityHeaderUsing>defaultformat</UClientDisplayActivityHeaderUsing>
+                            <UClientCreateActivityUsing>quickcreateform</UClientCreateActivityUsing>
+                            <UClientDisplayActivityUsing>defaultfields</UClientDisplayActivityUsing>
+                            <DefaultTabId>ActivitiesTab</DefaultTabId>
+                            <OrderByActivityWall>descending</OrderByActivityWall>
+                            <SortActivityWall>modifiedon</SortActivityWall>
+                            <EmailConversationView>true</EmailConversationView>
+                            <ShowArticleTab>false</ShowArticleTab>
+                            <SelectDefaultLanguage>00000000-0000-0000-0000-000000000000</SelectDefaultLanguage>
+                            <UClientActivities>appointment,email,letter,phonecall,recurringappointmentmaster,task,hs_casenote,hs_interview</UClientActivities>
+                            <UClientEnableWhatsNewFilter>false</UClientEnableWhatsNewFilter>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{b79d674a-a5a5-2075-c2a9-551c5ae984eb}" showlabel="true" colspan="1" auto="false" rowspan="7" labelid="{0317023f-bfb9-42a7-a61d-ef9329d588ed}" ordinalvalue="10001">
+                        <labels>
+                          <label description="Attachments" languagecode="1033" />
+                        </labels>
+                        <control id="Attachments" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{2eb98103-c65e-c8eb-4de6-8c3655a76cdb}">
+                          <parameters>
+                            <ViewId>{A12DAB4E-72C1-4378-8F55-551B9FBA8950}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>hs_contact_hs_attachment_Person</RelationshipName>
+                            <TargetEntityType>hs_attachment</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{A12DAB4E-72C1-4378-8F55-551B9FBA8950}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#FF0000</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%" id="1">
+              <sections>
+                <section name="EventIDSection" showlabel="false" showbar="false" locklevel="0" id="{8a087969-bd57-d60b-c65a-9d057a817b20}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{32771243-8937-4a30-a742-38627ed75078}" ordinalvalue="0" solutionaction="Removed" />
+                <section name="CaseItems" id="8782f51a-7c17-4601-a7fe-fe458aa8a158" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" visible="false" ordinalvalue="1" solutionaction="Modified" />
+                <section name="SUMMARY_TAB_section_11_2" showlabel="false" showbar="false" locklevel="0" id="{50082ca6-ba88-4fd6-9692-916c7bd9eed0}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{ab0cfb5f-3884-4320-a409-abc4174eca1c}" ordinalvalue="3" solutionaction="Removed" />
+                <section name="PersonGroups" showlabel="false" showbar="false" locklevel="0" id="{c7716585-54ea-b931-1461-b24be885130a}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{0f4b710d-bcb7-40a0-9d5c-e2e9c53e7eb2}" visible="false" ordinalvalue="3" solutionaction="Modified" />
+                <section name="PersonDetails" id="4e52d413-d1e4-48b3-aa68-137d0f504e77" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0" solutionaction="Added">
+                  <labels>
+                    <label description="Person Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{d6a9b5c7-adc0-41ad-a0ba-7ca3fb7888d9}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="PersonID" languagecode="1033" />
+                        </labels>
+                        <control id="hs_personid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_personid" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cbe4bf28-45fe-480c-839b-0236dd44e299}" showlabel="true" locklevel="0" ordinalvalue="10001">
+                        <labels>
+                          <label description="Is Duplicate Person" languagecode="1033" />
+                        </labels>
+                        <control id="hs_isduplicateperson" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="hs_isduplicateperson" disabled="true" uniqueid="{4e916065-6acd-967e-36d0-b816d9d03bb1}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6a82a7d9-3931-4b5d-8991-bfc2d0c6b426}" showlabel="true" locklevel="0" ordinalvalue="10002">
+                        <labels>
+                          <label description="Master Person ID" languagecode="1033" />
+                        </labels>
+                        <control id="hs_masterpersonid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_masterpersonid" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{613b1665-c297-9cba-56a5-926ba097a30d}" showlabel="true" locklevel="0" labelid="{3aee3c5b-2559-4ac8-80a0-ef509169522b}" ordinalvalue="10003">
+                        <labels>
+                          <label description="Date of Birth" languagecode="1033" />
+                        </labels>
+                        <control id="hs_birthdate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="hs_birthdate" disabled="true" uniqueid="{6b4a9e8c-4970-52c7-47ad-d44d460c1e70}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d9946ce2-0fe2-4f1d-bd02-ec42b3f9176f}" showlabel="true" locklevel="0" ordinalvalue="10004">
+                        <labels>
+                          <label description="Date of Birth Confidence" languagecode="1033" />
+                        </labels>
+                        <control id="hs_birthdateconfidence" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_birthdateconfidence" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{54063663-5d6a-45b2-bffd-e643be3da3d8}" showlabel="true" locklevel="0" ordinalvalue="10005">
+                        <labels>
+                          <label description="Estimated Age" languagecode="1033" />
+                        </labels>
+                        <control id="hs_estimatedage" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_estimatedage" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d122ba25-5573-400a-b4db-7fcb7c2cb33d}" showlabel="true" locklevel="0" ordinalvalue="10006">
+                        <labels>
+                          <label description="Indigenous Status" languagecode="1033" />
+                        </labels>
+                        <control id="hs_indigenousstatus" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_indigenousstatus" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{942bb39c-cd8d-46cb-b07d-65fade826bfd}" showlabel="true" locklevel="0" ordinalvalue="10007">
+                        <labels>
+                          <label description="Primary Language" languagecode="1033" />
+                        </labels>
+                        <control id="hs_primarylanguage" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_primarylanguage" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3dd9604b-41ee-4144-8ab4-83d793f2dedd}" showlabel="true" locklevel="0" ordinalvalue="10008">
+                        <labels>
+                          <label description="Child Safety Service Centre" languagecode="1033" />
+                        </labels>
+                        <control id="hs_childsafetyservicecentre" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_childsafetyservicecentre" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e753f073-60f8-4fab-86b8-b6937b533985}" showlabel="true" locklevel="0" ordinalvalue="10009">
+                        <labels>
+                          <label description="Case Manager" languagecode="1033" />
+                        </labels>
+                        <control id="hs_casemanager" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_casemanager" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d5bb5933-7834-cb6d-455d-1772049bdc08}" showlabel="true" locklevel="0" colspan="1" labelid="{f69b9514-e3d5-4cc5-a732-a3129787f1a2}" ordinalvalue="10010">
+                        <labels>
+                          <label description="Current Education Centre" languagecode="1033" />
+                        </labels>
+                        <control id="hs_currenteducationcentre" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_currenteducationcentre" disabled="true" uniqueid="{ac7c3094-6662-528d-2a6d-ba1839b7ba32}">
+                          <parameters>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <DisableViewPicker>true</DisableViewPicker>
+                            <DefaultViewId>{617A80D0-8CDA-E911-A812-000D3A794392}</DefaultViewId>
+                            <AvailableViewIds>{A9AF0AB8-861D-4CFA-92A5-C6281FED7FAB}</AvailableViewIds>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{987bc101-5f61-464e-94e9-a0a841b403b5}" showlabel="true" locklevel="0" ordinalvalue="10011">
+                        <labels>
+                          <label description="Current Education Type" languagecode="1033" />
+                        </labels>
+                        <control id="hs_currenteducationtype1" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_currenteducationtype1" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2bf49a82-43bb-494d-9ce4-584689aea67f}" showlabel="true" locklevel="0" ordinalvalue="10012">
+                        <labels>
+                          <label description="Current Education Start" languagecode="1033" />
+                        </labels>
+                        <control id="hs_currenteducationstart" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hs_currenteducationstart" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2f7b3b5f-aecc-4ab5-9b1f-e1a9d0d1afb6}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10013">
+                        <labels>
+                          <label description="Child Protection Order" languagecode="1033" />
+                        </labels>
+                        <control id="hs_childprotectionorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_childprotectionorder" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{62708bc0-57c2-9404-851b-30a901d8080b}" showlabel="true" colspan="1" auto="false" rowspan="1" labelid="{39c61f8a-d3df-4367-b391-bd9f072b624d}" ordinalvalue="10014">
+                        <labels>
+                          <label description="Ethnicities" languagecode="1033" />
+                        </labels>
+                        <control id="Ethnicities" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{49b771e6-d2b2-ed3c-21a8-8629bd6c18c4}">
+                          <parameters>
+                            <ViewId>{436930E0-D7BF-426E-910B-63C65E5647C8}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>hs_contact_hs_ethnicity_Person</RelationshipName>
+                            <TargetEntityType>hs_ethnicity</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{436930E0-D7BF-426E-910B-63C65E5647C8}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#D0EFF7</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0629678a-ea2e-91d9-d7ab-9ab391d0db70}" showlabel="true" colspan="1" auto="false" rowspan="1" labelid="{d579b5cd-42e9-481e-bda2-e173d3e3b140}" ordinalvalue="10015">
+                        <labels>
+                          <label description="Sex" languagecode="1033" />
+                        </labels>
+                        <control id="Sex" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{11394e65-58c6-2968-bd3a-6e85ab93a7ad}">
+                          <parameters>
+                            <ViewId>{E451FF61-1CD5-E911-A812-000D3A794E59}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>hs_contact_hs_gender_Person</RelationshipName>
+                            <TargetEntityType>hs_gender</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{EF6B373C-A53D-407E-AC40-1CDAC9086209},{E451FF61-1CD5-E911-A812-000D3A794E59}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{e9bad4a7-9096-47c1-80bf-1344c4d9c8bb}" rowspan="1" colspan="1" ordinalvalue="10016">
+                        <labels>
+                          <label description="Aliases" languagecode="1033" />
+                        </labels>
+                        <control id="AliasesGrid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <TargetEntityType>hs_alias</TargetEntityType>
+                            <ViewId>{8647A819-A778-4094-8110-F0D7F477B1B6}</ViewId>
+                            <ViewIds>{8647A819-A778-4094-8110-F0D7F477B1B6}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_contact_hs_alias_Person</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e6c80b09-0cd3-48a1-44c1-3be45a089983}" showlabel="true" colspan="1" auto="false" rowspan="1" labelid="{6f3927e6-9299-4445-bb40-a6da45637b3d}" ordinalvalue="10017">
+                        <labels>
+                          <label description="Addresses" languagecode="1033" />
+                        </labels>
+                        <control id="Addresses" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <ViewId>{94AF7DB6-3315-4D69-9501-5E9B8FB5F171}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>hs_contact_hs_linkedaddress_Person</RelationshipName>
+                            <TargetEntityType>hs_linkedaddress</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{94AF7DB6-3315-4D69-9501-5E9B8FB5F171}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#D0EFF7</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="Profile" id="{6d745b65-431b-d959-40bb-baade6e62745}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="false" labelid="{0e144932-cff0-4d9b-aa42-5749ce6a450b}" visible="false" ordinalvalue="1" solutionaction="Modified">
           <columns>
             <column width="33%" id="1">
               <sections>
                 <section name="Profile_section_7" id="796818fb-d921-410c-b3fc-5f58cf3f1a78" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
                   <rows>
                     <row>
-                      <cell id="{3d16bcf7-722f-47d2-bc95-4690e37d7d17}" ordinalvalue="10000" solutionaction="Added">
+                      <cell id="{6619360a-5664-469c-aa62-5da1794e63c2}" ordinalvalue="10000" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -26,6 +410,16 @@
             </column>
           </columns>
         </tab>
+        <tab name="HealthProfile" id="{58e5970e-dc78-57ec-5497-bb803eda3602}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="false" labelid="{befa8825-ad8d-4d05-a586-d9ff82654340}" visible="false" ordinalvalue="2" solutionaction="Modified" />
+        <tab id="{0a3a44b1-d019-4b78-80dc-76d700210436}" name="conflictstab" group="solutionconflictstab" labelid="{af831590-73ec-416c-8d65-e7de3154106a}" visible="false" expanded="false" ordinalvalue="4" solutionaction="Modified" />
+        <tab name="DETAILS_TAB" id="{3f11f670-7ed1-4efa-b43b-9b2f07531d21}" IsUserDefined="0" expanded="true" showlabel="false" locklevel="0" labelid="{391d6f8b-10f5-4691-a2db-6c69b8118343}" ordinalvalue="3" solutionaction="Modified" />
+        <tab name="YouthJustice" id="{77d3b7d6-3224-e519-04bb-41b029b48a13}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="false" labelid="{3a91b2b4-c6b0-4c5a-9013-c9bea50b399d}" visible="false" ordinalvalue="6" solutionaction="Modified" />
+        <tab name="Court" id="{0d3ccdee-7632-2b6d-c954-59d644e926da}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="false" labelid="{2e7ecc25-f472-466f-897e-392f5c810cdf}" visible="false" ordinalvalue="7" solutionaction="Modified" />
+        <tab name="Assessments" id="{28a035c1-48a9-ed8b-0a29-4d5bdbb6e546}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="false" labelid="{0cc2050c-c11e-4b61-90e4-c34085c9150e}" visible="false" ordinalvalue="8" solutionaction="Modified" />
+        <tab name="Plans" id="{162986c6-6a93-9c7c-ce82-9d107c0b09dd}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="false" labelid="{b77a3501-0b91-414a-98db-2a86238db50f}" visible="false" ordinalvalue="9" solutionaction="Modified" />
+        <tab name="Care" id="{bea845b3-82c8-57c0-431c-c363368e655a}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="false" labelid="{d8ffe889-3b01-422e-abe3-ee796e22f2ea}" visible="false" ordinalvalue="10" solutionaction="Modified" />
+        <tab name="Matches" id="{249cd4ca-604c-9aec-e11d-b2a21d159317}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="false" labelid="{bc6bc6bd-05b7-4b01-a392-9759a447eb8b}" visible="false" ordinalvalue="11" solutionaction="Modified" />
+        <tab name="tab_13" id="b46586e7-7cb6-48de-9ad7-2bac8ab9c647" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" ordinalvalue="12" solutionaction="Modified" />
       </tabs>
       <events>
         <event name="onload" application="true" active="true">
@@ -39,10 +433,10 @@
       </formLibraries>
     </form>
     <LocalizedNames>
-      <LocalizedName description="SCAN" languagecode="1033" />
+      <LocalizedName description="Person - SCAN" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
-      <Description description="Default Interactive experience Contact form." languagecode="1033" />
+      <Description description="Default Interactive experience Contact form for SCAN app" languagecode="1033" />
     </Descriptions>
   </systemform>
 </forms>
