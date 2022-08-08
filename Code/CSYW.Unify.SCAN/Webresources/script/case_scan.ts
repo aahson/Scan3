@@ -67,7 +67,7 @@ namespace Unify.SCAN {
                 const personDetail = JSON.parse(personDetailStringified) as PersonDetail;
                 const formContext = executionContext.getFormContext();
 
-                if (personDetail.names.length > 0) {
+                if (personDetail?.names?.length > 0) {
                     formContext.getAttribute('hs_subjectfullname').setValue(personDetail.names[0].formattedName);
                 }
 
