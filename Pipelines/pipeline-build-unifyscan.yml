@@ -16,10 +16,10 @@ pool:
 
 stages:
 - stage: Build
-  displayName: Build Solution
+  displayName: Build SCAN Solution and Portal config
   jobs:
   - job: Build
-    displayName: Build Solution
+    displayName: Build SCAN Solution and Portal config
     steps:
     # - powershell: |
         # echo "Building Unify SCAN solution"
@@ -41,7 +41,7 @@ stages:
       displayName: 'BUILD: Set solution version'
       inputs:
         target: 'xml'
-        unpackedFilesFolder: '$(solutionPath)/$(solutionName)'
+        unpackedFilesFolder: '$(System.DefaultWorkingDirectory)/unify-products-scan/$(solutionPath)/$(solutionName)'
         versionNumber: '1.0.0.$(Build.BuildId)'
 
     - task: NuGetToolInstaller@1
@@ -51,12 +51,12 @@ stages:
       displayName: 'NUGET: NuGet restore CSYW.Unify.SCAN'
       inputs:
         command: restore
-        restoreSolution: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'      
+        restoreSolution: '$(System.DefaultWorkingDirectory)/unify-products-scan/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'      
 
     - task: MSBuild@1
       displayName: 'BUILD: plugins, test libraries, cmdlets'
       inputs:
-        solution: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'
+        solution: '$(System.DefaultWorkingDirectory)/unify-products-scan/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'
         clean: true
         createLogFile: true
         logFileVerbosity: diagnostic
@@ -65,7 +65,7 @@ stages:
     - task: VSTest@2
       displayName: 'TEST: run plugins tests'
       inputs:
-        searchFolder: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/Plugins.Tests'
+        searchFolder: '$(System.DefaultWorkingDirectory)/unify-products-scan/Code/CSYW.Unify.SCAN/Plugins.Tests'
 
     - task: PublishBuildArtifacts@1
       displayName: 'PUBLISH: Test results'
@@ -85,7 +85,7 @@ stages:
       displayName: 'PACKAGE SOLUTION: managed and unmanged'
       inputs:
         targetType: 'filePath'
-        filePath: '$(System.DefaultWorkingDirectory)/Pipelines/PackSolution.ps1' 
+        filePath: '$(System.DefaultWorkingDirectory)/unify-products-scan/Pipelines/PackSolution.ps1' 
         arguments: > # Use this to avoid newline characters in multiline string
           -solutionName $(solutionName)
           -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)
@@ -113,7 +113,7 @@ stages:
     - task: ArchiveFiles@2
       displayName: 'Create SCAN specific reference data package'
       inputs:
-       rootFolderOrFile: '$(dataPath)/SCAN-ReferenceData' 
+       rootFolderOrFile: 'unify-products-scan/$(dataPath)/SCAN-ReferenceData' 
        includeRootFolder: false
        archiveType: 'zip'
        archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-ReferenceData.zip' 
@@ -124,12 +124,12 @@ stages:
       displayName: 'NUGET: restore DataverseCmdlets packages'
       inputs:
         command: restore
-        restoreSolution: '$(System.DefaultWorkingDirectory)/Tools/DataverseCmdlets.sln'
+        restoreSolution: '$(System.DefaultWorkingDirectory)/unify-products-scan/Tools/DataverseCmdlets.sln'
         
     - task: MSBuild@1
       displayName: 'BUILD: DataverseCmdlets'
       inputs:
-        solution: '$(System.DefaultWorkingDirectory)/Tools/DataverseCmdlets.sln'
+        solution: '$(System.DefaultWorkingDirectory)/unify-products-scan/Tools/DataverseCmdlets.sln'
         clean: true
         createLogFile: true
         logFileVerbosity: diagnostic
@@ -138,7 +138,7 @@ stages:
     - task: CopyFiles@2
       displayName: 'COPY: DataverseCmdlets dll to ArtifactStagingDirectory'
       inputs:
-        SourceFolder: '$(Build.SourcesDirectory)\Tools\DataverseCmdlets\bin\Release'
+        SourceFolder: '$(Build.SourcesDirectory)\unify-products-scan\Tools\DataverseCmdlets\bin\Release'
         TargetFolder: '$(Build.ArtifactStagingDirectory)\DataverseCmdlets'
 
 
