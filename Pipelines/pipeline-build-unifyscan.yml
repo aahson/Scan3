@@ -1,5 +1,7 @@
 # Build solution pipeline for Unify SCAN solution
 
+
+
 variables:
   System.Debug: True
   solutionName: 'UnifySCAN'
@@ -14,10 +16,45 @@ pool:
 
 stages:
 - stage: Build
-  displayName: Build Solution
+  displayName: Build SCAN Solution and Portal config
   jobs:
-  - job: Build
-    displayName: Build Solution
+  
+  - job: PortalConfig
+    displayName: Package Portal Config for SCAN
+    steps:
+    - checkout: git://Unify/unify-portal@develop-scan
+      persistCredentials: true
+    
+    - powershell: |
+       $tag = "SCAN-1.0.0.$(Build.BuildId)_$(Build.BuildNumber)"
+       Write-Host "Tagging Build: $tag"
+       git tag "$tag"
+       git push origin "$tag"
+      displayName: Tag unify-portal repo
+      
+    - task: ArchiveFiles@2
+      displayName: 'Zip up Portal Config Xml records'
+      inputs:
+       rootFolderOrFile: '$(System.DefaultWorkingDirectory)\Xml' 
+       includeRootFolder: false
+       archiveType: 'zip'
+       archiveFile: '$(Agent.TempDirectory)/Portal-Config-SCAN.zip' 
+       replaceExistingArchive: true
+       
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Portal Config string-replacements.xml for SCAN'
+      inputs:
+        PathtoPublish: '$(Agent.TempDirectory)/Portal-Config-SCAN.zip' 
+        ArtifactName: PortalConfig
+               
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Portal Config string-replacements.xml for SCAN'
+      inputs:
+        PathtoPublish: '$(System.DefaultWorkingDirectory)\string-replacements.xml'
+        ArtifactName: PortalConfig
+  
+  - job: BuildSolution
+    displayName: Build SCAN Solution
     steps:
     # - powershell: |
         # echo "Building Unify SCAN solution"
@@ -28,7 +65,9 @@ stages:
         # echo "Build $buildNumber"
         # Write-Host "##vso[task.setvariable variable=solutionVersionZip;]$solutionVersionFormatted"
         # Write-Host "##vso[build.updatebuildnumber]$buildNumber"
-       
+
+    - checkout: self
+      persistCredentials: true
 
     - task: MSCRMToolInstaller@12
       displayName: 'INIT: Power DevOps Tool Installer'
@@ -106,8 +145,6 @@ stages:
         # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_managed.zip'
         # SolutionType: Managed
 
-
-
     - task: ArchiveFiles@2
       displayName: 'Create SCAN specific reference data package'
       inputs:
@@ -145,3 +182,10 @@ stages:
       inputs:
         pathToPublish: '$(Build.ArtifactStagingDirectory)'
         artifactName: 'artifacts'
+        
+    - powershell: |
+       $tag = "SCAN-1.0.0.$(Build.BuildId)_$(Build.BuildNumber)"
+       Write-Host "Tagging Build: $tag"
+       git tag "$tag"
+       git push origin "$tag"       
+      displayName: Tag unify-products-scan repo
