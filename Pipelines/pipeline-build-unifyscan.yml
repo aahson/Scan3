@@ -148,7 +148,6 @@ stages:
         pathToPublish: '$(Build.ArtifactStagingDirectory)'
         artifactName: 'artifacts'
         
-    - checkout: none # already checked out in first job
     - powershell: |
        $tag = SCAN-1.0.0.$($env:BuildId)_$($env:BuildNumber)
        Write-Host "Tagging Build: $tag"
