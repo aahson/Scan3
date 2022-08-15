@@ -23,8 +23,9 @@ stages:
     displayName: Package Portal Config for SCAN
     steps:
     - checkout: git://Unify/unify-portal@develop-scan
+      persistCredentials: true
     - powershell: |
-       $tag = "SCAN-1.0.0.$(env:BuildId)_$(env:BuildNumber)"
+       $tag = "SCAN-1.0.0.$(Build.BuildId)_$(Build.BuildNumber)"
        Write-Host "Tagging Build: $tag"
        git tag "$tag"
        git push origin "$tag"
@@ -41,6 +42,9 @@ stages:
         # echo "Build $buildNumber"
         # Write-Host "##vso[task.setvariable variable=solutionVersionZip;]$solutionVersionFormatted"
         # Write-Host "##vso[build.updatebuildnumber]$buildNumber"
+
+    - checkout: self
+      persistCredentials: true
 
     - task: MSCRMToolInstaller@12
       displayName: 'INIT: Power DevOps Tool Installer'
@@ -157,7 +161,7 @@ stages:
         artifactName: 'artifacts'
         
     - powershell: |
-       $tag = "SCAN-1.0.0.$(env:BuildId)_$(env:BuildNumber)"
+       $tag = "SCAN-1.0.0.$(Build.BuildId)_$(Build.BuildNumber)"
        Write-Host "Tagging Build: $tag"
        git tag "$tag"
        git push origin "$tag"
