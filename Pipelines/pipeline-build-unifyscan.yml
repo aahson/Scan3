@@ -24,10 +24,10 @@ stages:
     steps:
     - checkout: git://Unify/unify-portal@develop-scan
     - powershell: |
-       $tag = SCAN-1.0.0.$($env:BuildId)_$($env:BuildNumber)
+       $tag = "SCAN-1.0.0.$($env:BuildId)_$($env:BuildNumber)"
        Write-Host "Tagging Build: $tag"
-       git tag $tag
-       git push origin $tag
+       git tag "$tag"
+       git push origin "$tag"
   
   - job: BuildSolution
     displayName: Build SCAN Solution
