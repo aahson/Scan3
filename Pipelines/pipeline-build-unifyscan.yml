@@ -18,7 +18,8 @@ stages:
 - stage: Build
   displayName: Build Solution
   jobs:
-  - job: Checkout sources
+  - job: Checkout
+    displayName: Checkout sources
     steps:
     - checkout: self
     - checkout: git://Unify/unify-portal
