@@ -1,8 +1,6 @@
 # Build solution pipeline for Unify SCAN solution
 
-steps:
-- checkout: self
-- checkout: git://Unify/unify-portal
+
 
 variables:
   System.Debug: True
@@ -20,6 +18,11 @@ stages:
 - stage: Build
   displayName: Build Solution
   jobs:
+  - job: Checkout sources
+    steps:
+    - checkout: self
+    - checkout: git://Unify/unify-portal
+    
   - job: Build
     displayName: Build Solution
     steps:
