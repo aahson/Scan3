@@ -1,5 +1,9 @@
 # Build solution pipeline for Unify SCAN solution
 
+steps:
+- checkout: self
+- checkout: git://Unify/unify-portal
+
 variables:
   System.Debug: True
   solutionName: 'UnifySCAN'
