@@ -24,11 +24,25 @@ stages:
     steps:
     - checkout: git://Unify/unify-portal@develop-scan
       persistCredentials: true
+    
     - powershell: |
        $tag = "SCAN-1.0.0.$(Build.BuildId)_$(Build.BuildNumber)"
        Write-Host "Tagging Build: $tag"
        git tag "$tag"
        git push origin "$tag"
+      displayName: Tag unify-portal repo
+      
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Portal Config Xml for SCAN'
+      inputs:
+        PathtoPublish: '$(System.DefaultWorkingDirectory)\Xml'
+        ArtifactName: PortalConfig
+        
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Portal Config string-replacements.xml for SCAN'
+      inputs:
+        PathtoPublish: '$(System.DefaultWorkingDirectory)\string-replacements.xml'
+        ArtifactName: PortalConfig
   
   - job: BuildSolution
     displayName: Build SCAN Solution
@@ -164,4 +178,5 @@ stages:
        $tag = "SCAN-1.0.0.$(Build.BuildId)_$(Build.BuildNumber)"
        Write-Host "Tagging Build: $tag"
        git tag "$tag"
-       git push origin "$tag"
+       git push origin "$tag"       
+      displayName: Tag unify-products-scan repo
