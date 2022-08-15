@@ -20,15 +20,14 @@ stages:
   jobs:
   
   - job: PortalConfig
+    displayName: Package Portal Config for SCAN
     steps:
     - checkout: git://Unify/unify-portal@develop-scan
     - powershell: |
-       cd unify-portal
        $tag = SCAN-1.0.0.$($env:BuildId)_$($env:BuildNumber)
        Write-Host "Tagging Build: $tag"
        git tag $tag
        git push origin $tag
-  
   
   - job: BuildSolution
     displayName: Build SCAN Solution
