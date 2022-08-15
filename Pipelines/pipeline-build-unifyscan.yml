@@ -32,12 +32,21 @@ stages:
        git push origin "$tag"
       displayName: Tag unify-portal repo
       
-    - task: PublishBuildArtifacts@1
-      displayName: 'Publish Portal Config Xml for SCAN'
+    - task: ArchiveFiles@2
+      displayName: 'Zip up Portal Config Xml records'
       inputs:
-        PathtoPublish: '$(System.DefaultWorkingDirectory)\Xml'
+       rootFolderOrFile: '$(System.DefaultWorkingDirectory)\Xml' 
+       includeRootFolder: false
+       archiveType: 'zip'
+       archiveFile: '$(Agent.TempDirectory)/Portal-Config-SCAN.zip' 
+       replaceExistingArchive: true
+       
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Portal Config string-replacements.xml for SCAN'
+      inputs:
+        PathtoPublish: '$(Agent.TempDirectory)/Portal-Config-SCAN.zip' 
         ArtifactName: PortalConfig
-        
+               
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Portal Config string-replacements.xml for SCAN'
       inputs:
