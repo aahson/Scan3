@@ -114,8 +114,6 @@ stages:
         # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_managed.zip'
         # SolutionType: Managed
 
-
-
     - task: ArchiveFiles@2
       displayName: 'Create SCAN specific reference data package'
       inputs:
@@ -153,3 +151,14 @@ stages:
       inputs:
         pathToPublish: '$(Build.ArtifactStagingDirectory)'
         artifactName: 'artifacts'
+        
+  - job: Tag
+    displayName: Tag Sources 
+    steps: 
+    - powershell: |
+       $tag = SCAN-1.0.0.$($env:BuildId)_$($env:BuildNumber)
+       Write-Host "Tagging Build: $tag"
+       git tag $tag
+       git push origin $tag
+
+        
