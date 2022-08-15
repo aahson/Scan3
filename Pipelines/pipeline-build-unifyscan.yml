@@ -22,7 +22,7 @@ stages:
     displayName: Checkout sources
     steps:
     - checkout: self
-    - checkout: git://Unify/unify-portal
+    - checkout: git://Unify/unify-portal@develop-scan
     
   - job: Build
     displayName: Build Solution
