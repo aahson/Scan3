@@ -1,9 +1,0 @@
-adx_webrole:
-- RecordId: ac431d41-8f69-ea11-a811-000d3ad1972a
-  DisplayName: SCAN Contributors
-  CheckSum: 
-  IsDeleted: true
-- RecordId: 0ed2fc47-8f69-ea11-a811-000d3ad1972a
-  DisplayName: SCAN Approvers
-  CheckSum: 
-  IsDeleted: true
