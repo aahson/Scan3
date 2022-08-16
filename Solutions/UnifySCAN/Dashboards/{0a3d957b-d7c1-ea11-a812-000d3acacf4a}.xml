@@ -157,7 +157,7 @@
                         </cell>
                         <cell id="{197a3dea-b47e-57d2-5e95-73178e156a1c}" showlabel="true" colspan="1" auto="false" rowspan="12">
                           <labels>
-                            <label description="Upcoming agenda items for my teams" languagecode="1033" />
+                            <label description="Meeting Minutes to be Reviewed" languagecode="1033" />
                           </labels>
                           <control id="Component2601021" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{36ceae9a-de23-03e6-3526-80a905c4d823}">
                             <parameters>
