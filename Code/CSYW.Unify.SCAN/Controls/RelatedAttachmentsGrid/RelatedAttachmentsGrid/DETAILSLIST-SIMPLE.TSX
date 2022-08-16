@@ -1,12 +1,8 @@
 import * as React from 'react'; 
-import {  ThemeProvider, PartialTheme, Checkbox, CommandBar, BaseSelectedItemsList, TagItemSuggestionBase, values } from '@fluentui/react'; 
+import {  ThemeProvider, PartialTheme, Checkbox, CommandBar, BaseSelectedItemsList, TagItemSuggestionBase, values, FontSizes } from '@fluentui/react'; 
 import {  DetailsList,  DetailsListLayoutMode,  SelectionMode, Selection,  IColumn,  } from '@fluentui/react/lib/DetailsList'; 
 import { Link } from '@fluentui/react/lib/Link'; 
 import { Text } from '@fluentui/react/lib/Text';  
-import { CommandButton } from '@fluentui/react';
-import { StringifyOptions } from 'querystring';
-import { pbkdf2 } from 'crypto';
-
 
 //initializeIcons(); 
 export interface IDetailsListState { 
@@ -216,25 +212,26 @@ this._pcfContext.webAPI.retrieveMultipleRecords('hs_attachment',"?fetchXml="+enc
     const columns: IColumn[] = [       
 
       {key: 'hs_name', name: 'Document', fieldName: 'hs_name', minWidth: 300, maxWidth: 400, isResizable: true, 
-      onRender: item => (<Link key={item}  onClick={() => this.getDocumentURL(item.key,item.entityType,item.url) }> {item.hs_name} </Link> ), 
+   
+      onRender: item => (<Link style={{ fontSize: FontSizes.size14 }}  key={item}  onClick={() => this.getDocumentURL(item.key,item.entityType,item.url) }> {item.hs_name} </Link> ), 
       onColumnClick: this._onColumnClick },  
 
-      {key: 'hs_attachmentid', name: 'Related to', fieldName: 'hs_attachmentid',  minWidth: 200, maxWidth: 200, isResizable: true, 
-      onRender: item => (<Link key={item} onClick={() => this._pcfContext.navigation.openForm({entityName: item.parentEntity,entityId:item.parentId})}> 
+      {key: 'hs_attachmentid', name: 'Related to', fieldName: 'hs_attachmentid',  minWidth: 200, maxWidth: 300, isResizable: true, 
+      onRender: item => (<Link style={{ fontSize: FontSizes.size14 }} key={item} onClick={() => this._pcfContext.navigation.openForm({entityName: item.parentEntity,entityId:item.parentId})}> 
       {item.friendlyName} </Link> ), onColumnClick: this._onColumnClick },  
      
-      {key: 'hs_organisation', name: 'Organisation', fieldName: 'hs_organisation', minWidth: 400, maxWidth: 200, isResizable: true, 
-      onRender: item => (<Link key={item} onClick={() => this._pcfContext.navigation.openForm({entityName: "account",entityId:item.hs_organisation})}> 
+      {key: 'hs_organisation', name: 'Organisation', fieldName: 'hs_organisation', minWidth: 200, maxWidth: 400, isResizable: true, 
+      onRender: item => (<Link style={{ fontSize: FontSizes.size14 }} key={item} onClick={() => this._pcfContext.navigation.openForm({entityName: "account",entityId:item.hs_organisation})}> 
       {item.hs_organisationname}</Link> ), onColumnClick: this._onColumnClick },
 
       {key: 'hs_attachmenttype', name: 'Type', fieldName: 'hs_attachmenttype', minWidth: 100, maxWidth: 200, isResizable: true,data: 'number',
-      onRender: (item: IDetailsListItem) => {return <span>{item.hs_attachmenttype}</span>; }, onColumnClick: this._onColumnClick },  
+      onRender: (item: IDetailsListItem) => {return <span style={{ fontSize: FontSizes.size14 }}>{item.hs_attachmenttype}</span>; }, onColumnClick: this._onColumnClick },  
     
       {key: 'createdby', name: 'Created by', fieldName: 'createdby', minWidth: 100, maxWidth: 200, isResizable: true , data: 'number',
-      onRender: (item: IDetailsListItem) => {return <span>{item.createdby}</span>; }, onColumnClick: this._onColumnClick },     
+      onRender: (item: IDetailsListItem) => {return <span style={{ fontSize: FontSizes.size14 }}>{item.createdby}</span>; }, onColumnClick: this._onColumnClick },     
 
-      {key: 'createdon', name: 'Created On', fieldName: 'createdon',minWidth: 300, maxWidth: 300, isResizable: true, data: 'number',
-      onRender: (item: IDetailsListItem) => {return <span>{this.ConvertDateTime(item.createdon)}</span>; }, onColumnClick: this._onColumnClick }, 
+      {key: 'createdon', name: 'Created on', fieldName: 'createdon',minWidth: 100, maxWidth: 200, isResizable: true, data: 'number',
+      onRender: (item: IDetailsListItem) => {return <span style={{ fontSize: FontSizes.size14 }}>{this.ConvertDateTime(item.createdon)}</span>; }, onColumnClick: this._onColumnClick }, 
    ];    
           
 
