@@ -4,7 +4,7 @@
      * Used on the Main form for SCAN Person
      */
     export class Main {
-        public static OnLoad(_: Xrm.Events.EventContext): void {
+        public static OnLoad(eventContext: Xrm.Events.EventContext): void {
             document.addEventListener('create-referral', (e) => {
                 const referralType = (e as any).detail.referralType;
                 const control = (e as any).detail.control;
@@ -16,6 +16,9 @@
                     Main.GetPersonDetails(personId);
                 }
             });
+
+            const formContext = eventContext.getFormContext();
+            this.HidePersonDetailsSection(formContext);
         }
 
         /**
@@ -61,7 +64,7 @@
         }
 
         /**
-         * 
+         * Navigate to the new form referral form
          * @param personDetails Serialised Person Details object from ICMS
          */
         private static NavigateToNewReferralForm(personDetails: any) {
@@ -81,6 +84,27 @@
             });
 
             Xrm.Utility.closeProgressIndicator();
+        }
+
+        /**
+         * Hide the 'Person Details' section based on the selected 'Person Category' value on the 'Contact Information' section.
+         * If the value is not 'Client' then hide the form. We want the user to be forced to create a 'Client' via the Person Search function.
+         * For exist 'Client' Person Category type bought across from ICMS we want to display the 'Person Detail' section.
+         * @param formContext
+         */
+        private static HidePersonDetailsSection(formContext: Xrm.FormContext) {
+            const selectedPersonCategory: string = formContext.getAttribute('hs_personcategory')?.getValue();
+            const clientPersonCategoryGuid = '626cab29-9b6d-ea11-a811-000d3ad1972a';
+            
+            if (selectedPersonCategory !== clientPersonCategoryGuid) {
+                const summaryTab = formContext.ui.tabs.get("SUMMARY_TAB");
+                if (!!summaryTab) {
+                    const personDetailsSection: Xrm.Controls.Section = summaryTab.sections.get('PersonDetails');
+                    if (!!personDetailsSection) {
+                        personDetailsSection.setVisible(false);
+                    }
+                }
+            }
         }
     }
 }
