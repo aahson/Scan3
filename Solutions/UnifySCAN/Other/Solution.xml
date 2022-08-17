@@ -91,6 +91,7 @@
       <RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
       <RootComponent type="1" schemaName="hs_outcome" behavior="1" />
       <RootComponent type="1" schemaName="hs_portalteammembership" behavior="1" />
+      <RootComponent type="1" schemaName="hs_personcategory" behavior="1" />
       <RootComponent type="1" schemaName="hs_recommendation" behavior="1" />
       <RootComponent type="1" schemaName="hs_recommendationdetail" behavior="0" />
       <RootComponent type="1" schemaName="hs_teammeetingplan" behavior="1" />
@@ -105,7 +106,7 @@
       <RootComponent type="9" schemaName="hs_role" behavior="0" />
       <RootComponent type="9" schemaName="hs_yesnoonly" behavior="0" />
       <RootComponent type="9" schemaName="hs_scheduleuntil" behavior="0" />
-	  <RootComponent type="20" id="{0b2c45b1-7a14-ed11-b83d-002248151f6d}" behavior="0" />
+	    <RootComponent type="20" id="{0b2c45b1-7a14-ed11-b83d-002248151f6d}" behavior="0" />
       <RootComponent type="20" id="{564dcd6b-575f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="20" id="{69e714e7-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="20" id="{b8a54985-5d5f-ea11-a811-000d3acacf4a}" behavior="0" />
