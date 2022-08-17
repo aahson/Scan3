@@ -25,6 +25,7 @@
     <RolePrivilege name="prvCreatehs_attachment" level="Global" />
     <RolePrivilege name="prvCreatehs_InformationRecord" level="Global" />
     <RolePrivilege name="prvCreatehs_involvedperson" level="Global" />
+    <RolePrivilege name="prvCreatehs_othercontactdetails" level="Global" />
     <RolePrivilege name="prvCreateIncident" level="Global" />
     <RolePrivilege name="prvCreatenew_bpf_5a92a9fed9a149a6bf7c478f2ce21854" level="Global" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
@@ -81,6 +82,7 @@
     <RolePrivilege name="prvReadhs_order" level="Global" />
     <RolePrivilege name="prvReadhs_ordertype" level="Global" />
     <RolePrivilege name="prvReadhs_organisationtype" level="Global" />
+    <RolePrivilege name="prvReadhs_othercontactdetails" level="Global" />
     <RolePrivilege name="prvReadhs_outcome" level="Global" />
     <RolePrivilege name="prvReadhs_outcometype" level="Global" />
     <RolePrivilege name="prvReadhs_parameter" level="Global" />
@@ -123,6 +125,7 @@
     <RolePrivilege name="prvWritehs_attachment" level="Basic" />
     <RolePrivilege name="prvWritehs_ConditionsAddressed" level="Local" />
     <RolePrivilege name="prvWritehs_InformationRecord" level="Global" />
+    <RolePrivilege name="prvWritehs_othercontactdetails" level="Global" />
     <RolePrivilege name="prvWriteIncident" level="Global" />
     <RolePrivilege name="prvWritenew_bpf_5a92a9fed9a149a6bf7c478f2ce21854" level="Global" />
     <RolePrivilege name="prvWriteSharePointData" level="Global" />
