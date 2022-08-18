@@ -11,6 +11,15 @@
           <columns>
             <column width="100%" id="0">
               <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{b44b4cc5-34a5-4fb5-a495-7fca23556eef}" labelid="{13c3dfda-7936-4aa0-8c9d-ebfe317d815a}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{89575e66-44ce-4527-a420-d29bc39704aa}" showlabel="true" locklevel="0" labelid="{70bc29cc-4dfe-487b-afe7-42ef51dd109e}" ordinalvalue="10000">
+                        <control id="hs_purpose" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hs_purpose" disabled="false" uniqueid="{962b834c-8a33-6d26-c7ab-ead5877578a5}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
                 <section name="null_section_6" id="5197bc92-0447-4949-8b92-a1cc5e0851f3" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5429cebe-e834-4959-b2de-84315d5aded2}" ordinalvalue="3">
                   <rows>
                     <row>
