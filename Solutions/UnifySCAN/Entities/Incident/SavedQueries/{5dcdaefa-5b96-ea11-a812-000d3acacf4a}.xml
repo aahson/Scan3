@@ -13,7 +13,6 @@
           <cell name="hs_managingcssc" width="100" />
           <cell name="hs_referringagency" width="100" />
           <cell name="statuscode" width="150" />
-          <cell name="hs_statusdetails" width="100" />
           <cell name="createdon" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="hs_emergencyscanteammeetingrequested" width="100" />
           <cell name="ticketnumber" width="150" />
@@ -43,7 +42,6 @@
               <condition attribute="hs_approvingperson" operator="eq" value="{5a283201-1d64-ea11-a811-000d3acacf4a}" uiname="Portal User" uitype="contact" />
             </filter>
           </filter>
-          <attribute name="hs_statusdetails" />
           <attribute name="incidentid" />
         </entity>
       </fetch>
