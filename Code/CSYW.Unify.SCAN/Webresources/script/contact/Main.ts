@@ -93,18 +93,24 @@
          * @param formContext
          */
         private static HidePersonDetailsSection(formContext: Xrm.FormContext) {
-            const selectedPersonCategory: string = formContext.getAttribute('hs_personcategory')?.getValue();
-            const clientPersonCategoryGuid = '626cab29-9b6d-ea11-a811-000d3ad1972a';
-            
-            if (selectedPersonCategory !== clientPersonCategoryGuid) {
-                const summaryTab = formContext.ui.tabs.get("SUMMARY_TAB");
-                if (!!summaryTab) {
-                    const personDetailsSection: Xrm.Controls.Section = summaryTab.sections.get('PersonDetails');
-                    if (!!personDetailsSection) {
-                        personDetailsSection.setVisible(false);
-                    }
+            const selectedPersonCategories: Array<any> = formContext.getAttribute('hs_personcategory')?.getValue();
+            if (!!selectedPersonCategories) {
+                const selectedPersonCategory: string = selectedPersonCategories.length > 0 ? selectedPersonCategories[0].id.toLowerCase() : null;
+                const clientPersonCategoryGuid = '{626cab29-9b6d-ea11-a811-000d3ad1972a}';
+
+                if (selectedPersonCategory === clientPersonCategoryGuid) {
+                    return;
                 }
             }
+
+            const summaryTab = formContext.ui.tabs.get("SUMMARY_TAB");
+            if (!!summaryTab) {
+                const personDetailsSection: Xrm.Controls.Section = summaryTab.sections.get('PersonDetails');
+                if (!!personDetailsSection) {
+                    personDetailsSection.setVisible(false);
+                }
+            }
+            
         }
     }
 }

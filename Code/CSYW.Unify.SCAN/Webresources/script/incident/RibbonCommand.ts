@@ -95,6 +95,7 @@
                     sessionStorage.removeItem('SearchEntityType');
                     sessionStorage.removeItem('SearchMode');
                     sessionStorage.removeItem('SearchTermName');
+                    sessionStorage.remoteItem('SearchTermPersonId');
                     sessionStorage.removeItem('SearchTermDateOfBirth');
                     sessionStorage.removeItem('SearchTermStreetAddress');
                     sessionStorage.removeItem('SearchTermSuburb');
