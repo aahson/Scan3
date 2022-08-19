@@ -226,11 +226,11 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{942bb39c-cd8d-46cb-b07d-65fade826bfd}" showlabel="true" locklevel="0" ordinalvalue="10007">
+                      <cell id="{8cd67724-3d0f-45b3-b659-bdd238ea8fd9}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10007">
                         <labels>
                           <label description="Primary Language" languagecode="1033" />
                         </labels>
-                        <control id="hs_primarylanguage" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_primarylanguage" disabled="true" />
+                        <control id="hs_primarylanguagesid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_primarylanguagesid" disabled="true" />
                       </cell>
                     </row>
                     <row>
