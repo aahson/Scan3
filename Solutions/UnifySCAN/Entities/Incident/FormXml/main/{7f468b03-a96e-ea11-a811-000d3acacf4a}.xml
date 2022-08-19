@@ -459,14 +459,16 @@
       <events>
         <event name="onload" application="true" active="true">
           <Handlers>
+            <Handler functionName="SectionVisibility" libraryName="hs_Case.SectionVisibility" handlerUniqueId="{00a4e748-9183-e116-baa3-75ac56152ba4}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Removed" />
+            <Handler functionName="Unify.SCAN.Case.TabAndSectionVisibility" libraryName="hs_scan.js" handlerUniqueId="{680cf0c6-d617-4a6b-85c0-f055a0ddf654}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Added" />
             <Handler functionName="Unify.SCAN.Case.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{5d15b948-e3ed-8363-8589-4aa4c6ca4011}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="4" solutionaction="Added" />
           </Handlers>
         </event>
         <event name="onchange" application="false" active="false" attribute="header_statuscode" solutionaction="Removed" />
-        <event name="onsave" application="true" active="true" solutionaction="Modified">
+        <event name="onsave" application="false" active="false">
           <Handlers>
             <Handler functionName="SectionVisibility" libraryName="hs_Case.SectionVisibility" handlerUniqueId="{5b1908e9-e769-3276-994b-48e1a44b2d5b}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Removed" />
-            <Handler functionName="SectionVisibility" libraryName="hs_Case.SectionVisibility" handlerUniqueId="{2360b076-b7b3-40bd-8752-47689b48ddec}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Added" />
+            <Handler functionName="Unify.SCAN.Case.TabAndSectionVisibility" libraryName="hs_scan.js" handlerUniqueId="{1a556b4c-0f13-46bc-9dd0-b56e51770642}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Added" />
           </Handlers>
         </event>
       </events>
