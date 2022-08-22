@@ -28,6 +28,7 @@ stages:
     - powershell: |
        $tag = "SCAN-1.0.0.$(Build.BuildId)_$(Build.BuildNumber)"
        Write-Host "Tagging Build: $tag"
+       git status
        git tag "$tag"
        git push origin "$tag"
       displayName: Tag unify-portal repo
