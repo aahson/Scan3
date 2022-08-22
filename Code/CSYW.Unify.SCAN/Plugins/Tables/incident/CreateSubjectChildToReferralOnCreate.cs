@@ -48,7 +48,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
                 "firstname", "lastname", "hs_birthdate", 
                 "hs_birthdateconfidence", "hs_estimatedage", "hs_sexreference", 
                 "hs_currenteducationcentre", "hs_indigenousstatus", "hs_ethnicity", 
-                "hs_primaryaddress");
+                "hs_primaryaddress", "hs_primarylanguagesid");
 
             var contactsFound = service.RetrieveMultiple(queryExpression);
 
@@ -62,14 +62,13 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
 
             var clonedIncident = CloneReferralForShellCase(target);
 
-            CopyPersonDetailsToIncident(clonedIncident, contact, service);
-
+            CopyPersonDetailsToIncident(clonedIncident, contact, service, tracingService);
             
             service.Create(clonedIncident);
         }
 
         // todo: do early bound class for contact/person
-        private static void CopyPersonDetailsToIncident(Incident clonedIncident, Entity contact, IOrganizationService service)
+        private static void CopyPersonDetailsToIncident(Incident clonedIncident, Entity contact, IOrganizationService service, ITracingService tracingService)
         {
             clonedIncident.hs_SubjectChild = new EntityReference("contact", contact.Id);
 
@@ -128,8 +127,12 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
                 }
             }
 
-            // todo: require mapping between two different entities, potential of non-existence
-            // clonedIncident.hs_PrimaryLanguage = Utility.GetAttrEntityReferenceValue(contact, "hs_primarylanguage");
+            if (contact.Contains("hs_primarylanguagesid"))
+            {
+                var primaryLanguageIdEntityReference = Utility.GetAttrEntityReferenceValue(contact, "hs_primarylanguagesid");
+                tracingService.Trace($"Primary Language name: {primaryLanguageIdEntityReference?.Name}");
+                clonedIncident.hs_PrimaryLanguage = primaryLanguageIdEntityReference;
+            }
         }
 
         private static Incident CloneReferralForShellCase(Entity target)
