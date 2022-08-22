@@ -22,7 +22,7 @@ stages:
   - job: PortalConfig
     displayName: Package Portal Config for SCAN
     steps:
-    - checkout: git://Unify/unify-portal@develop-scan
+    - checkout: git://Unify/unify-portal@refs/heads/develop-scan
       persistCredentials: true
     
     - powershell: |
