@@ -10,12 +10,15 @@
         }
 
         /**
-         *On Approve set DCSYW user to current user
+         * On Approve set DCSYW user to current user
+         * Also, auto populate the ApprovedDate to today.
+         * On unapproving, clear the date field.
          * @param executionContext
          */
         private static SetDCSYWApprover(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             let hs_approve: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approve");
+
             //Check form type is create
             if (hs_approve.getValue()) {
                 let hs_approvinginternaluser: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approvinginternaluser");
@@ -27,6 +30,12 @@
                 currentUserLookup[0].name = userSettings.userName;
                 currentUserLookup[0].entityType = "systemuser";
                 hs_approvinginternaluser.setValue(currentUserLookup);
+
+                formContext.getAttribute("hs_approveddate").setValue(new Date());
+            }
+            else
+            {
+                formContext.getAttribute("hs_approveddate").setValue(null);
             }
         }
 
