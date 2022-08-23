@@ -164,6 +164,7 @@ namespace Unify.SCAN {
                 this.setTabVisibility(formContext, "Information_Tab", false);                   // Hide "Referral Information" tab.
                 this.setTabVisibility(formContext, "tab_17", false);                            // Hide "Information Forms" tab.
                 this.setTabVisibility(formContext, "tab_18", false);                            // Hide "Recommendations" tab.
+                this.setTabVisibility(formContext, "tab_19", false);                            // Hide "Documents" tab.
                 this.setTabVisibility(formContext, "Completion_Tab", false);                    // Hide "Submit for Approval" tab.
 
                 // See User Story #38441.
