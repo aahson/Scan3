@@ -130,6 +130,7 @@
     <AppModuleComponent type="1" schemaName="hs_teammeetingplan" />
     <AppModuleComponent type="60" id="{698d7704-7823-418f-b381-0b698ab60924}" />
     <AppModuleComponent type="60" id="{e4b9a14a-3b5f-ea11-a811-000d3acacf4a}" />
+    <AppModuleComponent type="60" id="{472bbca4-7424-ed11-9db1-002248145c7c}" />
     <AppModuleComponent type="1" schemaName="hs_portalteammembership" />
     <AppModuleComponent type="1" schemaName="systemuser" />
     <AppModuleComponent type="1" schemaName="msdyn_workorder" />
