@@ -132,11 +132,9 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
 
         public void AddRecommendationsFromCase(EarlyBoundClasses.hs_agendaitem aItem)
         {
-
-            Guid caseReference = aItem.hs_Case.Id;
-
-            if (caseReference != null)
+            if (aItem.hs_Case != null)
             {
+                Guid caseReference = aItem.hs_Case.Id;
                 QueryExpression query = new QueryExpression
                 {
                     EntityName = "hs_recommendation",
