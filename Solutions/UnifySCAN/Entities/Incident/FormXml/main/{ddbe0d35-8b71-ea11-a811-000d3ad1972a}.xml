@@ -53,10 +53,38 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_15" id="756ba2d3-327f-455c-b3f0-196ca1121f9c" IsUserDefined="0" locklevel="0" showlabel="true" labelid="{2815d65f-c9cb-4f86-9c13-d9589809dd19}" expanded="true" ordinalvalue="3">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="Review_Section" id="96558318-8acc-42b3-bab0-f5cebb7296fc" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="1">
+                  <rows>
+                    <row>
+                      <cell id="{ced61b0e-f0cb-4fd4-9da3-7541a0e4f35a}" showlabel="true" locklevel="0" rowspan="3" labelid="{ce7a1b1a-76d7-4ca1-9eaa-cae30b3e2ca2}" ordinalvalue="10001" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{344cfe08-ea03-44a9-bdea-8eac2107b3f3}" showlabel="true" locklevel="0" labelid="{8b0b3f4d-cd58-49f6-8f94-24036d0307cc}" colspan="1" rowspan="1" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="Return to Submitter" languagecode="1033" />
+                        </labels>
+                        <control id="hs_returntosubmitter" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="hs_returntosubmitter" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="ReviewSection2" id="ef5c753a-78ac-4279-aaa2-7e9e20689c01" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="2" solutionaction="Removed" />
+                <section name="Approver_Section" id="38759830-f553-44d3-a3ec-082322e5e64b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{b0c1e8cf-f15b-474d-9a57-6b044e62de9f}" ordinalvalue="2" solutionaction="Modified" />
+              </sections>
+            </column>
+          </columns>
+        </tab>
       </tabs>
       <Navigation>
         <NavBar />
       </Navigation>
+      <events>
+        <event name="onchange" application="false" active="false" attribute="header_statuscode" solutionaction="Removed" />
+      </events>
     </form>
     <LocalizedNames>
       <LocalizedName description="SCAN Team Referral Approval Form - Portal" languagecode="1033" />
