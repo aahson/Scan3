@@ -103,16 +103,16 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
             {
                 var addressReference = contact.GetAttributeValue<EntityReference>("hs_primaryaddress");
                 clonedIncident.hs_PrimaryAddress = addressReference;
-                var address = service.Retrieve("hs_address", addressReference.Id, new ColumnSet("hs_addressline1", "hs_suburb", "hs_postcode"));
+                var address = service.Retrieve("hs_address", addressReference.Id, new ColumnSet("hs_fulladdress", "hs_suburb_householdaddress_1", "hs_postcode"));
 
-                if (address.Contains("hs_addressline1"))
+                if (address.Contains("hs_fulladdress"))
                 {
-                    clonedIncident.hs_StreetAddress = address.GetAttributeValue<string>("hs_addressline1");
+                    clonedIncident.hs_StreetAddress = address.GetAttributeValue<string>("hs_fulladdress");
                 }
 
-                if (address.Contains("hs_suburb"))
+                if (address.Contains("hs_suburb_householdaddress_1"))
                 {
-                    clonedIncident.hs_SuburbTown = address.GetAttributeValue<EntityReference>("hs_suburb")?.Name;
+                    clonedIncident.hs_SuburbTown = address.GetAttributeValue<string>("hs_suburb_householdaddress_1");
                 }
 
                 if (address.Contains("hs_postcode"))
