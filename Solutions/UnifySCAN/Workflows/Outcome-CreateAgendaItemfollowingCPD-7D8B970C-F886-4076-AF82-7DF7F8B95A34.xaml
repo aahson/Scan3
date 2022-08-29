@@ -343,6 +343,40 @@
                       <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;CreateStep3_localParameter&quot;)]" Value="[CreatedEntities(&quot;CreateStep3_localParameter#Temp&quot;)]" />
                       <Persist />
                     </Sequence>
+                    <Sequence DisplayName="ChildWorkflowStep8">
+                      <Sequence.Variables>
+                        <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Default="[New Dictionary(Of System.String, System.Object)]" Name="ChildWorkflowStep8_1" />
+                      </Sequence.Variables>
+                      <mxswa:StartChildWorkflow DisplayName="ChildWorkflowStep8" EntityId="[CreatedEntities(&quot;CreateStep3_localParameter&quot;).Id]" EntityName="hs_agendaitem" InputParameters="[ChildWorkflowStep8_1]" WorkflowId="c9a79fb2-b198-4943-b926-19453f289770" />
+                    </Sequence>
+                    <Persist />
+                    <Sequence DisplayName="UpdateStep10">
+                      <Sequence.Variables>
+                        <Variable x:TypeArguments="x:Object" Name="UpdateStep10_1" />
+                      </Sequence.Variables>
+                      <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;)]" Value="[New Entity(&quot;incident&quot;)]" />
+                      <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;).Id]" Value="[InputEntities(&quot;related_hs_case#incident&quot;).Id]" />
+                      <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
+                        <mxswa:ActivityReference.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
+                          <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.Boolean, "True" }]</InArgument>
+                          <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
+                            <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:Boolean" />
+                          </InArgument>
+                          <OutArgument x:TypeArguments="x:Object" x:Key="Result">[UpdateStep10_1]</OutArgument>
+                        </mxswa:ActivityReference.Arguments>
+                      </mxswa:ActivityReference>
+                      <mxswa:SetEntityProperty Attribute="hs_scanreview" Entity="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;)]" EntityName="incident" Value="[UpdateStep10_1]">
+                        <mxswa:SetEntityProperty.TargetType>
+                          <InArgument x:TypeArguments="s:Type">
+                            <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:Boolean" />
+                          </InArgument>
+                        </mxswa:SetEntityProperty.TargetType>
+                      </mxswa:SetEntityProperty>
+                      <mxswa:UpdateEntity DisplayName="UpdateStep10" Entity="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;)]" EntityName="incident" />
+                      <Assign x:TypeArguments="mxs:Entity" To="[InputEntities(&quot;related_hs_case#incident&quot;)]" Value="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;)]" />
+                      <Persist />
+                    </Sequence>
                   </sco:Collection>
                 </mxswa:ActivityReference.Properties>
               </mxswa:ActivityReference>
@@ -617,7 +651,7 @@
                           </InArgument>
                         </mxswa:SetEntityProperty.TargetType>
                       </mxswa:SetEntityProperty>
-                      <mxswa:GetEntityProperty Attribute="hs_managingcssc" Entity="[InputEntities(&quot;related_hs_agendaitem#hs_agendaitem&quot;)]" EntityName="hs_agendaitem" Value="[CreateStep6_14]">
+                      <mxswa:GetEntityProperty Attribute="hs_managingcssc" Entity="[InputEntities(&quot;related_hs_case#incident&quot;)]" EntityName="incident" Value="[CreateStep6_14]">
                         <mxswa:GetEntityProperty.TargetType>
                           <InArgument x:TypeArguments="s:Type">
                             <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="mxs:EntityReference" />
@@ -686,6 +720,40 @@
                       <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;CreateStep6_localParameter&quot;)]" Value="[CreatedEntities(&quot;CreateStep6_localParameter#Temp&quot;)]" />
                       <Persist />
                     </Sequence>
+                    <Sequence DisplayName="ChildWorkflowStep9">
+                      <Sequence.Variables>
+                        <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Default="[New Dictionary(Of System.String, System.Object)]" Name="ChildWorkflowStep9_1" />
+                      </Sequence.Variables>
+                      <mxswa:StartChildWorkflow DisplayName="ChildWorkflowStep9" EntityId="[CreatedEntities(&quot;CreateStep6_localParameter&quot;).Id]" EntityName="hs_agendaitem" InputParameters="[ChildWorkflowStep9_1]" WorkflowId="c9a79fb2-b198-4943-b926-19453f289770" />
+                    </Sequence>
+                    <Persist />
+                    <Sequence DisplayName="UpdateStep11">
+                      <Sequence.Variables>
+                        <Variable x:TypeArguments="x:Object" Name="UpdateStep11_1" />
+                      </Sequence.Variables>
+                      <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;)]" Value="[New Entity(&quot;incident&quot;)]" />
+                      <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;).Id]" Value="[InputEntities(&quot;related_hs_case#incident&quot;).Id]" />
+                      <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
+                        <mxswa:ActivityReference.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
+                          <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.Boolean, "True" }]</InArgument>
+                          <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
+                            <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:Boolean" />
+                          </InArgument>
+                          <OutArgument x:TypeArguments="x:Object" x:Key="Result">[UpdateStep11_1]</OutArgument>
+                        </mxswa:ActivityReference.Arguments>
+                      </mxswa:ActivityReference>
+                      <mxswa:SetEntityProperty Attribute="hs_scanreview" Entity="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;)]" EntityName="incident" Value="[UpdateStep11_1]">
+                        <mxswa:SetEntityProperty.TargetType>
+                          <InArgument x:TypeArguments="s:Type">
+                            <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:Boolean" />
+                          </InArgument>
+                        </mxswa:SetEntityProperty.TargetType>
+                      </mxswa:SetEntityProperty>
+                      <mxswa:UpdateEntity DisplayName="UpdateStep11" Entity="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;)]" EntityName="incident" />
+                      <Assign x:TypeArguments="mxs:Entity" To="[InputEntities(&quot;related_hs_case#incident&quot;)]" Value="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;)]" />
+                      <Persist />
+                    </Sequence>
                   </sco:Collection>
                 </mxswa:ActivityReference.Properties>
               </mxswa:ActivityReference>
@@ -697,39 +765,5 @@
         <x:Boolean x:Key="ContainsElseBranch">False</x:Boolean>
       </mxswa:ActivityReference.Properties>
     </mxswa:ActivityReference>
-    <Sequence DisplayName="UpdateStep7: Update Case">
-      <Sequence.Variables>
-        <Variable x:TypeArguments="x:Object" Name="UpdateStep7_1" />
-      </Sequence.Variables>
-      <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;)]" Value="[New Entity(&quot;incident&quot;)]" />
-      <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;).Id]" Value="[InputEntities(&quot;related_hs_case#incident&quot;).Id]" />
-      <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
-        <mxswa:ActivityReference.Arguments>
-          <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
-          <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.Boolean, "True" }]</InArgument>
-          <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
-            <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:Boolean" />
-          </InArgument>
-          <OutArgument x:TypeArguments="x:Object" x:Key="Result">[UpdateStep7_1]</OutArgument>
-        </mxswa:ActivityReference.Arguments>
-      </mxswa:ActivityReference>
-      <mxswa:SetEntityProperty Attribute="hs_scanreview" Entity="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;)]" EntityName="incident" Value="[UpdateStep7_1]">
-        <mxswa:SetEntityProperty.TargetType>
-          <InArgument x:TypeArguments="s:Type">
-            <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:Boolean" />
-          </InArgument>
-        </mxswa:SetEntityProperty.TargetType>
-      </mxswa:SetEntityProperty>
-      <mxswa:UpdateEntity DisplayName="UpdateStep7" Entity="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;)]" EntityName="incident" />
-      <Assign x:TypeArguments="mxs:Entity" To="[InputEntities(&quot;related_hs_case#incident&quot;)]" Value="[CreatedEntities(&quot;related_hs_case#incident#Temp&quot;)]" />
-      <Persist />
-    </Sequence>
-    <Sequence DisplayName="ChildWorkflowStep8">
-      <Sequence.Variables>
-        <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Default="[New Dictionary(Of System.String, System.Object)]" Name="ChildWorkflowStep8_1" />
-      </Sequence.Variables>
-      <mxswa:StartChildWorkflow DisplayName="ChildWorkflowStep8" EntityId="[InputEntities(&quot;related_hs_agendaitem#hs_agendaitem&quot;).Id]" EntityName="hs_agendaitem" InputParameters="[ChildWorkflowStep8_1]" WorkflowId="c9a79fb2-b198-4943-b926-19453f289770" />
-    </Sequence>
-    <Persist />
   </mxswa:Workflow>
 </Activity>
