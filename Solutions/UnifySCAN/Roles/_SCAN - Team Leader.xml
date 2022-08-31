@@ -30,6 +30,7 @@
 		<RolePrivilege name="prvCreatenew_bpf_5a92a9fed9a149a6bf7c478f2ce21854" level="Global" />
 		<RolePrivilege name="prvCreateSharePointData" level="Global" />
 		<RolePrivilege name="prvCreateSharePointDocumentLocation" level="Global" />
+		<RolePrivilege name="prvCreatehs_attendance" level="Global" />
 		<RolePrivilege name="prvReadAccount" level="Global" />
 		<RolePrivilege name="prvReadActivity" level="Global" />
 		<RolePrivilege name="prvReadAdx_webrole" level="Global" />
