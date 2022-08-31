@@ -29,9 +29,9 @@
           <Variable x:TypeArguments="x:Boolean" Default="False" Name="ConditionBranchStep13_condition" />
           <Variable x:TypeArguments="x:Object" Name="ConditionBranchStep13_1" />
           <Variable x:TypeArguments="x:Object" Name="ConditionBranchStep13_2" />
-          <Variable x:TypeArguments="x:Boolean" Default="False" Name="ConditionBranchStep18_condition" />
-          <Variable x:TypeArguments="x:Object" Name="ConditionBranchStep18_1" />
-          <Variable x:TypeArguments="x:Object" Name="ConditionBranchStep18_2" />
+          <Variable x:TypeArguments="x:Boolean" Default="False" Name="ConditionBranchStep17_condition" />
+          <Variable x:TypeArguments="x:Object" Name="ConditionBranchStep17_1" />
+          <Variable x:TypeArguments="x:Object" Name="ConditionBranchStep17_2" />
         </sco:Collection>
         <sco:Collection x:TypeArguments="Activity" x:Key="Activities">
           <mxswa:GetEntityProperty Attribute="hs_scheduleuntil" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_teammeetingplan" Value="[ConditionBranchStep2_1]">
