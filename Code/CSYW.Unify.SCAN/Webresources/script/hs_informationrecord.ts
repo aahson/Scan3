@@ -32,6 +32,11 @@
                 hs_approvinginternaluser.setValue(currentUserLookup);
 
                 formContext.getAttribute("hs_approveddate").setValue(new Date());
+
+                // Ensure the field value will be submitted. Remove the 'disabled' attribute
+                var dateEl = document.querySelector("input[data-id='hs_approveddate.fieldControl-date-time-input']");
+                if (!dateEl) return;
+                dateEl.removeAttribute('disabled');
             }
             else
             {
