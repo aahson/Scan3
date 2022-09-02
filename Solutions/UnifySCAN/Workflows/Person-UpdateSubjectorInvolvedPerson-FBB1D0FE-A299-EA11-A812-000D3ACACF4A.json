@@ -34,7 +34,7 @@
         }
       },
       "triggers": {
-        "When_a_record_is_created,_updated_or_deleted": {
+        "When_SCAN_Client_Person_record_added_or_modified": {
           "metadata": {
             "operationMetadataId": "84ed1424-fb3c-4996-a7f7-259e1ce8e648"
           },
@@ -49,58 +49,16 @@
               "subscriptionRequest/message": 4,
               "subscriptionRequest/entityname": "contact",
               "subscriptionRequest/scope": 4,
-              "subscriptionRequest/filterexpression": "_hs_currentscansubjectcase_value ne null or contains(hs_supportlevels, 'SCAN')"
+              "subscriptionRequest/filterexpression": "(\n    _hs_currentscansubjectcase_value ne null or\n    contains(hs_supportlevels, 'SCAN')\n) and\nhs_personid ne null and \nhs_partyidstring ne null and\nstatecode eq 0"
             },
             "authentication": "@parameters('$authentication')"
           }
         }
       },
       "actions": {
-        "Condition": {
-          "actions": {},
-          "runAfter": {},
-          "else": {
-            "actions": {
-              "Terminate": {
-                "runAfter": {},
-                "metadata": {
-                  "operationMetadataId": "8a2ef032-7a45-464f-a029-c0274656d274"
-                },
-                "type": "Terminate",
-                "inputs": {
-                  "runStatus": "Cancelled"
-                }
-              }
-            }
-          },
-          "expression": {
-            "and": [
-              {
-                "not": {
-                  "equals": [
-                    "@triggerOutputs()?['body/hs_personid']",
-                    "@null"
-                  ]
-                }
-              },
-              {
-                "not": {
-                  "equals": [
-                    "@triggerOutputs()?['body/hs_partyidstring']",
-                    "@null"
-                  ]
-                }
-              }
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "abcda202-2f1f-4fc6-be32-e6ae86f97070"
-          },
-          "type": "If"
-        },
-        "Get_All_Subject_Child_Cases_for_Person": {
+        "Get_active_Subject_Child_cases_for_person": {
           "runAfter": {
-            "Condition_2": [
+            "Get_person's_primary_address": [
               "Succeeded"
             ]
           },
@@ -116,70 +74,69 @@
             },
             "parameters": {
               "entityName": "incidents",
-              "$filter": "_hs_subjectchild_value eq @{triggerOutputs()?['body/contactid']}"
+              "$filter": "_hs_subjectchild_value eq @{triggerOutputs()?['body/contactid']} and\nstatecode eq 0"
             },
             "authentication": "@parameters('$authentication')"
           }
         },
-        "Apply_to_each_2": {
-          "foreach": "@outputs('Get_All_Subject_Child_Cases_for_Person')?['body/value']",
+        "Update_each_Subject_Child": {
+          "foreach": "@outputs('Get_active_Subject_Child_cases_for_person')?['body/value']",
           "actions": {
-            "Subject_Case_is_Active": {
-              "actions": {
-                "Update_Subject_Child_Case_Record": {
-                  "runAfter": {},
-                  "metadata": {
-                    "operationMetadataId": "f7f1bffb-a620-4f70-9397-704b07cb4bd6"
-                  },
-                  "type": "OpenApiConnection",
-                  "inputs": {
-                    "host": {
-                      "connectionName": "shared_commondataservice",
-                      "operationId": "PatchItem_V2",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-                    },
-                    "parameters": {
-                      "dataset": "default.cds",
-                      "table": "incidents",
-                      "id": "@items('Apply_to_each_2')?['incidentid']",
-                      "item/_customerid_type": "",
-                      "item/hs_estimatedage": "@triggerOutputs()?['body/hs_estimatedage']",
-                      "item/hs_birthdate": "@triggerOutputs()?['body/hs_birthdate']",
-                      "item/hs_personid": "@triggerOutputs()?['body/hs_personid']",
-                      "item/hs_postcodetext": "@outputs('Get_Address')?['body/hs_postcode']",
-                      "item/hs_streetaddress": "@outputs('Get_Address')?['body/hs_name']",
-                      "item/hs_childfirstname": "@triggerOutputs()?['body/firstname']",
-                      "item/hs_subjectfullname": "@triggerOutputs()?['body/fullname']",
-                      "item/hs_childsurname": "@triggerOutputs()?['body/lastname']",
-                      "item/hs_suburbtown": "@outputs('Get_Address')?['body/_hs_suburb_value']",
-                      "item/_hs_managingcssc_value": "@triggerOutputs()?['body/_hs_childsafetyservicecentre_value']",
-                      "item/_hs_dateofbirthconfidence_value": "@triggerOutputs()?['body/_hs_birthdateconfidence_value']",
-                      "item/_hs_ethnicity_value": "@triggerOutputs()?['body/_hs_ethnicity_value']",
-                      "item/_hs_indigenousstatus_value": "@triggerOutputs()?['body/_hs_indigenousstatus_value']",
-                      "item/_ownerid_type": "",
-                      "item/_hs_primaryaddress_value": "@triggerOutputs()?['body/_hs_primaryaddress_value']",
-                      "item/_hs_primarylanguage_value": "@triggerOutputs()?['body/_hs_primarylanguagereference_value']",
-                      "item/_hs_genderreference_value": "@triggerOutputs()?['body/_hs_sexreference_value']"
-                    },
-                    "authentication": "@parameters('$authentication')"
-                  }
-                }
-              },
+            "Case": {
               "runAfter": {},
-              "expression": {
-                "equals": [
-                  "@items('Apply_to_each_2')?['statecode']",
-                  0
+              "metadata": {
+                "operationMetadataId": "4858a62c-2ceb-41b7-8e40-96a00eb5a28f"
+              },
+              "type": "Compose",
+              "inputs": "@items('Update_each_Subject_Child')",
+              "description": "For debugging"
+            },
+            "Update_Subject_Child_Case_Record": {
+              "runAfter": {
+                "Case": [
+                  "Succeeded"
                 ]
               },
               "metadata": {
-                "operationMetadataId": "1e20e7ff-8472-4635-b12b-6eb9dcfec109"
+                "operationMetadataId": "f7f1bffb-a620-4f70-9397-704b07cb4bd6"
               },
-              "type": "If"
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataservice",
+                  "operationId": "PatchItem_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                },
+                "parameters": {
+                  "dataset": "default.cds",
+                  "table": "incidents",
+                  "id": "@items('Update_each_Subject_Child')?['incidentid']",
+                  "item/_customerid_type": "",
+                  "item/hs_estimatedage": "@triggerOutputs()?['body/hs_estimatedage']",
+                  "item/hs_birthdate": "@triggerOutputs()?['body/hs_birthdate']",
+                  "item/hs_personid": "@triggerOutputs()?['body/hs_personid']",
+                  "item/hs_postcodetext": "@outputs('Get_Address')?['body/hs_postcode']",
+                  "item/hs_streetaddress": "@outputs('Get_Address')?['body/hs_name']",
+                  "item/hs_childfirstname": "@triggerOutputs()?['body/firstname']",
+                  "item/hs_subjectfullname": "@triggerOutputs()?['body/fullname']",
+                  "item/hs_childsurname": "@triggerOutputs()?['body/lastname']",
+                  "item/hs_suburbtown": "@outputs('Get_Address')?['body/hs_suburb_householdaddress_1']",
+                  "item/_hs_managingcssc_value": "@triggerOutputs()?['body/_hs_childsafetyservicecentre_value']",
+                  "item/_hs_dateofbirthconfidence_value": "@triggerOutputs()?['body/_hs_birthdateconfidence_value']",
+                  "item/_hs_ethnicity_value": "@triggerOutputs()?['body/_hs_ethnicity_value']",
+                  "item/_hs_indigenousstatus_value": "@triggerOutputs()?['body/_hs_indigenousstatus_value']",
+                  "item/_ownerid_type": "",
+                  "item/_hs_primaryaddress_value": "@triggerOutputs()?['body/_hs_primaryaddress_value']",
+                  "item/_hs_primarylanguage_value": "@triggerOutputs()?['body/_hs_primarylanguagesid_value']",
+                  "item/_hs_schoolorchildcarecentre_value": "@triggerOutputs()?['body/_hs_currenteducationcentre_value']",
+                  "item/_hs_genderreference_value": "@triggerOutputs()?['body/_hs_sexref_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
             }
           },
           "runAfter": {
-            "Get_All_Subject_Child_Cases_for_Person": [
+            "Get_active_Subject_Child_cases_for_person": [
               "Succeeded"
             ]
           },
@@ -188,7 +145,7 @@
           },
           "type": "Foreach"
         },
-        "Condition_2": {
+        "Get_person's_primary_address": {
           "actions": {
             "Get_Address": {
               "runAfter": {},
@@ -211,11 +168,7 @@
               }
             }
           },
-          "runAfter": {
-            "Condition": [
-              "Succeeded"
-            ]
-          },
+          "runAfter": {},
           "expression": {
             "not": {
               "equals": [
@@ -229,82 +182,57 @@
           },
           "type": "If"
         },
-        "Apply_to_each": {
-          "foreach": "@outputs('Get_All_Involved_People_Records_for_Person')?['body/value']",
+        "Update_each_Involved_Person": {
+          "foreach": "@outputs('Get_active_case_Involved_Persons_for_person')?['body/value']",
           "actions": {
-            "If_Case_is_Active": {
-              "actions": {
-                "Updated_Involved_Person_Record": {
-                  "runAfter": {},
-                  "metadata": {
-                    "operationMetadataId": "c290fe47-35b6-45b8-9822-9a5a394dba77"
-                  },
-                  "type": "OpenApiConnection",
-                  "inputs": {
-                    "host": {
-                      "connectionName": "shared_commondataservice",
-                      "operationId": "PatchItem_V2",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
-                    },
-                    "parameters": {
-                      "dataset": "default.cds",
-                      "table": "hs_involvedpersons",
-                      "id": "@items('Apply_to_each')?['hs_involvedpersonid']",
-                      "item/hs_address": "@outputs('Get_Address')?['body/hs_name']",
-                      "item/hs_dateofbirth": "@triggerOutputs()?['body/hs_birthdate']",
-                      "item/hs_estimatedage": "@triggerOutputs()?['body/hs_estimatedage']",
-                      "item/hs_name": "@triggerOutputs()?['body/fullname']",
-                      "item/hs_postcode": "@outputs('Get_Address')?['body/hs_postcode']",
-                      "item/_hs_dateofbirthconfidence_value": "@triggerOutputs()?['body/_hs_birthdateconfidence_value']",
-                      "item/_hs_ethnicity_value": "@triggerOutputs()?['body/_hs_ethnicity_value']",
-                      "item/_hs_indigenousstatus_value": "@triggerOutputs()?['body/_hs_indigenousstatus_value']",
-                      "item/_ownerid_type": "",
-                      "item/_hs_primarylanguage_value": "@triggerOutputs()?['body/_hs_primarylanguagereference_value']",
-                      "item/_hs_sex_value": "@triggerOutputs()?['body/_hs_sexreference_value']"
-                    },
-                    "authentication": "@parameters('$authentication')"
-                  }
-                }
+            "Involved_Person": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "582cb2d6-5ce1-4526-aee2-2d57f5647635"
               },
+              "type": "Compose",
+              "inputs": "@items('Update_each_Involved_Person')",
+              "description": "For debugging"
+            },
+            "Updated_Involved_Person_Record": {
               "runAfter": {
-                "Get_Case": [
+                "Involved_Person": [
                   "Succeeded"
                 ]
               },
-              "expression": {
-                "equals": [
-                  "@outputs('Get_Case')?['body/statecode']",
-                  0
-                ]
-              },
               "metadata": {
-                "operationMetadataId": "015b10a6-7c7b-4d7a-b167-12e5ea19814a"
-              },
-              "type": "If"
-            },
-            "Get_Case": {
-              "runAfter": {},
-              "metadata": {
-                "operationMetadataId": "074aac40-00d3-4e1c-aad8-866987cde04d"
+                "operationMetadataId": "c290fe47-35b6-45b8-9822-9a5a394dba77"
               },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
                   "connectionName": "shared_commondataservice",
-                  "operationId": "GetItem_V2",
+                  "operationId": "PatchItem_V2",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                 },
                 "parameters": {
                   "dataset": "default.cds",
-                  "table": "incidents",
-                  "id": "@items('Apply_to_each')?['_hs_case_value']"
+                  "table": "hs_involvedpersons",
+                  "id": "@items('Update_each_Involved_Person')?['hs_involvedpersonid']",
+                  "item/hs_address": "@outputs('Get_Address')?['body/hs_name']",
+                  "item/hs_dateofbirth": "@triggerOutputs()?['body/hs_birthdate']",
+                  "item/hs_estimatedage": "@triggerOutputs()?['body/hs_estimatedage']",
+                  "item/hs_name": "@triggerOutputs()?['body/fullname']",
+                  "item/hs_postcode": "@outputs('Get_Address')?['body/hs_postcode']",
+                  "item/hs_suburb": "@outputs('Get_Address')?['body/hs_suburb_householdaddress_1']",
+                  "item/_hs_dateofbirthconfidence_value": "@triggerOutputs()?['body/_hs_birthdateconfidence_value']",
+                  "item/_hs_ethnicity_value": "@triggerOutputs()?['body/_hs_ethnicity_value']",
+                  "item/_hs_indigenousstatus_value": "@triggerOutputs()?['body/_hs_indigenousstatus_value']",
+                  "item/_ownerid_type": "",
+                  "item/_hs_primarylanguage_value": "@triggerOutputs()?['body/_hs_primarylanguagesid_value']",
+                  "item/_hs_sex_value": "@triggerOutputs()?['body/_hs_sexref_value']"
                 },
                 "authentication": "@parameters('$authentication')"
               }
             }
           },
           "runAfter": {
-            "Get_All_Involved_People_Records_for_Person": [
+            "Get_active_case_Involved_Persons_for_person": [
               "Succeeded"
             ]
           },
@@ -313,9 +241,9 @@
           },
           "type": "Foreach"
         },
-        "Get_All_Involved_People_Records_for_Person": {
+        "Get_active_case_Involved_Persons_for_person": {
           "runAfter": {
-            "Condition_2": [
+            "Get_person's_primary_address": [
               "Succeeded"
             ]
           },
@@ -331,7 +259,7 @@
             },
             "parameters": {
               "entityName": "hs_involvedpersons",
-              "$filter": "_hs_person_value eq @{triggerOutputs()?['body/contactid']}"
+              "$filter": "_hs_person_value eq @{triggerOutputs()?['body/contactid']} and \n_hs_case_value ne null and\nstatecode eq 0"
             },
             "authentication": "@parameters('$authentication')"
           }
