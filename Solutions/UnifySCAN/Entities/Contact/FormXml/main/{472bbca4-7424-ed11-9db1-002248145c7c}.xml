@@ -2235,6 +2235,35 @@
               </labels>
               <control id="header_hs_alert" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hs_alert" disabled="true" />
             </cell>
+            <cell id="{feb62a46-38f3-41d0-b39c-28a7f4bd90c3}" showlabel="true" locklevel="0" labelid="{cd683156-d9a9-4480-abfa-cc75981e6c99}" colspan="1" rowspan="1">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{5aaacdf3-c4ff-477c-9be6-7883ead2f76c}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Preferred Name" languagecode="1033" />
+              </labels>
+              <control id="header_nickname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="nickname" disabled="true" />
+            </cell>
+            <cell id="{617e68d6-bdfe-4e3c-a717-0395e35a517d}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Person ID" languagecode="1033" />
+              </labels>
+              <control id="header_hs_personid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_personid" disabled="true" />
+            </cell>
+            <cell id="{38aa1598-4adf-42e2-8fa7-f2e3e1ccd8d7}" locklevel="1" colspan="1" rowspan="1">
+              <labels>
+                <label description="SENSITIVE" languagecode="1033" />
+              </labels>
+              <control id="header_hs_sensitive" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="hs_sensitive" disabled="true" />
+            </cell>
+            <cell id="{256c9815-cbf8-4337-a8a5-6c4e56690fe6}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Alert" languagecode="1033" />
+              </labels>
+              <control id="header_hs_alert" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hs_alert" disabled="true" />
+            </cell>
             <cell id="{feb62a46-38f3-41d0-b39c-28a7f4bd90c3}" showlabel="true" locklevel="0" labelid="{cd683156-d9a9-4480-abfa-cc75981e6c99}" colspan="1" rowspan="1" visible="false">
               <labels>
                 <label description="Owner" languagecode="1033" />
