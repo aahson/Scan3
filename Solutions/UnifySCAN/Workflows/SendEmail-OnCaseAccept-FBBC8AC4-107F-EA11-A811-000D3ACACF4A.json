@@ -104,7 +104,7 @@
               {
                 "name": "Crm Case Url",
                 "type": "string",
-                "value": "@{uriHost(body('Get_SCAN_team''s_email_address')?['@odata.id'])}/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf&pagetype=entityrecord&etn=incident&id="
+                "value": "https://@{uriHost(body('Get_SCAN_team''s_email_address')?['@odata.id'])}/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf&pagetype=entityrecord&etn=incident&id="
               }
             ]
           }
