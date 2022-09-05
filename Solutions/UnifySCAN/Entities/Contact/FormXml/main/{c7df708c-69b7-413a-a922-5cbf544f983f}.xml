@@ -200,6 +200,51 @@
         <tab name="Matches" id="{249cd4ca-604c-9aec-e11d-b2a21d159317}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="false" labelid="{bc6bc6bd-05b7-4b01-a392-9759a447eb8b}" visible="false" ordinalvalue="11" solutionaction="Modified" />
         <tab name="tab_13" id="b46586e7-7cb6-48de-9ad7-2bac8ab9c647" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" ordinalvalue="12" solutionaction="Modified" />
       </tabs>
+      <header id="{2617b740-a221-4510-b5f9-92d8bee371fa}" celllabelposition="Top" columns="1111" labelwidth="115">
+        <rows>
+          <row>
+            <cell id="{1962daab-0ab0-6330-9d6c-4674896aabe5}" showlabel="true" locklevel="0" labelid="{74bcfc64-8d60-4b9e-871f-5faac4449d0c}" ordinalvalue="30002" solutionaction="Removed" />
+            <cell id="{feb62a46-38f3-41d0-b39c-28a7f4bd90c3}" showlabel="true" locklevel="1" labelid="{f8e32e0f-ffee-4b91-819e-bc1308bb074c}" visible="false" ordinalvalue="90008" solutionaction="Modified" />
+          </row>
+          <row>
+            <cell locklevel="0" id="{ae987555-7a42-4a88-9028-0c819f141957}" ordinalvalue="30002" solutionaction="Added">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{429a4e9e-005f-4486-9841-f8062866d739}" locklevel="1" colspan="1" rowspan="1" ordinalvalue="40003" solutionaction="Added">
+              <labels>
+                <label description="Preferred Name" languagecode="1033" />
+              </labels>
+              <control id="header_nickname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="nickname" disabled="true" />
+            </cell>
+            <cell id="{80bf30ae-fd7a-471a-9845-d01bccba21fe}" locklevel="1" colspan="1" rowspan="1" ordinalvalue="50004" solutionaction="Added">
+              <labels>
+                <label description="Person ID" languagecode="1033" />
+              </labels>
+              <control id="header_hs_personid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_personid" disabled="true" />
+            </cell>
+            <cell id="{d1f75653-f455-4a92-b853-b3e7b3022857}" locklevel="1" colspan="1" rowspan="1" ordinalvalue="60005" solutionaction="Added">
+              <labels>
+                <label description="SENSITIVE" languagecode="1033" />
+              </labels>
+              <control id="header_hs_sensitive" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="hs_sensitive" disabled="true" />
+            </cell>
+            <cell id="{0b698b81-5c7f-43d9-9364-a852814a639f}" locklevel="1" colspan="1" rowspan="1" ordinalvalue="70006" solutionaction="Added">
+              <labels>
+                <label description="Alert" languagecode="1033" />
+              </labels>
+              <control id="header_hs_alert" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hs_alert" disabled="true" />
+            </cell>
+            <cell id="{e180dbde-bedf-4744-854a-47b18f45ec78}" locklevel="1" colspan="1" rowspan="1" ordinalvalue="80007" solutionaction="Added">
+              <labels>
+                <label description="ICMS Person URL" languagecode="1033" />
+              </labels>
+              <control id="header_hs_icmspersonurl" classid="{71716B6C-711E-476C-8AB8-5D11542BFB47}" datafieldname="hs_icmspersonurl" disabled="true" />
+            </cell>
+          </row>
+        </rows>
+      </header>
       <events>
         <event name="onload" application="true" active="true">
           <Handlers solutionaction="Added">
