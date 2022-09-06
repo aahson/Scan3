@@ -311,7 +311,7 @@
                 "operationMetadataId": "0837650d-1cc5-4221-8b2d-21baf312245b"
               },
               "type": "Compose",
-              "inputs": "@replace(outputs('Mail_Merge_for_CRM'), '\"RecordUrlCRM\"', '\"RecordUrlPortal\"')"
+              "inputs": "@replace(outputs('Mail_Merge_for_CRM'), '\"RecordUrlCRM\"', '\"EditRecordUrlPortal\"')"
             },
             "Add_Case_Record_Url_to_Mail_Merge": {
               "runAfter": {
