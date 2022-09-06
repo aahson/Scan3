@@ -20,6 +20,7 @@
             const formContext = eventContext.getFormContext();
             this.HideDetailsAndPortalTab(formContext);
             this.HideGeneralInformationSection(formContext);
+            this.HideAttachmentsSection(formContext);
         }
 
         /**
@@ -129,6 +130,28 @@
                     const portalTab = formContext.ui.tabs.get("tab_13"); // yeah i know, poorly named
                     if (!!portalTab) {
                         portalTab.setVisible(false);
+                    }
+                }
+            }
+        }
+
+        /**
+         * Hide 'Attachments' section if the person category is 'Client'
+         * @param formContext the form context
+         */
+        private static HideAttachmentsSection(formContext: Xrm.FormContext) {
+            const selectedPersonCategories: Array<any> = formContext.getAttribute('hs_personcategory')?.getValue();
+            if (!!selectedPersonCategories) {
+                const selectedPersonCategory: string = selectedPersonCategories.length > 0 ? selectedPersonCategories[0].id.toLowerCase() : null;
+                const clientPersonCategoryGuid = '{626cab29-9b6d-ea11-a811-000d3ad1972a}';
+
+                if (selectedPersonCategory === clientPersonCategoryGuid) {
+                    const summaryTab = formContext.ui.tabs.get("SUMMARY_TAB");
+                    if (!!summaryTab) {
+                        const attachmentsSection: Xrm.Controls.Section = summaryTab.sections.get('SUMMARY_TAB_SECTION_ATTACHMENTS');
+                        if (!!attachmentsSection) {
+                            attachmentsSection.setVisible(false);
+                        }
                     }
                 }
             }
