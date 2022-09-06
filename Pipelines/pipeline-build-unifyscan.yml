@@ -151,7 +151,8 @@ stages:
     - task: CopyFiles@2
       displayName: 'COPY: optionset-value-removals.xml to ArtifactStagingDirectory'
       inputs:
-        SourceFolder: '$(Build.SourcesDirectory)\Data\optionset-value-removals.xml'
+        SourceFolder: '$(Build.SourcesDirectory)\Data\'
+        Contents: 'optionset-value-removals.xml'
         TargetFolder: '$(Build.ArtifactStagingDirectory)'
 
 
