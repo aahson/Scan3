@@ -129,10 +129,10 @@
     <Compile Include="RemoveOptionSetValue.cs" />
     <Compile Include="StatusEnum.cs" />
     <Compile Include="TimeZoneCodeEnum.cs" />
+    <Compile Include="UpdateHsParameter.cs" />
     <Compile Include="UpdateSolutionConnectionReferenceUsage.cs" />
     <Compile Include="CmdletWithCrmServiceClientBase.cs" />
     <Compile Include="InitializeQueue.cs" />
-    <Compile Include="InitializeAccount.cs" />
     <Compile Include="SetUserSettings.cs" />
     <Compile Include="UpdateDefaultBusinessUnit.cs" />
     <Compile Include="UpdateConnectionReferences.cs" />
