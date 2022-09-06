@@ -161,10 +161,48 @@
             <column width="50%" id="1">
               <sections>
                 <section name="EventIDSection" showlabel="false" showbar="false" locklevel="0" id="{8a087969-bd57-d60b-c65a-9d057a817b20}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{32771243-8937-4a30-a742-38627ed75078}" ordinalvalue="0" solutionaction="Removed" />
-                <section name="CaseItems" id="8782f51a-7c17-4601-a7fe-fe458aa8a158" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" visible="false" ordinalvalue="0" solutionaction="Modified" />
-                <section name="AliasNames" showlabel="false" showbar="false" locklevel="0" id="{06bc8391-1c8c-1d72-297e-01cb2de3c641}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{68f27d99-ce4e-458c-af21-91040b7af5cc}" visible="false" ordinalvalue="1" solutionaction="Modified" />
+                <section name="CaseItems" id="8782f51a-7c17-4601-a7fe-fe458aa8a158" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" visible="false" ordinalvalue="1" solutionaction="Modified" />
                 <section name="SUMMARY_TAB_section_11_2" showlabel="false" showbar="false" locklevel="0" id="{50082ca6-ba88-4fd6-9692-916c7bd9eed0}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{ab0cfb5f-3884-4320-a409-abc4174eca1c}" ordinalvalue="3" solutionaction="Removed" />
-                <section name="PersonGroups" showlabel="false" showbar="false" locklevel="0" id="{c7716585-54ea-b931-1461-b24be885130a}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{0f4b710d-bcb7-40a0-9d5c-e2e9c53e7eb2}" visible="false" ordinalvalue="2" solutionaction="Modified" />
+                <section name="PersonGroups" showlabel="false" showbar="false" locklevel="0" id="{c7716585-54ea-b931-1461-b24be885130a}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{0f4b710d-bcb7-40a0-9d5c-e2e9c53e7eb2}" visible="false" ordinalvalue="3" solutionaction="Modified" />
+                <section name="SUMMARY_TAB_SECTION_ATTACHMENTS" showlabel="false" showbar="false" locklevel="0" id="{9391a274-9a55-42a5-d7ea-91e631d064a4}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="0" solutionaction="Added">
+                  <labels>
+                    <label description="Attachments" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1d768b62-d865-8b86-85bd-d1cc03e1ae9e}" showlabel="true" colspan="1" auto="false" rowspan="7" ordinalvalue="10000">
+                        <labels>
+                          <label description="Attachments" languagecode="1033" />
+                        </labels>
+                        <control id="Subgrid_Attachments" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <ViewId>{A12DAB4E-72C1-4378-8F55-551B9FBA8950}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>hs_contact_hs_attachment_Person</RelationshipName>
+                            <TargetEntityType>hs_attachment</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{A12DAB4E-72C1-4378-8F55-551B9FBA8950}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#FF0000</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>
@@ -176,7 +214,7 @@
                 <section name="Profile_section_7" id="796818fb-d921-410c-b3fc-5f58cf3f1a78" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
                   <rows>
                     <row>
-                      <cell id="{6619360a-5664-469c-aa62-5da1794e63c2}" ordinalvalue="10000" solutionaction="Added">
+                      <cell id="{6619360a-5664-469c-aa62-5da1794e63c2}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -207,7 +245,7 @@
             <cell id="{feb62a46-38f3-41d0-b39c-28a7f4bd90c3}" showlabel="true" locklevel="1" labelid="{f8e32e0f-ffee-4b91-819e-bc1308bb074c}" visible="false" ordinalvalue="90008" solutionaction="Modified" />
           </row>
           <row>
-            <cell locklevel="0" id="{ae987555-7a42-4a88-9028-0c819f141957}" ordinalvalue="30002" solutionaction="Added">
+            <cell locklevel="0" id="{ae987555-7a42-4a88-9028-0c819f141957}" showlabel="false" ordinalvalue="30002" solutionaction="Added">
               <labels>
                 <label description="" languagecode="1033" />
               </labels>
