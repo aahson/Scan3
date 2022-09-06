@@ -142,6 +142,20 @@ stages:
         TargetFolder: '$(Build.ArtifactStagingDirectory)\DataverseCmdlets'
 
 
+    - task: CopyFiles@2
+      displayName: 'COPY: DocumentTemplates to ArtifactStagingDirectory'
+      inputs:
+        SourceFolder: '$(Build.SourcesDirectory)\Data\Document Templates\'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)\Document Templates\'
+        
+    - task: CopyFiles@2
+      displayName: 'COPY: optionset-value-removals.xml to ArtifactStagingDirectory'
+      inputs:
+        SourceFolder: '$(Build.SourcesDirectory)\Data\'
+        Contents: 'optionset-value-removals.xml'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Solution Files'
       inputs:
