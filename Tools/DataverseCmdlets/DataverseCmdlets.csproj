@@ -124,6 +124,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DisableProcessesInSolution.cs" />
+    <Compile Include="ImportDocumentTemplates.cs" />
     <Compile Include="LocaleEnum.cs" />
     <Compile Include="RemoveOptionSetValue.cs" />
     <Compile Include="StatusEnum.cs" />
