@@ -1,6 +1,6 @@
-﻿using Microsoft.Xrm.Sdk;
+﻿using System.Linq;
+using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Query;
-using System;
 
 namespace CSYW.Unify.SCAN.Plugins
 {
@@ -44,6 +44,16 @@ namespace CSYW.Unify.SCAN.Plugins
         public static EntityReference GetAttrEntityReferenceValue(Entity entity, string attributeName, EntityReference defaultValue = null)
         {
             return entity != null && attributeName != null && entity.Contains(attributeName) ? entity.GetAttributeValue<EntityReference>(attributeName) : defaultValue;
+        }
+
+        public static Entity GetReferenceDataByName(IOrganizationService organizationService, string entityName, string name)
+        {
+            var query = new QueryExpression(entityName);
+            query.Criteria.AddCondition("hs_name", ConditionOperator.Equal, name);
+
+            var foundReferenceEntities = organizationService.RetrieveMultiple(query);
+
+            return foundReferenceEntities.Entities.Count == 0 ? null : foundReferenceEntities.Entities.FirstOrDefault();
         }
 
     }

@@ -45,8 +45,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
             var queryExpression = new QueryExpression("contact");
             queryExpression.Criteria.AddCondition("hs_personid", ConditionOperator.Equal, targetEntity.hs_PersonID);
             queryExpression.ColumnSet = new ColumnSet(
-                "firstname", "lastname", "hs_birthdate", 
-                "hs_birthdateconfidence", "hs_estimatedage", "hs_sexreference", 
+                "firstname", "lastname", "hs_birthdate",
+                "hs_dobconfidencelevel", "hs_estimatedage", "hs_sexref",
                 "hs_currenteducationcentre", "hs_indigenousstatus", "hs_ethnicity", 
                 "hs_primaryaddress", "hs_primarylanguagesid");
 
@@ -87,14 +87,17 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
                 clonedIncident.hs_BirthDate = contact.GetAttributeValue<DateTime>("hs_birthdate");
             }
 
-            clonedIncident.hs_DateofBirthConfidence = Utility.GetAttrEntityReferenceValue(contact, "hs_birthdateconfidence");
+            if (contact.Contains("hs_dobconfidencelevel"))
+            {
+                clonedIncident.hs_DateofBirthConfidence = Utility.GetReferenceDataByName(service, "hs_dateofbirthconfidence", contact.GetAttributeValue<string>("hs_dobconfidencelevel")).ToEntityReference();
+            }
 
             if (contact.Contains("hs_estimatedage") && !string.IsNullOrWhiteSpace(contact.GetAttributeValue<string>("hs_estimatedage")))
             {
                 clonedIncident.hs_EstimatedAge = contact.GetAttributeValue<string>("hs_estimatedage");
             }
 
-            clonedIncident.hs_GenderReference = Utility.GetAttrEntityReferenceValue(contact, "hs_sexreference");
+            clonedIncident.hs_GenderReference = Utility.GetAttrEntityReferenceValue(contact, "hs_sexref");
             clonedIncident.hs_SchoolorChildCareCentre = Utility.GetAttrEntityReferenceValue(contact, "hs_currenteducationcentre");
             clonedIncident.hs_IndigenousStatus = Utility.GetAttrEntityReferenceValue(contact, "hs_indigenousstatus");
             clonedIncident.hs_Ethnicity = Utility.GetAttrEntityReferenceValue(contact, "hs_ethnicity");
