@@ -46,7 +46,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
             queryExpression.Criteria.AddCondition("hs_personid", ConditionOperator.Equal, targetEntity.hs_PersonID);
             queryExpression.ColumnSet = new ColumnSet(
                 "firstname", "lastname", "hs_birthdate",
-                "hs_dobconfidencelevel", "hs_estimatedage", "hs_sexreference", 
+                "hs_dobconfidencelevel", "hs_estimatedage", "hs_sexref",
                 "hs_currenteducationcentre", "hs_indigenousstatus", "hs_ethnicity", 
                 "hs_primaryaddress", "hs_primarylanguagesid");
 
@@ -97,7 +97,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
                 clonedIncident.hs_EstimatedAge = contact.GetAttributeValue<string>("hs_estimatedage");
             }
 
-            clonedIncident.hs_GenderReference = Utility.GetAttrEntityReferenceValue(contact, "hs_genderreference");
+            clonedIncident.hs_GenderReference = Utility.GetAttrEntityReferenceValue(contact, "hs_sexref");
             clonedIncident.hs_SchoolorChildCareCentre = Utility.GetAttrEntityReferenceValue(contact, "hs_currenteducationcentre");
             clonedIncident.hs_IndigenousStatus = Utility.GetAttrEntityReferenceValue(contact, "hs_indigenousstatus");
             clonedIncident.hs_Ethnicity = Utility.GetAttrEntityReferenceValue(contact, "hs_ethnicity");
