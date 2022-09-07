@@ -87,20 +87,22 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
                 clonedIncident.hs_BirthDate = contact.GetAttributeValue<DateTime>("hs_birthdate");
             }
 
-            // this value get set during the quick sync
-            if (contact.Contains("hs_dobconfidencelevel"))
+            // this field is used in SCAN screens and populated via the original Canvas App
+            if (contact.Contains("hs_birthdateconfidence"))
             {
-                clonedIncident.hs_DateofBirthConfidence = Utility.GetReferenceDataByName(service, "hs_dateofbirthconfidence", contact.GetAttributeValue<string>("hs_dobconfidencelevel")).ToEntityReference();
-            } 
+                clonedIncident.hs_DateofBirthConfidence = Utility.GetAttrEntityReferenceValue(contact, "hs_birthdateconfidence");
+            }
             // this value get set during the full person sync
+            // we should not be using this value any more, but to safeguard against legacy contact records
             else if (contact.Contains("hs_dateofbirthstatus"))
             {
-                clonedIncident.hs_DateofBirthConfidence = Utility.GetReferenceDataByName(service, "hs_dateofbirthconfidence", contact.GetAttributeValue<string>("hs_dateofbirthstatus")).ToEntityReference();
+                clonedIncident.hs_DateofBirthConfidence = Utility.GetReferenceDataByName(service, "hs_dateofbirthconfidence", contact.GetAttributeValue<string>("hs_dateofbirthstatus"))?.ToEntityReference();
             }
-            // this field is used in SCAN screens and populated via the original Canvas App
-            else if (contact.Contains("hs_ethnicity"))
+            // this value get set during the quick sync
+            // we should not be using this value any more, but to safeguard against legacy contact records
+            else if (contact.Contains("hs_dobconfidencelevel"))
             {
-                clonedIncident.hs_DateofBirthConfidence = Utility.GetAttrEntityReferenceValue(contact, "hs_ethnicity");
+                clonedIncident.hs_DateofBirthConfidence = Utility.GetReferenceDataByName(service, "hs_dateofbirthconfidence", contact.GetAttributeValue<string>("hs_dobconfidencelevel"))?.ToEntityReference();
             }
 
             if (contact.Contains("hs_estimatedage") && !string.IsNullOrWhiteSpace(contact.GetAttributeValue<string>("hs_estimatedage")))
