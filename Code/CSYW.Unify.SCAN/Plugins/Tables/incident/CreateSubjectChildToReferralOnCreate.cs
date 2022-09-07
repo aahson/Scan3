@@ -45,7 +45,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
             var queryExpression = new QueryExpression("contact");
             queryExpression.Criteria.AddCondition("hs_personid", ConditionOperator.Equal, targetEntity.hs_PersonID);
             queryExpression.ColumnSet = new ColumnSet(
-                "firstname", "lastname", "hs_birthdate",
+                "firstname", "lastname", "hs_birthdate", "hs_dateofbirthstatus", "hs_birthdateconfidence",
                 "hs_dobconfidencelevel", "hs_estimatedage", "hs_sexref",
                 "hs_currenteducationcentre", "hs_indigenousstatus", "hs_ethnicity", 
                 "hs_primaryaddress", "hs_primarylanguagesid");
@@ -87,9 +87,20 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
                 clonedIncident.hs_BirthDate = contact.GetAttributeValue<DateTime>("hs_birthdate");
             }
 
+            // this value get set during the quick sync
             if (contact.Contains("hs_dobconfidencelevel"))
             {
                 clonedIncident.hs_DateofBirthConfidence = Utility.GetReferenceDataByName(service, "hs_dateofbirthconfidence", contact.GetAttributeValue<string>("hs_dobconfidencelevel")).ToEntityReference();
+            } 
+            // this value get set during the full person sync
+            else if (contact.Contains("hs_dateofbirthstatus"))
+            {
+                clonedIncident.hs_DateofBirthConfidence = Utility.GetReferenceDataByName(service, "hs_dateofbirthconfidence", contact.GetAttributeValue<string>("hs_dateofbirthstatus")).ToEntityReference();
+            }
+            // this field is used in SCAN screens and populated via the original Canvas App
+            else if (contact.Contains("hs_ethnicity"))
+            {
+                clonedIncident.hs_DateofBirthConfidence = Utility.GetAttrEntityReferenceValue(contact, "hs_ethnicity");
             }
 
             if (contact.Contains("hs_estimatedage") && !string.IsNullOrWhiteSpace(contact.GetAttributeValue<string>("hs_estimatedage")))
