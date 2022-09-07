@@ -179,6 +179,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.hs_agendaitem
                              where t.hs_AgendaItem != null && t.hs_AgendaItem.Id == target.Id
                              select t).ToList();
             Assert.Equal(2, attendees.Count);
+            foreach (var attendee in attendees)
+            {
+                Assert.Equal((int)hs_AttendanceStatus1.Invited, (int)attendee.hs_StatusDetail);
+            }
         }
 
         [Fact]
@@ -201,6 +205,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tests.Tables.hs_agendaitem
                              where t.hs_AgendaItem != null && t.hs_AgendaItem.Id == target.Id
                              select t).ToList();
             Assert.Equal(2, attendees.Count);
+            foreach (var attendee in attendees)
+            {
+                Assert.Equal((int)hs_AttendanceStatus1.Invited, (int)attendee.hs_StatusDetail);
+            }
         }
     }
 }
