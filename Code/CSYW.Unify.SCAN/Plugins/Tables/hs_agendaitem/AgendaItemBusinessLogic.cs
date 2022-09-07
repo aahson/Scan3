@@ -122,6 +122,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
                     var attendee = ar.ToEntity<hs_attendance>();
                     attendee.Id = Guid.NewGuid();
                     attendee.hs_AgendaItem = target.ToEntityReference();
+                    attendee.hs_StatusDetail = hs_AttendanceStatus1.Invited;
                     if (attendee.hs_AttendanceRole == hs_Role.InvitedStakeholder)
                         attendee.hs_Incident = null;
 
