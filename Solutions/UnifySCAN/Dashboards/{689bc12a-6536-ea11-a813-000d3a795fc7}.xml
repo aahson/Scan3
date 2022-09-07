@@ -31,13 +31,13 @@
                               <TargetEntityType>incident</TargetEntityType>
                               <ChartGridMode>Grid</ChartGridMode>
                               <EnableQuickFind>true</EnableQuickFind>
-                              <EnableViewPicker>false</EnableViewPicker>
+                              <EnableViewPicker>true</EnableViewPicker>
                               <EnableJumpBar>true</EnableJumpBar>
                               <RecordsPerPage>8</RecordsPerPage>
                               <HeaderColorCode>#F3F3F3</HeaderColorCode>
                               <ViewId>{60ECFB2B-F967-EA11-A811-000D3AD1972A}</ViewId>
                               <IsUserView>false</IsUserView>
-                              <ViewIds>{00000000-0000-0000-00AA-000010001032},{60ECFB2B-F967-EA11-A811-000D3AD1972A}</ViewIds>
+                              <ViewIds>{F1501B7D-0BE3-EC11-BB3D-002248180FCF},{60ECFB2B-F967-EA11-A811-000D3AD1972A}</ViewIds>
                               <AutoExpand>Fixed</AutoExpand>
                               <VisualizationId>{4143B74E-4A07-4D01-9FFE-2CDCAA4208FD}</VisualizationId>
                               <IsUserChart>false</IsUserChart>
@@ -120,10 +120,34 @@
                               <AutoExpand>Fixed</AutoExpand>
                               <EnableQuickFind>true</EnableQuickFind>
                               <EnableViewPicker>true</EnableViewPicker>
-                              <ViewIds>{6BDA67B0-10E3-EC11-BB3D-0022481800C1},{3D69158B-BE82-EA11-A811-000D3AD1972A}</ViewIds>
+                              <ViewIds>{3D69158B-BE82-EA11-A811-000D3AD1972A}</ViewIds>
                               <EnableJumpBar>true</EnableJumpBar>
                               <ChartGridMode>Grid</ChartGridMode>
                               <VisualizationId>{F689964D-BF82-EA11-A811-000D3ACACF4A}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RecordsPerPage>8</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell id="{92075825-6ccd-a1d0-c53e-b701a6e076b0}" showlabel="false" colspan="1" auto="false" rowspan="12">
+                          <labels>
+                            <label description="Information Records" languagecode="1033" />
+                          </labels>
+                          <control id="Component7483328" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{6771777e-c12b-d193-a0c4-249a797a0255}">
+                            <parameters>
+                              <ViewId>{D9CA21FA-3D2E-ED11-9DB1-002248151F70}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <RelationshipName />
+                              <TargetEntityType>hs_informationrecord</TargetEntityType>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <ViewIds>{D9CA21FA-3D2E-ED11-9DB1-002248151F70}</ViewIds>
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <VisualizationId />
                               <IsUserChart>false</IsUserChart>
                               <EnableChartPicker>false</EnableChartPicker>
                               <RecordsPerPage>8</RecordsPerPage>
@@ -148,30 +172,6 @@
                               <EnableJumpBar>true</EnableJumpBar>
                               <ChartGridMode>Grid</ChartGridMode>
                               <VisualizationId />
-                              <IsUserChart>false</IsUserChart>
-                              <EnableChartPicker>false</EnableChartPicker>
-                              <RecordsPerPage>8</RecordsPerPage>
-                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
-                            </parameters>
-                          </control>
-                        </cell>
-                        <cell id="{0141aea8-940b-e748-0761-59c322a63cad}" showlabel="true" colspan="1" auto="false" rowspan="12">
-                          <labels>
-                            <label description="Cases awaiting closure" languagecode="1033" />
-                          </labels>
-                          <control id="Component5778469" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{576694eb-01b1-7093-b025-457dba61d715}">
-                            <parameters>
-                              <ViewId>{F1501B7D-0BE3-EC11-BB3D-002248180FCF}</ViewId>
-                              <IsUserView>false</IsUserView>
-                              <RelationshipName />
-                              <TargetEntityType>incident</TargetEntityType>
-                              <AutoExpand>Fixed</AutoExpand>
-                              <EnableQuickFind>true</EnableQuickFind>
-                              <EnableViewPicker>false</EnableViewPicker>
-                              <ViewIds />
-                              <EnableJumpBar>true</EnableJumpBar>
-                              <ChartGridMode>Grid</ChartGridMode>
-                              <VisualizationId>{4143B74E-4A07-4D01-9FFE-2CDCAA4208FD}</VisualizationId>
                               <IsUserChart>false</IsUserChart>
                               <EnableChartPicker>false</EnableChartPicker>
                               <RecordsPerPage>8</RecordsPerPage>

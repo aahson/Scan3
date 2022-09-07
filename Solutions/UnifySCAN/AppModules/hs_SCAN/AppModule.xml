@@ -135,6 +135,7 @@
     <AppModuleComponent type="1" schemaName="systemuser" />
     <AppModuleComponent type="1" schemaName="msdyn_workorder" />
     <AppModuleComponent type="1" schemaName="msdyn_bpf_d3d97bac8c294105840e99e37a9d1c39" />
+    <AppModuleComponent type="60" id="{689bc12a-6536-ea11-a813-000d3a795fc7}" />
   </AppModuleComponents>
   <AppModuleRoleMaps>
     <Role id="{564dcd6b-575f-ea11-a811-000d3acacf4a}" />
