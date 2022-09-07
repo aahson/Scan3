@@ -25,6 +25,7 @@
         <field name="hs_value" value="https://communitiesqld.sharepoint.com/sites/unify-sit03" />
       </record>
       <record id="a853f9c4-1e0e-ed11-b83d-002248151600">
+	    <field name="hs_key" value="SCAN_APP_BASE_URL" />
         <field name="hs_name" value="SCAN_APP_BASE_URL" />
         <field name="hs_parameterid" value="a853f9c4-1e0e-ed11-b83d-002248151600" />
         <field name="hs_type" value="717710001" />
