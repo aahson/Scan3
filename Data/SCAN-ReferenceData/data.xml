@@ -1,5 +1,5 @@
 
-<entities xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" timestamp="2022-07-29T10:11:50.3542668Z">
+<entities xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" timestamp="2022-09-08T01:57:25.2166980Z">
   <entity name="team" displayname="Team">
     <records>
       <record id="7f5888fa-796d-ea11-a811-000d3ad199c8">
@@ -22,14 +22,14 @@
         <field name="hs_name" value="Sharepoint Site URL" />
         <field name="hs_parameterid" value="894e9e1c-620d-ed11-b83d-0022481514ae" />
         <field name="hs_type" value="717710001" />
-        <field name="hs_value" value="https://communitiesqld.sharepoint.com/sites/unify-sit03" />
+        <field name="hs_value" value="https://communitiesqld.sharepoint.com/sites/unify-dev08" />
       </record>
       <record id="a853f9c4-1e0e-ed11-b83d-002248151600">
-	    <field name="hs_key" value="SCAN_APP_BASE_URL" />
+        <field name="hs_key" value="SCAN_APP_BASE_URL" />
         <field name="hs_name" value="SCAN_APP_BASE_URL" />
         <field name="hs_parameterid" value="a853f9c4-1e0e-ed11-b83d-002248151600" />
         <field name="hs_type" value="717710001" />
-        <field name="hs_value" value="https://unify-sit03.crm6.dynamics.com/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf" />
+        <field name="hs_value" value="https://unify-dev08.crm6.dynamics.com/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf" />
       </record>
       <record id="7f8126c5-210f-ed11-b83d-00224815192a">
         <field name="hs_name" value="SCAN_PORTAL_URL_FORM_READ_incident" />
@@ -307,6 +307,102 @@
         <field name="statecode" value="0" />
         <field name="statuscode" value="1" />
         <field name="hs_outcometypeid" value="e7ecba2f-3c11-ed11-b83d-002248151af8" />
+      </record>
+    </records>
+    <m2mrelationships />
+  </entity>
+  <entity name="hs_casestatusdetails" displayname="Case Status Details">
+    <records>
+      <record id="e92458b3-556a-ea11-a811-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="e92458b3-556a-ea11-a811-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="Unsubmitted" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710001" />
+      </record>
+      <record id="09a289bf-556a-ea11-a811-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="09a289bf-556a-ea11-a811-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="Awaiting Approval" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710001" />
+      </record>
+      <record id="87a89ec5-556a-ea11-a811-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="87a89ec5-556a-ea11-a811-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="More information required" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710001" />
+      </record>
+      <record id="3e6a99cb-556a-ea11-a811-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="3e6a99cb-556a-ea11-a811-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="Pending allocation" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710002" />
+      </record>
+      <record id="4d6a99cb-556a-ea11-a811-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="4d6a99cb-556a-ea11-a811-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="Before SCAN" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710001" />
+      </record>
+      <record id="19349bd1-556a-ea11-a811-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="19349bd1-556a-ea11-a811-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="Awaiting case transfer" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710003" />
+      </record>
+      <record id="358ac2dd-556a-ea11-a811-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="358ac2dd-556a-ea11-a811-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="Transfer accepted" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710003" />
+      </record>
+      <record id="9f41efe3-556a-ea11-a811-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="9f41efe3-556a-ea11-a811-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="Escalated" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710003" />
+      </record>
+      <record id="abe2e9e9-556a-ea11-a811-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="abe2e9e9-556a-ea11-a811-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="Escalation resolved" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710003" />
+      </record>
+      <record id="b2e2e9e9-556a-ea11-a811-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="b2e2e9e9-556a-ea11-a811-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="Complete" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710004" />
+      </record>
+      <record id="7b9fe300-566a-ea11-a811-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="7b9fe300-566a-ea11-a811-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="Closed matters with an outstanding recommendation" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710004" />
+      </record>
+      <record id="c61a965b-0ac2-ea11-a812-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="c61a965b-0ac2-ea11-a812-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="Not Approved" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710001" />
+      </record>
+      <record id="351f9361-0ac2-ea11-a812-000d3acacf4a">
+        <field name="hs_casestatusdetailsid" value="351f9361-0ac2-ea11-a812-000d3acacf4a" />
+        <field name="hs_casetype" value="717710000" />
+        <field name="hs_statusdetail" value="Cancelled" />
+        <field name="statecode" value="0" />
+        <field name="statuscode" value="717710001" />
       </record>
     </records>
     <m2mrelationships />
