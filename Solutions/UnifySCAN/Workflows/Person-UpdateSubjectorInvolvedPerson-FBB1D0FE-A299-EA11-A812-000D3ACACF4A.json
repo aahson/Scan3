@@ -49,6 +49,7 @@
               "subscriptionRequest/message": 4,
               "subscriptionRequest/entityname": "contact",
               "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_supportlevels,hs_currentscansubjectcase,hs_estimatedage,hs_birthdate,hs_personid,firstname,fullname,lastname,hs_childsafetyservicecentre,hs_birthdateconfidence,hs_ethnicity,hs_indigenousstatus,hs_primaryaddress,hs_primarylanguagesid,hs_currenteducationcentre,hs_sexref",
               "subscriptionRequest/filterexpression": "(\n    _hs_currentscansubjectcase_value ne null or\n    contains(hs_supportlevels, 'SCAN')\n) and\nhs_personid ne null and \nhs_partyidstring ne null and\nstatecode eq 0"
             },
             "authentication": "@parameters('$authentication')"
@@ -58,7 +59,7 @@
       "actions": {
         "Get_active_Subject_Child_cases_for_person": {
           "runAfter": {
-            "Get_person's_primary_address": [
+            "Person_Id": [
               "Succeeded"
             ]
           },
@@ -74,23 +75,16 @@
             },
             "parameters": {
               "entityName": "incidents",
-              "$filter": "_hs_subjectchild_value eq @{triggerOutputs()?['body/contactid']} and\nstatecode eq 0"
+              "$filter": "_hs_subjectchild_value eq '@{outputs('Person_Id')}'\nand hs_casescope eq 717710001\nand statecode eq 0\nand parentcaseid/hs_casescope eq 717710000\nand parentcaseid/statecode eq 0",
+              "$expand": "parentcaseid($select=hs_casescope,statecode)"
             },
             "authentication": "@parameters('$authentication')"
-          }
+          },
+          "description": "Cases linked to the person. Case is active and scope is Subject Child (717710001) and active. Parent case is active and scope is Family (717710000))."
         },
-        "Update_each_Subject_Child": {
+        "Update_each_Subject_Child_case": {
           "foreach": "@outputs('Get_active_Subject_Child_cases_for_person')?['body/value']",
           "actions": {
-            "Case": {
-              "runAfter": {},
-              "metadata": {
-                "operationMetadataId": "4858a62c-2ceb-41b7-8e40-96a00eb5a28f"
-              },
-              "type": "Compose",
-              "inputs": "@items('Update_each_Subject_Child')",
-              "description": "For debugging"
-            },
             "Update_Subject_Child_Case_Record": {
               "runAfter": {
                 "Case": [
@@ -110,8 +104,7 @@
                 "parameters": {
                   "dataset": "default.cds",
                   "table": "incidents",
-                  "id": "@items('Update_each_Subject_Child')?['incidentid']",
-                  "item/_customerid_type": "",
+                  "id": "@outputs('Case_Id')",
                   "item/hs_estimatedage": "@triggerOutputs()?['body/hs_estimatedage']",
                   "item/hs_birthdate": "@triggerOutputs()?['body/hs_birthdate']",
                   "item/hs_personid": "@triggerOutputs()?['body/hs_personid']",
@@ -133,17 +126,39 @@
                 },
                 "authentication": "@parameters('$authentication')"
               }
+            },
+            "Case_Id": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "acea632c-379d-4c61-b68f-f0953f328c4a"
+              },
+              "type": "Compose",
+              "inputs": "@items('Update_each_Subject_Child_case')['incidentid']"
+            },
+            "Case": {
+              "runAfter": {
+                "Case_Id": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "4858a62c-2ceb-41b7-8e40-96a00eb5a28f"
+              },
+              "type": "Compose",
+              "inputs": "@items('Update_each_Subject_Child_case')",
+              "description": "For debugging"
             }
           },
           "runAfter": {
-            "Get_active_Subject_Child_cases_for_person": [
+            "Get_person's_primary_address": [
               "Succeeded"
             ]
           },
           "metadata": {
             "operationMetadataId": "36554d65-ef5f-4065-8d77-a75e13a9a680"
           },
-          "type": "Foreach"
+          "type": "Foreach",
+          "description": "Copy the person's details to the Subject Child case"
         },
         "Get_person's_primary_address": {
           "actions": {
@@ -168,7 +183,11 @@
               }
             }
           },
-          "runAfter": {},
+          "runAfter": {
+            "Check_person_has_active_subject_child_cases_or_active_involved_persons": [
+              "Succeeded"
+            ]
+          },
           "expression": {
             "not": {
               "equals": [
@@ -182,8 +201,74 @@
           },
           "type": "If"
         },
+        "Check_person_has_active_subject_child_cases_or_active_involved_persons": {
+          "actions": {},
+          "runAfter": {
+            "Get_active_Involved_Persons_for_person": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "bf1f7a14-93e4-4c2b-a3f6-92bb37a5ae06"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@empty(body('Get_active_Subject_Child_cases_for_person')?['value'])",
+                  "@false"
+                ]
+              },
+              {
+                "equals": [
+                  "@empty(body('Get_active_Involved_Persons_for_person')?['value'])",
+                  "@false"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3c46fda6-c832-4b00-88af-135203437c52"
+          },
+          "type": "If",
+          "description": "Check if there is anything to do before continuing"
+        },
+        "Get_active_Involved_Persons_for_person": {
+          "runAfter": {
+            "Get_active_Subject_Child_cases_for_person": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c0445070-5692-47c6-a837-34fcc2c5caff"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_involvedpersons",
+              "fetchXml": "<fetch distinct=\"true\">\n  <entity name=\"hs_involvedperson\">\n    <attribute name=\"hs_involvedpersonid\" />\n    <attribute name=\"hs_name\" />\n    <attribute name=\"hs_preferredname\" />\n    <attribute name=\"hs_case\" />\n    <attribute name=\"hs_personid\" />\n    <link-entity name=\"incident\" to=\"hs_case\" from=\"incidentid\" alias=\"cs\" link-type=\"inner\">\n      <attribute name=\"incidentid\" />\n      <attribute name=\"title\" />\n      <attribute name=\"hs_familyname\" />\n      <attribute name=\"hs_casescope\" />\n      <link-entity name=\"incident\" to=\"parentcaseid\" from=\"incidentid\" alias=\"fc\" link-type=\"inner\">\n        <attribute name=\"title\" />\n        <filter>\n          <condition attribute=\"hs_casescope\" operator=\"eq\" value=\"717710000\" />\n          <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n        </filter>\n      </link-entity>\n      <filter>\n        <condition attribute=\"hs_casescope\" operator=\"eq\" value=\"717710001\" />\n        <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n      </filter>\n    </link-entity>\n    <filter>\n      <condition attribute=\"hs_person\" operator=\"eq\" value=\"@{outputs('Person_Id')}\"/>\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n    </filter>\n  </entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
         "Update_each_Involved_Person": {
-          "foreach": "@outputs('Get_active_case_Involved_Persons_for_person')?['body/value']",
+          "foreach": "@outputs('Get_active_Involved_Persons_for_person')?['body/value']",
           "actions": {
             "Involved_Person": {
               "runAfter": {},
@@ -194,7 +279,7 @@
               "inputs": "@items('Update_each_Involved_Person')",
               "description": "For debugging"
             },
-            "Updated_Involved_Person_Record": {
+            "Update_Involved_Person": {
               "runAfter": {
                 "Involved_Person": [
                   "Succeeded"
@@ -232,37 +317,23 @@
             }
           },
           "runAfter": {
-            "Get_active_case_Involved_Persons_for_person": [
+            "Get_person's_primary_address": [
               "Succeeded"
             ]
           },
           "metadata": {
             "operationMetadataId": "cd17dd47-49df-48d4-94c0-d5d27d1f8cda"
           },
-          "type": "Foreach"
+          "type": "Foreach",
+          "description": "Copy the person's details to the Involved Person"
         },
-        "Get_active_case_Involved_Persons_for_person": {
-          "runAfter": {
-            "Get_person's_primary_address": [
-              "Succeeded"
-            ]
-          },
+        "Person_Id": {
+          "runAfter": {},
           "metadata": {
-            "operationMetadataId": "c0445070-5692-47c6-a837-34fcc2c5caff"
+            "operationMetadataId": "7853b78a-c246-4114-b2d4-d3bbd2428546"
           },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataserviceforapps",
-              "operationId": "ListRecords",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-            },
-            "parameters": {
-              "entityName": "hs_involvedpersons",
-              "$filter": "_hs_person_value eq @{triggerOutputs()?['body/contactid']} and \n_hs_case_value ne null and\nstatecode eq 0"
-            },
-            "authentication": "@parameters('$authentication')"
-          }
+          "type": "Compose",
+          "inputs": "@triggerOutputs()?['body/contactid']"
         }
       },
       "outputs": {}
