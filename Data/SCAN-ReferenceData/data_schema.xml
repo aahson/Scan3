@@ -74,4 +74,13 @@
       <field displayname="Outcome Type GUID" name="hs_outcometypeid" type="guid" primaryKey="true" />
     </fields>
   </entity>
+  <entity name="hs_casestatusdetails" displayname="Case Status Details" etc="10805" primaryidfield="hs_casestatusdetailsid" primarynamefield="hs_statusdetail" disableplugins="false">
+    <fields>
+      <field displayname="Case Status Details" name="hs_casestatusdetailsid" type="guid" primaryKey="true" />
+      <field displayname="Case Type" name="hs_casetype" type="optionsetvalue" customfield="true" />
+      <field displayname="Status Detail" name="hs_statusdetail" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+  </entity>
 </entities>
