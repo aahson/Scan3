@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{69d726b0-039c-ea11-a812-000d3ad1972a}" Name="Agenda Item - Create Subject Child References" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <JsonFileName>/Workflows/AgendaItem-CreateSubjectChildReferences-69D726B0-039C-EA11-A812-000D3AD1972A.json</JsonFileName>
+<Workflow WorkflowId="{f2b8eeb0-1133-ed11-9db1-002248d3a307}" Name="Agenda Item - Create Subject Child References" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/AgendaItem-CreateSubjectChildReferences-F2B8EEB0-1133-ED11-9DB1-002248D3A307.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>5</Category>
@@ -15,7 +15,9 @@
   <StatusCode>2</StatusCode>
   <RunAs>1</RunAs>
   <IsTransacted>1</IsTransacted>
-  <IntroducedVersion>1.0</IntroducedVersion>
+  <IntroducedVersion>1.0.0.7</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>none</PrimaryEntity>
   <LocalizedNames>
