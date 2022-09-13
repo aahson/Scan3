@@ -17,6 +17,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
     {
         private const int INITIAL_CREATE = 1;
 
+        private const string SCAN_SUPPORT_LEVEL = "SCAN";
+
         /// <summary>
         /// Creates a shell case encapsulating the original Subject Child within an existing Referral
         /// </summary>
@@ -48,7 +50,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
                 "firstname", "lastname", "hs_birthdate", "hs_dateofbirthstatus", "hs_birthdateconfidence",
                 "hs_dobconfidencelevel", "hs_estimatedage", "hs_sexref",
                 "hs_currenteducationcentre", "hs_indigenousstatus", "hs_ethnicity", 
-                "hs_primaryaddress", "hs_primarylanguagesid");
+                "hs_primaryaddress", "hs_primarylanguagesid", "hs_supportlevels");
 
             var contactsFound = service.RetrieveMultiple(queryExpression);
 
@@ -65,6 +67,32 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
             CopyPersonDetailsToIncident(clonedIncident, contact, service, tracingService);
             
             service.Create(clonedIncident);
+
+            UpdateSupportLevel(contact, targetEntity, service, tracingService);
+        }
+
+        /// <summary>
+        /// Update the 'hs_supportlevels' flag for the Contact record if it not set for SCAN.
+        /// 
+        /// This is important to flag the text value as it is used by the cloud flow to maintain Person details on the Involved Person record and the Subject Child Incident / aka Shell Case or Child Case
+        /// </summary>
+        /// <param name="contact"> the contact to update the support levle</param>
+        /// <param name="incident">the incident which the plugin is currently dealing with</param>
+        /// <param name="service"></param>
+        /// <param name="tracingService"></param>
+        private static void UpdateSupportLevel(Entity contact, Incident incident, IOrganizationService service, ITracingService tracingService)
+        {
+            if (!contact.Contains("hs_supportlevels") || contact.GetAttributeValue<string>("hs_supportlevels") == null || contact.GetAttributeValue<string>("hs_supportlevels") == string.Empty)
+            {
+                contact.Attributes["hs_supportlevels"] = SCAN_SUPPORT_LEVEL;
+
+                if (!string.IsNullOrWhiteSpace(incident.hs_PersonID))
+                {
+                    tracingService.Trace($"Update Support Level for Contact with ICMS Person Id '{incident.hs_PersonID}'");
+                }
+                
+                service.Update(contact);
+            }
         }
 
         // todo: do early bound class for contact/person
