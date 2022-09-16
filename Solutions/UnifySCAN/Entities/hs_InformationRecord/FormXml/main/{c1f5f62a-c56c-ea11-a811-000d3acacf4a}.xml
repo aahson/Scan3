@@ -42,6 +42,36 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_3" id="489048f9-ea7b-444d-8f38-e91e57615df9" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="1">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="tab_3_section_3" id="1e8ffc8d-9f5e-466e-8f62-47ff8f34ee84" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5b4b6f07-e668-4cf6-901e-e565d560f2a2}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{ab81bf5c-5ec1-40ea-ada4-8a8d5a035dbd}" showlabel="true" locklevel="0" rowspan="5" ordinalvalue="10002" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{3956e839-6123-b8b8-cc03-080d32996a31}" showlabel="true" locklevel="0" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="If no, please provide reasons" languagecode="1033" />
+                        </labels>
+                        <control id="hs_reasonsnoinformationprovided" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_reasonsnoinformationprovided" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="tab_3_section_6" id="add9e00c-0e92-485f-955d-ff62bd27917a" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="4">
+                  <rows>
+                    <row>
+                      <cell id="{2ae6c594-9bce-7e99-00c6-b1677554099e}" showlabel="true" rowspan="15" auto="false" colspan="1" locklevel="0" ordinalvalue="10001" solutionaction="Removed" />
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
         <tab name="tab_2" id="a964f82a-bf8a-4f14-bfb5-79af9e66cf7c" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="2">
           <columns>
             <column width="100%" id="0">
