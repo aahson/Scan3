@@ -213,6 +213,21 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_3" id="982dcb61-6101-4aaa-a684-5855d1025c79" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="2">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="tab_3_section_1" id="267a6b86-5b9f-49d9-b9fc-8ca1454ed013" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{e0e054db-06a4-ba5a-dccb-02bd69aa4563}" showlabel="false" rowspan="3" auto="false" colspan="1" locklevel="0" ordinalvalue="10001" solutionaction="Removed" />
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
         <tab name="tab_information_forms" id="41210fbd-724d-4d3f-9837-2b1dce1a3df7" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="3" solutionaction="Added">
           <labels>
             <label description="Information Forms" languagecode="1033" />
