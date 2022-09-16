@@ -6,4 +6,8 @@ if((Test-Path -Path $targetNugetExe) -eq $false)
 }
 
 Set-Alias nuget $targetNugetExe -Scope Global
-./nuget restore packages.config -PackagesDirectory packages
+
+$version = "0.0.1.6";
+./nuget install DataverseCmdlets -Version $version -Source https://pkgs.dev.azure.com/csyw/Unify/_packaging/unify-common-packages/nuget/v3/index.json -OutputDirectory ./packages
+
+
