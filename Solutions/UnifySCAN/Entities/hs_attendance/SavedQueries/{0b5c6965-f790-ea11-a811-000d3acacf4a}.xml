@@ -30,16 +30,16 @@
           <attribute name="hs_attendinguser" />
           <attribute name="hs_position" />
           <order attribute="hs_statusdetail" descending="false" />
+          <attribute name="hs_attendanceid" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
             <condition attribute="hs_attendinguser" operator="not-null" />
-            <condition attribute="hs_attendancerole" operator="not-in">
-              <value>717710000</value>
-              <value>717710001</value>
-              <value>717710007</value>
+            <condition attribute="hs_attendancerole" operator="in">
+              <value>717710004</value>
+              <value>717710002</value>
+              <value>717710003</value>
             </condition>
           </filter>
-          <attribute name="hs_attendanceid" />
         </entity>
       </fetch>
     </fetchxml>
