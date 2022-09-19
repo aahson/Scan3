@@ -10,11 +10,11 @@
     <layoutxml>
       <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
         <row name="result" id="hs_agendaitemid">
-          <cell name="hs_case" width="300" />
+          <cell name="hs_name" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="a_25c5070698964bcf926e87f4dd09eed9.title" width="186" />
           <cell name="a_25c5070698964bcf926e87f4dd09eed9.hs_caseaccepteddate" width="164" />
           <cell name="hs_team" width="100" />
           <cell name="hs_agendatype" width="157" />
-          <cell name="a_25c5070698964bcf926e87f4dd09eed9.title" width="186" />
         </row>
       </grid>
     </layoutxml>
@@ -42,14 +42,14 @@
               <condition attribute="statuscode" operator="eq" value="1" />
             </filter>
           </link-entity>
-          <attribute name="hs_case" />
           <attribute name="hs_team" />
           <order attribute="hs_team" descending="false" />
-          <attribute name="hs_agendaitemid" />
           <link-entity name="hs_outcome" alias="ac" link-type="outer" from="hs_agendaitem" to="hs_agendaitemid" />
           <filter type="and">
             <condition attribute="hs_agendaitem" operator="null" entityname="ac" />
           </filter>
+          <attribute name="hs_name" />
+          <attribute name="hs_agendaitemid" />
         </entity>
       </fetch>
     </fetchxml>
