@@ -32,8 +32,6 @@ stages:
         # Write-Host "##vso[task.setvariable variable=solutionVersionZip;]$solutionVersionFormatted"
         # Write-Host "##vso[build.updatebuildnumber]$buildNumber"
 
-    
-
     - task: MSCRMToolInstaller@12
       displayName: 'INIT: Power DevOps Tool Installer'
 
@@ -92,24 +90,6 @@ stages:
           -DefaultWorkingDirectory $(System.DefaultWorkingDirectory)
           -coreToolsPath $(System.DefaultWorkingDirectory)/Pipelines/packages/Microsoft.CrmSdk.CoreTools.9.1.0.111\content\bin\coretools
 
-    # - task: PowerPlatformToolInstaller@0
-      # inputs:
-        # DefaultVersion: true
-
-    # - task: PowerPlatformPackSolution@0
-      # displayName: Pack Unmanaged Solution
-      # inputs:
-        # SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
-        # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_$(solutionVersionZip)_unmanaged.zip'
-        # SolutionType: Unmanaged
-
-    # - task: PowerPlatformPackSolution@0
-      # displayName: Pack Managed Solution
-      # inputs:
-        # SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
-        # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_managed.zip'
-        # SolutionType: Managed
-
     - task: ArchiveFiles@2
       displayName: 'Create SCAN specific reference data package'
       inputs:
@@ -118,28 +98,6 @@ stages:
        archiveType: 'zip'
        archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-ReferenceData.zip' 
        replaceExistingArchive: true
-
-
-    - task: NuGetCommand@2
-      displayName: 'NUGET: restore DataverseCmdlets packages'
-      inputs:
-        command: restore
-        restoreSolution: '$(System.DefaultWorkingDirectory)/Tools/DataverseCmdlets.sln'
-        
-    - task: MSBuild@1
-      displayName: 'BUILD: DataverseCmdlets'
-      inputs:
-        solution: '$(System.DefaultWorkingDirectory)/Tools/DataverseCmdlets.sln'
-        clean: true
-        createLogFile: true
-        logFileVerbosity: diagnostic
-        configuration: release
-        
-    - task: CopyFiles@2
-      displayName: 'COPY: DataverseCmdlets dll to ArtifactStagingDirectory'
-      inputs:
-        SourceFolder: '$(Build.SourcesDirectory)\Tools\DataverseCmdlets\bin\Release'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)\DataverseCmdlets'
 
 
     - task: CopyFiles@2
