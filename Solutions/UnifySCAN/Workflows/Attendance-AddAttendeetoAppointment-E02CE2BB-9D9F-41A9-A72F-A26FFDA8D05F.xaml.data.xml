@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{e02ce2bb-9d9f-41a9-a72f-a26ffda8d05f}" Name="Attendance - Add Attendee to Appointment" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/Attendance-AddAttendeetoAppointment-E02CE2BB-9D9F-41A9-A72F-A26FFDA8D05F.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>3</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>1</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <CreateStage>40</CreateStage>
+  <RunAs>1</RunAs>
+  <SdkMessageId>{fafdfb0e-b08e-ea11-a811-000d3acacf4a}</SdkMessageId>
+  <UniqueName>AttendanceAddAttendeetoAppointment</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>0.0.1.25</IntroducedVersion>
+  <FormId>{00000000-0000-0000-0000-000000000000}</FormId>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <PrimaryEntity>hs_attendance</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Attendance - Add Attendee to Appointment" />
+  </LocalizedNames>
+</Workflow>

@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{44b6c953-6d1d-4dbe-bfac-67b3934c51aa}</formid>
+    <IntroducedVersion>0.0.1.1</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" shownavigationbar="true" showImage="false" maxWidth="1920" solutionaction="Modified">
+      <tabs>
+        <tab verticallayout="true" id="{f9c8aa71-2a1d-4a56-939f-f042205364b7}" IsUserDefined="1" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{b944da2e-81f8-4102-8c45-8b84441906f5}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{09a26f01-285f-4fdf-9ef0-17f9503bacaf}" showlabel="true" locklevel="0" ordinalvalue="10001" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{a78b20dc-30f1-4161-bbdd-ad4e8e0fa86a}" showlabel="true" locklevel="0" ordinalvalue="10003" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{adf1fa7c-865b-41b2-a167-bde19156843c}" showlabel="true" locklevel="0" ordinalvalue="10004" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{0ccc7882-9509-4e32-b05c-2751b59d0dca}" rowspan="1" colspan="1" ordinalvalue="10005" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{3067be8b-2cbe-7149-2168-7ce044e48963}" showlabel="true" locklevel="0" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="Other Details" languagecode="1033" />
+                        </labels>
+                        <control id="hs_details" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_details" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{c3428cd4-03f4-4318-8469-59c748fd2675}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{ed85b9ac-f331-43ed-b4cd-0451521272a0}" showlabel="false" ordinalvalue="10000" solutionaction="Removed" />
+            <cell id="{a061d9c6-9d97-402c-a716-046ad5ea1811}" ordinalvalue="10000" solutionaction="Modified" />
+          </row>
+        </rows>
+      </header>
+      <footer id="{027e4bbb-6173-4241-ba53-10519ce1040f}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{a49890a2-e8c3-4871-b88d-04539b58bc59}" showlabel="false" ordinalvalue="10000" solutionaction="Removed" />
+            <cell id="{b41226b1-c60f-4ba6-b227-ce1c5cd47227}" showlabel="false" ordinalvalue="20001" solutionaction="Removed" />
+            <cell id="{d442fd05-10b1-4f97-a482-e28a3bdec200}" showlabel="false" ordinalvalue="30002" solutionaction="Removed" />
+          </row>
+        </rows>
+      </footer>
+      <Navigation solutionaction="Added">
+        <NavBar />
+        <NavBarAreas>
+          <NavBarArea Id="Info">
+            <Titles>
+              <Title LCID="1033" Text="Common" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Sales">
+            <Titles>
+              <Title LCID="1033" Text="Sales" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Service">
+            <Titles>
+              <Title LCID="1033" Text="Service" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Marketing">
+            <Titles>
+              <Title LCID="1033" Text="Marketing" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="ProcessCenter">
+            <Titles>
+              <Title LCID="1033" Text="Process Sessions" />
+            </Titles>
+          </NavBarArea>
+        </NavBarAreas>
+      </Navigation>
+      <controlDescriptions solutionaction="Added" />
+      <formLibraries solutionaction="Added">
+        <Library name="hs_scan.js" libraryUniqueId="{72ad4af5-4260-4579-b9e9-c4a4664f3079}" />
+      </formLibraries>
+      <events solutionaction="Added">
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.ConditionAddressed.Main.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{d1c77d81-b818-0aa3-9c5d-c3cda5112093}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{aafefa79-828e-45fb-8cd2-7a923a7901c6}</formid>
+    <IntroducedVersion>1.0.0.1</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" shownavigationbar="true" showImage="false" maxWidth="1920">
+      <tabs>
+        <tab verticallayout="true" id="{dd2b4152-0bef-4e2e-a3b1-059832ab23eb}" IsUserDefined="1" labelid="{1902b55b-e059-49ef-a847-14d62a729bc7}" name="General" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="Responding_Agency_Details" showlabel="true" showbar="false" locklevel="0" id="{807cd3e1-363d-87d2-304b-c27dd4a8d4ab}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{b1804e5d-0514-4e25-9d32-43d1f876b4a0}" ordinalvalue="1">
+                  <rows>
+                    <row>
+                      <cell id="{cfd50d8f-3295-4461-a2d6-ea27db1dd5c1}" showlabel="true" locklevel="0" labelid="{a83148d4-c9a5-4196-82b6-c8eb558327f6}" ordinalvalue="10000">
+                        <control id="hs_respondingagency" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_respondingagency" disabled="true" uniqueid="{c9be9462-1dc8-ed86-53eb-2510dd8a0991}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Portal Form" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

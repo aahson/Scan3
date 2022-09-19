@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{bf2ac746-dcf3-4ddd-98e7-e44e2df29496}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{3e4fa395-0687-4b9c-ab51-931bb3df1cc9}" IsUserDefined="1">
+          <labels>
+            <label description="" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{2d2a4814-b78a-4938-9d8b-58f3ea858664}">
+                  <labels>
+                    <label description="GENERAL" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{56d6b25a-e714-4d9e-8ffb-df5d462fd54d}">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="hs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0423705d-54a2-bc8c-6b6e-419a57cc3139}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="statecode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="statecode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4e988d80-8601-5c53-4098-4ccdcaae219d}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Recommendation" languagecode="1033" />
+                        </labels>
+                        <control id="hs_recommendation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_recommendation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{847ebe98-b669-4089-d61b-922b2264eac4}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Agenda Item" languagecode="1033" />
+                        </labels>
+                        <control id="hs_agendaitem" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_agendaitem" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{07301779-d256-411d-b518-13d432ba46e2}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Case" languagecode="1033" />
+                        </labels>
+                        <control id="hs_case" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_case" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{162c1133-622e-4076-844d-5a0779e181c9}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

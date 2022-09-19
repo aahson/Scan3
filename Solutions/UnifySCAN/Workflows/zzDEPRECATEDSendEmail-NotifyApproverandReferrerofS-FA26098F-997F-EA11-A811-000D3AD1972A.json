@@ -1,0 +1,620 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_2": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_SCAN_Case_is_rejected": {
+          "metadata": {
+            "operationMetadataId": "9aa60c79-7f74-42b3-9758-0b524c50c8b8"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_caseacceptance",
+              "subscriptionRequest/filterexpression": "hs_caseacceptance eq 717710001",
+              "subscriptionRequest/runas": 3,
+              "subscriptionRequest/name": "fa26098f-997f-ea11-a811-000d3ad1972a"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Set_Email_Parties_variable": {
+          "runAfter": {
+            "Set_Email_Sender_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "302fab26-5c25-4b5d-87d2-9aebb46f2762"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Parties",
+                "type": "array",
+                "value": []
+              }
+            ]
+          }
+        },
+        "Has_Agency_Approver": {
+          "actions": {
+            "Add_Agency_Referrer_to_PersonTo_list": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "915fe05f-fd41-44f9-a525-a2a0748974f8"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "ToPersons",
+                "value": "@triggerOutputs()?['body/_hs_referringuser_value']"
+              }
+            },
+            "Add_Agency_Approver_to_PersonTo_list": {
+              "runAfter": {
+                "Add_Agency_Referrer_to_PersonTo_list": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "dadc0c16-01c0-4de6-a523-8366fa267a3b"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "ToPersons",
+                "value": "@triggerOutputs()?['body/_hs_approvingperson_value']"
+              }
+            }
+          },
+          "runAfter": {
+            "Declare_ToUsers": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Has_DCSYW_Referrer": {
+                "actions": {
+                  "Add_DCSYW_Referrer_to_UserTo_list": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "24d046ca-e7de-40e4-b459-ade8430829b0"
+                    },
+                    "type": "AppendToArrayVariable",
+                    "inputs": {
+                      "name": "ToUsers",
+                      "value": "@triggerOutputs()?['body/_hs_referringinternaluser_value']"
+                    }
+                  },
+                  "Add_DCSYW_Approver_to_UserTo_list": {
+                    "runAfter": {
+                      "Add_DCSYW_Referrer_to_UserTo_list": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "abbcaecc-13ab-4f00-8306-97559e4b6100"
+                    },
+                    "type": "AppendToArrayVariable",
+                    "inputs": {
+                      "name": "ToUsers",
+                      "value": "@triggerOutputs()?['body/_hs_approvingcorememberrepresentative_value']"
+                    }
+                  }
+                },
+                "runAfter": {},
+                "expression": {
+                  "not": {
+                    "equals": [
+                      "@triggerOutputs()?['body/_hs_referringinternaluser_value']",
+                      "@null"
+                    ]
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "d21427db-0664-476a-a13e-52467ee39468"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_approvingperson_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "f8ecd3f6-dc60-4718-93c8-6190ed4300ae"
+          },
+          "type": "If"
+        },
+        "Get_SCAN_team's_email_address": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "88b9b5af-824a-4cd7-9424-88a205d48079"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "GetItem"
+            },
+            "parameters": {
+              "entityName": "teams",
+              "recordId": "@triggerOutputs()?['body/_hs_team_value']",
+              "$select": "name,_queueid_value",
+              "$expand": "queueid($select=queueid,_defaultmailbox_value,description)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Has_email_recipients": {
+          "actions": {
+            "Add_sender_to_Email_Parties": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "3d02bd68-6ca5-455d-b193-01945d06f0b8"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Email Parties",
+                "value": "@variables('Email Sender')"
+              }
+            },
+            "Set_Email_Target_variable": {
+              "runAfter": {
+                "Remove_duplicates_from_Email_Parties": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "115e1b5e-a154-4a40-880d-dd326ed871ec"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Email Target",
+                "value": "{\n    \"email_activity_parties\": @{outputs('Remove_duplicates_from_Email_Parties')}\n    , \"@{decodeUriComponent('@')}odata.type\": \"Microsoft.Dynamics.CRM.email\"\n}"
+              }
+            },
+            "Remove_duplicates_from_Email_Parties": {
+              "runAfter": {
+                "Add_sender_to_Email_Parties": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "bd675cf5-09e2-4917-84ec-5b94f134b33c"
+              },
+              "type": "Compose",
+              "inputs": "@union(variables('Email Parties'),variables('Email Parties'))"
+            }
+          },
+          "runAfter": {
+            "Has_someone_to_email": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "d27dd801-f194-4d5f-83ea-d545846435c6"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "greater": [
+              "@length(variables('Email Parties'))",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "dd588eeb-b47f-4436-8e6d-0f725fffbca8"
+          },
+          "type": "If"
+        },
+        "Declare_Email_Target_variable": {
+          "runAfter": {
+            "Set_Email_Parties_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "575fd38a-6a03-4426-99fe-e60bae99c4c3"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Target",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Set_Email_Regarding_variable": {
+          "runAfter": {
+            "Set_Email_Template_ID_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1746f825-2411-4641-b641-2c2c155b9ffb"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Regarding",
+                "type": "string",
+                "value": "/incidents(@{triggerOutputs()?['body/incidentid']})"
+              }
+            ]
+          }
+        },
+        "Set_Email_Sender_variable": {
+          "runAfter": {
+            "Set_Email_Regarding_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5eb4fc9b-6641-4910-9738-a047bf362d1a"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Sender",
+                "type": "object",
+                "value": {
+                  "partyid_queue@odata.bind": "queues(@{outputs('Get_SCAN_team''s_email_address')?['body/_queueid_value']})",
+                  "participationtypemask": 1
+                }
+              }
+            ]
+          }
+        },
+        "Set_Email_Template_ID_variable": {
+          "runAfter": {
+            "Get_SCAN_team's_email_address": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "08a06c04-7232-464b-8ff8-92e9a8130156"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Template ID",
+                "type": "string",
+                "value": "77170a20-f7e6-ec11-bb3d-0022481800c1"
+              }
+            ]
+          },
+          "description": "The email template name is \"Notify Approver and Referrer of SCAN Rejection\""
+        },
+        "Send_email": {
+          "runAfter": {
+            "Has_email_recipients": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "84388fee-0fdc-4690-86e1-687a605723c5"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "PerformUnboundAction"
+            },
+            "parameters": {
+              "actionName": "SendEmailFromTemplate",
+              "item/TemplateId": "@variables('Email Template ID')",
+              "item/Regarding": "@variables('Email Regarding')",
+              "item/Target": "@json(variables('Email Target'))"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Declare_ToPersons": {
+          "runAfter": {
+            "Declare_Email_Target_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fab22f80-5bf8-4183-9d5c-bb97f2e96074"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ToPersons",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Declare_ToUsers": {
+          "runAfter": {
+            "Declare_ToPersons": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2f22d7ec-5bbe-4b9c-b6d5-9b9cc0dc3d0f"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ToUsers",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Has_someone_to_email": {
+          "actions": {
+            "Add_ToPersons_to_Email_Parties": {
+              "foreach": "@variables('ToPersons')",
+              "actions": {
+                "Add_ToPerson_to_Email_Parties": {
+                  "foreach": "@outputs('Get_person_record_for_ToPerson')?['body/value']",
+                  "actions": {
+                    "Get_shared_mailboxes_for_ToPerson": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "4728afa9-2897-4ce2-85d5-22c7ec401a4a"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps_2",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "hs_sharedmailboxlinks",
+                          "$filter": "_hs_person_value eq @{outputs('ToPerson_ID')}  and statecode eq 0",
+                          "$orderby": "hs_name asc"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Has_ToPerson_got_shared_mailboxes": {
+                      "actions": {
+                        "Add_shared_mailboxes_to_Email_Parties_for_ToPerson": {
+                          "foreach": "@outputs('Get_shared_mailboxes_for_ToPerson')?['body/value']",
+                          "actions": {
+                            "Add_shared_mailbox_to_Email_Parties_for_ToPerson": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "7ec00a27-1853-4a4c-b390-eafcc9a43b93"
+                              },
+                              "type": "AppendToArrayVariable",
+                              "inputs": {
+                                "name": "Email Parties",
+                                "value": {
+                                  "partyid_queue@odata.bind": "/queues(@{items('Add_shared_mailboxes_to_Email_Parties_for_ToPerson')?['_hs_queue_value']})",
+                                  "participationtypemask": 2
+                                }
+                              }
+                            }
+                          },
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "741f105c-db49-4659-8202-1b2e6ad9440e"
+                          },
+                          "type": "Foreach"
+                        }
+                      },
+                      "runAfter": {
+                        "Get_shared_mailboxes_for_ToPerson": [
+                          "Succeeded"
+                        ]
+                      },
+                      "else": {
+                        "actions": {
+                          "Add_direct_email_to_Email_Parties_for_ToPerson": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "771feff3-9fb4-41b7-8825-1790c534061f"
+                            },
+                            "type": "AppendToArrayVariable",
+                            "inputs": {
+                              "name": "Email Parties",
+                              "value": {
+                                "partyid_contact@odata.bind": "/contacts(@{outputs('ToPerson_ID')})",
+                                "participationtypemask": 2
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "greater": [
+                          "@length(body('Get_shared_mailboxes_for_ToPerson')?['value'])",
+                          0
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "4df50975-29e3-4887-8a3c-ed9d39087cb8"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {
+                    "Get_person_record_for_ToPerson": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "9bdf47a9-772a-4a3e-a586-648c6ef8b2e2"
+                  },
+                  "type": "Foreach"
+                },
+                "ToPerson_ID": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "a9fa853e-f6a1-4193-a5ae-12473e73b168"
+                  },
+                  "type": "Compose",
+                  "inputs": "@item()"
+                },
+                "Get_person_record_for_ToPerson": {
+                  "runAfter": {
+                    "ToPerson_ID": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "534cba5f-0d69-4f11-b192-b5869fbed94f"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps_2",
+                      "operationId": "ListRecords"
+                    },
+                    "parameters": {
+                      "entityName": "contacts",
+                      "$select": "fullname",
+                      "$filter": "contactid eq @{outputs('ToPerson_ID')} and donotemail eq false",
+                      "$top": 1
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "d14cefc0-9938-4132-bd05-7cb97bb56ae5"
+              },
+              "type": "Foreach"
+            },
+            "Add_ToUsers_to_Email_Parties": {
+              "foreach": "@variables('ToUsers')",
+              "actions": {
+                "Add_ToUser_to_Email_Parties": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "e2b26446-7f39-4f4c-aea3-393e98adf3d2"
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "Email Parties",
+                    "value": {
+                      "partyid_systemuser@odata.bind": "systemusers(@{item()} )",
+                      "participationtypemask": 2
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Add_ToPersons_to_Email_Parties": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "71e78ba2-de4f-4b06-b029-7349ee445f8c"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "Has_Agency_Approver": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "or": [
+              {
+                "not": {
+                  "equals": [
+                    "@length(variables('ToUsers'))",
+                    0
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@length(variables('ToPersons'))",
+                    0
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f8ecd3f6-dc60-4718-93c8-6190ed4300ae"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

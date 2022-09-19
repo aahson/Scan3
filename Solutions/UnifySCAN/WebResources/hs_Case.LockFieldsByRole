@@ -1,0 +1,62 @@
+function LockFieldsByRole(executionContext) {
+"use strict";
+
+/* This functionality has been deprecated by #27092. The fields are always locked (read-only).
+//get form context
+var formContext = executionContext.getFormContext();
+var globalContext = Xrm.Utility.getGlobalContext();
+var userRoles = globalContext.userSettings.roles;
+
+//Approval
+if (checkIfUserHasGivenRoles(userRoles , "_SCAN - Administrator") || 
+	checkIfUserHasGivenRoles(userRoles , "_SCAN - Coordinator") ||
+	checkIfUserHasGivenRoles(userRoles , "_SCAN - Team Leader")) {
+	LockApprovalFields(formContext, false);  
+} else {
+	LockApprovalFields(formContext, true);
+}
+
+//Acceptance
+if (checkIfUserHasGivenRoles(userRoles , "_SCAN - Administrator") || 
+	checkIfUserHasGivenRoles(userRoles , "_SCAN - Coordinator")) {
+    LockAcceptanceFields(formContext, false);
+} else {
+	LockAcceptanceFields(formContext, true);
+}
+*/
+
+}
+
+// Uses Global Context to retrieve the user's roles and check if they are in mandatoryRoles 
+function checkIfUserHasGivenRoles(userRoles, givenRoles) {
+    var hasRole = false;
+    userRoles.forEach(function hasRoleName(item, index) {
+        if (item.name === givenRoles) {
+            hasRole = true;
+        }
+    });
+    return hasRole;
+}
+
+function LockApprovalFields(formContext, isLock) {
+    formContext.getControl("hs_approve").setDisabled(isLock);
+    formContext.getControl("hs_approvingcorememberrepresentative").setDisabled(isLock);
+    formContext.getControl("hs_approvingperson").setDisabled(isLock);
+    formContext.getControl("hs_approvaldate").setDisabled(isLock);
+
+      if (formContext.getControl("header_process_hs_approve") != null) {
+formContext.getControl("header_process_hs_approve").setDisabled(isLock);
+    }
+}
+
+function LockAcceptanceFields(formContext, isLock) {
+    formContext.getControl("hs_caseacceptance").setDisabled(isLock);
+    formContext.getControl("hs_caseacceptancedetails").setDisabled(isLock);
+    formContext.getControl("hs_existingreferral").setDisabled(isLock);
+    formContext.getControl("hs_caseacceptedby").setDisabled(isLock);
+    formContext.getControl("hs_caseaccepteddate").setDisabled(isLock);
+
+       if (formContext.getControl("header_process_hs_caseacceptance") != null) {
+formContext.getControl("header_process_hs_caseacceptance").setDisabled(isLock);
+    }
+}

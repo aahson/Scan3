@@ -1,0 +1,227 @@
+﻿namespace Unify.SCAN {
+    export class AgendaItem {
+        public static OnLoad(executionContext) {
+            let formContext: Xrm.FormContext = executionContext.getFormContext();
+
+            // See Bug 25541: SCAN - Meeting session dropdown doesn't filter by SCAN team
+            Common.FilterMeetingSessionByTeam.Initialise(formContext, "hs_team", "hs_meetingsession");
+
+            //On change events
+            let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedofscanreferralcode");
+            hs_childparenttobeinformedofscanreferralcode.addOnChange((e) => AgendaItem.SetChildParentCommentsNotification(e));
+            let hs_childparenttobeinformedcomments: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedcomments");
+            hs_childparenttobeinformedcomments.addOnChange((e) => AgendaItem.ClearNotification(e));
+            let hs_agendatype: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_agendatype");
+            hs_agendatype.addOnChange((e) => AgendaItem.SetVisibilityRecommendationsGrid(e));
+            this.SetVisibilityRecommendationsGrid(executionContext);
+
+        }
+
+        /**
+         * 
+         * @param formContext
+         */
+        public static OnRecordSelectAttendance(executionContext) {
+            let formContext: Xrm.FormContext = executionContext.getFormContext();
+            var currentEntity = formContext.data.entity;
+
+            //let hs_statusdetail = currentEntity.attributes.get(a => a.getName() == "hs_statusdetail");
+            //put logic in here
+        }
+
+        /**
+         * This function executes OnChange of hs_childparenttobeinformedofscanreferralcode
+         * Sets notification on  the field
+         * @param executionContext
+         */
+        public static SetChildParentCommentsNotification(executionContext) {
+            let formContext: Xrm.FormContext = executionContext.getFormContext();
+            let hs_childparenttobeinformedofscanreferralcode: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedofscanreferralcode");
+            let hs_childparenttobeinformedcomments: Xrm.Controls.StringControl = formContext.getControl("hs_childparenttobeinformedcomments");
+
+            if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170000) { //Yes               
+                //Set field notification
+                hs_childparenttobeinformedcomments.addNotification({
+                    messages: ['Who will be informed and by whom? Any restriction to information sharing?'],
+                    notificationLevel: 'ERROR',
+                    uniqueId: 'childparent_field_notify'
+                });
+
+                //hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");            
+
+            } else if (hs_childparenttobeinformedofscanreferralcode.getValue() === 741170001) { //No                
+                //Set field notification
+                hs_childparenttobeinformedcomments.addNotification({
+                    messages: ['Why was the decision made not to inform the child/parent?'],
+                    notificationLevel: 'ERROR',
+                    uniqueId: 'childparent_field_notify'
+                });
+                //hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("required");            
+            } else {
+                //Clear field notification
+                hs_childparenttobeinformedcomments.clearNotification('childparent_field_notify');
+                //hs_childparenttobeinformedcomments.getAttribute().setRequiredLevel("none");
+            }
+        }
+
+        /**
+         * This function executes OnChange of hs_childparenttobeinformedcomments
+         * Clears notification on the Comments field
+         * @param executionContext
+         */
+        public static ClearNotification(executionContext) {
+            let formContext: Xrm.FormContext = executionContext.getFormContext();
+            let hs_childparenttobeinformedcomments: Xrm.Controls.StringControl = formContext.getControl("hs_childparenttobeinformedcomments");
+
+            //Commenst field contains data clear notification
+            if (hs_childparenttobeinformedcomments.getAttribute().getValue()) {
+                hs_childparenttobeinformedcomments.clearNotification('childparent_field_notify');
+            } else {
+                AgendaItem.SetChildParentCommentsNotification(executionContext);
+            }
+
+        }
+
+        /**
+      * This function executes on new Recommendation 
+      * Opens QuickCreate of Recommendation
+      * @param executionContext
+      */
+
+        public static OnCreateRecommendation(primaryControl) {
+
+            var entityFormOptions = {};
+            entityFormOptions['entityName'] = 'hs_recommendation';
+            entityFormOptions['useQuickCreateForm'] = true;
+            var formParameters = {};
+            var formContext = primaryControl;
+            var parentCase = formContext.getAttribute("hs_case").getValue();
+            var agendaItem = formContext.data.entity.getEntityReference();
+
+            if (parentCase != null) {
+                formParameters["hs_case"] = parentCase;
+            }
+            if (agendaItem != null) {
+                formParameters["hs_originatingagendaitem"] = agendaItem;
+            }
+            Xrm.Navigation.openForm(entityFormOptions, formParameters).then(
+                function (success) { },
+                function (error) {
+                    Unify.SCAN.Common.Helpers.OpenAlertDialog("Error", error.message)
+                });
+        }
+
+        /**
+        * This function executes on new Recommendation 
+        * Opens QuickCreate of Recommendation
+        * @param executionContext
+        */
+
+        static OnCreateRecommendationDetail(primaryControl) {
+            var entityFormOptions = {};
+            entityFormOptions['entityName'] = 'hs_recommendationdetail';
+            entityFormOptions['useQuickCreateForm'] = true;
+
+            var formParameters = {};
+            var formContext = primaryControl;
+            var parentCase = formContext.getAttribute("hs_case").getValue();
+            var agendaItem = formContext.data.entity.getEntityReference();
+
+            if (parentCase != null) {
+                formParameters["hs_case"] = parentCase;
+            }
+            if (agendaItem != null) {
+                formParameters["hs_agendaitem"] = agendaItem;
+            }
+            Xrm.Navigation.openForm(entityFormOptions, formParameters).then(function (success) { }, function (error) { console.log(error.message); });
+        }
+
+
+        /**
+       * User Story 26234: This function checks status of parent recommendation 
+       * and warns user if status change is risky
+       * @param executionContext
+       */
+
+        static CompareStatusOfRecommendation(executionContext) {
+            var fieldsToDisable;
+            var formContext = executionContext.getFormContext();
+            var recommendation = formContext.getAttribute("hs_recommendation");
+            var recId = recommendation.getValue()[0].id.slice(1, -1);
+            var meetingMinutesStatus = parent.Xrm.Page.getAttribute("hs_meetingminutesstatus").getValue();
+
+            if (meetingMinutesStatus === 717710002)//Finalized Minutes
+            {
+                fieldsToDisable = ["hs_recommendation", "hs_responsibleagencies",
+                    "hs_detail", "hs_status", "hs_statusrationale"];
+            }
+            else {
+                fieldsToDisable = ["hs_recommendation", "hs_responsibleagencies"];
+            }
+            var recDetail = formContext.data.entity;
+            recDetail.attributes.forEach(function (attribute, i) {
+                if (fieldsToDisable.indexOf(attribute.getName()) > -1) {
+                    var attributeToDisable = attribute.controls.get(0);
+                    attributeToDisable.setDisabled(true);
+                }
+            });
+            Xrm.WebApi.online.retrieveRecord("hs_recommendation", recId, "?$select=statuscode").then(function success(result) {
+
+                var statuscode = result["statuscode"];
+                var statuscode_formatted = result["statuscode@OData.Community.Display.V1.FormattedValue"];
+                if (statuscode === 717710002 ||
+                    statuscode === 717710003 || statuscode === 717710004) {
+                    var confirmationMessage = "This recommendation has been marked as '" + statuscode_formatted + "' in either" +
+                        " this or another agenda item.";
+                    var alertStrings = {
+                        confirmButtonLabel: "Ok",
+                        text: confirmationMessage,
+                        title: "Warning"
+                    };
+                    var alertOptions = { height: 120, width: 260 };
+                    Xrm.Navigation.openAlertDialog(alertStrings, alertOptions).then(function (success) {
+                        console.log("Warning presented to user.");
+                    }, function (error) {
+                        console.log(error.message);
+                    });
+                }
+            }, function (error) {
+                console.log(error.message);
+            });
+        }
+
+        static HideAddRecommendationButton(executionContext) {
+            const formContext = executionContext;
+            const state = (formContext.getAttribute("hs_meetingminutesstatus") != null) ?
+                formContext.getAttribute("hs_meetingminutesstatus").getValue() : null;
+            if (state === 717710002) {
+                return false;
+            }
+        }
+
+        /*
+         * 
+         * User story 18628: This function checks the type of Agenda item and hides Recommendations grid
+         * 
+         */
+        public static SetVisibilityRecommendationsGrid(executionContext) {
+            const formContext = executionContext.getFormContext();
+            const PLANNINGDISCUSSION = 717710008;
+            const type = (formContext.getAttribute("hs_agendatype") != null) ?
+                formContext.getAttribute("hs_agendatype").getValue() : null;
+            let tabObj = formContext.ui.tabs.get("meeting_minutes");
+            let sectionObj = tabObj.sections.get("RecommendationSection");
+            if (type === PLANNINGDISCUSSION) {//Hide Grid 
+
+                sectionObj.setVisible(false);
+            }
+            else {
+                sectionObj.setVisible(true);
+            }
+
+        }
+
+
+
+    }
+}

@@ -1,0 +1,95 @@
+﻿namespace Unify.SCAN {
+    export class InformationRecord {
+        public static OnLoad(executionContext) {
+            let formContext: Xrm.FormContext = executionContext.getFormContext();
+            this.LockApprovalFieldsForCSO(executionContext);
+            this.SetPromptText(executionContext);
+            //OnChange events
+            let hs_approve: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approve");
+            hs_approve.addOnChange((e) => this.SetDCSYWApprover(e));
+        }
+
+        /**
+         * On Approve set DCSYW user to current user
+         * Also, auto populate the ApprovedDate to today.
+         * On unapproving, clear the date field.
+         * @param executionContext
+         */
+        private static SetDCSYWApprover(executionContext) {
+            let formContext: Xrm.FormContext = executionContext.getFormContext();
+            let hs_approve: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approve");
+
+            //Check form type is create
+            if (hs_approve.getValue()) {
+                let hs_approvinginternaluser: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approvinginternaluser");
+                //Set to current user
+                let userSettings: Xrm.UserSettings = Xrm.Utility.getGlobalContext().userSettings;
+                let currentUserLookup = new Array();
+                currentUserLookup[0] = new Object();
+                currentUserLookup[0].id = userSettings.userId;
+                currentUserLookup[0].name = userSettings.userName;
+                currentUserLookup[0].entityType = "systemuser";
+                hs_approvinginternaluser.setValue(currentUserLookup);
+
+                formContext.getAttribute("hs_approveddate").setValue(new Date());
+
+                // Ensure the field value will be submitted. Remove the 'disabled' attribute
+                var dateEl = document.querySelector("input[data-id='hs_approveddate.fieldControl-date-time-input']");
+                if (!dateEl) return;
+                dateEl.removeAttribute('disabled');
+            }
+            else
+            {
+                formContext.getAttribute("hs_approveddate").setValue(null);
+            }
+        }
+
+        /**
+         * Runs on form load and locks down approval fields for Child Safety Officer
+         * @param executionContext
+         */
+        private static LockApprovalFieldsForCSO(executionContext) {
+            var formContext = executionContext.getFormContext();
+            if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Child Safety Officer")) {
+                formContext.getControl("hs_approve").setDisabled(true);
+                formContext.getControl("hs_returntosubmitter").setDisabled(true);
+                formContext.getControl("hs_approvalcomments").setDisabled(true);
+                formContext.getControl("hs_approvingexternaluser").setDisabled(true);
+                formContext.getControl("hs_approveddate").setDisabled(true);
+            }            
+        }
+
+        private static SetPromptText(executionContext) {
+            var formContext = executionContext.getFormContext();
+            var formType = formContext.ui.getFormType();
+            //If formtype is Create, set information related fields on form     
+            if (formType === 1) {                
+                var CI = "Cultural Information";
+                var ISP = "Information Summary Prompt";
+                var IS = "Invited Stakeholders";
+                Xrm.WebApi.retrieveMultipleRecords("hs_formsubmissionpromptreferencese", "?$select=hs_name,hs_prompttext&$filter=hs_name eq '" + CI + "' or  hs_name eq  '" + ISP + "' or hs_name eq '" + IS + "'").then(
+                    function success(result) {
+                        for (var i = 0; i < result.entities.length; i++) {
+                            var hs_name = result.entities[i].hs_name;
+                            var hs_prompttext = result.entities[i].hs_prompttext;                            
+                            if (hs_name == CI) {
+                                formContext.getAttribute("hs_culturalprompttext").setValue(hs_prompttext);
+                            }
+                            else if (hs_name == ISP) {
+                                formContext.getAttribute("hs_informationsummaryprompt").setValue(hs_prompttext);
+                            }
+                            else if (hs_name == IS) {
+                                formContext.getAttribute("hs_stakeholderprompttext").setValue(hs_prompttext);
+                            }
+                        }                        
+                    },
+                    function (error) {
+                        console.log(error.message);                        
+                    }
+                );
+                
+            }
+        }
+
+    }
+}

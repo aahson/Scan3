@@ -1,0 +1,165 @@
+# Build solution pipeline for Unify SCAN solution
+
+
+
+variables:
+  System.Debug: True
+  solutionName: 'UnifySCAN'
+  solutionPath: 'Solutions'
+  dataPath: 'Data'
+
+trigger:
+- none
+
+pool:
+  vmImage: 'windows-2019'
+
+stages:
+- stage: Build
+  displayName: Build SCAN Solution 
+  jobs:
+  
+  - job: BuildSolution
+    displayName: Build SCAN Solution
+    steps:
+    # - powershell: |
+        # echo "Building Unify SCAN solution"
+        # $xml = [xml](Get-Content "$(solutionPath)\$(solutionName)\Other\Solution.xml")
+        # $solutionVersion = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version/text()').Value
+        # $solutionVersionFormatted = $solutionVersion.Replace('.', '_')
+        # $buildNumber = "DYN-SCAN-$solutionVersion-$(Build.BuildNumber)"
+        # echo "Build $buildNumber"
+        # Write-Host "##vso[task.setvariable variable=solutionVersionZip;]$solutionVersionFormatted"
+        # Write-Host "##vso[build.updatebuildnumber]$buildNumber"
+
+    
+
+    - task: MSCRMToolInstaller@12
+      displayName: 'INIT: Power DevOps Tool Installer'
+
+    - task: MSCRMSetVersion@12
+      displayName: 'BUILD: Set solution version'
+      inputs:
+        target: 'xml'
+        unpackedFilesFolder: '$(solutionPath)/$(solutionName)'
+        versionNumber: '1.0.0.$(Build.BuildId)'
+
+    - task: NuGetToolInstaller@1
+      displayName: 'NUGET: Install NuGet'
+      
+    - task: NuGetCommand@2
+      displayName: 'NUGET: NuGet restore CSYW.Unify.SCAN'
+      inputs:
+        command: restore
+        restoreSolution: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'      
+
+    - task: MSBuild@1
+      displayName: 'BUILD: plugins, test libraries, cmdlets'
+      inputs:
+        solution: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'
+        clean: true
+        createLogFile: true
+        logFileVerbosity: diagnostic
+        configuration: release
+
+    - task: VSTest@2
+      displayName: 'TEST: run plugins tests'
+      inputs:
+        searchFolder: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/Plugins.Tests'
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'PUBLISH: Test results'
+      inputs:
+        PathtoPublish: '$(Agent.TempDirectory)\TestResults'
+        ArtifactName: TestResults
+      condition: succeededOrFailed()
+
+    - task: NuGetCommand@2
+      displayName: 'NUGET: get pipeline dependencies'
+      inputs:
+        command: restore
+        restoreSolution: '$(System.DefaultWorkingDirectory)/Pipelines/packages.config'   
+        restoreDirectory: 'packages'
+
+    - task: PowerShell@2
+      displayName: 'PACKAGE SOLUTION: managed and unmanged'
+      inputs:
+        targetType: 'filePath'
+        filePath: '$(System.DefaultWorkingDirectory)/Pipelines/PackSolution.ps1' 
+        arguments: > # Use this to avoid newline characters in multiline string
+          -solutionName $(solutionName)
+          -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)
+          -DefaultWorkingDirectory $(System.DefaultWorkingDirectory)
+          -coreToolsPath $(System.DefaultWorkingDirectory)/Pipelines/packages/Microsoft.CrmSdk.CoreTools.9.1.0.111\content\bin\coretools
+
+    # - task: PowerPlatformToolInstaller@0
+      # inputs:
+        # DefaultVersion: true
+
+    # - task: PowerPlatformPackSolution@0
+      # displayName: Pack Unmanaged Solution
+      # inputs:
+        # SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
+        # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_$(solutionVersionZip)_unmanaged.zip'
+        # SolutionType: Unmanaged
+
+    # - task: PowerPlatformPackSolution@0
+      # displayName: Pack Managed Solution
+      # inputs:
+        # SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
+        # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_managed.zip'
+        # SolutionType: Managed
+
+    - task: ArchiveFiles@2
+      displayName: 'Create SCAN specific reference data package'
+      inputs:
+       rootFolderOrFile: '$(dataPath)/SCAN-ReferenceData' 
+       includeRootFolder: false
+       archiveType: 'zip'
+       archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-ReferenceData.zip' 
+       replaceExistingArchive: true
+
+
+    - task: NuGetCommand@2
+      displayName: 'NUGET: restore DataverseCmdlets packages'
+      inputs:
+        command: restore
+        restoreSolution: '$(System.DefaultWorkingDirectory)/Tools/DataverseCmdlets.sln'
+        
+    - task: MSBuild@1
+      displayName: 'BUILD: DataverseCmdlets'
+      inputs:
+        solution: '$(System.DefaultWorkingDirectory)/Tools/DataverseCmdlets.sln'
+        clean: true
+        createLogFile: true
+        logFileVerbosity: diagnostic
+        configuration: release
+        
+    - task: CopyFiles@2
+      displayName: 'COPY: DataverseCmdlets dll to ArtifactStagingDirectory'
+      inputs:
+        SourceFolder: '$(Build.SourcesDirectory)\Tools\DataverseCmdlets\bin\Release'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)\DataverseCmdlets'
+
+
+    - task: CopyFiles@2
+      displayName: 'COPY: DocumentTemplates to ArtifactStagingDirectory'
+      inputs:
+        SourceFolder: '$(Build.SourcesDirectory)\Data\Document Templates\'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)\Document Templates\'
+        
+    - task: CopyFiles@2
+      displayName: 'COPY: optionset-value-removals.xml to ArtifactStagingDirectory'
+      inputs:
+        SourceFolder: '$(Build.SourcesDirectory)\Data\'
+        Contents: 'optionset-value-removals.xml'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Solution Files'
+      inputs:
+        pathToPublish: '$(Build.ArtifactStagingDirectory)'
+        artifactName: 'artifacts'
+        
+
