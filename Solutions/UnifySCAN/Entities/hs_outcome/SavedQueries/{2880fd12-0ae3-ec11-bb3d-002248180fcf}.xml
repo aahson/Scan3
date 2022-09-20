@@ -10,7 +10,8 @@
     <layoutxml>
       <grid name="resultset" jump="hs_name" select="1" preview="1" icon="1">
         <row name="result" id="hs_outcomeid">
-          <cell name="hs_case" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_name" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="a_8a076f6cc0ccec11a7b6002248180fcf.title" width="100" disableSorting="1" />
           <cell name="hs_team" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="hs_agendaitem" width="100" />
         </row>
@@ -21,9 +22,7 @@
       <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
         <entity name="hs_outcome">
           <attribute name="hs_team" />
-          <attribute name="hs_case" />
           <order attribute="hs_team" descending="false" />
-          <attribute name="hs_outcomeid" />
           <filter type="and">
             <condition attribute="hs_outcometype" operator="eq" value="{4ECDB96E-D25D-EA11-A811-000D3AD0702D}" uiname="Case to be transferred" uitype="hs_outcometype" />
             <condition attribute="hs_transferaccepted" operator="eq" value="0" />
@@ -38,6 +37,11 @@
             </link-entity>
           </link-entity>
           <attribute name="hs_agendaitem" />
+          <attribute name="hs_name" />
+          <link-entity alias="a_8a076f6cc0ccec11a7b6002248180fcf" name="incident" from="incidentid" to="hs_case" link-type="outer" visible="false">
+            <attribute name="title" />
+          </link-entity>
+          <attribute name="hs_outcomeid" />
         </entity>
       </fetch>
     </fetchxml>
