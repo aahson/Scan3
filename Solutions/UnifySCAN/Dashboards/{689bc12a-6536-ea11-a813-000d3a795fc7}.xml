@@ -48,7 +48,7 @@
                         </cell>
                         <cell colspan="1" rowspan="12" showlabel="true" id="{295cf0e5-b713-4d5c-8820-7b3ca3aef52f}" auto="false">
                           <labels>
-                            <label description="Accepted cases not on an agenda" languagecode="1033" />
+                            <label description="Agenda Items with no Meeting Date" languagecode="1033" />
                           </labels>
                           <control id="Component01e9b9e" uniqueid="{d80b4e9a-b25d-8e8c-2be0-05eb9db8bd66}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                             <parameters>
@@ -61,7 +61,7 @@
                               <HeaderColorCode>#F3F3F3</HeaderColorCode>
                               <ViewId>{0F3E5D7B-CC9B-EA11-A812-000D3ACACF4A}</ViewId>
                               <IsUserView>false</IsUserView>
-                              <ViewIds>{0F3E5D7B-CC9B-EA11-A812-000D3ACACF4A},{2B97B37A-B15D-EA11-A811-000D3ACACF4A}</ViewIds>
+                              <ViewIds>{2B97B37A-B15D-EA11-A811-000D3ACACF4A},{0F3E5D7B-CC9B-EA11-A812-000D3ACACF4A}</ViewIds>
                               <AutoExpand>Fixed</AutoExpand>
                               <VisualizationId>{F689964D-BF82-EA11-A811-000D3ACACF4A}</VisualizationId>
                               <IsUserChart>false</IsUserChart>
