@@ -21,4 +21,14 @@
 			</connectionReferences>
 		</cloudFlowSettings>
 	</workflowSettings>
+	<documentTemplates exportFolderPath="..\Data\Document Templates\">
+		<fetchXmlFilter><![CDATA[
+			<filter type="and">
+			  <filter type="or">
+				<condition attribute="name" operator="like" value="%SCAN%" />
+				<condition attribute="name" operator="eq" value="Case Planning Discussion" />
+			  </filter>
+			</filter>
+		]]></fetchXmlFilter>
+	</documentTemplates>
 </settings>
