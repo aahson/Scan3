@@ -6,7 +6,7 @@
   "scripts": {
     "test": "jest --coverage",
     "build": "rollup --config rollup.config.js",
-    "watch": "rollup -c -w"
+    "watch": "tsc-watch --noClear -p ./tsconfig.json"
   },
   "author": "David Hsieh (chia-chang.hsieh@cyjma.qld.gov.au)",
   "license": "UNLICENSED",
@@ -28,6 +28,7 @@
     "rollup": "^2.76.0",
     "ts-jest": "^27.1.4",
     "ts-loader": "^9.2.8",
+    "tsc-watch": "^5.0.3",
     "typescript": "^4.7.4"
   }
 }
