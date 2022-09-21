@@ -59,7 +59,9 @@
       </Actions>
     </CommandDefinition>
     <CommandDefinition Id="hs.incident.PersonSearch.Command">
-      <EnableRules />
+      <EnableRules>
+        <EnableRule Id="hs.incident.PersonSearch.EnableRule" />
+      </EnableRules>
       <DisplayRules />
       <Actions>
         <JavaScriptFunction FunctionName="Unify.SCAN.Incident.RibbonCommand.PeopleSearch" Library="$webresource:hs_scan.js">
@@ -198,6 +200,11 @@
       </EnableRule>
       <EnableRule Id="hs.incident.HideReactivatebuttonforCancelledReferrals">
         <CustomRule FunctionName="Unify.SCAN.Case.DisplayReactivateButtonToUsers" Library="$webresource:hs_scan.js">
+          <CrmParameter Value="PrimaryControl" />
+        </CustomRule>
+      </EnableRule>
+      <EnableRule Id="hs.incident.PersonSearch.EnableRule">
+        <CustomRule FunctionName="Unify.SCAN.Incident.RibbonCommand.ShowPersonSearchRibbonCommand" Library="$webresource:hs_scan.js">
           <CrmParameter Value="PrimaryControl" />
         </CustomRule>
       </EnableRule>
