@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>hs_meetingsessionmanagement_4244c</Name>
+  <AppVersion>2022-09-23T07:19:32Z</AppVersion>
+  <Status>Ready</Status>
+  <CreatedByClientVersion>3.22091.11.0</CreatedByClientVersion>
+  <MinClientVersion>3.22091.11.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"1366","primaryDeviceHeight":"768","sienaVersion":"20220922T020629Z-3.22091.11.0","deviceCapabilities":"","supportsPortrait":"false","supportsLandscape":"true","primaryFormFactor":"Web","publisherVersion":"3.22091.11","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false"}</Tags>
+  <IsCdsUpgraded>0</IsCdsUpgraded>
+  <GalleryItemId xsi:nil="true"></GalleryItemId>
+  <BackgroundColor>rgba(0, 176, 240, 1)</BackgroundColor>
+  <DisplayName>Meeting Session Management</DisplayName>
+  <Description>App for management of meeting sessions</Description>
+  <CommitMessage>#37664 - Added Referring Agency Column</CommitMessage>
+  <Publisher></Publisher>
+  <AuthorizationReferences>[]</AuthorizationReferences>
+  <ConnectionReferences>{}</ConnectionReferences>
+  <DatabaseReferences>{"default.cds":{"databaseDetails":{"referenceType":"Environmental","environmentName":"default.cds","overrideValues":{"status":"NotSpecified"}},"dataSources":{"Meeting Sessions":{"entitySetName":"hs_meetingsessions","logicalName":"hs_meetingsession"},"Agenda Items":{"entitySetName":"hs_agendaitems","logicalName":"hs_agendaitem"},"Organisations":{"entitySetName":"accounts","logicalName":"account"},"Teams":{"entitySetName":"teams","logicalName":"team"},"Cases":{"entitySetName":"incidents","logicalName":"incident"},"Activities":{"entitySetName":"activitypointers","logicalName":"activitypointer"}}}}</DatabaseReferences>
+  <AppComponents>[]</AppComponents>
+  <AppComponentDependencies>[]</AppComponentDependencies>
+  <CanvasAppType>0</CanvasAppType>
+  <BypassConsent>0</BypassConsent>
+  <AdminControlBypassConsent>0</AdminControlBypassConsent>
+  <EmbeddedApp xsi:nil="true"></EmbeddedApp>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <CdsDependencies>{"cdsdependencies":[{"logicalname":"hs_meetingsession","componenttype":1},{"logicalname":"hs_agendaitem","componenttype":1},{"logicalname":"account","componenttype":1},{"logicalname":"team","componenttype":1},{"logicalname":"incident","componenttype":1},{"logicalname":"activitypointer","componenttype":1}]}</CdsDependencies>
+  <IsCustomizable>1</IsCustomizable>
+  <BackgroundImageUri>/CanvasApps/hs_meetingsessionmanagement_4244c_BackgroundImageUri</BackgroundImageUri>
+  <DocumentUri>/CanvasApps/hs_meetingsessionmanagement_4244c_DocumentUri.msapp</DocumentUri>
+</CanvasApp>
