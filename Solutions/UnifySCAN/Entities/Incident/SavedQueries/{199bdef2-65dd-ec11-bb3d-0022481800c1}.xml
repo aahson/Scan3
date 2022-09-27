@@ -12,6 +12,7 @@
         <row name="result" id="incidentid">
           <cell name="title" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="hs_submitteddate" width="100" />
+          <cell name="hs_approvingperson" width="150" />
           <cell name="hs_team" width="100" />
           <cell name="statuscode" width="150" />
           <cell name="hs_statusdetails" width="100" />
@@ -42,8 +43,12 @@
               <value>4</value>
               <value>3</value>
             </condition>
-            <condition attribute="hs_approvingperson" operator="eq" value="{288f9653-a7df-ec11-bb3e-002248180fcf}" uiname="Portal User" uitype="contact" />
+            <filter type="or">
+              <condition attribute="hs_approvingperson" operator="eq" value="{288f9653-a7df-ec11-bb3e-002248180fcf}" uiname="Portal User" uitype="contact" />
+              <condition attribute="hs_referringuser" operator="eq" value="{288f9653-a7df-ec11-bb3e-002248180fcf}" uiname="Portal User" uitype="contact" />
+            </filter>
           </filter>
+          <attribute name="hs_approvingperson" />
         </entity>
       </fetch>
     </fetchxml>
@@ -52,7 +57,7 @@
       <LocalizedName description="SCAN Team - Referrals Submitted for My Approval (Portal)" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
-      <Description description="This view is to display list of cases awaiting approval of current user. For Portal only" languagecode="1033" />
+      <Description description="This view is to display list of cases awaiting approval by the current user or cases submitted for approval by the current user. For Portal only" languagecode="1033" />
     </Descriptions>
   </savedquery>
 </savedqueries>
