@@ -5,7 +5,7 @@
 			<record id="74fb8c0e-9c8e-ea11-a811-000d3acacf4a">
 				<field name="hs_formsubmissionpromptreferencesid" value="74fb8c0e-9c8e-ea11-a811-000d3acacf4a" />
 				<field name="hs_name" value="Referral Summary Prompt" />
-				<field name="hs_prompttext" value="Please include current and previous agency involvement, child protection history, your analysis of any protective and risk factors, complicating factors, strengths and weaknesses, cultural considerations and actions taken." />
+				<field name="hs_prompttext" value="Include information relevant to your service such as:&#xA;&#xA;	- purpose of your involvement&#xA;	- level of engagement and attendance/contact including important dates/events&#xA;	- services or care provided&#xA;	- referrals made to other services&#xA;	- safety concerns/safety plans&#xA;&#xA;Include an analysis of the risk and protective factors in the context of the child’s situation, to help form an overall professional judgement about the severity and likelihood of future harm to the child." />
 			</record>
 			<record id="8b2b5739-9c8e-ea11-a811-000d3acacf4a">
 				<field name="hs_formsubmissionpromptreferencesid" value="8b2b5739-9c8e-ea11-a811-000d3acacf4a" />
