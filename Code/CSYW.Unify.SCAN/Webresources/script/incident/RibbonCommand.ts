@@ -237,5 +237,20 @@
                 }
             );
         }
+
+        
+        /**
+         * Determine on an Incident form whether to show or hide the 'Person Search' ribbon command button
+         * @param formContext the form context
+         * @returns show/display the button as a boolean value
+         */
+        public static ShowPersonSearchRibbonCommand(formContext: Xrm.FormContext): boolean {
+            const parentcaseid = formContext.getAttribute('parentcaseid')?.getValue();
+            if (!!parentcaseid) {
+                return true;
+            } else {
+                return false;
+            }
+        }
     }
 }
