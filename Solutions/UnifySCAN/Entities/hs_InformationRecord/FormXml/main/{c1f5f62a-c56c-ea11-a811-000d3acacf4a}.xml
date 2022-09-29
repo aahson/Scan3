@@ -49,7 +49,12 @@
                 <section name="tab_3_section_3" id="1e8ffc8d-9f5e-466e-8f62-47ff8f34ee84" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5b4b6f07-e668-4cf6-901e-e565d560f2a2}" ordinalvalue="0">
                   <rows>
                     <row>
-                      <cell id="{ab81bf5c-5ec1-40ea-ada4-8a8d5a035dbd}" showlabel="true" locklevel="0" rowspan="5" ordinalvalue="10002" solutionaction="Modified" />
+                      <cell id="{ab81bf5c-5ec1-40ea-ada4-8a8d5a035dbd}" showlabel="true" locklevel="0" rowspan="5" ordinalvalue="10002" solutionaction="Modified">
+                        <labels>
+                          <label description="Update on any previous recommendations relevant to your agency" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                        <control id="hs_actionstaken" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_actionstaken" disabled="false" uniqueid="{317a8085-250a-c038-be91-625634638603}" solutionaction="Modified" />
+                      </cell>
                     </row>
                     <row>
                       <cell id="{3956e839-6123-b8b8-cc03-080d32996a31}" showlabel="true" locklevel="0" ordinalvalue="10001" solutionaction="Added">
