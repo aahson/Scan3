@@ -67,6 +67,25 @@
                   </rows>
                 </section>
                 <section name="tab_3_section_6" id="add9e00c-0e92-485f-955d-ff62bd27917a" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="4">
+                <section name="tab_3_section_4" id="2ffd92e4-b6b6-42da-95ea-6f49eff76b1d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" height="auto" ordinalvalue="4" solutionaction="Modified">
+                  <labels>
+                    <label description="Summary of your agency’s involvement with the children and family" languagecode="1033" solutionaction="Modified" />
+                    <label description="Summary of your agency’s involvement with the child/ren and family" languagecode="1033" solutionaction="Modified" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{86a1d3e1-7a6c-41f7-815b-90f0b68171f5}" showlabel="false" locklevel="0" rowspan="5" ordinalvalue="10000" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{4dbd6794-cbdf-4c35-9cac-fb420599f810}" locklevel="0" colspan="1" rowspan="12" showlabel="false" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="Information Summary Prompt" languagecode="1033" />
+                        </labels>
+                        <control id="hs_informationsummaryprompt" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_informationsummaryprompt" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
                   <rows>
                     <row>
                       <cell id="{2ae6c594-9bce-7e99-00c6-b1677554099e}" showlabel="true" rowspan="15" auto="false" colspan="1" locklevel="0" ordinalvalue="10001" solutionaction="Removed" />
