@@ -66,10 +66,10 @@
                     </row>
                   </rows>
                 </section>
-                <section name="tab_3_section_6" id="add9e00c-0e92-485f-955d-ff62bd27917a" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="4">
+                <section name="tab_3_section_5" id="a8f1d97c-a577-4363-803a-1d9ff4a5fd95" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="2" solutionaction="Modified" />
+                <section name="tab_3_section_3_2" id="d70399b3-d230-4d32-9ae6-8b0ec53fc867" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="3" solutionaction="Modified" />
                 <section name="tab_3_section_4" id="2ffd92e4-b6b6-42da-95ea-6f49eff76b1d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" height="auto" ordinalvalue="4" solutionaction="Modified">
                   <labels>
-                    <label description="Summary of your agency’s involvement with the children and family" languagecode="1033" solutionaction="Modified" />
                     <label description="Summary of your agency’s involvement with the child/ren and family" languagecode="1033" solutionaction="Modified" />
                   </labels>
                   <rows>
@@ -81,11 +81,12 @@
                         <labels>
                           <label description="Information Summary Prompt" languagecode="1033" />
                         </labels>
-                        <control id="hs_informationsummaryprompt" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_informationsummaryprompt" disabled="true" />
+                        <control id="hs_informationsummaryprompt" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_informationsummaryprompt" disabled="true" uniqueid="{b974a447-454b-a686-9717-2be3d97371e3}" />
                       </cell>
                     </row>
                   </rows>
                 </section>
+                <section name="tab_3_section_6" id="add9e00c-0e92-485f-955d-ff62bd27917a" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="6" solutionaction="Modified">
                   <rows>
                     <row>
                       <cell id="{2ae6c594-9bce-7e99-00c6-b1677554099e}" showlabel="true" rowspan="15" auto="false" colspan="1" locklevel="0" ordinalvalue="10001" solutionaction="Removed" />
