@@ -82,6 +82,7 @@
     <RootComponents>
       <RootComponent type="1" schemaName="account" behavior="1" />
       <RootComponent type="1" schemaName="contact" behavior="2" />
+      <RootComponent type="1" schemaName="hs_additionalinvolvedperson" behavior="1" />
       <RootComponent type="1" schemaName="hs_agencyresponse" behavior="1" />
       <RootComponent type="1" schemaName="hs_agendaitem" behavior="1" />
       <RootComponent type="1" schemaName="hs_attendance" behavior="1" />

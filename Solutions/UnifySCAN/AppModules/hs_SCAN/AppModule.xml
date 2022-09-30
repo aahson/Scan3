@@ -23,6 +23,8 @@
     <AppModuleComponent type="26" id="{00000000-0000-0000-00aa-000010001899}" />
     <AppModuleComponent type="26" id="{00000000-0000-0000-00aa-000010001900}" />
     <AppModuleComponent type="26" id="{1795e537-6270-4c62-8175-77cf045315f3}" />
+    <AppModuleComponent type="1" schemaName="hs_additionalinvolvedperson" />
+    <AppModuleComponent type="60" id="{0bf9b650-28da-4d16-a46d-df4890312c43}" />
     <AppModuleComponent type="1" schemaName="hs_agendaitem" />
     <AppModuleComponent type="60" id="{6b7e3fad-beb7-4ce3-b98f-889503fdf159}" />
     <AppModuleComponent type="60" id="{5740db9f-b76c-ea11-a811-000d3acacf4a}" />

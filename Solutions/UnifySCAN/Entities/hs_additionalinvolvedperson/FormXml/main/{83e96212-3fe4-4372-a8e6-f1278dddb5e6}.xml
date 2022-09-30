@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{83e96212-3fe4-4372-a8e6-f1278dddb5e6}</formid>
+    <IntroducedVersion>0.0.0.1</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{99264eff-6414-44ce-9777-62e343452abc}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{4c2989a1-e34a-4296-8ae7-136613fcc1d7}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{3c77883c-20b3-4c93-b24b-e50fbc5d392c}">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="hs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{609a65d0-00a8-5b37-ca42-dd4dab58c632}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Involvement Role" languagecode="1033" />
+                        </labels>
+                        <control id="hs_involvementrole" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_involvementrole" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ec575843-4429-4299-b628-d0da9b2ba950}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="DOB" languagecode="1033" />
+                        </labels>
+                        <control id="hs_dob" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="hs_dob" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6a2b8c03-bac4-338d-8ee9-a4c9145caa02}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Sex" languagecode="1033" />
+                        </labels>
+                        <control id="hs_sexref" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_sexref" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{546c7bec-58d2-a074-2c72-ccc260be2ee5}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Address" languagecode="1033" />
+                        </labels>
+                        <control id="hs_address" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_address" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{db30a7d6-9623-e3cd-ada9-4dca1983eb87}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Aboriginal and/or Torres Strait Islander Identify" languagecode="1033" />
+                        </labels>
+                        <control id="hs_aboriginalandortorresstraitislanderidenti" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="hs_aboriginalandortorresstraitislanderidenti" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e29d42de-96bb-d17a-c32e-b50ed13a0ead}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Ethnicity" languagecode="1033" />
+                        </labels>
+                        <control id="hs_ethnicity" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_ethnicity" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{405140b0-b65d-beda-87bd-e2bd924b6d17}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Primary Language" languagecode="1033" />
+                        </labels>
+                        <control id="hs_primarylanguage2" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_primarylanguage2" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8b00537a-b8b2-4796-9f87-655f52512f0e}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <Navigation>
+        <NavBar></NavBar>
+        <NavBarAreas>
+          <NavBarArea Id="Info">
+            <Titles>
+              <Title LCID="1033" Text="Common" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Sales">
+            <Titles>
+              <Title LCID="1033" Text="Sales" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Service">
+            <Titles>
+              <Title LCID="1033" Text="Service" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Marketing">
+            <Titles>
+              <Title LCID="1033" Text="Marketing" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="ProcessCenter">
+            <Titles>
+              <Title LCID="1033" Text="Process Sessions" />
+            </Titles>
+          </NavBarArea>
+        </NavBarAreas>
+      </Navigation>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
