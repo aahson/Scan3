@@ -20,24 +20,7 @@
                     </row>
                   </rows>
                 </section>
-                <section name="null_section_6" id="5197bc92-0447-4949-8b92-a1cc5e0851f3" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5429cebe-e834-4959-b2de-84315d5aded2}" ordinalvalue="3">
-                  <rows>
-                    <row>
-                      <cell showlabel="false" locklevel="0" id="{7d39caee-0e32-4f7f-af1f-6fc76da1d8f5}" rowspan="1" colspan="1" ordinalvalue="10001">
-                        <control id="StakeholderGrid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true" solutionaction="Removed" />
-                        <control id="subgrid_contributing_stakeholders" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true" solutionaction="Added">
-                          <parameters>
-                            <TargetEntityType>hs_attendance</TargetEntityType>
-                            <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
-                            <ViewIds>{1EABE5F5-C071-EA11-A811-000D3AD1972A},{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewIds>
-                            <EnableViewPicker>false</EnableViewPicker>
-                            <RelationshipName>hs_attendance_InformationForm_hs_Informat</RelationshipName>
-                          </parameters>
-                        </control>
-                      </cell>
-                    </row>
-                  </rows>
-                </section>
+                <section name="null_section_6" id="5197bc92-0447-4949-8b92-a1cc5e0851f3" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5429cebe-e834-4959-b2de-84315d5aded2}" ordinalvalue="3" solutionaction="Removed" />
               </sections>
             </column>
           </columns>
@@ -91,6 +74,83 @@
                     <row>
                       <cell id="{2ae6c594-9bce-7e99-00c6-b1677554099e}" showlabel="true" rowspan="15" auto="false" colspan="1" locklevel="0" ordinalvalue="10001" solutionaction="Removed" />
                     </row>
+                  </rows>
+                </section>
+                <section name="null_section_6" id="5197bc92-0447-4949-8b92-a1cc5e0851f3" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5429cebe-e834-4959-b2de-84315d5aded2}" ordinalvalue="1" solutionaction="Added">
+                  <labels>
+                    <label description="Requested Invited Stakeholders" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{a827847c-27ef-4b66-aff3-7453e57f1c94}" showlabel="false" locklevel="0" rowspan="3" ordinalvalue="10000">
+                        <labels>
+                          <label description="Stakeholder Prompt Text" languagecode="1033" />
+                        </labels>
+                        <control id="hs_stakeholderprompttext" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_stakeholderprompttext" disabled="true" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{0e51daf3-e9f2-4cc5-9e05-a91205d34788}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                        <labels>
+                          <label description="Do you wish to request further invited stakeholders?" languagecode="1033" />
+                        </labels>
+                        <control id="hs_requestfurtherinvitedstakeholders" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="hs_requestfurtherinvitedstakeholders" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{7d39caee-0e32-4f7f-af1f-6fc76da1d8f5}" rowspan="1" colspan="1" ordinalvalue="10002">
+                        <labels>
+                          <label description="New SG control 1590725043379" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_contributing_stakeholders" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <TargetEntityType>hs_attendance</TargetEntityType>
+                            <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
+                            <ViewIds>{1EABE5F5-C071-EA11-A811-000D3AD1972A},{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_attendance_InformationForm_hs_Informat</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="tab_3_section_7" showlabel="true" showbar="false" locklevel="0" id="{18ab8097-75b2-20c4-c8ae-cb8393172c7d}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" height="auto" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="5" solutionaction="Added">
+                  <labels>
+                    <label description="Additional Involved Persons" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e053ba7c-4b9a-b324-ad7b-7b5e03a70141}" showlabel="false" colspan="1" auto="true" rowspan="4" ordinalvalue="10000">
+                        <labels>
+                          <label description="Additional Involved Persons (Information Record)" languagecode="1033" />
+                        </labels>
+                        <control id="AdditionalInvolvedPersons" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{704dc70d-3136-8904-e54c-d7db9b2d5ab2}">
+                          <parameters>
+                            <ViewId>{8414D837-CEB3-4A93-9FB9-07F1E859237E}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>hs_hs_informationrecord_hs_additionalinvolve</RelationshipName>
+                            <TargetEntityType>hs_additionalinvolvedperson</TargetEntityType>
+                            <AutoExpand>Auto</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{8414D837-CEB3-4A93-9FB9-07F1E859237E}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row height="auto" />
                   </rows>
                 </section>
               </sections>
@@ -175,6 +235,9 @@
           </row>
         </rows>
       </footer>
+      <Navigation>
+        <NavBar />
+      </Navigation>
       <formLibraries>
         <Library name="hs_InformationRecordValidations" libraryUniqueId="{1668e152-99c1-763a-1220-899e648c9990}" solutionaction="Removed" />
         <Library name="hs_scan.js" libraryUniqueId="{b051804c-e736-3558-dd86-215912b77b3c}" solutionaction="Added" />
