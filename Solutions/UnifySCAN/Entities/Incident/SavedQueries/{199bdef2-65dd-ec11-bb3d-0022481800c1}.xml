@@ -11,12 +11,10 @@
       <grid name="resultset" jump="title" select="1" icon="1" preview="1">
         <row name="result" id="incidentid">
           <cell name="title" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
-          <cell name="hs_submitteddate" width="100" />
-          <cell name="hs_referringuser" width="150" />
-          <cell name="hs_team" width="100" />
+          <cell name="hs_team" width="150" />
           <cell name="statuscode" width="150" />
-          <cell name="hs_statusdetails" width="100" />
-          <cell name="hs_emergencyscanteammeetingrequested" width="100" />
+          <cell name="hs_statusdetails" width="150" />
+          <cell name="hs_emergencyscanteammeetingrequested" width="150" />
           <cell name="ticketnumber" width="150" />
         </row>
       </grid>
@@ -29,19 +27,13 @@
           <attribute name="title" />
           <attribute name="statuscode" />
           <attribute name="hs_emergencyscanteammeetingrequested" />
-          <order attribute="statuscode" descending="true" />
-          <attribute name="hs_submitteddate" />
           <attribute name="hs_team" />
           <attribute name="hs_statusdetails" />
           <attribute name="incidentid" />
-          <attribute name="hs_referringuser" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
             <condition attribute="hs_casescope" operator="eq" value="717710000" />
-            <condition attribute="statuscode" operator="in">
-              <value>4</value>
-              <value>3</value>
-            </condition>
+            <condition attribute="statuscode" operator="eq" value="3" />
             <condition attribute="hs_approvingperson" operator="eq" value="{288f9653-a7df-ec11-bb3e-002248180fcf}" uiname="Portal User" uitype="contact" />
           </filter>
         </entity>
