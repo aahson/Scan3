@@ -10,10 +10,10 @@
         <row name="result" id="incidentid">
           <cell name="title" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="hs_submitteddate" width="100" />
+          <cell name="hs_approvingperson" width="150" />
           <cell name="hs_team" width="100" />
           <cell name="statuscode" width="150" />
           <cell name="hs_statusdetails" width="100" />
-          <cell name="hs_referringagency" width="100" />
           <cell name="hs_emergencyscanteammeetingrequested" width="100" />
           <cell name="ticketnumber" width="150" />
         </row>
@@ -26,7 +26,6 @@
           <attribute name="ticketnumber" />
           <attribute name="title" />
           <attribute name="statuscode" />
-          <attribute name="hs_referringagency" />
           <attribute name="hs_emergencyscanteammeetingrequested" />
           <order attribute="statuscode" descending="true" />
           <attribute name="hs_submitteddate" />
@@ -42,6 +41,7 @@
             </condition>
             <condition attribute="hs_referringuser" operator="eq" value="{288f9653-a7df-ec11-bb3e-002248180fcf}" uiname="Portal User" uitype="contact" />
           </filter>
+          <attribute name="hs_approvingperson" />
         </entity>
       </fetch>
     </fetchxml>
