@@ -31,10 +31,14 @@
           <order attribute="hs_name" descending="false" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
-            <condition attribute="hs_meetingdate" operator="next-seven-days" />
             <condition attribute="hs_agency" operator="eq" value="{06eede36-785e-ea11-a811-000d3acacf4a}" uiname="Department of Child Safety, Youth and Women" uitype="account" />
             <condition attribute="hs_approve" operator="eq" value="0" />
           </filter>
+          <link-entity name="hs_agendaitem" alias="aa" link-type="inner" from="hs_agendaitemid" to="hs_agendaitem">
+            <filter type="and">
+              <condition attribute="hs_meetingsessiondate" operator="next-seven-days" />
+            </filter>
+          </link-entity>
         </entity>
       </fetch>
     </fetchxml>
