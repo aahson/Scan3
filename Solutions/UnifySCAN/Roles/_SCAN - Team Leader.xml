@@ -37,6 +37,7 @@
     <RolePrivilege name="prvReadConnection" level="Global" />
     <RolePrivilege name="prvReadConnectionRole" level="Global" />
     <RolePrivilege name="prvReadContact" level="Global" />
+    <RolePrivilege name="prvReadhs_additionalinvolvedperson" level="Global" />
     <RolePrivilege name="prvReadhs_address" level="Global" />
     <RolePrivilege name="prvReadhs_AddressedConditionType" level="Global" />
     <RolePrivilege name="prvReadhs_AgencyResponse" level="Global" />

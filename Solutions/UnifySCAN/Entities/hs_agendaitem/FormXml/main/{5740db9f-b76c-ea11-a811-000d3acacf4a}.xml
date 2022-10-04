@@ -144,8 +144,48 @@
           <columns>
             <column width="100%" id="0">
               <sections>
+                <section name="DiscussionPoints" id="12377a0b-4e01-4262-86df-6b752797ae5a" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="1">
+                  <rows>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{23686162-e87e-4e78-b7c3-ead1a150e18b}" rowspan="6" colspan="1" auto="false" ordinalvalue="10003">
+                        <control id="KeyIssuesGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{C9ED2126-9374-E855-DC62-70BB3E54B3CA}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="DiscussionSection" id="aa8dbbc1-b9f7-48e1-809b-82e0987e2158" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{558c7c3d-a951-4ef2-a115-fb006d0931f7}" height="auto" ordinalvalue="3" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{4151412a-e8fd-484e-a496-f3e1b509524d}" showlabel="false" locklevel="0" labelid="{81b86263-9314-40ae-8efa-986aaf2816a8}" rowspan="10" auto="true" ordinalvalue="10001" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{ce9d99c3-a6b3-43be-ee1c-886a694092b7}" showlabel="false" colspan="1" auto="false" rowspan="1" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="MeetingMinutesdescription" languagecode="1033" />
+                        </labels>
+                        <control id="WebResource_MeetingMinutesdescription" classid="{9FDF5F91-88B1-47f4-AD53-C11EFC01A01D}">
+                          <parameters>
+                            <Url>hs_MeetingMinutesdescription</Url>
+                            <PassParameters>false</PassParameters>
+                            <ShowOnMobileClient>false</ShowOnMobileClient>
+                            <Security>false</Security>
+                            <Scrolling>auto</Scrolling>
+                            <Border>false</Border>
+                            <WebResourceId>{E753CC2B-083B-ED11-9DB0-00224815171D}</WebResourceId>
+                          </parameters>
+                        </control>
+                        <events>
+                          <event name="onload" application="false">
+                            <dependencies />
+                          </event>
+                        </events>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="ConditionsSection" id="400f4a4d-0b7b-4a77-9637-a86f7e5035e0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{05935ceb-0a20-4204-b9cb-7a19523154e1}" ordinalvalue="4" solutionaction="Modified" />
                 <section name="tab_2_section_9" id="0bb4f3f2-1229-47c8-aaf4-4d63bbf7787c" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{08d72896-998b-4688-a8a2-39877f004afb}" ordinalvalue="4" solutionaction="Removed" />
-                <section name="RecommendationSection" id="93526109-43dd-4a6f-9c6a-819cf38aeea0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ebcdb687-a61b-44e8-96ad-3eac8af52b44}" ordinalvalue="4" solutionaction="Modified">
+                <section name="RecommendationSection" id="93526109-43dd-4a6f-9c6a-819cf38aeea0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ebcdb687-a61b-44e8-96ad-3eac8af52b44}" ordinalvalue="5">
                   <rows>
                     <row>
                       <cell showlabel="true" locklevel="0" id="{22e91b07-872e-429f-af68-aefdfa943f1b}" rowspan="7" colspan="1" auto="false" ordinalvalue="10000" solutionaction="Removed" />

@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{48601213-8b3f-ed11-bba2-000d3ae079de}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" preview="1" icon="1">
+        <row name="result" id="hs_informationrecordid">
+          <cell name="hs_name" width="300" />
+          <cell name="hs_team" width="150" />
+          <cell name="hs_agency" width="200" />
+          <cell name="hs_case" width="200" />
+          <cell name="hs_agendaitem" width="200" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="hs_informationrecord">
+          <attribute name="hs_name" />
+          <attribute name="hs_team" />
+          <order attribute="hs_name" descending="false" />
+          <attribute name="hs_informationrecordid" />
+          <attribute name="hs_agency" />
+          <attribute name="hs_case" />
+          <attribute name="hs_agendaitem" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+            <condition attribute="hs_approve" operator="eq" value="1" />
+            <condition attribute="hs_approvingexternaluser" operator="ne" value="{288f9653-a7df-ec11-bb3e-002248180fcf}" uiname="Portal User" uitype="contact" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.7</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Submitted information forms by other core members - Portal" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

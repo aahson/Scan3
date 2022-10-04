@@ -7,6 +7,7 @@
     <RolePrivilege name="prvAppendConnection" level="Global" />
     <RolePrivilege name="prvAppendConnectionRole" level="Global" />
     <RolePrivilege name="prvAppendContact" level="Global" />
+    <RolePrivilege name="prvAppendhs_additionalinvolvedperson" level="Global" />
     <RolePrivilege name="prvAppendhs_address" level="Global" />
     <RolePrivilege name="prvAppendhs_AddressedConditionType" level="Global" />
     <RolePrivilege name="prvAppendhs_AgencyResponse" level="Global" />
@@ -88,6 +89,7 @@
     <RolePrivilege name="prvAppendToConnection" level="Global" />
     <RolePrivilege name="prvAppendToConnectionRole" level="Global" />
     <RolePrivilege name="prvAppendToContact" level="Global" />
+    <RolePrivilege name="prvAppendTohs_additionalinvolvedperson" level="Global" />
     <RolePrivilege name="prvAppendTohs_address" level="Global" />
     <RolePrivilege name="prvAppendTohs_AddressedConditionType" level="Global" />
     <RolePrivilege name="prvAppendTohs_AgencyResponse" level="Global" />
@@ -169,6 +171,7 @@
     <RolePrivilege name="prvAssignActivity" level="Global" />
     <RolePrivilege name="prvAssignConnection" level="Global" />
     <RolePrivilege name="prvAssignContact" level="Global" />
+    <RolePrivilege name="prvAssignhs_additionalinvolvedperson" level="Global" />
     <RolePrivilege name="prvAssignhs_address" level="Global" />
     <RolePrivilege name="prvAssignhs_AddressedConditionType" level="Global" />
     <RolePrivilege name="prvAssignhs_AgencyResponse" level="Global" />
@@ -242,6 +245,7 @@
     <RolePrivilege name="prvCreateActivity" level="Global" />
     <RolePrivilege name="prvCreateConnection" level="Global" />
     <RolePrivilege name="prvCreateContact" level="Global" />
+    <RolePrivilege name="prvCreatehs_additionalinvolvedperson" level="Global" />
     <RolePrivilege name="prvCreatehs_address" level="Global" />
     <RolePrivilege name="prvCreatehs_AgencyResponse" level="Global" />
     <RolePrivilege name="prvCreatehs_agendaitem" level="Global" />
@@ -287,6 +291,7 @@
     <RolePrivilege name="prvReadConnection" level="Global" />
     <RolePrivilege name="prvReadConnectionRole" level="Global" />
     <RolePrivilege name="prvReadContact" level="Global" />
+    <RolePrivilege name="prvReadhs_additionalinvolvedperson" level="Global" />
     <RolePrivilege name="prvReadhs_address" level="Global" />
     <RolePrivilege name="prvReadhs_AddressedConditionType" level="Global" />
     <RolePrivilege name="prvReadhs_AgencyResponse" level="Global" />
@@ -380,6 +385,7 @@
     <RolePrivilege name="prvWriteActivity" level="Global" />
     <RolePrivilege name="prvWriteConnection" level="Basic" />
     <RolePrivilege name="prvWriteContact" level="Global" />
+    <RolePrivilege name="prvWritehs_additionalinvolvedperson" level="Global" />
     <RolePrivilege name="prvWritehs_address" level="Global" />
     <RolePrivilege name="prvWritehs_AgencyResponse" level="Global" />
     <RolePrivilege name="prvWritehs_agendaitem" level="Global" />

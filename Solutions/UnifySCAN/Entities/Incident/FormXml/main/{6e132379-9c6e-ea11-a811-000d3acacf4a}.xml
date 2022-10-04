@@ -300,7 +300,7 @@
                 <section name="Summary_Information" id="37e61217-5b17-4f4e-ac70-cafc074e5385" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" height="auto" labelid="{e02a9313-3cc3-43ee-bc6e-4f6c895ad3d0}" ordinalvalue="2">
                   <rows>
                     <row>
-                      <cell id="{abe25655-e233-47f4-b834-1ad582a2056e}" showlabel="false" locklevel="0" rowspan="2" ordinalvalue="10000" solutionaction="Modified" />
+                      <cell id="{abe25655-e233-47f4-b834-1ad582a2056e}" showlabel="false" locklevel="0" rowspan="12" ordinalvalue="10000" solutionaction="Modified" />
                     </row>
                   </rows>
                 </section>
