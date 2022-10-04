@@ -15,6 +15,10 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("12 Months", 4, "#0000ff")]
+		_12Months = 717710004,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("1 Month", 0)]
 		_1Month = 717710000,
 		
@@ -25,5 +29,9 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("3 Months", 2)]
 		_3Months = 717710002,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("6 Months", 3, "#0000ff")]
+		_6Months = 717710003,
 	}
 }

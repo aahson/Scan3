@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SdkMessageProcessingStep Name="CSYW.Unify.SCAN.Plugins.Tables.contact.UpdatePersonDetailsInSubjectChildAndInvolvedPersonOnCreateUpdate: Create of contact" SdkMessageProcessingStepId="{ae1ff799-123b-ed11-9db0-002248e1d775}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SdkMessageId>9ebdbb1b-ea3e-db11-86a7-000a3a5473e8</SdkMessageId>
+  <PluginTypeName>CSYW.Unify.SCAN.Plugins.Tables.contact.UpdatePersonDetailsInSubjectChildAndInvolvedPersonOnCreateUpdate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309</PluginTypeName>
+  <PluginTypeId>d076e4b0-f64b-43f3-aca3-9fffe6525b3e</PluginTypeId>
+  <PrimaryEntity>contact</PrimaryEntity>
+  <AsyncAutoDelete>1</AsyncAutoDelete>
+  <Description>CSYW.Unify.SCAN.Plugins.Tables.contact.UpdatePersonDetailsInSubjectChildAndInvolvedPersonOnCreateUpdate: Create of contact</Description>
+  <FilteringAttributes></FilteringAttributes>
+  <ImpersonatingUserIdName>SYSTEM</ImpersonatingUserIdName>
+  <InvocationSource>1</InvocationSource>
+  <Mode>1</Mode>
+  <Rank>2</Rank>
+  <EventHandlerTypeCode>4602</EventHandlerTypeCode>
+  <Stage>40</Stage>
+  <IsCustomizable>1</IsCustomizable>
+  <IsHidden>0</IsHidden>
+  <SupportedDeployment>0</SupportedDeployment>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <SdkMessageProcessingStepImages />
+</SdkMessageProcessingStep>

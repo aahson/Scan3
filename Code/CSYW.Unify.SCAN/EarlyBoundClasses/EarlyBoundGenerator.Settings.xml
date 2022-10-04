@@ -26,6 +26,7 @@ entity|
 hs_agendaitem|
 hs_attendance|
 hs_conditionsaddressed|
+hs_involvedperson|
 hs_parameter|
 hs_portalteammembership|
 hs_recommendation|
