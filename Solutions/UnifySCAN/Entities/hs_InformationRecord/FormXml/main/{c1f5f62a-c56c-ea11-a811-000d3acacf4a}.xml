@@ -164,13 +164,22 @@
                 <section name="tab_2_section_1" id="869cf0e5-f783-4af9-ba14-abfeb2c46db5" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
                   <rows>
                     <row>
+                      <cell id="{379b5106-104c-4b05-864d-70c5504c129f}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <control id="hs_submittinguser" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_submittinguser" disabled="true" uniqueid="{06787368-ea2b-c97a-2cc2-5ae02a9245c5}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                    <row>
                       <cell id="{d9960e31-148a-4b92-af99-ed73cf6bb1d0}" showlabel="true" locklevel="0" ordinalvalue="10001">
-                        <control id="hs_submittingexternaluserorstakeholder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_submittingexternaluserorstakeholder" disabled="false" uniqueid="{3813702a-e563-e01b-e33e-94d1d87bb371}">
+                        <control id="hs_submittingexternaluserorstakeholder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_submittingexternaluserorstakeholder" disabled="true" uniqueid="{3813702a-e563-e01b-e33e-94d1d87bb371}" solutionaction="Modified">
                           <parameters>
                             <DefaultViewId solutionaction="Modified">{9765FDA6-55F1-EA11-A815-000D3ACACF4A}</DefaultViewId>
-                            <AvailableViewIds solutionaction="Modified">{A2D479C5-53E3-4C69-ADDD-802327E67A0D},{9765FDA6-55F1-EA11-A815-000D3ACACF4A}</AvailableViewIds>
                           </parameters>
                         </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f25fddc9-5341-4d9f-b6ea-9207228968b2}" showlabel="true" locklevel="0" ordinalvalue="10002">
+                        <control id="hs_submitforapproval" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="hs_submitforapproval" disabled="false" uniqueid="{b8c9428b-e060-19e8-bc03-a30645e7a70c}" solutionaction="Modified" />
                       </cell>
                     </row>
                   </rows>

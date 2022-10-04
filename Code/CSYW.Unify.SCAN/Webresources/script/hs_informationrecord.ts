@@ -8,8 +8,32 @@
             //OnChange events
             let hs_approve: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approve");
             hs_approve.addOnChange((e) => this.SetDCSYWApprover(e));
-        }
 
+            //User story #53787
+            let hs_submit: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_submitforapproval");
+            hs_approve.addOnChange((e) => this.SetDCSYWSubmitter(e));
+        }
+        /**
+        * On submit set DCSYW user to current user (User story #53787)
+        * @param executionContext
+        */
+        private static SetDCSYWSubmitter(executionContext) {
+            let formContext: Xrm.FormContext = executionContext.getFormContext();
+            let hs_submit: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_submitforapproval");
+            //Check value contains data
+            if (hs_submit.getValue()) {
+                let hs_submittinguser: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_submittinguser");
+                //Set to current user
+                let userSettings: Xrm.UserSettings = Xrm.Utility.getGlobalContext().userSettings;
+                let currentUserLookup = new Array();
+                currentUserLookup[0] = new Object();
+                currentUserLookup[0].id = userSettings.userId;
+                currentUserLookup[0].name = userSettings.userName;
+                currentUserLookup[0].entityType = "systemuser";
+                hs_submittinguser.setValue(currentUserLookup);
+            }
+
+        }
         /**
          * On Approve set DCSYW user to current user
          * Also, auto populate the ApprovedDate to today.
