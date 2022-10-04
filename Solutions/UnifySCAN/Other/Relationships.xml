@@ -10,8 +10,11 @@
   <EntityRelationship Name="hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedb" />
   <EntityRelationship Name="hs_hs_conditionsaddressed_hs_recommendationdetail_conditionaddressedc" />
   <EntityRelationship Name="hs_hs_conditionsaddressed_linkedtoagendaitem" />
+  <EntityRelationship Name="hs_hs_genderreference_hs_additionalinvolvedperson_Sexref" />
+  <EntityRelationship Name="hs_hs_informationrecord_hs_additionalinvolve" />
   <EntityRelationship Name="hs_hs_informationrecord_hs_AgendaItem_hs_" />
   <EntityRelationship Name="hs_hs_informationrecord_modifiedbyfromportal" />
+  <EntityRelationship Name="hs_hs_languagereference_hs_additionalinvolvedperson_PrimaryLanguage2" />
   <EntityRelationship Name="hs_hs_meetingsession_hs_recommendationdetail_MeetingSession" />
   <EntityRelationship Name="hs_hs_outcome_linkedtoagendaitemid_hs_agenda" />
   <EntityRelationship Name="hs_hs_recommendation_hs_recommendationdetail_Recommendation" />
