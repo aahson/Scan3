@@ -34,6 +34,11 @@
             <condition attribute="hs_approve" operator="eq" value="1" />
             <condition attribute="hs_approvingexternaluser" operator="ne" value="{288f9653-a7df-ec11-bb3e-002248180fcf}" uiname="Portal User" uitype="contact" />
           </filter>
+          <link-entity name="hs_agendaitem" alias="aa" link-type="inner" from="hs_agendaitemid" to="hs_agendaitem">
+            <filter type="and">
+              <condition attribute="hs_meetingsessiondate" operator="next-seven-days" />
+            </filter>
+          </link-entity>
         </entity>
       </fetch>
     </fetchxml>
@@ -41,5 +46,8 @@
     <LocalizedNames>
       <LocalizedName description="Submitted information forms by other core members - Portal" languagecode="1033" />
     </LocalizedNames>
+    <Descriptions>
+      <Description description="Submitted information forms by other core members for meetings within the next 7 days" languagecode="1033" />
+    </Descriptions>
   </savedquery>
 </savedqueries>
