@@ -11,7 +11,7 @@
 
             //User story #53787
             let hs_submit: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_submitforapproval");
-            hs_approve.addOnChange((e) => this.SetDCSYWSubmitter(e));
+            hs_submit.addOnChange((e) => this.SetDCSYWSubmitter(e));
         }
         /**
         * On submit set DCSYW user to current user (User story #53787)
