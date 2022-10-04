@@ -20,7 +20,7 @@
   <SdkMessageProcessingStepImages>
     <SdkMessageProcessingStepImage Name="Image">
       <SdkMessageProcessingStepImageId>{f5033590-183b-ed11-9db0-002248e1d775}</SdkMessageProcessingStepImageId>
-      <Attributes>hs_childsafetyservicecentre,hs_culturalidentification,hs_currenteducationcentre,hs_currentscansubjectcase,hs_birthdate,hs_birthdateconfidence,hs_estimatedage,hs_ethnicity,firstname,fullname,lastname,hs_partyidstring,hs_personid,hs_primaryaddress,hs_primarylanguagesid,hs_sexref,statecode,hs_supportlevels</Attributes>
+      <Attributes>hs_childsafetyservicecentre,hs_indigenousstatus,hs_currenteducationcentre,hs_currentscansubjectcase,hs_birthdate,hs_birthdateconfidence,hs_estimatedage,hs_ethnicity,firstname,fullname,lastname,hs_partyidstring,hs_personid,hs_primaryaddress,hs_primarylanguagesid,hs_sexref,statecode,hs_supportlevels</Attributes>
       <EntityAlias>Image</EntityAlias>
       <ImageType>2</ImageType>
       <MessagePropertyName>Target</MessagePropertyName>
