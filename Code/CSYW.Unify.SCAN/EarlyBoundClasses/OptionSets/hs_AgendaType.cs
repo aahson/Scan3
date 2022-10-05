@@ -15,11 +15,15 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Business Meeting", 5)]
+		[OptionSetMetadataAttribute("Business Meeting", 6)]
 		BusinessMeeting = 717710005,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("CCR Consult", 4)]
+		[OptionSetMetadataAttribute("Case Planning Discussion", 1, "#0000ff")]
+		CasePlanningDiscussion = 717710008,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("CCR Consult", 5)]
 		CCRConsult = 717710004,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
@@ -27,23 +31,23 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		NewSCANReferral = 717710000,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Other", 7)]
+		[OptionSetMetadataAttribute("Other", 8)]
 		Other = 717710007,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("SCAN Case Escalation", 3)]
+		[OptionSetMetadataAttribute("SCAN Case Escalation", 4)]
 		SCANCaseEscalation = 717710003,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("SCAN Case Transfer", 2)]
+		[OptionSetMetadataAttribute("SCAN Case Transfer", 3)]
 		SCANCaseTransfer = 717710002,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("SCAN Review", 1)]
+		[OptionSetMetadataAttribute("SCAN Review", 2)]
 		SCANReview = 717710001,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Session Break", 6)]
+		[OptionSetMetadataAttribute("Session Break", 7)]
 		SessionBreak = 717710006,
 	}
 }

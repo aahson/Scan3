@@ -9835,6 +9835,46 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N hs_contact_hs_involvedperson_Person
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_contact_hs_involvedperson_Person")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_involvedperson> hs_contact_hs_involvedperson_Person
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_involvedperson>("hs_contact_hs_involvedperson_Person", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_contact_hs_involvedperson_Person");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_involvedperson>("hs_contact_hs_involvedperson_Person", null, value);
+				this.OnPropertyChanged("hs_contact_hs_involvedperson_Person");
+			}
+		}
+		
+		/// <summary>
+		/// 1:N hs_contact_hs_involvedperson_preferredname
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_contact_hs_involvedperson_preferredname")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_involvedperson> hs_contact_hs_involvedperson_preferredname
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_involvedperson>("hs_contact_hs_involvedperson_preferredname", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_contact_hs_involvedperson_preferredname");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_involvedperson>("hs_contact_hs_involvedperson_preferredname", null, value);
+				this.OnPropertyChanged("hs_contact_hs_involvedperson_preferredname");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N hs_contact_incident_SubjectChild
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_contact_incident_SubjectChild")]

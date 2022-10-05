@@ -102,6 +102,18 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_involvedperson"/> entities.
+		/// </summary>
+		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_involvedperson> hs_involvedpersonSet
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.CreateQuery<CSYW.Unify.SCAN.EarlyBoundClasses.hs_involvedperson>();
+			}
+		}
+		
+		/// <summary>
 		/// Gets a binding to the set of all <see cref="CSYW.Unify.SCAN.EarlyBoundClasses.hs_parameter"/> entities.
 		/// </summary>
 		public System.Linq.IQueryable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_parameter> hs_parameterSet
