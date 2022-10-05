@@ -1158,6 +1158,26 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		}
 		
 		/// <summary>
+		/// 1:N team_hs_involvedperson
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("team_hs_involvedperson")]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.hs_involvedperson> team_hs_involvedperson
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_involvedperson>("team_hs_involvedperson", null);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("team_hs_involvedperson");
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.hs_involvedperson>("team_hs_involvedperson", null, value);
+				this.OnPropertyChanged("team_hs_involvedperson");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N team_hs_parameter
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("team_hs_parameter")]

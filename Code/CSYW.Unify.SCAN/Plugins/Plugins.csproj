@@ -94,6 +94,7 @@
   <ItemGroup>
     <Compile Include="Extensions\EntityExtensions.cs" />
     <Compile Include="Extensions\NtoNLookupJSON.cs" />
+    <Compile Include="Tables\contact\UpdatePersonDetailsInSubjectChildAndInvolvedPersonOnCreateUpdate.cs" />
     <Compile Include="Tables\hs_agendaitem\AddRecommendationDetailsOnCreate.cs" />
     <Compile Include="Tables\hs_conditionsaddressed\ConditionsAddressedBusinessLogic.cs" />
     <Compile Include="Tables\hs_conditionsaddressed\CreateConditionsAddressedOnCreate.cs" />
