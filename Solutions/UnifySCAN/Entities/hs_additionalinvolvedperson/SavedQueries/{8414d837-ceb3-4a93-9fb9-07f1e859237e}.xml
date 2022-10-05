@@ -16,7 +16,7 @@
           <cell name="hs_sexref" width="100" />
           <cell name="hs_address" width="100" disableSorting="1" />
           <cell name="hs_aboriginalandortorresstraitislanderidenti" width="100" />
-          <cell name="hs_ethnicity" width="100" />
+          <cell name="hs_ethnicity2" width="100" />
           <cell name="hs_primarylanguage2" width="100" />
         </row>
       </grid>
@@ -31,12 +31,12 @@
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
           <attribute name="hs_involvementrole" />
-          <attribute name="hs_ethnicity" />
           <attribute name="hs_dob" />
           <attribute name="hs_address" />
           <attribute name="hs_aboriginalandortorresstraitislanderidenti" />
           <attribute name="hs_sexref" />
           <attribute name="hs_primarylanguage2" />
+          <attribute name="hs_ethnicity2" />
           <attribute name="hs_additionalinvolvedpersonid" />
         </entity>
       </fetch>

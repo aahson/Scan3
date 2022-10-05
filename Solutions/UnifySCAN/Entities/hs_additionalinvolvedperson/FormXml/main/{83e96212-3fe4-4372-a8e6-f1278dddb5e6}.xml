@@ -68,11 +68,11 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{e29d42de-96bb-d17a-c32e-b50ed13a0ead}" showlabel="true" locklevel="0">
+                      <cell id="{7e28851a-884b-4bd4-4261-33e3674ed7d4}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="Ethnicity" languagecode="1033" />
                         </labels>
-                        <control id="hs_ethnicity" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_ethnicity" disabled="false" />
+                        <control id="hs_ethnicity2" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_ethnicity2" disabled="false" />
                       </cell>
                     </row>
                     <row>
