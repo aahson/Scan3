@@ -59,6 +59,17 @@
                         <control id="hs_address" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_address" disabled="false" />
                       </cell>
                     </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="{9a497a4b-9840-4e5a-b833-6634b4f0b1cf}" name="tab_1_column_2_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0">
+                  <labels>
+                    <label description="section" languagecode="1033" />
+                  </labels>
+                  <rows>
                     <row>
                       <cell id="{5a275647-4d75-6626-9dd1-472ba250641d}" showlabel="true" locklevel="0">
                         <labels>
@@ -68,11 +79,20 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{e0c91ce4-9b5c-0da3-6ac9-b158454392ec}" showlabel="true" locklevel="0">
+                      <cell id="{eb1b625a-68bb-35c9-85ce-70b359e7b853}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="Ethnicity" languagecode="1033" />
                         </labels>
-                        <control id="hs_ethnicity" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_ethnicity" disabled="false" />
+                        <control id="hs_ethnicity2" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_ethnicity2" disabled="false" uniqueid="{6528a6a5-9a97-b412-cb19-71a9826c748b}">
+                          <parameters>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <DisableViewPicker>false</DisableViewPicker>
+                            <DefaultViewId>{4B4C2A52-51E9-4432-8CE8-6958B41FEA40}</DefaultViewId>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
                       </cell>
                     </row>
                     <row>
@@ -89,24 +109,6 @@
                           <label description="Information Record" languagecode="1033" />
                         </labels>
                         <control id="hs_informationrecordid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_informationrecordid" disabled="false" />
-                      </cell>
-                    </row>
-                  </rows>
-                </section>
-              </sections>
-            </column>
-            <column width="33%">
-              <sections>
-                <section id="{9a497a4b-9840-4e5a-b833-6634b4f0b1cf}" name="tab_1_column_2_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0">
-                  <labels>
-                    <label description="section" languagecode="1033" />
-                  </labels>
-                  <rows>
-                    <row>
-                      <cell id="{f705823d-951c-4a90-9c6c-4ab7a46f530a}" showlabel="false">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
                       </cell>
                     </row>
                   </rows>
@@ -134,6 +136,7 @@
           </columns>
         </tab>
       </tabs>
+      <controlDescriptions />
       <DisplayConditions Order="1">
         <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
         <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
