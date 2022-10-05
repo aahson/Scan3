@@ -64,7 +64,7 @@
                       <mcwc:SetVisibility ControlId="hs_keyissuesforconsideration" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_informationrecord" IsVisible="True" />
                     </Sequence>
                     <Sequence DisplayName="SetVisibilityStep2: New Action">
-                      <mcwc:SetVisibility ControlId="hs_summaryofrelevantinformation" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_informationrecord" IsVisible="False" />
+                      <mcwc:SetVisibility ControlId="hs_summaryofrelevantinformation" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_informationrecord" IsVisible="True" />
                     </Sequence>
                     <Sequence DisplayName="SetVisibilityStep3: New Action">
                       <mcwc:SetVisibility ControlId="hs_actionstaken" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_informationrecord" IsVisible="True" />
