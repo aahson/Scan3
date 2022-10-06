@@ -75,7 +75,8 @@
          */
         private static LockApprovalFieldsForCSO(executionContext) {
             var formContext = executionContext.getFormContext();
-            if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Child Safety Officer")) {
+            // #39196 excluding TL role  
+            if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Child Safety Officer") && !Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Team Leader")) {
                 formContext.getControl("hs_approve").setDisabled(true);
                 formContext.getControl("hs_returntosubmitter").setDisabled(true);
                 formContext.getControl("hs_approvalcomments").setDisabled(true);
