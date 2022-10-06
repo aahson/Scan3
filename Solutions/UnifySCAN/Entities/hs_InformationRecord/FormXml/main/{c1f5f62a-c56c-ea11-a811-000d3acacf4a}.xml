@@ -18,6 +18,12 @@
                         <control id="hs_purpose" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hs_purpose" disabled="false" uniqueid="{962b834c-8a33-6d26-c7ab-ead5877578a5}" solutionaction="Modified" />
                       </cell>
                     </row>
+                    <row>
+                      <cell id="{3c08de18-4021-4293-9f8a-0b10ca52f741}" showlabel="true" locklevel="0" labelid="{20c3e7b1-f5f2-4200-9d12-4171893faef8}" ordinalvalue="10006" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{61972ed7-09c9-424a-8fd2-29d4a3ba5518}" showlabel="true" locklevel="0" ordinalvalue="10006" solutionaction="Modified" />
+                    </row>
                   </rows>
                 </section>
                 <section name="null_section_6" id="5197bc92-0447-4949-8b92-a1cc5e0851f3" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5429cebe-e834-4959-b2de-84315d5aded2}" ordinalvalue="3" solutionaction="Removed" />
