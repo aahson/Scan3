@@ -1,0 +1,210 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_InformationRecord_is_Approved_and_Requested_Invited_Stakeholders": {
+          "metadata": {
+            "operationMetadataId": "2a9e5d20-3736-4734-b2bb-2e29c708bc20"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hs_informationrecord",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_approve,hs_requestfurtherinvitedstakeholders",
+              "subscriptionRequest/filterexpression": "hs_approve eq true && hs_requestfurtherinvitedstakeholders eq true",
+              "subscriptionRequest/runas": 3
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Initialize_variable_-_templateId": {
+          "runAfter": {
+            "Get_Attendees_-_Coordinators_and_Administrators": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4f893262-ec86-47e4-953c-00ec1827427a"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "templateId",
+                "type": "string",
+                "value": "3350dacb-9444-ed11-bba2-002248151cdd"
+              }
+            ]
+          }
+        },
+        "Get_Team": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "88b9b5af-824a-4cd7-9424-88a205d48079"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "teams",
+              "recordId": "@triggerOutputs()?['body/_hs_team_value']",
+              "$select": "name,_queueid_value",
+              "$expand": "queueid($select=queueid,_defaultmailbox_value,description)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Initialize_variable_-_regarding": {
+          "runAfter": {
+            "Initialize_variable_-_sender": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2d8dc406-f35e-4fd3-a163-c0bd5d9856ab"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "regarding",
+                "type": "string",
+                "value": "/hs_informationrecords(@{triggerOutputs()?['body/hs_informationrecordid']})"
+              }
+            ]
+          }
+        },
+        "Initialize_variable_-_sender": {
+          "runAfter": {
+            "Initialize_variable_-_templateId": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0d707265-0afb-479a-a1cc-ec9b28d72553"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "sender",
+                "type": "string",
+                "value": "queues(@{outputs('Get_Team')?['body/_queueid_value']})"
+              }
+            ]
+          }
+        },
+        "Get_Attendees_-_Coordinators_and_Administrators": {
+          "runAfter": {
+            "Get_Team": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "54bc2407-9019-48be-af2d-0dd40cb4fec3"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_attendances",
+              "$select": "hs_attendanceid,hs_name,_hs_agency_value,_hs_attendinguser_value,_hs_person_value,hs_attendancerole",
+              "$filter": "_hs_agendaitem_value eq @{triggerOutputs()?['body/_hs_agendaitem_value']} \nand (hs_attendancerole eq 717710000 or hs_attendancerole eq 717710001)\nand statecode eq 0 "
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "description": "717710000 - Coordinator,  717710001 - Administrator "
+        },
+        "Apply_to_each_-_Attendee": {
+          "foreach": "@outputs('Get_Attendees_-_Coordinators_and_Administrators')?['body/value']",
+          "actions": {
+            "Perform_an_unbound_action_-_Send_Email": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "78932b52-0389-48aa-8c18-867633e47bdf"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "PerformUnboundAction",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "actionName": "hs_SendTemplatedEmail",
+                  "item/TemplateId": "@variables('templateId')",
+                  "item/Sender": "@variables('sender')",
+                  "item/ToRecipient": "systemusers(@{items('Apply_to_each_-_Attendee')?['_hs_attendinguser_value']})",
+                  "item/Regarding": "@variables('regarding')",
+                  "item/MailMerge": "{\n  \"tokens\": [\n    {\n      \"token\": \"#InformationRecordUrl#\",\n      \"type\": \"RecordUrlCRM\",\n      \"id\": \"hs_informationrecords(@{triggerOutputs()?['body/hs_informationrecordid']})\",\n      \"valStr\": \"@{triggerOutputs()?['body/hs_name']}\"\n    }\n  ] \n}",
+                  "item/UseSharedMailbox": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_variable_-_regarding": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "98f869fe-c33b-41ba-8b54-135dcfa64309"
+          },
+          "type": "Foreach",
+          "description": "Attending coordinators and administrators will receive an email"
+        }
+      }
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}
