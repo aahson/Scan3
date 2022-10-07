@@ -202,7 +202,7 @@
             },
             "authentication": "@parameters('$authentication')"
           },
-          "description": "717710002= Code Member , 717710003=Core Member proxy"
+          "description": "717710002= Core Member , 717710003=Core Member proxy"
         },
         "Get_email_list_from_attendences": {
           "foreach": "@outputs('Get_Attendences_who_are_not_Invited_Stakeholders')?['body/value']",
