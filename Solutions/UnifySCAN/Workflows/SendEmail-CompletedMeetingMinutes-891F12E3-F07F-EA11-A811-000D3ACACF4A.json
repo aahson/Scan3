@@ -198,11 +198,11 @@
             },
             "parameters": {
               "entityName": "hs_attendances",
-              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_attendance\">\n    <attribute name=\"hs_attendanceid\" />\n    <attribute name=\"hs_name\" />\n    <attribute name=\"hs_agency\" />\n    <attribute name=\"hs_attendinguser\" />\n    <attribute name=\"hs_person\" />\n    <attribute name=\"hs_attendancerole\" />\n\t<attribute name=\"createdon\" />  \n    <order attribute=\"hs_name\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_agendaitem\" operator=\"eq\" value=\"@{triggerOutputs()?['body/hs_agendaitemid']}\" />\n      <condition attribute=\"hs_attendancerole\" operator=\"ne\" value=\"717710006\" />\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n    </filter>\n  </entity>\n</fetch>"
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_attendance\">\n    <attribute name=\"hs_attendanceid\" />\n    <attribute name=\"hs_name\" />\n    <attribute name=\"hs_agency\" />\n    <attribute name=\"hs_attendinguser\" />\n    <attribute name=\"hs_person\" />\n    <attribute name=\"hs_attendancerole\" />\n\t<attribute name=\"createdon\" />  \n    <order attribute=\"hs_name\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_agendaitem\" operator=\"eq\" value=\"@{triggerOutputs()?['body/hs_agendaitemid']}\" />\n       <condition attribute=\"hs_attendancerole\" operator=\"in\">\n        <value>717710002</value>\n        <value>717710003</value>\n      </condition>\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n    </filter>\n  </entity>\n</fetch>"
             },
             "authentication": "@parameters('$authentication')"
           },
-          "description": "717710006 = Invited Stakeholder"
+          "description": "717710002= Core Member , 717710003=Core Member proxy"
         },
         "Get_email_list_from_attendences": {
           "foreach": "@outputs('Get_Attendences_who_are_not_Invited_Stakeholders')?['body/value']",
