@@ -18,6 +18,36 @@
                         <control id="hs_purpose" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hs_purpose" disabled="false" uniqueid="{962b834c-8a33-6d26-c7ab-ead5877578a5}" solutionaction="Modified" />
                       </cell>
                     </row>
+                    <row>
+                      <cell id="{3c08de18-4021-4293-9f8a-0b10ca52f741}" showlabel="true" locklevel="0" labelid="{20c3e7b1-f5f2-4200-9d12-4171893faef8}" ordinalvalue="10006" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{61972ed7-09c9-424a-8fd2-29d4a3ba5518}" showlabel="true" locklevel="0" ordinalvalue="10006" solutionaction="Modified" />
+                    </row>
+                  </rows>
+                </section>
+                <section name="null_section_5" id="5ed30364-e50f-46b4-8bc3-cff1bf5a17ae" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{fddeb29d-c487-4fc8-8603-86338d0f8b55}" ordinalvalue="1">
+                  <labels>
+                    <label description="Agenda Item Recommendations" languagecode="1033" solutionaction="Modified" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{dac863a5-5753-929d-5a23-bc419923cb64}" showlabel="false" colspan="1" auto="false" ordinalvalue="10000" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{e5b6c8a0-5aac-3ced-bd5d-3614d66e626d}" showlabel="false" colspan="1" auto="false" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="Agenda Item Recommendations" languagecode="1033" />
+                        </labels>
+                        <control id="AgendaItemRecommendations" classid="{5C5600E0-1D6E-4205-A272-BE80DA87FD42}" datafieldname="hs_agendaitem" disabled="false">
+                          <parameters>
+                            <QuickForms>&lt;QuickFormIds&gt;&lt;QuickFormId entityname="hs_agendaitem"&gt;2f50ceff-cc2e-4389-a4e1-3dc92d9b7f8d&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;</QuickForms>
+                            <ControlMode>Edit</ControlMode>
+                            <DisplayAsCustomer360Tile>false</DisplayAsCustomer360Tile>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
                   </rows>
                 </section>
                 <section name="null_section_6" id="5197bc92-0447-4949-8b92-a1cc5e0851f3" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5429cebe-e834-4959-b2de-84315d5aded2}" ordinalvalue="3" solutionaction="Removed" />
@@ -50,7 +80,13 @@
                   </rows>
                 </section>
                 <section name="tab_3_section_5" id="a8f1d97c-a577-4363-803a-1d9ff4a5fd95" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="2" solutionaction="Modified" />
-                <section name="tab_3_section_3_2" id="d70399b3-d230-4d32-9ae6-8b0ec53fc867" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="3" solutionaction="Modified" />
+                <section name="tab_3_section_3_2" id="d70399b3-d230-4d32-9ae6-8b0ec53fc867" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="3" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{3343b41c-31cd-4078-98fa-d8f8e4a6559b}" showlabel="false" locklevel="0" rowspan="4" ordinalvalue="10000" solutionaction="Modified" />
+                    </row>
+                  </rows>
+                </section>
                 <section name="tab_3_section_4" id="2ffd92e4-b6b6-42da-95ea-6f49eff76b1d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" height="auto" ordinalvalue="4" solutionaction="Modified">
                   <labels>
                     <label description="Summary of your agency’s involvement with the child/ren and family" languagecode="1033" solutionaction="Modified" />
@@ -247,6 +283,7 @@
       <Navigation>
         <NavBar />
       </Navigation>
+      <controlDescriptions />
       <formLibraries>
         <Library name="hs_InformationRecordValidations" libraryUniqueId="{1668e152-99c1-763a-1220-899e648c9990}" solutionaction="Removed" />
         <Library name="hs_scan.js" libraryUniqueId="{b051804c-e736-3558-dd86-215912b77b3c}" solutionaction="Added" />
