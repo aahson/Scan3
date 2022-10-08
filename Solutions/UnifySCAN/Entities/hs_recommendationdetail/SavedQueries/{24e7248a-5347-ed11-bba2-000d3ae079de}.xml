@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{24e7248a-5347-ed11-bba2-000d3ae079de}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" preview="1" icon="1">
+        <row name="result" id="hs_recommendationdetailid">
+          <cell name="hs_detail" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_status" width="100" />
+          <cell name="hs_statusrationale" width="100" disableSorting="1" />
+          <cell name="hs_responsibleagencies" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_timeframedueby" width="100" />
+          <cell name="hs_originatingagendaitem" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="hs_recommendationdetail">
+          <order attribute="hs_detail" descending="false" />
+          <attribute name="hs_statusrationale" />
+          <attribute name="hs_status" />
+          <attribute name="hs_responsibleagencies" />
+          <attribute name="hs_originatingagendaitem" />
+          <attribute name="hs_timeframedueby" />
+          <attribute name="hs_detail" />
+          <attribute name="hs_recommendationdetailid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.7</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Agenda Item Recommendations Details for Information Form" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
