@@ -61,8 +61,22 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{edae0ced-a187-47a6-b2a0-e9f6fe94a803}" showlabel="true" visible="true" labelid="{038ee063-8913-4e06-8e9e-d4bbf327c2df}" ordinalvalue="10003">
-                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_team" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="hs_team" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="true" disabled="false" />
+                      <cell id="{edae0ced-a187-47a6-b2a0-e9f6fe94a803}" showlabel="true" visible="true" labelid="{038ee063-8913-4e06-8e9e-d4bbf327c2df}" ordinalvalue="10003" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{6ce01639-4d0f-423f-89a8-4aa48e8c5e9f}" showlabel="true" visible="true" labelid="{5212efa1-54df-4f36-a406-509e5643038a}" ordinalvalue="10003" solutionaction="Added">
+                        <labels>
+                          <label description="Cancel Referral" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_cancelreferral" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="hs_cancelreferral" disabled="false" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5ebf2e10-58cf-4d32-939c-93c4dcf6fc38}" showlabel="true" visible="true" labelid="{a268e066-e4cb-426e-8cc1-5c7a516fcdf0}" ordinalvalue="10004" solutionaction="Added">
+                        <labels>
+                          <label description="Cancelled Referral Rationale" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_cancelledreferralrationale" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="hs_cancelledreferralrationale" disabled="false" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" />
                       </cell>
                     </row>
                   </rows>
