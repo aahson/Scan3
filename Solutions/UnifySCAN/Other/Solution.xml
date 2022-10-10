@@ -108,13 +108,13 @@
       <RootComponent type="9" schemaName="hs_role" behavior="0" />
       <RootComponent type="9" schemaName="hs_yesnoonly" behavior="0" />
       <RootComponent type="9" schemaName="hs_scheduleuntil" behavior="0" />
-	    <RootComponent type="20" id="{0b2c45b1-7a14-ed11-b83d-002248151f6d}" behavior="0" />
+      <RootComponent type="20" id="{0b2c45b1-7a14-ed11-b83d-002248151f6d}" behavior="0" />
       <RootComponent type="20" id="{564dcd6b-575f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="20" id="{69e714e7-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="20" id="{b8a54985-5d5f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="20" id="{c6ff40f3-5c5f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{02103830-288d-47d6-93d7-2b5bca1088df}" behavior="0" />
-	  <RootComponent type="29" id="{038a5897-b43f-ed11-bba2-002248151cdd}" behavior="0" />
+      <RootComponent type="29" id="{038a5897-b43f-ed11-bba2-002248151cdd}" behavior="0" />
       <RootComponent type="29" id="{0390cc17-ea53-eb11-a812-000d3a6b5014}" behavior="0" />
       <RootComponent type="29" id="{03fc6201-cf87-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{05bdb602-ad01-ed11-82e6-002248180088}" behavior="0" />
@@ -222,11 +222,11 @@
       <RootComponent type="29" id="{fb761f8d-dae5-ea11-a817-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{fbaecd56-d203-ed11-82e6-002248180176}" behavior="0" />
       <RootComponent type="29" id="{fbb1d0fe-a299-ea11-a812-000d3acacf4a}" behavior="0" />
-      <RootComponent type="29" id="{fbbc8ac4-107f-ea11-a811-000d3acacf4a}" behavior="0" />      
+      <RootComponent type="29" id="{fbbc8ac4-107f-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{7d8b970c-f886-4076-af82-7df7f8b95a34}" behavior="0" />
-	    <RootComponent type="29" id="{f2b8eeb0-1133-ed11-9db1-002248d3a307}" behavior="0" />
+      <RootComponent type="29" id="{f2b8eeb0-1133-ed11-9db1-002248d3a307}" behavior="0" />
       <RootComponent type="29" id="{35e75457-776d-497b-9ce1-3b06262d07e5}" behavior="0" />
-	    <RootComponent type="36" id="{16928905-4a0d-ed11-b83d-002248151f1f}" behavior="0" />
+      <RootComponent type="36" id="{16928905-4a0d-ed11-b83d-002248151f1f}" behavior="0" />
       <RootComponent type="36" id="{1cd5ffec-2907-ed11-82e5-002248180e3c}" behavior="0" />
       <RootComponent type="36" id="{3350dacb-9444-ed11-bba2-002248151cdd}" behavior="0" />
       <RootComponent type="36" id="{36e45cef-0912-ed11-b83d-002248151f1f}" behavior="0" />
@@ -239,7 +239,7 @@
       <RootComponent type="36" id="{92be1d1d-4606-ed11-82e5-002248180fcf}" behavior="0" />
       <RootComponent type="36" id="{a08946f0-700e-ed11-b83d-002248151f1f}" behavior="0" />
       <RootComponent type="36" id="{cebf5640-a713-ed11-b83d-002248151f1f}" behavior="0" />
-      <RootComponent type="36" id="{d6746591-ce13-ed11-b83d-002248151f1f}" behavior="0" />    
+      <RootComponent type="36" id="{d6746591-ce13-ed11-b83d-002248151f1f}" behavior="0" />
       <RootComponent type="36" id="{d6994b14-0504-ed11-82e5-00224814ae3d}" behavior="0" />
       <RootComponent type="36" id="{dcd22fde-1913-ed11-b83d-002248151f1f}" behavior="0" />
       <RootComponent type="36" id="{f548e5c1-cc12-ed11-b83d-002248151f1f}" behavior="0" />
@@ -254,6 +254,7 @@
       <RootComponent type="61" schemaName="hs_InformationRecordValidations" behavior="0" />
       <RootComponent type="61" schemaName="hs_MeetingMinutesdescription" behavior="0" />
       <RootComponent type="61" schemaName="hs_scan.js" behavior="0" />
+      <RootComponent type="61" schemaName="hs_scan_welcomepage" behavior="0" />
       <RootComponent type="61" schemaName="hs_TeamMemberships" behavior="0" />
       <RootComponent type="62" schemaName="hs_SCAN" behavior="0" />
       <RootComponent type="66" schemaName="hs_Unify.PCFControls.RelatedAttachmentsGrid" behavior="0" />
@@ -271,6 +272,7 @@
       <RootComponent type="92" id="{df6da62e-32f6-ec11-82e7-0022481800c1}" behavior="0" />
       <RootComponent type="92" id="{fb8099a4-31f6-ec11-82e7-002248180fcf}" behavior="0" />
       <RootComponent type="300" schemaName="hs_meetingsessionmanagement_4244c" behavior="0" />
+      <RootComponent type="300" schemaName="hs_welcomepage_0ada3" behavior="0" />
     </RootComponents>
     <MissingDependencies>
       <MissingDependency>
