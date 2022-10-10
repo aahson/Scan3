@@ -246,7 +246,27 @@
                   </rows>
                 </section>
                 <section name="OutcomeSection" id="731d36e7-99ae-4ff6-9ba7-82684e3e7a84" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{487b4a45-e569-488b-baa1-9a207fda74c0}" ordinalvalue="7" solutionaction="Modified" />
-                <section name="tab_2_section_10" id="040e4f56-f90d-44b2-a1af-177a3a7d2e52" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{dadff94d-b104-4edf-86b5-b47d6ed288bb}" visible="false" ordinalvalue="8" solutionaction="Modified" />
+                <section name="tab_2_section_10" id="040e4f56-f90d-44b2-a1af-177a3a7d2e52" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{dadff94d-b104-4edf-86b5-b47d6ed288bb}" visible="true" ordinalvalue="10" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{c1f44a01-1ba1-4a7b-99db-244e040930b2}" showlabel="true" locklevel="0" labelid="{1999c4fa-e22a-4d07-8ddf-e60316a098f7}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Issue" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{affc7097-f83c-41a7-9c0a-7881aa93c54a}" showlabel="true" locklevel="0" labelid="{9759cd55-c21d-4b63-ab96-a3e944108038}" ordinalvalue="10001">
+                        <labels>
+                          <label description="Proposed actions/timeframe" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{85e18afd-c8d7-41b1-a74e-915369a199ab}" showlabel="true" locklevel="0" labelid="{063c417d-82fa-4b34-a0c8-0474f12f3abd}" visible="false" ordinalvalue="10002" solutionaction="Modified" />
+                    </row>
+                  </rows>
+                </section>
                 <section name="meeting_minutes_section_13" id="40ce0b41-f784-4eaa-a856-8b5bfb1ac5f6" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="9" solutionaction="Modified" />
                 <section name="AgencyResponseSection" id="f6230021-5743-4a83-afd7-4834d407232d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{31ce3576-b4c5-454c-9ed3-942902077488}" ordinalvalue="10" solutionaction="Modified" />
               </sections>
