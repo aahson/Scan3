@@ -227,6 +227,21 @@
   </emailtemplate>
   <emailtemplate>
     <IsCustomizable>1</IsCustomizable>
+    <templateid>{3350dacb-9444-ed11-bba2-002248151cdd}</templateid>
+    <subject></subject>
+    <subjectpresentationxml></subjectpresentationxml>
+    <templatetypecode>8</templatetypecode>
+    <body></body>
+    <title>SCAN Send Email - Stakeholder Requested to Attend an Upcoming SCAN Meeting</title>
+    <description>When the information form is approved and the 'yes/no' field is set to 'yes' in the "Requested Invited Stakeholders" grid a notification email is sent to the SCAN Coordinator and Admin.</description>
+    <presentationxml></presentationxml>
+    <languagecode>1033</languagecode>
+    <generationtypecode>0</generationtypecode>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <isenhancededitorenabledname>No</isenhancededitorenabledname>
+  </emailtemplate>
+  <emailtemplate>
+    <IsCustomizable>1</IsCustomizable>
     <templateid>{d6746591-ce13-ed11-b83d-002248151f1f}</templateid>
     <subject></subject>
     <subjectpresentationxml></subjectpresentationxml>
