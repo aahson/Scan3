@@ -160,7 +160,7 @@
                           <OutArgument x:TypeArguments="x:Object" x:Key="Result">[UpdateStep5_10]</OutArgument>
                         </mxswa:ActivityReference.Arguments>
                       </mxswa:ActivityReference>
-                      <mxswa:GetEntityProperty Attribute="createdon" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="incident" Value="[UpdateStep5_12]">
+                      <mxswa:GetEntityProperty Attribute="hs_caseaccepteddate" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="incident" Value="[UpdateStep5_12]">
                         <mxswa:GetEntityProperty.TargetType>
                           <InArgument x:TypeArguments="s:Type">
                             <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:String" />
