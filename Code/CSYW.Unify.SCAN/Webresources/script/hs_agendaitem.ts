@@ -209,19 +209,48 @@
             const PLANNINGDISCUSSION = 717710008;
             const type = (formContext.getAttribute("hs_agendatype") != null) ?
                 formContext.getAttribute("hs_agendatype").getValue() : null;
-            let tabObj = formContext.ui.tabs.get("meeting_minutes");
-            let sectionObj = tabObj.sections.get("RecommendationSection");
-            if (type === PLANNINGDISCUSSION) {//Hide Grid 
+            this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", type !== PLANNINGDISCUSSION);
 
-                sectionObj.setVisible(false);
-            }
-            else {
-                sectionObj.setVisible(true);
+            // User story 27029: This function checks the type of Agenda item. If it is Session Break,
+            // tabs 'Meeting Minutes', 'Attachments', 'Information Forms' and also the 'Related' DDL
+            // are hidden.
+            const SESSIONBREAK = 717710006;
+            var setIsVisible = type !== SESSIONBREAK;
+            
+            // Show or hide these tabs based on the current value of the agenda item type.
+            // When it equals 'Session Break' then hide these tabs
+            this.setTabVisibility(formContext, "meeting_minutes", setIsVisible);
+            this.setTabVisibility(formContext, "tab_3", setIsVisible);
+            this.setTabVisibility(formContext, "tab_information_forms", setIsVisible);
+            this.setTabVisibility(formContext, "tablist-tab_related3b554255-7717-4d17-bb7f-9936fb1e75ca", setIsVisible);
+
+            // The story also calls for the 'Related' drop down list (shown beside the tabs) to also be hidden. This is not currently hiding...
+            // related_tab_0
+            // tab_related3b554255-7717-4d17-bb7f-9936fb1e75ca
+            // tablist-tab_related3b554255-7717-4d17-bb7f-9936fb1e75ca
+            var element = parent.document.getElementById("related_tab_0");
+            if (element !== null) {
+                element.style.display = !!setIsVisible ? "list-item" : "none !important;";
+                element.style.visibility = !!setIsVisible ? "visible" : "hidden !important;";
+                console.log(`display: ${element.style.display}. visibility: ${element.style.visibility}.`);
             }
 
+            // Additionally, hide all sections on the general tab apart from the 'Scheduling information' section
+            this.setSectionVisibility(formContext, "general", "CaseInformationSection", setIsVisible);
+            this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", setIsVisible);
+            this.setSectionVisibility(formContext, "general", "{24d60563-4223-4555-b73f-ab13863c3a13}_section_6", setIsVisible);
         }
 
+        private static setSectionVisibility(formContext, tabId, sectionId, vis) {
+            let tabObject = formContext.ui.tabs.get(tabId);
+            if (!tabObject) return;
+            let section = tabObject.sections.get(sectionId);
+            if (!!section) section.setVisible(vis);
+        }
 
-
+        private static setTabVisibility(formContext, tabName, vis) : void{
+            var tabObj = formContext.ui.tabs.get(tabName);
+            if (!!tabObj) tabObj.setVisible(vis);
+        }
     }
 }
