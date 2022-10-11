@@ -50,7 +50,7 @@
               "subscriptionRequest/entityname": "hs_informationrecord",
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "hs_approve,hs_requestfurtherinvitedstakeholders",
-              "subscriptionRequest/filterexpression": "hs_approve eq true && hs_requestfurtherinvitedstakeholders eq true",
+              "subscriptionRequest/filterexpression": "hs_approve eq true and hs_requestfurtherinvitedstakeholders eq true",
               "subscriptionRequest/runas": 3
             },
             "authentication": "@parameters('$authentication')"
@@ -204,7 +204,8 @@
           "description": "Attending coordinators and administrators will receive an email"
         }
       }
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }
