@@ -57,8 +57,11 @@
     <steplabels id="{4bfb1960-aa3d-41a2-96ed-8363e3fa2023}">
       <label languagecode="1033" description="Approve" />
     </steplabels>
-    <steplabels id="{edae0ced-a187-47a6-b2a0-e9f6fe94a803}">
-      <label languagecode="1033" description="Team" />
+    <steplabels id="{6ce01639-4d0f-423f-89a8-4aa48e8c5e9f}">
+      <label languagecode="1033" description="Cancel Referral" />
+    </steplabels>
+    <steplabels id="{5ebf2e10-58cf-4d32-939c-93c4dcf6fc38}">
+      <label languagecode="1033" description="Cancelled Referral Rationale" />
     </steplabels>
     <steplabels id="{6b96e299-081c-43d6-bb76-cde7de1e9514}">
       <label languagecode="1033" description="SCAN Acceptance" />
