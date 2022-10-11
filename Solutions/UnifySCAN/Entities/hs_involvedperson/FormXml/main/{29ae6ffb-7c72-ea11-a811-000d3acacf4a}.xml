@@ -30,6 +30,12 @@
                         </control>
                       </cell>
                     </row>
+                    <row>
+                      <cell id="{2bf0e507-0691-4533-bbb4-b0af7e882596}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10010" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{623b121c-268d-4c02-a22a-0004ef085b05}" showlabel="true" locklevel="0" labelid="{d9b3ae24-a140-4157-baa1-264012ad572a}" visible="false" ordinalvalue="10012" solutionaction="Modified" />
+                    </row>
                   </rows>
                 </section>
               </sections>
