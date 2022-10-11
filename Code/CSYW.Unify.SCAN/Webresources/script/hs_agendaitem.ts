@@ -209,19 +209,62 @@
             const PLANNINGDISCUSSION = 717710008;
             const type = (formContext.getAttribute("hs_agendatype") != null) ?
                 formContext.getAttribute("hs_agendatype").getValue() : null;
-            let tabObj = formContext.ui.tabs.get("meeting_minutes");
-            let sectionObj = tabObj.sections.get("RecommendationSection");
-            if (type === PLANNINGDISCUSSION) {//Hide Grid 
+            this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", type !== PLANNINGDISCUSSION);
 
-                sectionObj.setVisible(false);
-            }
-            else {
-                sectionObj.setVisible(true);
-            }
+            // User story 27029: This function checks the type of Agenda item. If it is Session Break,
+            // tabs 'Meeting Minutes', 'Attachments' and 'Information Forms'
+            // are hidden.
+            const SESSIONBREAK = 717710006;
+            var setIsVisible = type !== SESSIONBREAK;
+            
+            // Show or hide these tabs based on the current value of the agenda item type.
+            // When it equals 'Session Break' then hide these tabs
+            this.setTabVisibility(formContext, "meeting_minutes", setIsVisible);
+            this.setTabVisibility(formContext, "tab_3", setIsVisible);
+            this.setTabVisibility(formContext, "tab_information_forms", setIsVisible);
+            this.setTabVisibility(formContext, "tablist-tab_related3b554255-7717-4d17-bb7f-9936fb1e75ca", setIsVisible);
 
+            // Additionally, hide all sections on the general tab apart from the 'Scheduling information' section
+            this.setSectionVisibility(formContext, "general", "CaseInformationSection", setIsVisible);
+            this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", setIsVisible);
+            this.setSectionVisibility(formContext, "general", "{24d60563-4223-4555-b73f-ab13863c3a13}_section_6", setIsVisible);
+
+            // If we have an existing CRMID and if the Agenda Item Type is Session Break, do not allow it to be changed
+            // unless this person has an Administrator or a SCAN Coordinator role. They are allowed to change the agenda item type.
+            const CRMID = formContext.data.entity.getId();
+            if (!!CRMID && !this.isAdminOrCoordinator()) {
+                var agendaTypeControl = formContext.getControl("hs_agendatype");
+                if (!!agendaTypeControl && agendaTypeControl.getAttribute() !== null) {
+                    agendaTypeControl.setDisabled(true);
+                }
+            }
         }
 
+        private static isAdminOrCoordinator() {
+            var roles = Xrm.Utility.getGlobalContext().userSettings.roles;
+            var response = false;
+            if (roles === null)
+                return response;
+            roles.forEach(function (item) {
+                if (item.name.toLowerCase() == "system administrator" ||
+                    item.name.toLowerCase() == "_scan - administrator" ||
+                    item.name.toLowerCase() == "_scan - coordinator") {
+                    response = true;
+                }
+            });
+            return response;
+        }
 
+        private static setSectionVisibility(formContext, tabId, sectionId, vis) {
+            let tabObject = formContext.ui.tabs.get(tabId);
+            if (!tabObject) return;
+            let section = tabObject.sections.get(sectionId);
+            if (!!section) section.setVisible(vis);
+        }
 
+        private static setTabVisibility(formContext, tabName, vis) : void{
+            var tabObj = formContext.ui.tabs.get(tabName);
+            if (!!tabObj) tabObj.setVisible(vis);
+        }
     }
 }
