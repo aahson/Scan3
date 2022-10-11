@@ -120,4 +120,14 @@ stages:
         pathToPublish: '$(Build.ArtifactStagingDirectory)'
         artifactName: 'artifacts'
         
+- stage: 'Security'
+  displayName: 'Security Check'
+  jobs: 
+  - job: 'WhiteSource'
+    steps:
+    - task: WhiteSource@21
+      inputs:
+        cwd: '$(System.DefaultWorkingDirectory)'
+        projectName: 'Unify'
+      enabled: false
 
