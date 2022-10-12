@@ -245,38 +245,90 @@
                     </row>
                   </rows>
                 </section>
-                <section name="OutcomeSection" id="731d36e7-99ae-4ff6-9ba7-82684e3e7a84" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{487b4a45-e569-488b-baa1-9a207fda74c0}" ordinalvalue="7" solutionaction="Modified" />
-				<section name="escalation" id="040e4f56-f90d-44b2-a1af-177a3a7d2e52" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{dadff94d-b104-4edf-86b5-b47d6ed288bb}" visible="true" ordinalvalue="8" solutionaction="Modified">
-					  <rows>
-						  <row>
-							  <cell id="{c1f44a01-1ba1-4a7b-99db-244e040930b2}" showlabel="true" locklevel="0" labelid="{1999c4fa-e22a-4d07-8ddf-e60316a098f7}" ordinalvalue="10000" solutionaction="Removed" />
-						  </row>
-						  <row>
-							  <cell id="{affc7097-f83c-41a7-9c0a-7881aa93c54a}" showlabel="true" locklevel="0" labelid="{9759cd55-c21d-4b63-ab96-a3e944108038}" ordinalvalue="10001" solutionaction="Removed" />
-						  </row>
-						  <row>
-							  <cell id="{85e18afd-c8d7-41b1-a74e-915369a199ab}" showlabel="true" locklevel="0" labelid="{063c417d-82fa-4b34-a0c8-0474f12f3abd}" visible="false" ordinalvalue="10000" solutionaction="Modified" />
-						  </row>
-						  <row>
-							  <cell id="{de182b2b-a55d-4818-a556-808f808e5433}" locklevel="0" colspan="1" rowspan="3" ordinalvalue="10001" solutionaction="Added">
-								  <labels>
-									  <label description="Issue" languagecode="1033" />
-								  </labels>
-								  <control id="hs_issue" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_issue" disabled="false" />
-							  </cell>
-						  </row>
-						  <row>
-							  <cell id="{2db312cd-c664-4eee-b9cc-fe962a6ab9c6}" locklevel="0" colspan="1" rowspan="3" ordinalvalue="10002" solutionaction="Added">
-								  <labels>
-									  <label description="Proposed actions/timeframe" languagecode="1033" />
-								  </labels>
-								  <control id="hs_proposedactionstimeframe" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_proposedactionstimeframe" disabled="false" />
-							  </cell>
-						  </row>
-					  </rows>
-				 </section>
-                <section name="meeting_minutes_section_13" id="40ce0b41-f784-4eaa-a856-8b5bfb1ac5f6" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="9" solutionaction="Modified" />
-                <section name="AgencyResponseSection" id="f6230021-5743-4a83-afd7-4834d407232d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{31ce3576-b4c5-454c-9ed3-942902077488}" ordinalvalue="10" solutionaction="Modified" />
+                <section name="OutcomeSection" id="731d36e7-99ae-4ff6-9ba7-82684e3e7a84" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{487b4a45-e569-488b-baa1-9a207fda74c0}" ordinalvalue="9" solutionaction="Modified" />
+                <section name="escalation" id="040e4f56-f90d-44b2-a1af-177a3a7d2e52" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{dadff94d-b104-4edf-86b5-b47d6ed288bb}" visible="true" ordinalvalue="11" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{c1f44a01-1ba1-4a7b-99db-244e040930b2}" showlabel="true" locklevel="0" labelid="{1999c4fa-e22a-4d07-8ddf-e60316a098f7}" ordinalvalue="10000" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{affc7097-f83c-41a7-9c0a-7881aa93c54a}" showlabel="true" locklevel="0" labelid="{9759cd55-c21d-4b63-ab96-a3e944108038}" ordinalvalue="10001" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{85e18afd-c8d7-41b1-a74e-915369a199ab}" showlabel="true" locklevel="0" labelid="{063c417d-82fa-4b34-a0c8-0474f12f3abd}" visible="false" ordinalvalue="10000" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{de182b2b-a55d-4818-a556-808f808e5433}" locklevel="0" colspan="1" rowspan="3" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="Issue" languagecode="1033" />
+                        </labels>
+                        <control id="hs_issue" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_issue" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2db312cd-c664-4eee-b9cc-fe962a6ab9c6}" locklevel="0" colspan="1" rowspan="3" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Proposed actions/timeframe" languagecode="1033" />
+                        </labels>
+                        <control id="hs_proposedactionstimeframe" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_proposedactionstimeframe" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="AgencyResponseSection" id="f6230021-5743-4a83-afd7-4834d407232d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{31ce3576-b4c5-454c-9ed3-942902077488}" ordinalvalue="12" solutionaction="Modified" />
+                <section name="meeting_minutes_section_12" showlabel="false" showbar="false" locklevel="0" id="{6e4cc27a-b99e-84bc-30ae-db762c980a16}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" ordinalvalue="2" solutionaction="Added">
+                  <labels>
+                    <label description="Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{994e0745-27d5-7a9b-db66-16a9040c2908}" showlabel="false" ordinalvalue="10000">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="planningdiscussion" id="3fae2852-a82a-4763-b627-d9d814471db7" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" visible="false" ordinalvalue="4" solutionaction="Added">
+                  <labels>
+                    <label description="Please outline any relevant actions agencies will take arising from the case planning discussion" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{423e00ee-6ac1-b675-951a-a15cba874467}" showlabel="false" colspan="1" auto="false" rowspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="hs_caseplanningdiscussion" languagecode="1033" />
+                        </labels>
+                        <control id="WebResource_caseplanningdiscussion" classid="{9FDF5F91-88B1-47f4-AD53-C11EFC01A01D}">
+                          <parameters>
+                            <Url>hs_caseplanningdiscussion.htm</Url>
+                            <PassParameters>false</PassParameters>
+                            <ShowOnMobileClient>false</ShowOnMobileClient>
+                            <Security>false</Security>
+                            <Scrolling>auto</Scrolling>
+                            <Border>false</Border>
+                            <WebResourceId>{E0A81475-0B49-ED11-BBA1-000D3AE079DE}</WebResourceId>
+                          </parameters>
+                        </control>
+                        <events>
+                          <event name="onload" application="false">
+                            <dependencies />
+                          </event>
+                        </events>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6befcd5b-04b3-4360-a2d7-3558371273c9}" locklevel="0" colspan="1" rowspan="10" showlabel="false" ordinalvalue="10001">
+                        <labels>
+                          <label description="Case planning Discussion" languagecode="1033" />
+                        </labels>
+                        <control id="hs_caseplanningdiscussion" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_caseplanningdiscussion" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>
