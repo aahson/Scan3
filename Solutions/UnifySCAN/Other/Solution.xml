@@ -116,6 +116,7 @@
       <RootComponent type="29" id="{02103830-288d-47d6-93d7-2b5bca1088df}" behavior="0" />
       <RootComponent type="29" id="{038a5897-b43f-ed11-bba2-002248151cdd}" behavior="0" />
       <RootComponent type="29" id="{0390cc17-ea53-eb11-a812-000d3a6b5014}" behavior="0" />
+	  <RootComponent type="29" id="{c9638134-b849-ed11-bba1-000d3ae079de}" behavior="0" />
       <RootComponent type="29" id="{03fc6201-cf87-ea11-a811-000d3acacf4a}" behavior="0" />
       <RootComponent type="29" id="{05bdb602-ad01-ed11-82e6-002248180088}" behavior="0" />
       <RootComponent type="29" id="{08963ddb-cc7f-ea11-a811-000d3ad1972a}" behavior="0" />
@@ -254,6 +255,7 @@
       <RootComponent type="61" schemaName="hs_add_icon.svg" behavior="0" />
       <RootComponent type="61" schemaName="hs_Case.LockFieldsByRole" behavior="0" />
       <RootComponent type="61" schemaName="hs_Case.SectionVisibility" behavior="0" />
+	  <RootComponent type="61" schemaName="hs_caseplanningdiscussion.htm" behavior="0" />
       <RootComponent type="61" schemaName="hs_InformationRecordValidations" behavior="0" />
       <RootComponent type="61" schemaName="hs_MeetingMinutesdescription" behavior="0" />
       <RootComponent type="61" schemaName="hs_scan.js" behavior="0" />

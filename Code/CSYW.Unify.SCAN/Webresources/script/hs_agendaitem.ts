@@ -211,12 +211,16 @@
                 formContext.getAttribute("hs_agendatype").getValue() : null;
             this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", type !== PLANNINGDISCUSSION);
 
+
+            //User Story 52768, if the agenda type is case planning discussion then show the section planningdiscussion
+            this.setSectionVisibility(formContext, "meeting_minutes", "planningdiscussion", type === PLANNINGDISCUSSION);
+
             // User story 27029: This function checks the type of Agenda item. If it is Session Break,
             // tabs 'Meeting Minutes', 'Attachments' and 'Information Forms'
             // are hidden.
             const SESSIONBREAK = 717710006;
             var setIsVisible = type !== SESSIONBREAK;
-            
+
             // Show or hide these tabs based on the current value of the agenda item type.
             // When it equals 'Session Break' then hide these tabs
             this.setTabVisibility(formContext, "meeting_minutes", setIsVisible);
