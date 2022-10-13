@@ -81,8 +81,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.contact
             // the incident.hs_subjectchild (Subject Child Person Record) field is set. Note: it's not triggered on the create of the incident record only on the update.
             // The hs_supportlevels field is only set by the SCAN person sync. It was a workaround to help stop then deprecated cloudflow from firing so often.
             // The hs_PersonID and hs_partyIdstring fields indicate it's a synched ICMS person.
+            // Commented out the hs_CurrentSCANSubjectCase check because it prevents Involved Person records being updated for a person who is not a subject child.
+            // The check probably was originally added to improve performance.
             bool isValidPerson = (
-                personEnt.hs_CurrentSCANSubjectCase != null &&
+                //personEnt.hs_CurrentSCANSubjectCase != null && // The person has an active Subject Child case. Commented out so Involved Persons can be updated.
                 !string.IsNullOrWhiteSpace(personEnt.hs_supportlevels) &&
                 personEnt.hs_supportlevels.Contains("SCAN") &&
                 !string.IsNullOrWhiteSpace(personEnt.hs_PersonID) && 
