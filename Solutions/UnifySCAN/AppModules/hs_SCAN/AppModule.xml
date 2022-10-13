@@ -155,4 +155,10 @@
   <Descriptions>
     <Description description="Application for SCAN Case Management" languagecode="1033" />
   </Descriptions>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AllowNotificationsEarlyAccess">
+      <iscustomizable>1</iscustomizable>
+      <value>true</value>
+    </appsetting>
+  </appsettings>
 </AppModule>
