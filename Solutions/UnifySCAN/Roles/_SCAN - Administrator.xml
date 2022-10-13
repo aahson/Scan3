@@ -254,7 +254,6 @@
     <RolePrivilege name="prvCreateConnection" level="Global" />
     <RolePrivilege name="prvCreateContact" level="Global" />
     <RolePrivilege name="prvCreatehs_additionalinvolvedperson" level="Global" />
-    <RolePrivilege name="prvCreatehs_address" level="Global" />
     <RolePrivilege name="prvCreatehs_AgencyResponse" level="Global" />
     <RolePrivilege name="prvCreatehs_agendaitem" level="Global" />
     <RolePrivilege name="prvCreatehs_approval" level="Basic" />
@@ -391,7 +390,6 @@
     <RolePrivilege name="prvWriteConnection" level="Basic" />
     <RolePrivilege name="prvWriteContact" level="Global" />
     <RolePrivilege name="prvWritehs_additionalinvolvedperson" level="Global" />
-    <RolePrivilege name="prvWritehs_address" level="Global" />
     <RolePrivilege name="prvWritehs_AgencyResponse" level="Global" />
     <RolePrivilege name="prvWritehs_agendaitem" level="Basic" />
     <RolePrivilege name="prvWritehs_approval" level="Basic" />
