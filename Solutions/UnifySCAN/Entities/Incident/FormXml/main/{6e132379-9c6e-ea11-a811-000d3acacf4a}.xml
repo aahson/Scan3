@@ -92,6 +92,9 @@
                 <section name="Subject_Children" id="4337d8b3-95e9-4887-8d3e-83676e6ab51b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{bd935345-d04c-4881-9dab-b772e5479d78}" ordinalvalue="2" solutionaction="Modified">
                   <rows>
                     <row>
+                      <cell id="{11180d27-f760-4fe4-bd0c-c78df053a049}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10000" solutionaction="Modified" />
+                    </row>
+                    <row>
                       <cell showlabel="false" locklevel="0" id="{34bed83e-44af-49d9-8ae5-66106b148eb8}" rowspan="6" colspan="1" auto="false" labelid="{bfbeb01b-b957-46e0-b26a-663b7108d6cb}" ordinalvalue="10001">
                         <control id="Subgrid_2" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{767809AB-50C9-4E52-D8BA-B38B426A2433}">
                           <parameters>
