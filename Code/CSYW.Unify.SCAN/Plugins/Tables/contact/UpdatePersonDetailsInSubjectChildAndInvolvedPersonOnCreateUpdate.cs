@@ -69,19 +69,28 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.contact
         /// Update the person's active Subject Child cases and active Involved Person records with the changes to the person's details.
         /// </summary>
         private void SyncPersonDetailsToSubjectChildAndInvolvedPerson(IOrganizationService service, ITracingService tracingService,
-            Contact personEnt, Contact personPreImageEnt, Contact personPostImageEnt, bool isCreateOp)
+            Contact targetPersonEnt, Contact personPreImageEnt, Contact personPostImageEnt, bool isCreateOp)
         {
             //const string funcName = nameof(SyncPersonDetailsToSubjectChildAndInvolvedPerson);
 
+            Contact personEnt = isCreateOp ? targetPersonEnt : personPostImageEnt;
+
             // Note: the fields being checked here need to registered in the postimage.
-            // The postimage saves doing another read on the person table.
+            // The targetPersonEnt/postimage records saves doing a db read on the person table.
+            // The hs_CurrentSCANSubjectCase field is set by the "Subject Child - On Person Link set active subject case" workflow when
+            // the incident.hs_subjectchild (Subject Child Person Record) field is set. Note: it's not triggered on the create of the incident record only on the update.
+            // The hs_supportlevels field is only set by the SCAN person sync. It was a workaround to help stop then deprecated cloudflow from firing so often.
+            // The hs_PersonID and hs_partyIdstring fields indicate it's a synched ICMS person.
+            // Commented out the hs_CurrentSCANSubjectCase check because it prevents Involved Person records being updated for a person who is not a subject child.
+            // The check probably was originally added to improve performance.
             bool isValidPerson = (
-                personPostImageEnt.hs_CurrentSCANSubjectCase != null &&
-                !string.IsNullOrWhiteSpace(personPostImageEnt.hs_supportlevels) &&
-                personPostImageEnt.hs_supportlevels.Contains("SCAN") &&
-                !string.IsNullOrWhiteSpace(personPostImageEnt.hs_PersonID) &&
-                !string.IsNullOrWhiteSpace(personPostImageEnt.hs_partyIdstring) &&
-                personPostImageEnt.StateCode == ContactState.Active);
+                //personEnt.hs_CurrentSCANSubjectCase != null && // The person has an active Subject Child case. Commented out so Involved Persons can be updated.
+                !string.IsNullOrWhiteSpace(personEnt.hs_supportlevels) &&
+                personEnt.hs_supportlevels.Contains("SCAN") &&
+                !string.IsNullOrWhiteSpace(personEnt.hs_PersonID) && 
+                !string.IsNullOrWhiteSpace(personEnt.hs_partyIdstring) &&
+                personEnt.StateCode == ContactState.Active);
+
             if (!isValidPerson)
             {
                 //tracingService.Trace($"{funcName}: hs_PersonID = {personPostImageEnt.hs_PersonID}, hs_PartyIdString = {personPostImageEnt.hs_partyIdstring}, hs_CurrentSCANSubjectCase = {personPostImageEnt.hs_CurrentSCANSubjectCase?.Id}, personPostImageEnt.hs_SupportLevels = {personPostImageEnt.hs_supportlevels}, StateCode = {personPostImageEnt.StateCode}");
@@ -99,8 +108,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.contact
                     return; // Nothing to do. The person's fields have not changed.
                 }
             }
-            
-            UpdateSubjectChildAndInvolvedPerson(service, tracingService, personPostImageEnt);
+
+            UpdateSubjectChildAndInvolvedPerson(service, tracingService, personEnt);
         }
 
         /// <summary>
@@ -112,7 +121,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.contact
             const string funcName = nameof(UpdateSubjectChildAndInvolvedPerson);
 
             var subjectChildCaseEnts = GetActiveSubjectChildCasesForPerson(service, personEnt.Id);
-            tracingService.Trace($"{funcName}: Found {subjectChildCaseEnts.Count} active Subject Child case(s) for the person");
+            tracingService.Trace($"{funcName}: Found {subjectChildCaseEnts.Count} active Subject Child case(s) for person {personEnt.Id}({personEnt.hs_PersonID})");
 
             var involvedPersonEnts = GetActiveInvolvedPersonsForPerson(service, personEnt.Id);
             tracingService.Trace($"{funcName}: Found {involvedPersonEnts.Count} active Involved Person(s) for the person");
