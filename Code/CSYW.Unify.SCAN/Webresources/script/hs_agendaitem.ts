@@ -233,6 +233,17 @@
             this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", setIsVisible);
             this.setSectionVisibility(formContext, "general", "{24d60563-4223-4555-b73f-ab13863c3a13}_section_6", setIsVisible);
 
+            // User story 19269: This function checks the type of Agenda item. If agenda type is BUSINESS MEETING 'Information Forms' hidden.
+			// Additionally, hide  'details of discussion', recommendations' and 'transfer acceptance'sections in meeting minutes
+            const BUSINESSMEETING = 717710005;
+            var setIsVisiblebyBUsinessmeeting = type === BUSINESSMEETING;
+            this.setTabVisibility(formContext, "tab_information_forms", setIsVisiblebyBUsinessmeeting);
+            this.setSectionVisibility(formContext, "meeting_minutes", "DiscussionSection", !setIsVisiblebyBUsinessmeeting);
+            this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", !setIsVisiblebyBUsinessmeeting);
+            this.setSectionVisibility(formContext, "meeting_minutes", "meeting_minutes_section_13", !setIsVisiblebyBUsinessmeeting);
+            this.setSectionVisibility(formContext, "meeting_minutes", "AgencyResponseSection", setIsVisiblebyBUsinessmeeting);
+
+
             // If we have an existing CRMID and if the Agenda Item Type is Session Break, do not allow it to be changed
             // unless this person has an Administrator or a SCAN Coordinator role. They are allowed to change the agenda item type.
             const CRMID = formContext.data.entity.getId();
