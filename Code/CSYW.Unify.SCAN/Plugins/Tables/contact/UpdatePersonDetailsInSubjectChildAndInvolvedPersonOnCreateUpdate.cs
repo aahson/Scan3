@@ -9,12 +9,16 @@ using System.Linq;
 namespace CSYW.Unify.SCAN.Plugins.Tables.contact
 {
     /// <summary>
-    /// Plugin steps:
-    /// 	StepName	            PrimaryObjectType	PrimaryObjectTypeName	Message	    ExecutionStage      FilteringAttributes	    ExecutionOrder
-    /// 	... Create of contact	contact	            Person	                Create	    Post-operation	                            2
-    /// 	... Update of contact	contact	            Person	                Update	    Post-operation	    hs_childsafetyservicecentre,hs_indigenousstatus,hs_currenteducationcentre,hs_currentscansubjectcase,hs_birthdate,hs_birthdateconfidence,hs_estimatedage,hs_ethnicity,firstname,fullname,lastname,hs_partyidstring,hs_personid,hs_primaryaddress,hs_primarylanguagesid,hs_sexref,statecode,hs_supportlevels	        2	
-    ///
+    /// Plugin steps/actions:
+    /// 	StepName	                                                    PrimaryObjectType	PrimaryObjectTypeName	Message	                                        ExecutionStage      FilteringAttributes	    ExecutionOrder
+    /// 	... Create of contact	                                        contact	            Person	                Create	                                        Post-operation	                            2
+    /// 	... Update of contact	                                        contact	            Person	                Update	                                        Post-operation	    hs_childsafetyservicecentre,hs_indigenousstatus,hs_currenteducationcentre,hs_currentscansubjectcase,hs_birthdate,hs_birthdateconfidence,hs_estimatedage,hs_ethnicity,firstname,fullname,lastname,hs_partyidstring,hs_personid,hs_primaryaddress,hs_primarylanguagesid,hs_sexref,statecode,hs_supportlevels	        2	
+    /// 	... hs_PersonUpdateSubjectChildAndInvolvedPerson of contact	    contact	            Person	                hs_PersonUpdateSubjectChildAndInvolvedPerson	Post-operation	                            1
+    /// 
     /// Updates the person details in the associated SCAN Subject Child case and Involved Person records when a person is created or updated.
+    /// 
+    /// The hs_PersonUpdateSubjectChildAndInvolvedPerson plugin action allows the front end (javascript) to force an update even if the person record has not changed. This is useful
+    /// when the records get out-of-sync and have stale data. The corresponding workflow action is "Person - Update Subject Child And Involved Person".
     /// </summary>
     public class UpdatePersonDetailsInSubjectChildAndInvolvedPersonOnCreateUpdate : IPlugin
     {
@@ -25,11 +29,34 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.contact
             var factory = (IOrganizationServiceFactory)serviceProvider.GetService(typeof(IOrganizationServiceFactory));
             var adminService = factory.CreateOrganizationService(null);
 
-            if (!context.InputParameters.Contains("Target") || !(context.InputParameters["Target"] is Entity)) return;
+            tracingService.Trace($"Depth = {context.Depth}. MessageName = {context.MessageName}"); // Comment out to stop excess logging.
+
+            if (context.InputParameters == null || !context.InputParameters.Contains("Target"))
+            {
+                tracingService.Trace("Missing Target");
+                return;
+            }
 
             try
             {
-                var personEnt = ((Entity)context.InputParameters["Target"]).ToEntity<Contact>();
+                Contact personEnt = null;
+                EntityReference personEntRef = null;
+                if (context.InputParameters["Target"] is Entity)
+                {
+                    personEnt = ((Entity)context.InputParameters["Target"]).ToEntity<Contact>();
+                    personEntRef = personEnt.ToEntityReference();
+                }
+                else if (context.InputParameters["Target"] is EntityReference)
+                {
+                    personEntRef = context.InputParameters["Target"] as EntityReference;
+                    personEnt = adminService.Retrieve(personEntRef.LogicalName, personEntRef.Id, new ColumnSet(true))?.ToEntity<Contact>();
+                }
+                else
+                {
+                    tracingService.Trace("Invalid Target type");
+                    return;
+                }
+
                 Contact personPreImageEnt = null;
                 Contact personPostImageEnt = null;
 
@@ -37,6 +64,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.contact
                 if (context.Depth > 5) return; // Just in case.
 
                 bool isCreateOp = false;
+                bool isForcedUpdate = false;
                 if (context.MessageName == "Create") // When a person (contact) record is created.
                 {
                     isCreateOp = true;
@@ -51,12 +79,17 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.contact
                     personPreImageEnt = ((Entity)context.PreEntityImages["Image"]).ToEntity<Contact>(); // The database record before the change.
                     personPostImageEnt = ((Entity)context.PostEntityImages["Image"]).ToEntity<Contact>(); // The database record after the change.
                 }
+                else if (context.MessageName == "hs_PersonUpdateSubjectChildAndInvolvedPerson") // Forced update
+                {
+                    isCreateOp = false;
+                    isForcedUpdate = true;
+                }
                 else
                 {
                     return; // Unknowns message.
                 }
 
-                SyncPersonDetailsToSubjectChildAndInvolvedPerson(adminService, tracingService, personEnt, personPreImageEnt, personPostImageEnt, isCreateOp);
+                SyncPersonDetailsToSubjectChildAndInvolvedPerson(adminService, tracingService, personEnt, personPreImageEnt, personPostImageEnt, isCreateOp, isForcedUpdate);
             }
             catch (Exception ex)
             {
@@ -69,11 +102,11 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.contact
         /// Update the person's active Subject Child cases and active Involved Person records with the changes to the person's details.
         /// </summary>
         private void SyncPersonDetailsToSubjectChildAndInvolvedPerson(IOrganizationService service, ITracingService tracingService,
-            Contact targetPersonEnt, Contact personPreImageEnt, Contact personPostImageEnt, bool isCreateOp)
+            Contact targetPersonEnt, Contact personPreImageEnt, Contact personPostImageEnt, bool isCreateOp, bool isForcedUpdate)
         {
             //const string funcName = nameof(SyncPersonDetailsToSubjectChildAndInvolvedPerson);
 
-            Contact personEnt = isCreateOp ? targetPersonEnt : personPostImageEnt;
+            Contact personEnt = isCreateOp || isForcedUpdate ? targetPersonEnt : personPostImageEnt;
 
             // Note: the fields being checked here need to registered in the postimage.
             // The targetPersonEnt/postimage records saves doing a db read on the person table.
@@ -99,7 +132,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.contact
             };
 
             // If the person record has been updated then check if one of the fields we are interested in has changed.
-            if (!isCreateOp)
+            // Don't check if it's a forced updated.
+            if (!isCreateOp && !isForcedUpdate)
             {
                 var fieldsHaveChanged = CheckPersonHasChanged(tracingService, personPreImageEnt, personPostImageEnt);
                 if (!fieldsHaveChanged)
