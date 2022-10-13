@@ -338,10 +338,11 @@
                         <control id="subgridCaseHistory" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
                             <TargetEntityType>incident</TargetEntityType>
-                            <ViewId>{4D1647C7-9C71-EA11-A811-000D3AD1972A}</ViewId>
-                            <ViewIds>{00000000-0000-0000-00AA-000010001032},{4D1647C7-9C71-EA11-A811-000D3AD1972A}</ViewIds>
+                            <ViewId>{6E9FD81C-2549-ED11-BBA1-002248151CDD}</ViewId>
+                            <ViewIds>{00000000-0000-0000-00AA-000010001028},{F6261C14-72A1-EA11-A812-000D3AD1972A},{6E9FD81C-2549-ED11-BBA1-002248151CDD}</ViewIds>
                             <EnableViewPicker>false</EnableViewPicker>
-                            <RelationshipName>hs_contact_incident_SubjectChild</RelationshipName>
+                            <RelationshipName>hs_Incident_Contact_Contact</RelationshipName>
+                            <VisualizationId>{4143B74E-4A07-4D01-9FFE-2CDCAA4208FD}</VisualizationId>
                           </parameters>
                         </control>
                       </cell>
