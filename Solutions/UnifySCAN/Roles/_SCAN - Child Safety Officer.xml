@@ -196,6 +196,7 @@
     <RolePrivilege name="prvAssignNote" level="Global" />
     <RolePrivilege name="prvBulkEdit" level="Global" />
     <RolePrivilege name="prvCreateActivity" level="Global" />
+    <RolePrivilege name="prvCreateappnotification" level="Global" />
     <RolePrivilege name="prvCreateConnection" level="Global" />
     <RolePrivilege name="prvCreateContact" level="Basic" />
     <RolePrivilege name="prvCreatehs_additionalinvolvedperson" level="Global" />
@@ -221,8 +222,10 @@
     <RolePrivilege name="prvCreateNote" level="Global" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
     <RolePrivilege name="prvCreateSharePointDocumentLocation" level="Global" />
+    <RolePrivilege name="prvDeleteappnotification" level="Global" />
     <RolePrivilege name="prvReadAccount" level="Global" />
     <RolePrivilege name="prvReadActivity" level="Global" />
+    <RolePrivilege name="prvReadappnotification" level="Global" />
     <RolePrivilege name="prvReadConnection" level="Global" />
     <RolePrivilege name="prvReadConnectionRole" level="Global" />
     <RolePrivilege name="prvReadContact" level="Global" />
@@ -309,6 +312,7 @@
     <RolePrivilege name="prvReadSharePointDocumentLocation" level="Global" />
     <RolePrivilege name="prvReadSubject" level="Global" />
     <RolePrivilege name="prvWriteActivity" level="Basic" />
+    <RolePrivilege name="prvWriteappnotification" level="Global" />
     <RolePrivilege name="prvWriteConnection" level="Basic" />
     <RolePrivilege name="prvWriteContact" level="Global" />
     <RolePrivilege name="prvWritehs_additionalinvolvedperson" level="Global" />

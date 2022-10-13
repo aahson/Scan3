@@ -612,6 +612,7 @@
     <RolePrivilege name="prvCreateActionCard" level="Basic" />
     <RolePrivilege name="prvCreateActionCardUserSettings" level="Basic" />
     <RolePrivilege name="prvCreateActivity" level="Deep" />
+    <RolePrivilege name="prvCreateappnotification" level="Global" />
     <RolePrivilege name="prvCreateCallbackRegistration" level="Basic" />
     <RolePrivilege name="prvCreateChannelPropertyGroup" level="Global" />
     <RolePrivilege name="prvCreateComplexControl" level="Global" />
@@ -663,6 +664,7 @@
     <RolePrivilege name="prvCreateUserSettings" level="Global" />
     <RolePrivilege name="prvCreateWorkflow" level="Global" />
     <RolePrivilege name="prvCreateWorkflowSession" level="Global" />
+    <RolePrivilege name="prvDeleteappnotification" level="Global" />
     <RolePrivilege name="prvDeleteCallbackRegistration" level="Basic" />
     <RolePrivilege name="prvDeleteExchangeSyncIdMapping" level="Basic" />
     <RolePrivilege name="prvDeletehs_regionaldirectortransaction" level="Global" />
@@ -687,6 +689,7 @@
     <RolePrivilege name="prvReadAppConfigMaster" level="Global" />
     <RolePrivilege name="prvReadApplicationFile" level="Global" />
     <RolePrivilege name="prvReadAppModule" level="Global" />
+    <RolePrivilege name="prvReadappnotification" level="Global" />
     <RolePrivilege name="prvReadAsyncOperation" level="Local" />
     <RolePrivilege name="prvReadAttribute" level="Global" />
     <RolePrivilege name="prvReadAttributeMap" level="Global" />
@@ -1150,6 +1153,7 @@
     <RolePrivilege name="prvWriteActionCard" level="Basic" />
     <RolePrivilege name="prvWriteActionCardUserSettings" level="Basic" />
     <RolePrivilege name="prvWriteActivity" level="Deep" />
+    <RolePrivilege name="prvWriteappnotification" level="Global" />
     <RolePrivilege name="prvWriteAsyncOperation" level="Local" />
     <RolePrivilege name="prvWriteCalendar" level="Deep" />
     <RolePrivilege name="prvWriteCallbackRegistration" level="Basic" />
