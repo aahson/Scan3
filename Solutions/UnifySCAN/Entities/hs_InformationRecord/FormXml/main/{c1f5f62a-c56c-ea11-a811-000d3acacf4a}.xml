@@ -11,7 +11,10 @@
           <columns>
             <column width="100%" id="0">
               <sections>
-                <section showlabel="false" showbar="false" IsUserDefined="0" id="{b44b4cc5-34a5-4fb5-a495-7fca23556eef}" labelid="{13c3dfda-7936-4aa0-8c9d-ebfe317d815a}" ordinalvalue="0">
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{b44b4cc5-34a5-4fb5-a495-7fca23556eef}" labelid="{13c3dfda-7936-4aa0-8c9d-ebfe317d815a}" name="sectionSummary" ordinalvalue="0" solutionaction="Modified">
+                  <labels>
+                    <label description="Summary" languagecode="1033" solutionaction="Modified" />
+                  </labels>
                   <rows>
                     <row>
                       <cell id="{89575e66-44ce-4527-a420-d29bc39704aa}" showlabel="true" locklevel="0" labelid="{70bc29cc-4dfe-487b-afe7-42ef51dd109e}" ordinalvalue="10000">
@@ -59,7 +62,10 @@
           <columns>
             <column width="100%" id="0">
               <sections>
-                <section name="tab_3_section_3" id="1e8ffc8d-9f5e-466e-8f62-47ff8f34ee84" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5b4b6f07-e668-4cf6-901e-e565d560f2a2}" ordinalvalue="0">
+                <section name="tab_3_section_3" id="1e8ffc8d-9f5e-466e-8f62-47ff8f34ee84" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5b4b6f07-e668-4cf6-901e-e565d560f2a2}" ordinalvalue="0" solutionaction="Modified">
+                  <labels>
+                    <label description="Information to provide &amp; update on agency recommendations" languagecode="1033" solutionaction="Modified" />
+                  </labels>
                   <rows>
                     <row>
                       <cell id="{ab81bf5c-5ec1-40ea-ada4-8a8d5a035dbd}" showlabel="true" locklevel="0" rowspan="5" ordinalvalue="10002" solutionaction="Modified">
@@ -99,8 +105,11 @@
                     </row>
                   </rows>
                 </section>
-                <section name="tab_3_section_6" id="add9e00c-0e92-485f-955d-ff62bd27917a" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="6" solutionaction="Modified">
+                <section name="tab_3_section_6" id="add9e00c-0e92-485f-955d-ff62bd27917a" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="6" solutionaction="Modified">
                   <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{a2889d17-2172-4741-a4ad-9de7ccdfd7c5}" rowspan="6" colspan="1" auto="false" ordinalvalue="10000" solutionaction="Modified" />
+                    </row>
                     <row>
                       <cell id="{2ae6c594-9bce-7e99-00c6-b1677554099e}" showlabel="true" rowspan="15" auto="false" colspan="1" locklevel="0" ordinalvalue="10001" solutionaction="Removed" />
                     </row>
