@@ -237,7 +237,7 @@
 			// Additionally, hide  'details of discussion', recommendations' and 'transfer acceptance'sections in meeting minutes
             const BUSINESSMEETING = 717710005;
             var setIsVisiblebyBUsinessmeeting = type === BUSINESSMEETING;
-            this.setTabVisibility(formContext, "tab_information_forms", setIsVisiblebyBUsinessmeeting);
+            this.setTabVisibility(formContext, "tab_information_forms", !setIsVisiblebyBUsinessmeeting);
             this.setSectionVisibility(formContext, "meeting_minutes", "DiscussionSection", !setIsVisiblebyBUsinessmeeting);
             this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", !setIsVisiblebyBUsinessmeeting);
             this.setSectionVisibility(formContext, "meeting_minutes", "meeting_minutes_section_13", !setIsVisiblebyBUsinessmeeting);
