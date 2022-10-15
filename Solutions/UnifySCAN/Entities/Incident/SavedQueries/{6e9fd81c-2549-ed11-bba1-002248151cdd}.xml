@@ -32,7 +32,6 @@
           <attribute name="hs_statusdetails" />
           <attribute name="incidentid" />
           <filter type="and">
-            <condition attribute="hs_casescope" operator="eq" value="717710000" />
             <condition attribute="statuscode" operator="in">
               <value>1</value>
               <value>717710018</value>
