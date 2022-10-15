@@ -14,7 +14,7 @@
           <columns>
             <column width="100%">
               <sections>
-                <section name="sectionClientDetails" showlabel="true" showbar="false" id="{101071f5-50e1-4c8b-9a07-ba8e22941e7f}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelposition="Left" locklevel="0" celllabelalignment="Left" labelid="{6852d007-e11b-4588-9cb0-f71ba7c222c8}">
+                <section name="sectionClientDetails" showlabel="true" showbar="false" id="{101071f5-50e1-4c8b-9a07-ba8e22941e7f}" IsUserDefined="0" layout="varwidth" columns="11" labelwidth="115" celllabelposition="Left" locklevel="0" celllabelalignment="Left" labelid="{6852d007-e11b-4588-9cb0-f71ba7c222c8}">
                   <labels>
                     <label description="CLIENT DETAILS" languagecode="1033" />
                   </labels>
@@ -26,6 +26,12 @@
                         </labels>
                         <control id="firstname" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="firstname" disabled="true" />
                       </cell>
+                      <cell id="{0ebf4d3d-007e-419e-b125-a3a9d5e44939}" showlabel="true" locklevel="0" labelid="{654141ca-48a5-4a25-9663-45b1e7fed5f1}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Preferred Name" languagecode="1033" />
+                        </labels>
+                        <control id="nickname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="nickname" disabled="true" />
+                      </cell>
                     </row>
                     <row>
                       <cell id="{c500c18f-4a72-49d9-b32f-0d67555cf1d4}" showlabel="true" locklevel="0" labelid="{1c471037-4a84-4433-8906-3c3a7ae6e757}">
@@ -34,17 +40,21 @@
                         </labels>
                         <control id="lastname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="lastname" disabled="true" />
                       </cell>
-                    </row>
-                    <row>
-                      <cell id="{0ebf4d3d-007e-419e-b125-a3a9d5e44939}" showlabel="true" locklevel="0" labelid="{654141ca-48a5-4a25-9663-45b1e7fed5f1}">
+                      <cell locklevel="0" id="{7d577e99-88ac-4099-9315-c53eb87caf46}">
                         <labels>
-                          <label description="Preferred Name" languagecode="1033" />
+                          <label description="" languagecode="1033" />
                         </labels>
-                        <control id="nickname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="nickname" disabled="true" />
                       </cell>
                     </row>
+                  </rows>
+                </section>
+                <section name="sectionAlerts" id="c5f4caa6-6e0a-4179-ad26-62f1851cb10d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Alerts" languagecode="1033" />
+                  </labels>
+                  <rows>
                     <row>
-                      <cell showlabel="true" locklevel="0" id="{ac17e162-4686-49be-b359-640cd273665b}" rowspan="1" colspan="1" labelid="{5a997524-8a38-4895-9c07-d3b8d086d08f}">
+                      <cell showlabel="false" locklevel="0" id="{ac17e162-4686-49be-b359-640cd273665b}" rowspan="1" colspan="1" labelid="{5a997524-8a38-4895-9c07-d3b8d086d08f}">
                         <labels>
                           <label description="Alerts" languagecode="1033" />
                         </labels>
@@ -100,7 +110,7 @@
                     <row />
                   </rows>
                 </section>
-                <section name="sectionPersonDetails" id="652978c0-48d1-4443-b9f4-bf27b0a11532" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{4e3cb9da-b8d6-4ba1-91de-1f9113a06943}">
+                <section name="sectionPersonDetails" id="652978c0-48d1-4443-b9f4-bf27b0a11532" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115" labelid="{4e3cb9da-b8d6-4ba1-91de-1f9113a06943}">
                   <labels>
                     <label description="Person Details" languagecode="1033" />
                   </labels>
@@ -112,6 +122,12 @@
                         </labels>
                         <control id="hs_personid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_personid" disabled="true" />
                       </cell>
+                      <cell id="{68826b9a-f318-4d0a-a746-d2b3efbc3f02}" showlabel="true" locklevel="0" labelid="{13591230-715e-4204-b822-c18483b82f06}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Indigenous Status" languagecode="1033" />
+                        </labels>
+                        <control id="hs_indigenousstatus" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_indigenousstatus" disabled="true" />
+                      </cell>
                     </row>
                     <row>
                       <cell id="{cbcaf1e2-4b40-41d9-9836-94cc18156c67}" showlabel="true" locklevel="0" labelid="{7c31c0cd-ac43-41e2-ad3f-5f8db128018b}">
@@ -119,6 +135,12 @@
                           <label description="Is Duplicate Person" languagecode="1033" />
                         </labels>
                         <control id="hs_isduplicateperson" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="hs_isduplicateperson" disabled="true" />
+                      </cell>
+                      <cell id="{9134544c-f4cd-4c7a-89a2-49c5221c169d}" showlabel="true" locklevel="0" labelid="{979394c4-fe89-4565-94a0-77ffdd4c3461}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Primary Language" languagecode="1033" />
+                        </labels>
+                        <control id="hs_primarylanguagereference" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_primarylanguagereference" disabled="true" />
                       </cell>
                     </row>
                     <row>
@@ -128,6 +150,12 @@
                         </labels>
                         <control id="hs_masterpersonid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_masterpersonid" disabled="true" />
                       </cell>
+                      <cell id="{fddae736-f904-4639-9953-6e4c3636ebb8}" showlabel="true" locklevel="0" labelid="{845569eb-82af-4212-9b1a-69df2c1c8fe4}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Child Safety Service Centre" languagecode="1033" />
+                        </labels>
+                        <control id="hs_childsafetyservicecentre" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_childsafetyservicecentre" disabled="true" />
+                      </cell>
                     </row>
                     <row>
                       <cell id="{00b3527c-5f2d-47d7-83ca-88de2b6f069e}" showlabel="true" locklevel="0" labelid="{1a183f8a-0a7a-4023-a86d-467740351100}">
@@ -135,6 +163,12 @@
                           <label description="Date of Birth" languagecode="1033" />
                         </labels>
                         <control id="hs_birthdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hs_birthdate" disabled="true" />
+                      </cell>
+                      <cell id="{e32a3820-4230-43e3-9a22-a1f52f724c01}" showlabel="true" locklevel="0" labelid="{ecb14ffc-63d1-4e69-857e-a0da5fa40de4}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Case Manager" languagecode="1033" />
+                        </labels>
+                        <control id="hs_casemanager" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_casemanager" disabled="true" />
                       </cell>
                     </row>
                     <row>
@@ -144,6 +178,12 @@
                         </labels>
                         <control id="hs_birthdateconfidence" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_birthdateconfidence" disabled="true" />
                       </cell>
+                      <cell id="{8d29a343-d6cf-4fb6-89c6-c8c7f732335e}" showlabel="true" locklevel="0" labelid="{8926ee54-b95c-4277-ae99-9e530c446b6d}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Current Education Centre" languagecode="1033" />
+                        </labels>
+                        <control id="hs_currenteducationcentre" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_currenteducationcentre" disabled="true" />
+                      </cell>
                     </row>
                     <row>
                       <cell id="{3f9e672d-f36f-495e-8595-de5f2a765811}" showlabel="true" locklevel="0" labelid="{2e1dcc60-2c15-443f-8d00-4fd73f574cb6}">
@@ -152,49 +192,7 @@
                         </labels>
                         <control id="hs_estimatedage" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_estimatedage" disabled="true" />
                       </cell>
-                    </row>
-                    <row>
-                      <cell id="{68826b9a-f318-4d0a-a746-d2b3efbc3f02}" showlabel="true" locklevel="0" labelid="{13591230-715e-4204-b822-c18483b82f06}">
-                        <labels>
-                          <label description="Indigenous Status" languagecode="1033" />
-                        </labels>
-                        <control id="hs_indigenousstatus" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_indigenousstatus" disabled="true" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{9134544c-f4cd-4c7a-89a2-49c5221c169d}" showlabel="true" locklevel="0" labelid="{979394c4-fe89-4565-94a0-77ffdd4c3461}">
-                        <labels>
-                          <label description="Primary Language" languagecode="1033" />
-                        </labels>
-                        <control id="hs_primarylanguagereference" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_primarylanguagereference" disabled="true" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{fddae736-f904-4639-9953-6e4c3636ebb8}" showlabel="true" locklevel="0" labelid="{845569eb-82af-4212-9b1a-69df2c1c8fe4}">
-                        <labels>
-                          <label description="Child Safety Service Centre" languagecode="1033" />
-                        </labels>
-                        <control id="hs_childsafetyservicecentre" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_childsafetyservicecentre" disabled="true" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{e32a3820-4230-43e3-9a22-a1f52f724c01}" showlabel="true" locklevel="0" labelid="{ecb14ffc-63d1-4e69-857e-a0da5fa40de4}">
-                        <labels>
-                          <label description="Case Manager" languagecode="1033" />
-                        </labels>
-                        <control id="hs_casemanager" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_casemanager" disabled="true" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{8d29a343-d6cf-4fb6-89c6-c8c7f732335e}" showlabel="true" locklevel="0" labelid="{8926ee54-b95c-4277-ae99-9e530c446b6d}">
-                        <labels>
-                          <label description="Current Education Centre" languagecode="1033" />
-                        </labels>
-                        <control id="hs_currenteducationcentre" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_currenteducationcentre" disabled="true" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{ad2616fa-48b1-4097-9c85-e5664892a31e}" showlabel="true" locklevel="0" labelid="{c0c0b41c-8154-4a27-87b3-f2adc2dce25e}">
+                      <cell id="{ad2616fa-48b1-4097-9c85-e5664892a31e}" showlabel="true" locklevel="0" labelid="{c0c0b41c-8154-4a27-87b3-f2adc2dce25e}" colspan="1" rowspan="1">
                         <labels>
                           <label description="Current Education Type" languagecode="1033" />
                         </labels>
@@ -202,7 +200,12 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{d066ebed-8e8d-47c1-aa4d-85357de67aac}" showlabel="true" locklevel="0" labelid="{7da4d87a-df0c-4303-b94b-dd587c61571c}">
+                      <cell locklevel="0" id="{b02cd487-ee09-4bc8-afdd-632465c6f71c}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                      <cell id="{d066ebed-8e8d-47c1-aa4d-85357de67aac}" showlabel="true" locklevel="0" labelid="{7da4d87a-df0c-4303-b94b-dd587c61571c}" colspan="1" rowspan="1">
                         <labels>
                           <label description="Current Education Start" languagecode="1033" />
                         </labels>
@@ -211,13 +214,13 @@
                     </row>
                   </rows>
                 </section>
-                <section name="SUMMARY_TAB_section_5" id="a166fda1-e8d6-4545-95c9-b5d2acf9e42e" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{08027358-9685-4e91-ba59-e8ff8a083dad}">
+                <section name="sectionEthnicities" id="a166fda1-e8d6-4545-95c9-b5d2acf9e42e" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{08027358-9685-4e91-ba59-e8ff8a083dad}">
                   <labels>
-                    <label description="New Section" languagecode="1033" />
+                    <label description="Ethnicities" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell showlabel="true" locklevel="0" id="{c6c0463e-605e-4657-9030-7ffc97cf6e05}" rowspan="1" colspan="1" labelid="{c06b7017-bdde-4681-a6b5-138eedf76968}">
+                      <cell showlabel="false" locklevel="0" id="{c6c0463e-605e-4657-9030-7ffc97cf6e05}" rowspan="1" colspan="1" labelid="{c06b7017-bdde-4681-a6b5-138eedf76968}">
                         <labels>
                           <label description="Ethnicities" languagecode="1033" />
                         </labels>
@@ -232,8 +235,15 @@
                         </control>
                       </cell>
                     </row>
+                  </rows>
+                </section>
+                <section name="sectionSex" id="0f2e1315-b9c3-4db2-bc00-971142a6b1ce" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Sex" languagecode="1033" />
+                  </labels>
+                  <rows>
                     <row>
-                      <cell showlabel="true" locklevel="0" id="{cb985ab0-4fcb-430c-ae16-ee29b8664a57}" rowspan="1" colspan="1" labelid="{70e5ed15-c47c-4d3b-a267-251924c5eb04}">
+                      <cell showlabel="false" locklevel="0" id="{cb985ab0-4fcb-430c-ae16-ee29b8664a57}" rowspan="1" colspan="1" labelid="{70e5ed15-c47c-4d3b-a267-251924c5eb04}">
                         <labels>
                           <label description="Sex" languagecode="1033" />
                         </labels>
@@ -248,8 +258,15 @@
                         </control>
                       </cell>
                     </row>
+                  </rows>
+                </section>
+                <section name="sectionAliases" id="2cb85e3c-1376-4871-bd4c-df73ff49382a" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Aliases" languagecode="1033" />
+                  </labels>
+                  <rows>
                     <row>
-                      <cell showlabel="true" locklevel="0" id="{c839b5a3-3750-4963-b05d-94c81f00214c}" rowspan="1" colspan="1" labelid="{2846c4db-f853-4ad5-8c8f-38e053da6ce8}">
+                      <cell showlabel="false" locklevel="0" id="{c839b5a3-3750-4963-b05d-94c81f00214c}" rowspan="1" colspan="1" labelid="{2846c4db-f853-4ad5-8c8f-38e053da6ce8}">
                         <labels>
                           <label description="Aliases" languagecode="1033" />
                         </labels>
@@ -264,8 +281,15 @@
                         </control>
                       </cell>
                     </row>
+                  </rows>
+                </section>
+                <section name="sectionAddresses" id="2eb94ec4-3ea5-44b2-b9a9-86c1ca73e4ef" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Addresses" languagecode="1033" />
+                  </labels>
+                  <rows>
                     <row>
-                      <cell showlabel="true" locklevel="0" id="{c8b9afa3-8ef8-48b4-bb2c-5f30963d42c5}" rowspan="1" colspan="1" labelid="{ee46326b-2793-4aad-81bf-1af35760eccf}">
+                      <cell showlabel="false" locklevel="0" id="{c8b9afa3-8ef8-48b4-bb2c-5f30963d42c5}" rowspan="1" colspan="1" labelid="{ee46326b-2793-4aad-81bf-1af35760eccf}">
                         <labels>
                           <label description="Addresses" languagecode="1033" />
                         </labels>
@@ -280,8 +304,15 @@
                         </control>
                       </cell>
                     </row>
+                  </rows>
+                </section>
+                <section name="sectionIDs" id="05da89a4-dbc9-42c9-8b65-6d994720963f" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="IDs" languagecode="1033" />
+                  </labels>
+                  <rows>
                     <row>
-                      <cell showlabel="true" locklevel="0" id="{4819eb35-41f6-44db-b4a3-f288f1c295cf}" rowspan="1" colspan="1" labelid="{d9c52850-47d4-4f7d-b0eb-b1f9a219fbaa}">
+                      <cell showlabel="false" locklevel="0" id="{4819eb35-41f6-44db-b4a3-f288f1c295cf}" rowspan="1" colspan="1" labelid="{d9c52850-47d4-4f7d-b0eb-b1f9a219fbaa}">
                         <labels>
                           <label description="IDs" languagecode="1033" />
                         </labels>
@@ -296,8 +327,15 @@
                         </control>
                       </cell>
                     </row>
+                  </rows>
+                </section>
+                <section name="sectionCaseTypeAndChildProtectionOrders" id="08375c97-1589-4049-a299-e81cf8f8bdd6" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Case Type and Child Protection Orders" languagecode="1033" />
+                  </labels>
+                  <rows>
                     <row>
-                      <cell showlabel="true" locklevel="0" id="{91450640-96fe-4a6a-986d-f7037cb1c13d}" rowspan="1" colspan="1" labelid="{0b505130-8cae-4e5c-ae3f-bf57a6b6238e}">
+                      <cell showlabel="false" locklevel="0" id="{91450640-96fe-4a6a-986d-f7037cb1c13d}" rowspan="1" colspan="1" labelid="{0b505130-8cae-4e5c-ae3f-bf57a6b6238e}">
                         <labels>
                           <label description="Case Type and Child Protection Orders" languagecode="1033" />
                         </labels>
@@ -325,15 +363,15 @@
           <columns>
             <column width="100%">
               <sections>
-                <section name="tab_11_section_1" id="2ccebcce-9c2e-449f-936d-88a1d8911269" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{8c818c56-7c8f-42c1-8da3-a613602be2b7}">
+                <section name="sectionCaseHistory" id="2ccebcce-9c2e-449f-936d-88a1d8911269" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{8c818c56-7c8f-42c1-8da3-a613602be2b7}">
                   <labels>
-                    <label description="New Section" languagecode="1033" />
+                    <label description="Case History" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell showlabel="true" locklevel="0" id="{78eb1051-cfea-4817-8891-cb4d9cef4f47}" rowspan="1" colspan="1" labelid="{e58c0cda-077f-49ac-bb6e-30383712410c}">
+                      <cell showlabel="false" locklevel="0" id="{78eb1051-cfea-4817-8891-cb4d9cef4f47}" rowspan="1" colspan="1" labelid="{e58c0cda-077f-49ac-bb6e-30383712410c}">
                         <labels>
-                          <label description="Unify Case History" languagecode="1033" />
+                          <label description="Case History" languagecode="1033" />
                         </labels>
                         <control id="subgridCaseHistory" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -341,7 +379,7 @@
                             <ViewId>{6E9FD81C-2549-ED11-BBA1-002248151CDD}</ViewId>
                             <ViewIds>{00000000-0000-0000-00AA-000010001028},{F6261C14-72A1-EA11-A812-000D3AD1972A},{6E9FD81C-2549-ED11-BBA1-002248151CDD}</ViewIds>
                             <EnableViewPicker>false</EnableViewPicker>
-                            <RelationshipName>hs_Incident_Contact_Contact</RelationshipName>
+                            <RelationshipName>hs_contact_incident_SubjectChild</RelationshipName>
                             <VisualizationId>{4143B74E-4A07-4D01-9FFE-2CDCAA4208FD}</VisualizationId>
                           </parameters>
                         </control>
@@ -363,8 +401,15 @@
                         <control id="hs_currentscansubjectcase" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_currentscansubjectcase" disabled="true" />
                       </cell>
                     </row>
+                  </rows>
+                </section>
+                <section name="sectionRecommendations" id="743bc833-c6b1-46ec-86d9-fbea8deff91d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Recommendations" languagecode="1033" />
+                  </labels>
+                  <rows>
                     <row>
-                      <cell showlabel="true" locklevel="0" id="{6e7b35eb-3993-410f-a7fa-c45cc45c9e13}" rowspan="1" colspan="1" labelid="{90bd8645-796c-4350-9097-9ebc6d7886ed}">
+                      <cell showlabel="false" locklevel="0" id="{6e7b35eb-3993-410f-a7fa-c45cc45c9e13}" rowspan="1" colspan="1" labelid="{90bd8645-796c-4350-9097-9ebc6d7886ed}">
                         <labels>
                           <label description="Recommendations" languagecode="1033" />
                         </labels>
@@ -379,8 +424,15 @@
                         </control>
                       </cell>
                     </row>
+                  </rows>
+                </section>
+                <section name="sectionAgendaItems" id="3197d0c6-0152-456c-be8b-c61907dd06fe" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Agenda Items" languagecode="1033" />
+                  </labels>
+                  <rows>
                     <row>
-                      <cell showlabel="true" locklevel="0" id="{032f21c4-0272-40c4-aca6-8079ad21d98b}" rowspan="1" colspan="1" labelid="{85da9328-62fb-4b98-94af-498135c732a3}">
+                      <cell showlabel="false" locklevel="0" id="{032f21c4-0272-40c4-aca6-8079ad21d98b}" rowspan="1" colspan="1" labelid="{85da9328-62fb-4b98-94af-498135c732a3}">
                         <labels>
                           <label description="Agenda Items" languagecode="1033" />
                         </labels>
