@@ -39,6 +39,15 @@
               <condition attribute="hs_meetingsessiondate" operator="next-seven-days" />
             </filter>
           </link-entity>
+          <link-entity name="team" alias="ae" link-type="inner" from="teamid" to="hs_team">
+            <link-entity name="hs_teammeetingplan" alias="af" link-type="inner" from="hs_teammeetingplanid" to="hs_currentmeetingschedule">
+              <link-entity name="hs_portalteammembership" alias="ag" link-type="inner" from="hs_teammeetingschedule" to="hs_teammeetingplanid">
+                <filter type="and">
+                  <condition attribute="hs_person" operator="eq" value="{288f9653-a7df-ec11-bb3e-002248180fcf}" uiname="Portal User" uitype="contact" />
+                </filter>
+              </link-entity>
+            </link-entity>
+          </link-entity>
         </entity>
       </fetch>
     </fetchxml>
