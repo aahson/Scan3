@@ -397,7 +397,7 @@
     <RolePrivilege name="prvWritehs_additionalinvolvedperson" level="Global" />
     <RolePrivilege name="prvWritehs_address" level="Global" />
     <RolePrivilege name="prvWritehs_AgencyResponse" level="Global" />
-    <RolePrivilege name="prvWritehs_agendaitem" level="Basic" />
+    <RolePrivilege name="prvWritehs_agendaitem" level="Global" />
     <RolePrivilege name="prvWritehs_approval" level="Basic" />
     <RolePrivilege name="prvWritehs_attachment" level="Basic" />
     <RolePrivilege name="prvWritehs_attendance" level="Global" />
