@@ -37,6 +37,7 @@
               <value>717710018</value>
               <value>717710011</value>
             </condition>
+            <condition attribute="hs_casescope" operator="eq" value="717710000" />
           </filter>
         </entity>
       </fetch>
@@ -45,5 +46,8 @@
     <LocalizedNames>
       <LocalizedName description="SCAN Team - Case History (Portal)" languagecode="1033" />
     </LocalizedNames>
+    <Descriptions>
+      <Description description="Unify Case History for Portal showing Family Cases." languagecode="1033" />
+    </Descriptions>
   </savedquery>
 </savedqueries>
