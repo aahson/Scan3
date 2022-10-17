@@ -365,7 +365,7 @@
               <sections>
                 <section name="sectionCaseHistory" id="2ccebcce-9c2e-449f-936d-88a1d8911269" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{8c818c56-7c8f-42c1-8da3-a613602be2b7}">
                   <labels>
-                    <label description="Case History" languagecode="1033" />
+                    <label description="Unify Case History" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
