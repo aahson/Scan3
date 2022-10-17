@@ -133,7 +133,7 @@ stages:
         scannerMode: 'CLI'
         configMode: 'manual'
         cliProjectKey: 'Unify_unify-products-scan'
-        projectName: 'unify-products-scan'
+        projectName: 'Unify'
         cliSources: '.'
       enabled: true
 
