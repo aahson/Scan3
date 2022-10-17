@@ -30,7 +30,7 @@
                     <row>
                       <cell id="{ba07a041-67ad-11ea-a73b-47ab38d70904}" showlabel="true" locklevel="0">
                         <labels>
-                          <label description="Involvement Role" languagecode="1033" />
+                          <label description="Relationship" languagecode="1033" />
                         </labels>
                         <control id="hs_involvementrole" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_involvementrole" disabled="false" />
                       </cell>
@@ -101,6 +101,14 @@
                           <label description="Primary Language" languagecode="1033" />
                         </labels>
                         <control id="hs_primarylanguage2" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_primarylanguage2" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d66da64e-1a4b-4440-ae6c-9a609da96ffa}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Agency reference number" languagecode="1033" />
+                        </labels>
+                        <control id="hs_agencyreferencenumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_agencyreferencenumber" disabled="false" />
                       </cell>
                     </row>
                     <row>
