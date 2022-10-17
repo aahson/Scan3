@@ -113,18 +113,6 @@ stages:
   jobs: 
   - job: 'WhiteSource'
     steps:
-    - task: PowerShell@2
-      displayName: 'Initialise Pac'
-      inputs:
-        targetType: 'inline'
-        script: |
-          # Set Path
-          Write-Host "$($PSVersionTable.PSVersion)"
-          $PSVersionTable
-          Remove-Item -Path '$(System.DefaultWorkingDirectory)\Tools' -Recurse -Force
-          Get-ChildItem -Recurse
-        pwsh: true    
-
     - task: WhiteSource@21
       inputs:
         cwd: '$(System.DefaultWorkingDirectory)'
@@ -144,8 +132,8 @@ stages:
         SonarQube: 'SonarQube-Unify-integration-connection'
         scannerMode: 'CLI'
         configMode: 'manual'
-        cliProjectKey: 'Unify_Unify'
-        projectName: 'Unify'
+        cliProjectKey: 'Unify_unify-products-scan'
+        projectName: 'unify-products-scan'
         cliSources: '.'
       enabled: true
 
