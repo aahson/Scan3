@@ -132,8 +132,8 @@ stages:
         SonarQube: 'SonarQube-Unify-integration-connection'
         scannerMode: 'CLI'
         configMode: 'manual'
-        cliProjectKey: 'Unify_unify-products-scan'
-        projectName: 'unify-products-scan'
+        cliProjectKey: 'Unify_Unify'
+        projectName: 'Unify'
         cliSources: '.'
       enabled: true
 
