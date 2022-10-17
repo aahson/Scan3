@@ -3,7 +3,7 @@
 
 
 variables:
-  System.Debug: True
+  System.Debug: False
   solutionName: 'UnifySCAN'
   solutionPath: 'Solutions'
   dataPath: 'Data'
