@@ -242,6 +242,7 @@
             this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", !setIsVisiblebyBusinessmeeting);
             this.setSectionVisibility(formContext, "meeting_minutes", "meeting_minutes_section_13", !setIsVisiblebyBusinessmeeting);
             this.setSectionVisibility(formContext, "meeting_minutes", "AgencyResponseSection", setIsVisiblebyBusinessmeeting);
+            this.setSectionVisibility(formContext, "meeting_minutes", "ActionItems", setIsVisiblebyBusinessmeeting);
 
 
             // If we have an existing CRMID and if the Agenda Item Type is Session Break, do not allow it to be changed

@@ -276,18 +276,43 @@
                   </rows>
                 </section>
                 <section name="AgencyResponseSection" id="f6230021-5743-4a83-afd7-4834d407232d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{31ce3576-b4c5-454c-9ed3-942902077488}" ordinalvalue="12" solutionaction="Modified" />
-                <section name="meeting_minutes_section_12" showlabel="false" showbar="false" locklevel="0" id="{6e4cc27a-b99e-84bc-30ae-db762c980a16}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" ordinalvalue="2" solutionaction="Added">
+                <section name="ActionItems" showlabel="false" showbar="false" locklevel="0" id="{6e4cc27a-b99e-84bc-30ae-db762c980a16}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="2" solutionaction="Added">
                   <labels>
-                    <label description="Section" languagecode="1033" />
+                    <label description="Action Items" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{994e0745-27d5-7a9b-db66-16a9040c2908}" showlabel="false" ordinalvalue="10000">
+                      <cell id="{cc9398ac-3e13-e794-b6a5-3cecccbcb47e}" showlabel="true" colspan="1" auto="false" rowspan="7" ordinalvalue="10000">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Action Items (Agenda Item)" languagecode="1033" />
                         </labels>
+                        <control id="ActionItems" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{81015dba-418e-8e8a-8b6a-d554354e2621}">
+                          <parameters>
+                            <ViewId>{1E663E75-B04B-4DB1-963F-51BFCDF1AF3F}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>hs_hs_agendaitem_hs_actionitems</RelationshipName>
+                            <TargetEntityType>hs_actionitems</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{1E663E75-B04B-4DB1-963F-51BFCDF1AF3F}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                          </parameters>
+                        </control>
                       </cell>
                     </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
                   </rows>
                 </section>
                 <section name="planningdiscussion" id="3fae2852-a82a-4763-b627-d9d814471db7" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" visible="false" ordinalvalue="4" solutionaction="Added">
