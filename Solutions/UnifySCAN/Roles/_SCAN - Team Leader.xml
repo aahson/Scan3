@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Role id="{b8a54985-5d5f-ea11-a811-000d3acacf4a}" name="_SCAN - Team Leader" isinherited="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <RolePrivileges>
+    <RolePrivilege name="prvAppendhs_actionitems" level="Global" />
     <RolePrivilege name="prvAppendhs_AgencyResponse" level="Global" />
     <RolePrivilege name="prvAppendhs_attachment" level="Global" />
     <RolePrivilege name="prvAppendhs_InformationRecord" level="Global" />
@@ -8,6 +9,7 @@
     <RolePrivilege name="prvAppendnew_bpf_5a92a9fed9a149a6bf7c478f2ce21854" level="Global" />
     <RolePrivilege name="prvAppendToAccount" level="Global" />
     <RolePrivilege name="prvAppendToContact" level="Global" />
+    <RolePrivilege name="prvAppendTohs_actionitems" level="Global" />
     <RolePrivilege name="prvAppendTohs_AgencyResponse" level="Global" />
     <RolePrivilege name="prvAppendTohs_attachment" level="Global" />
     <RolePrivilege name="prvAppendTohs_InformationRecord" level="Global" />
@@ -22,6 +24,7 @@
     <RolePrivilege name="prvBulkEdit" level="Global" />
     <RolePrivilege name="prvCreateappnotification" level="Global" />
     <RolePrivilege name="prvCreateContact" level="Basic" />
+    <RolePrivilege name="prvCreatehs_actionitems" level="Global" />
     <RolePrivilege name="prvCreatehs_AgencyResponse" level="Global" />
     <RolePrivilege name="prvCreatehs_attachment" level="Global" />
     <RolePrivilege name="prvCreatehs_attendance" level="Global" />
@@ -40,6 +43,7 @@
     <RolePrivilege name="prvReadConnection" level="Global" />
     <RolePrivilege name="prvReadConnectionRole" level="Global" />
     <RolePrivilege name="prvReadContact" level="Global" />
+    <RolePrivilege name="prvReadhs_actionitems" level="Global" />
     <RolePrivilege name="prvReadhs_additionalinvolvedperson" level="Global" />
     <RolePrivilege name="prvReadhs_address" level="Global" />
     <RolePrivilege name="prvReadhs_AddressedConditionType" level="Global" />
@@ -126,6 +130,7 @@
     <RolePrivilege name="prvReadSubject" level="Global" />
     <RolePrivilege name="prvWriteappnotification" level="Global" />
     <RolePrivilege name="prvWriteContact" level="Global" />
+    <RolePrivilege name="prvWritehs_actionitems" level="Global" />
     <RolePrivilege name="prvWritehs_AgencyResponse" level="Basic" />
     <RolePrivilege name="prvWritehs_attachment" level="Basic" />
     <RolePrivilege name="prvWritehs_attendance" level="Global" />

@@ -18,6 +18,13 @@
     <AppModuleComponent type="60" id="{55d83a91-2b6e-ea11-a811-000d3ad1cf6f}" />
     <AppModuleComponent type="60" id="{0a3d957b-d7c1-ea11-a812-000d3acacf4a}" />
     <AppModuleComponent type="60" id="{6becfa2a-6436-ea11-a813-000d3a795fc7}" />
+    <AppModuleComponent type="1" schemaName="hs_actionitems" />
+    <AppModuleComponent type="60" id="{9f50fe29-195c-4116-a50f-40fb9ec78b4e}" />
+    <AppModuleComponent type="26" id="{f4c12f97-d673-4c1c-b558-e4d52fb6fc95}" />
+    <AppModuleComponent type="26" id="{a5b38558-648d-414c-a7e5-79596f727010}" />
+    <AppModuleComponent type="26" id="{3ec0d015-2127-49cc-9c0e-6852ed68df46}" />
+    <AppModuleComponent type="26" id="{1e663e75-b04b-4db1-963f-51bfcdf1af3f}" />
+    <AppModuleComponent type="26" id="{79c3773a-0d24-4453-b40a-51fc56a6cb94}" />
     <AppModuleComponent type="1" schemaName="activitypointer" />
     <AppModuleComponent type="26" id="{00000000-0000-0000-00aa-000010001902}" />
     <AppModuleComponent type="26" id="{1eaeeb4d-21ef-e911-a812-000d3a794392}" />
