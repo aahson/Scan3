@@ -10,9 +10,9 @@
     <layoutxml>
       <grid name="resultset" jump="title" select="1" icon="1" preview="1">
         <row name="result" id="incidentid">
-          <cell name="title" width="300" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="parentcaseid" width="300" />
           <cell name="hs_team" width="100" />
-          <cell name="casetypecode" width="100" />
+          <cell name="hs_referringagency" width="200" />
           <cell name="statuscode" width="150" />
           <cell name="hs_statusdetails" width="100" />
           <cell name="ticketnumber" width="150" />
@@ -24,21 +24,23 @@
       <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
         <entity name="incident">
           <attribute name="ticketnumber" />
-          <attribute name="title" />
           <attribute name="statuscode" />
-          <order attribute="title" descending="false" />
-          <attribute name="casetypecode" />
           <attribute name="hs_team" />
           <attribute name="hs_statusdetails" />
           <attribute name="incidentid" />
-          <filter type="and">
-            <condition attribute="statuscode" operator="in">
-              <value>1</value>
-              <value>717710018</value>
-              <value>717710011</value>
-            </condition>
-            <condition attribute="hs_casescope" operator="eq" value="717710000" />
-          </filter>
+          <attribute name="parentcaseid" />
+          <order attribute="parentcaseid" descending="true" />
+          <link-entity name="incident" alias="aa" link-type="inner" from="incidentid" to="parentcaseid">
+            <filter type="and">
+              <condition attribute="hs_casescope" operator="eq" value="717710000" />
+              <condition attribute="statuscode" operator="in">
+                <value>1</value>
+                <value>717710018</value>
+                <value>717710011</value>
+              </condition>
+            </filter>
+          </link-entity>
+          <attribute name="hs_referringagency" />
         </entity>
       </fetch>
     </fetchxml>
