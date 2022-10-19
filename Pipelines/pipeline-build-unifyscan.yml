@@ -22,16 +22,6 @@ stages:
   - job: BuildSolution
     displayName: Build SCAN Solution
     steps:
-    # - powershell: |
-        # echo "Building Unify SCAN solution"
-        # $xml = [xml](Get-Content "$(solutionPath)\$(solutionName)\Other\Solution.xml")
-        # $solutionVersion = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version/text()').Value
-        # $solutionVersionFormatted = $solutionVersion.Replace('.', '_')
-        # $buildNumber = "DYN-SCAN-$solutionVersion-$(Build.BuildNumber)"
-        # echo "Build $buildNumber"
-        # Write-Host "##vso[task.setvariable variable=solutionVersionZip;]$solutionVersionFormatted"
-        # Write-Host "##vso[build.updatebuildnumber]$buildNumber"
-
     - task: MSCRMToolInstaller@12
       displayName: 'INIT: Power DevOps Tool Installer'
 
@@ -99,7 +89,6 @@ stages:
        archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-ReferenceData.zip' 
        replaceExistingArchive: true
 
-
     - task: CopyFiles@2
       displayName: 'COPY: DocumentTemplates to ArtifactStagingDirectory'
       inputs:
@@ -113,11 +102,46 @@ stages:
         Contents: 'optionset-value-removals.xml'
         TargetFolder: '$(Build.ArtifactStagingDirectory)'
 
-
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Solution Files'
       inputs:
         pathToPublish: '$(Build.ArtifactStagingDirectory)'
         artifactName: 'artifacts'
         
+- stage: 'Security'
+  displayName: 'Security Check'
+  jobs: 
+  - job: 'WhiteSource'
+    steps:
+    - task: WhiteSource@21
+      inputs:
+        cwd: '$(System.DefaultWorkingDirectory)'
+        projectName: 'Unify Sandbox'
+      enabled: true
+
+- stage: 'SonarQube'
+  displayName: 'SonarQube Check'
+  jobs: 
+  - job: 'SonarQube'
+    pool:
+      name: SonarQube - self hosted
+
+    steps:
+    - task: SonarQubePrepare@4
+      inputs:
+        SonarQube: 'SonarQube-Unify-integration-connection'
+        scannerMode: 'CLI'
+        configMode: 'manual'
+        cliProjectKey: 'Unify_unify-products-scan'
+        projectName: 'unify-products-scan'
+        cliSources: '.'
+      enabled: true
+
+    - task: SonarQubeAnalyze@4
+      enabled: true
+
+    - task: SonarQubePublish@4
+      inputs:
+        pollingTimeoutSec: '300'
+      enabled: true
 
