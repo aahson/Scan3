@@ -243,8 +243,20 @@
             this.setSectionVisibility(formContext, "meeting_minutes", "meeting_minutes_section_13", !setIsVisiblebyBusinessmeeting);
             this.setSectionVisibility(formContext, "meeting_minutes", "AgencyResponseSection", setIsVisiblebyBusinessmeeting);
             this.setSectionVisibility(formContext, "meeting_minutes", "ActionItems", setIsVisiblebyBusinessmeeting);
+            //# 56006SCAN - Escalation, Subject Child, and Case Information section is displayed on business meeting agenda item
+            this.setSectionVisibility(formContext, "meeting_minutes", "escalation", !setIsVisiblebyBusinessmeeting);
 
+            //# 56006SCAN - Escalation, Subject Child, and Case Information section is displayed on business meeting agenda item
+            if (type === SESSIONBREAK || BUSINESSMEETING === 717710005)
+            {
+                this.setSectionVisibility(formContext, "general", "CaseInformationSection", false);
+                this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", false);
 
+            } else
+            {
+                this.setSectionVisibility(formContext, "general", "CaseInformationSection", true);
+                this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", true);
+            }
             // If we have an existing CRMID and if the Agenda Item Type is Session Break, do not allow it to be changed
             // unless this person has an Administrator or a SCAN Coordinator role. They are allowed to change the agenda item type.
             const CRMID = formContext.data.entity.getId();
