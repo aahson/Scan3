@@ -444,5 +444,11 @@
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team Meeting Form (Portal)" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="SCAN Team Meeting Form (Portal)" languagecode="1033" />
+    </Descriptions>
   </systemform>
 </forms>
