@@ -77,6 +77,7 @@
     <AppModuleComponent type="1" schemaName="hs_meetingsession" />
     <AppModuleComponent type="60" id="{d673431a-8e1c-4317-8372-7d422fbef9b4}" />
     <AppModuleComponent type="60" id="{f4a7bdc0-c3c6-4f3e-813f-01da508dd1b9}" />
+    <AppModuleComponent type="60" id="{46cfb86d-0f50-ed11-bba2-000d3ae079de}" />
     <AppModuleComponent type="1" schemaName="account" />
     <AppModuleComponent type="60" id="{b63243e1-7a4f-4eb3-b6d8-223dddaa5dfd}" />
     <AppModuleComponent type="26" id="{c28a7425-82d3-e911-a812-000d3a793530}" />
