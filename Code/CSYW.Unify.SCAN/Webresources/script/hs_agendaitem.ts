@@ -206,6 +206,9 @@
          */
         public static SetVisibilityRecommendationsGrid(executionContext) {
             const formContext = executionContext.getFormContext();
+            //always visible as per #56185
+            this.setSectionVisibility(formContext, "meeting_minutes", "AgencyResponseSection", true);
+
             const PLANNINGDISCUSSION = 717710008;
             const type = (formContext.getAttribute("hs_agendatype") != null) ?
                 formContext.getAttribute("hs_agendatype").getValue() : null;
@@ -241,18 +244,18 @@
             this.setSectionVisibility(formContext, "meeting_minutes", "DiscussionSection", !setIsVisiblebyBusinessmeeting);
             this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", !setIsVisiblebyBusinessmeeting);
             this.setSectionVisibility(formContext, "meeting_minutes", "meeting_minutes_section_13", !setIsVisiblebyBusinessmeeting);
-            this.setSectionVisibility(formContext, "meeting_minutes", "AgencyResponseSection", setIsVisiblebyBusinessmeeting);
+           
             this.setSectionVisibility(formContext, "meeting_minutes", "ActionItems", setIsVisiblebyBusinessmeeting);
             //# 56006SCAN - Escalation, Subject Child, and Case Information section is displayed on business meeting agenda item
             this.setSectionVisibility(formContext, "meeting_minutes", "escalation", !setIsVisiblebyBusinessmeeting);
 
-            //# 56006SCAN - Escalation, Subject Child, and Case Information section is displayed on business meeting agenda item
-            if (type === SESSIONBREAK || BUSINESSMEETING === 717710005)
+            //# 56006 56185, SCAN - Escalation, Subject Child, and Case Information section is displayed on business meeting agenda item
+            if (type === SESSIONBREAK || type === 717710005)
             {
                 this.setSectionVisibility(formContext, "general", "CaseInformationSection", false);
                 this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", false);
-
-            } else
+            }
+            else
             {
                 this.setSectionVisibility(formContext, "general", "CaseInformationSection", true);
                 this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", true);
