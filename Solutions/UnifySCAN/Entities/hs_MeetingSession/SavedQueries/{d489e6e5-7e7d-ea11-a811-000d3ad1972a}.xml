@@ -10,10 +10,9 @@
         <row name="result" id="hs_meetingsessionid">
           <cell name="hs_name" width="300" />
           <cell name="hs_agendaitemscount" width="100" />
-          <cell name="hs_startdatetime" width="148" />
-          <cell name="hs_enddatetime" width="163" />
-          <cell name="hs_unbookedduration" width="100" />
-          <cell name="hs_location" width="100" />
+          <cell name="hs_startdatetime" width="150" />
+          <cell name="hs_enddatetime" width="150" />
+          <cell name="hs_locationaddress" width="250" />
           <cell name="hs_meetingsessiontype" width="100" />
         </row>
       </grid>
@@ -25,8 +24,6 @@
           <attribute name="hs_name" />
           <attribute name="hs_startdatetime" />
           <attribute name="hs_enddatetime" />
-          <attribute name="hs_unbookedduration" />
-          <attribute name="hs_location" />
           <attribute name="hs_meetingsessiontype" />
           <order attribute="hs_startdatetime" descending="false" />
           <filter type="and">
@@ -43,6 +40,7 @@
           </link-entity>
           <attribute name="hs_agendaitemscount" />
           <attribute name="hs_meetingsessionid" />
+          <attribute name="hs_locationaddress" />
         </entity>
       </fetch>
     </fetchxml>
