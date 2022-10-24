@@ -579,9 +579,10 @@
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
                 },
                 "parameters": {
-                  "emailMessage/To": "Babar.Niazi@cyjma.qld.gov.au",
+                  "emailMessage/To": "Sian.Jones@cyjma.qld.gov.au",
                   "emailMessage/Subject": "Bulk User Provisioning Result - For FIle: @{items('Apply_to_each')?['Name']}",
-                  "emailMessage/Body": "<p>Bulk Upload Summary:<br>\n<br>\nRecords Successfully Uploaded: @{string(variables('SuccessCount'))}<br>\n<br>\nRecords with Errors: @{string(variables('ErrorCount'))}<br>\n<br>\nError Summary:<br>\n<br>\n@{variables('ErrorsString')}</p>"
+                  "emailMessage/Body": "<p>Bulk Upload Summary:<br>\n<br>\nRecords Successfully Uploaded: @{string(variables('SuccessCount'))}<br>\n<br>\nRecords with Errors: @{string(variables('ErrorCount'))}<br>\n<br>\nError Summary:<br>\n<br>\n@{variables('ErrorsString')}</p>",
+                  "emailMessage/From": "UnifySupport@csyw.qld.gov.au"
                 },
                 "authentication": {
                   "type": "Raw",

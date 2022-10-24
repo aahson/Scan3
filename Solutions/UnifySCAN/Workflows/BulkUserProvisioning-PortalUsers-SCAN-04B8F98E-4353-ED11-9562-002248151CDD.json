@@ -336,9 +336,10 @@
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
                 },
                 "parameters": {
-                  "emailMessage/To": "Babar.Niazi@cyjma.qld.gov.au",
+                  "emailMessage/To": "Sian.Jones@cyjma.qld.gov.au",
                   "emailMessage/Subject": "Bulk External Provisioning - SCAN",
-                  "emailMessage/Body": "<p>Succesfully processed: @{items('Apply_to_each')?['Name']}</p>"
+                  "emailMessage/Body": "<p>Succesfully processed: @{items('Apply_to_each')?['Name']}</p>",
+                  "emailMessage/From": "UnifySupport@csyw.qld.gov.au"
                 },
                 "authentication": {
                   "type": "Raw",
