@@ -20,6 +20,9 @@ namespace Unify.SCAN.Incident {
                 header_process_hs_caseacceptance.getAttribute().addOnChange(BPF.SetReferralRejectionReasonVisibility);
                 header_process_hs_caseacceptance.getAttribute().addOnChange(BPF.ClearReferralRejectionReason);
             }
+
+            BPF.LockApprovalFieldsForCSO(executionContext);
+            BPF.LockAcceptanceFieldsForSTL(executionContext);
         }
 
         /**
@@ -204,6 +207,40 @@ namespace Unify.SCAN.Incident {
             if (!submitForApprovalValue) {
                 // Both cancel and submit are No. Prevent moving on
                 executionContext.getEventArgs().preventDefault();
+            }
+        }
+        /**
+        * Runs on form load and locks down approval fields for Child Safety Officer
+        * @param executionContext
+        */
+        private static LockApprovalFieldsForCSO(executionContext) {
+            var formContext = executionContext.getFormContext();
+            // #55806 SCAN - CSO should not be able to approve a referral (INC200514857)
+            if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Administrator") ||
+                Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Coordinator") ||
+                Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Team Leader")) {
+                formContext.getControl("header_process_hs_approve").setDisabled(false);
+                formContext.getControl("hs_approve").setDisabled(false);
+            } else {
+                formContext.getControl("header_process_hs_approve").setDisabled(true);
+                formContext.getControl("hs_approve").setDisabled(true);
+            }
+        }
+
+        /**
+         * Runs on form load and locks down Acceptance fields for STL
+         * @param executionContext
+         */
+        private static LockAcceptanceFieldsForSTL(executionContext) {
+            var formContext = executionContext.getFormContext();
+            // 55808 SCAN - STL should not be able to Acceptance a referral (INC200514857)
+            if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Administrator") || Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Coordinator")) {
+                formContext.getControl("header_process_hs_caseacceptance").setDisabled(false);
+                formContext.getControl("hs_caseacceptance").setDisabled(false);
+            } else {
+                formContext.getControl("header_process_hs_caseacceptance").setDisabled(true);
+                formContext.getControl("hs_caseacceptance").setDisabled(true);
+
             }
         }
     }
