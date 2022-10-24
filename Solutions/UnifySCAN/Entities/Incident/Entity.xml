@@ -16,7 +16,7 @@
           <ValidForCreateApi>1</ValidForCreateApi>
           <IsCustomField>1</IsCustomField>
           <IsAuditEnabled>1</IsAuditEnabled>
-          <IsSecured>1</IsSecured>
+          <IsSecured>0</IsSecured>
           <IntroducedVersion>0.0.1.11</IntroducedVersion>
           <SourceType>0</SourceType>
           <IsGlobalFilterEnabled>0</IsGlobalFilterEnabled>
@@ -109,7 +109,7 @@
           <ValidForCreateApi>1</ValidForCreateApi>
           <IsCustomField>1</IsCustomField>
           <IsAuditEnabled>1</IsAuditEnabled>
-          <IsSecured>1</IsSecured>
+          <IsSecured>0</IsSecured>
           <IntroducedVersion>0.0.1.9</IntroducedVersion>
           <SourceType>0</SourceType>
           <IsGlobalFilterEnabled>0</IsGlobalFilterEnabled>
