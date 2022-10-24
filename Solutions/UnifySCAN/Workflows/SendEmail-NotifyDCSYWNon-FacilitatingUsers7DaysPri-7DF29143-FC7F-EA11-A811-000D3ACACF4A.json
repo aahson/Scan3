@@ -209,7 +209,7 @@
             },
             "Get_Agenda_Item's_DCSYW_non-facilitating_attendances": {
               "runAfter": {
-                "Set_Email_Sender": [
+                "Clear_Mail_Merge_variable": [
                   "Succeeded"
                 ]
               },
@@ -457,6 +457,21 @@
                 "name": "Email Regarding",
                 "value": "hs_agendaitems(@{items('Send_email_to_attendences_in_each_Agenda_Item')?['hs_agendaitemid']})"
               }
+            },
+            "Clear_Mail_Merge_variable": {
+              "runAfter": {
+                "Set_Email_Sender": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6f4496d9-1fda-41b8-920e-5b70791c03a5"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": []
+              }
             }
           },
           "runAfter": {
@@ -471,7 +486,8 @@
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }
