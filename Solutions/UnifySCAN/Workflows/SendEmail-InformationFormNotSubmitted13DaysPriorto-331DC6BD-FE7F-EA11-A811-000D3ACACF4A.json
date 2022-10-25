@@ -381,7 +381,7 @@
             },
             "Get_Agenda_Item's_unsubmitted_Information_Forms": {
               "runAfter": {
-                "Set_Email_Sender": [
+                "Clear_Mail_Merge_variable": [
                   "Succeeded"
                 ]
               },
@@ -547,6 +547,21 @@
                 "operationMetadataId": "42b9b6cc-a25b-4c1c-a7b4-8ff3ea914dd2"
               },
               "type": "Foreach"
+            },
+            "Clear_Mail_Merge_variable": {
+              "runAfter": {
+                "Set_Email_Sender": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b1afd9b6-79be-4901-8d42-4392c4d56c40"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": []
+              }
             }
           },
           "runAfter": {
@@ -561,7 +576,8 @@
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }
