@@ -105,7 +105,7 @@
             },
             "parameters": {
               "dataset": "@variables('Sharepoint_Site_URL')",
-              "id": "%252fBulk%2bUser%2bProvisioning%252fExternal%2bUsers%2b-%2bSCAN"
+              "id": "@outputs('Get_folder_metadata_using_path')?['body/Id']"
             },
             "authentication": {
               "type": "Raw",
@@ -573,7 +573,7 @@
             },
             "parameters": {
               "dataset": "@variables('Sharepoint_Site_URL')",
-              "path": "/Bulk User Provisioning/Internal Users - SCAN"
+              "path": "/Bulk User Provisioning/External Users - SCAN"
             },
             "authentication": {
               "type": "Raw",
