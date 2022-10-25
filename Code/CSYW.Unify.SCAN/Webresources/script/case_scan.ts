@@ -13,6 +13,8 @@ namespace Unify.SCAN {
 
             this.SetPersonId(executionContext);
 
+            this.ShowPopupAfterAddingChild();
+
             window.onunload = this.FormOnUnload;
         }
 
@@ -56,6 +58,20 @@ namespace Unify.SCAN {
             }
         }
 
+        private static ShowPopupAfterAddingChild() {
+            var peopleSearchComplete = sessionStorage.getItem('peopleSearchComplete');
+            if (!peopleSearchComplete || peopleSearchComplete.length < 1 || peopleSearchComplete != '1') return;
+
+            // Clean up
+            sessionStorage.removeItem('peopleSearchComplete');
+
+            // Show 'OK' notification
+            parent.Xrm.Navigation.openAlertDialog({
+                confirmButtonLabel: 'OK',
+                text: 'Please review grid to ensure all information has populated. Data will continue to update from ICMS, and will populate into fields upon page refresh.'
+            }, { height: 200, width: 260 }).then((_) => { });
+        }
+
         /**
            * Set the 'Person Identifier' in the entity to be handled by the Entity Plugin on Create
            * Set the Subject Full Name on the read-only text input to give the user context as to which Subject Child the referral shall be created for
@@ -83,10 +99,10 @@ namespace Unify.SCAN {
          * The original source code came from the hs_Case.SectionVisibility webresource. Should check if
          * it's now deprecated.
          */
-         public static TabAndSectionVisibility(executionContext: Xrm.Events.EventContext) : void{
+        public static TabAndSectionVisibility(executionContext: Xrm.Events.EventContext): void {
             // Get form context.
             var formContext = executionContext.getFormContext();
-            
+
             // Get the form scope.
             var formscope = formContext.getAttribute("hs_casescope").getValue();
             var form = 1;
@@ -100,7 +116,7 @@ namespace Unify.SCAN {
                 default:
                     form = 1;
             }
-            
+
             var formstatus = formContext.getAttribute("statuscode").getValue();
             var status = 2;
             switch (formstatus) {
@@ -122,15 +138,15 @@ namespace Unify.SCAN {
                 default:
                     status = 2;
             }
-            
+
             if (status == 1) { // Referral
                 this.setSectionVisibility(formContext, "general", "Case_Items", false); // Hide Case Items
-                }
-             else if (status == 2) { // In Progress
+            }
+            else if (status == 2) { // In Progress
                 this.setSectionVisibility(formContext, "general", "Case_Items", true); // Show Case Items
             }
-            
-            
+
+
             /* Form tabs:
                 general             Case Items
                 Information_Tab     Referral Information
@@ -150,7 +166,7 @@ namespace Unify.SCAN {
                 Attachments		    Attachments
             */
 
-            if (form == 1)  {       // Family Scope
+            if (form == 1) {       // Family Scope
                 this.setSectionVisibility(formContext, "general", "Subject_Details", false);    // Hide "SUBJECT DETAILS" section.
                 this.setSectionVisibility(formContext, "general", "Case_Stakeholders", true);   // Show "INVITED STAKEHOLDERS" section.
                 this.setSectionVisibility(formContext, "general", "Subject_Children", true);    // Show "SUBJECT CHILDREN" section.
@@ -174,12 +190,12 @@ namespace Unify.SCAN {
             }
         }
 
-        private static setTabVisibility(formContext, tabName, vis) : void{
+        private static setTabVisibility(formContext, tabName, vis): void {
             var tabObj = formContext.ui.tabs.get(tabName);
             tabObj.setVisible(vis);
         }
 
-        private static setSectionVisibility(formContext, tabName, sectionName, vis) : void{
+        private static setSectionVisibility(formContext, tabName, sectionName, vis): void {
             var tabObj = formContext.ui.tabs.get(tabName);
             var sectionObj = tabObj.sections.get(sectionName);
             sectionObj.setVisible(vis);
@@ -195,3 +211,4 @@ namespace Unify.SCAN {
         public names: Array<PersonName>;
     }
 }
+
