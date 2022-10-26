@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{f829b06c-d77f-ea11-a811-000d3acacf4a}" Name="Agenda Item - Update Appointment Date&amp;Time" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Workflow WorkflowId="{f829b06c-d77f-ea11-a811-000d3acacf4a}" Name="Agenda Item - Update Appointment Date&amp;Time" Description="When AgendaItem.StartTime and AgendaItem.Duration is updated&#xA;&#xA;Updates&#xA;AgendaItem.EndTime&#xA;Appointment.PlannedStart&#xA;Appointment.PlannedEnd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <JsonFileName>/Workflows/AgendaItem-UpdateAppointmentDateTime-F829B06C-D77F-EA11-A811-000D3ACACF4A.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
@@ -21,4 +21,7 @@
   <LocalizedNames>
     <LocalizedName languagecode="1033" description="Agenda Item - Update Appointment Date&amp;Time" />
   </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When AgendaItem.StartTime and AgendaItem.Duration is updated&#xA;&#xA;Updates&#xA;AgendaItem.EndTime&#xA;Appointment.PlannedStart&#xA;Appointment.PlannedEnd" />
+  </Descriptions>
 </Workflow>

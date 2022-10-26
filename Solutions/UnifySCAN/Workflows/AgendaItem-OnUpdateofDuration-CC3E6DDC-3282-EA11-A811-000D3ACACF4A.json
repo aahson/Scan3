@@ -25,7 +25,10 @@
         }
       },
       "triggers": {
-        "When_Agenda_Item:_Meeting_Session_is_Updated": {
+        "When_AgendaItem:_Duration_is_Updated": {
+          "metadata": {
+            "operationMetadataId": "0fa81229-21f2-4bdb-854b-bfa2584029a3"
+          },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
@@ -46,8 +49,11 @@
         }
       },
       "actions": {
-        "Set_Current_Line_Number": {
+        "Initialize_variable_-_CurrentLineNumber": {
           "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "dbcb3139-72e7-483c-9397-9c4c7f900036"
+          },
           "type": "InitializeVariable",
           "inputs": {
             "variables": [
@@ -59,27 +65,13 @@
             ]
           }
         },
-        "Set_This_Item_New_Duration": {
-          "runAfter": {
-            "Condition": [
-              "Succeeded"
-            ]
-          },
-          "type": "InitializeVariable",
-          "inputs": {
-            "variables": [
-              {
-                "name": "CurrentDuration",
-                "type": "integer",
-                "value": "@triggerOutputs()?['body/hs_duration']"
-              }
-            ]
-          }
-        },
-        "Condition_2": {
+        "Condition__-_currentLineNumber_less_than_1": {
           "actions": {
-            "Set_variable": {
+            "Set_variable_-_currentLineNumber_to_40": {
               "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "4a8fbc00-9781-45ae-ba85-f49ab4b7947d"
+              },
               "type": "SetVariable",
               "inputs": {
                 "name": "CurrentLineNum",
@@ -88,7 +80,7 @@
             }
           },
           "runAfter": {
-            "Set_Current_Line_Number": [
+            "Initialize_variable_-_CurrentLineNumber": [
               "Succeeded"
             ]
           },
@@ -98,12 +90,18 @@
               1
             ]
           },
+          "metadata": {
+            "operationMetadataId": "e28af03c-eb1f-49f6-a535-6141038f46b8"
+          },
           "type": "If"
         },
-        "Condition_3": {
+        "Condition_-_MeetingSession_is_not_null": {
           "actions": {
-            "Get_Items_from_Previous_Meeting_Session": {
+            "Get_Later_AgendaItems": {
               "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "98e23862-82c6-4e7f-aafd-fe66b343f1de"
+              },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
@@ -114,17 +112,20 @@
                 "parameters": {
                   "dataset": "default.cds",
                   "table": "hs_agendaitems",
-                  "$filter": "_hs_meetingsession_value eq @{triggerOutputs()?['body/_hs_meetingsession_value']} and hs_linenumber gt @{variables('CurrentLineNum')}",
+                  "$filter": "_hs_meetingsession_value eq @{triggerOutputs()?['body/_hs_meetingsession_value']} and hs_linenumber gt @{variables('CurrentLineNum')} and statecode eq 0",
                   "$orderby": "hs_linenumber asc"
                 },
                 "authentication": "@parameters('$authentication')"
               }
             },
-            "Update_Each_Item_that_is_lower_on_Agenda": {
-              "foreach": "@outputs('Get_Items_from_previous_Meeting_Session')?['body/value']",
+            "Update_Each_AgendaItem_after_this_AgendaItem": {
+              "foreach": "@outputs('Get_Later_AgendaItems')?['body/value']",
               "actions": {
-                "Update_a_record": {
+                "Update_a_record_-_AgendaItem": {
                   "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "d57dac19-f983-4158-bb78-2e78bd022353"
+                  },
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
@@ -135,36 +136,42 @@
                     "parameters": {
                       "dataset": "default.cds",
                       "table": "hs_agendaitems",
-                      "id": "@items('Update_Each_Item_that_is_lower_on_Agenda')?['hs_agendaitemid']",
+                      "id": "@items('Update_Each_AgendaItem_after_this_AgendaItem')?['hs_agendaitemid']",
                       "item/hs_starttime": "@variables('CurrentStart')",
                       "item/_ownerid_type": ""
                     },
                     "authentication": "@parameters('$authentication')"
                   }
                 },
-                "Set_Next_Start_Time": {
+                "Set_variable_-__StartTime": {
                   "runAfter": {
-                    "Update_a_record": [
+                    "Update_a_record_-_AgendaItem": [
                       "Succeeded"
                     ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "4bf86203-2336-4af6-8ae7-6a6a118a482f"
                   },
                   "type": "SetVariable",
                   "inputs": {
                     "name": "CurrentStart",
-                    "value": "@{addminutes(outputs('Update_a_record')?['body/hs_starttime'],outputs('Update_a_record')?['body/hs_duration'])}"
+                    "value": "@{addminutes(outputs('Update_a_record_-_AgendaItem')?['body/hs_starttime'],outputs('Update_a_record_-_AgendaItem')?['body/hs_duration'])}"
                   }
                 }
               },
               "runAfter": {
-                "Get_Items_from_Previous_Meeting_Session": [
+                "Get_Later_AgendaItems": [
                   "Succeeded"
                 ]
+              },
+              "metadata": {
+                "operationMetadataId": "1d53dece-e4aa-437d-9074-81f2dbee8a09"
               },
               "type": "Foreach"
             }
           },
           "runAfter": {
-            "Set_Next_Item_Start_Time": [
+            "Initialize_variable_-__StartTime": [
               "Succeeded"
             ]
           },
@@ -176,13 +183,19 @@
               ]
             }
           },
+          "metadata": {
+            "operationMetadataId": "c39d97d3-35d1-4941-a787-2104bc8fa6b4"
+          },
           "type": "If"
         },
-        "Set_Next_Item_Start_Time": {
+        "Initialize_variable_-__StartTime": {
           "runAfter": {
-            "Set_This_Item_New_Duration": [
+            "Condition_-_StartTime_is_null": [
               "Succeeded"
             ]
+          },
+          "metadata": {
+            "operationMetadataId": "e80fee6d-a39c-440b-8967-6670d82cc4a2"
           },
           "type": "InitializeVariable",
           "inputs": {
@@ -195,37 +208,39 @@
             ]
           }
         },
-        "Condition": {
-          "actions": {},
-          "runAfter": {
-            "Condition_2": [
-              "Succeeded"
-            ]
-          },
-          "else": {
-            "actions": {
-              "Terminate": {
-                "runAfter": {},
-                "type": "Terminate",
-                "inputs": {
-                  "runStatus": "Cancelled"
-                }
+        "Condition_-_StartTime_is_null": {
+          "actions": {
+            "Terminate": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "91ee3db2-5f21-44c1-96af-5b0c2c45b1ac"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Cancelled"
               }
             }
           },
+          "runAfter": {
+            "Condition__-_currentLineNumber_less_than_1": [
+              "Succeeded"
+            ]
+          },
           "expression": {
-            "not": {
-              "equals": [
-                "@triggerOutputs()?['body/hs_starttime']",
-                "@null"
-              ]
-            }
+            "equals": [
+              "@triggerOutputs()?['body/hs_starttime']",
+              "@null"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ec9bdd0b-11af-4159-86e1-95cd4ec7aef7"
           },
           "type": "If"
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }
