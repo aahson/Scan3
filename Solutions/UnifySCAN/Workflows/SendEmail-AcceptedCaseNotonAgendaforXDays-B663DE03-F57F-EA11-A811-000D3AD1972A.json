@@ -49,11 +49,12 @@
               "subscriptionRequest/message": 3,
               "subscriptionRequest/entityname": "incident",
               "subscriptionRequest/scope": 4,
-              "subscriptionRequest/filteringattributes": "statuscode,hs_team,title",
+              "subscriptionRequest/filteringattributes": "statuscode",
               "subscriptionRequest/filterexpression": "statuscode eq 1"
             },
             "authentication": "@parameters('$authentication')"
-          }
+          },
+          "description": "statuscode 1 = 'In Progress'"
         }
       },
       "actions": {
@@ -65,7 +66,7 @@
           "type": "Wait",
           "inputs": {
             "until": {
-              "timestamp": "@{addHours(utcNow(),48)}"
+              "timestamp": "@{addMinutes(utcNow(),30)}"
             }
           },
           "description": "Delay for 48 hours"
@@ -408,7 +409,7 @@
             },
             "Get_Coordinates_and_Administrators_who_attended_the_Agenda_Item": {
               "runAfter": {
-                "Set_Email_Regarding_variable_to_Agenda_Item": [
+                "Clear_Mail_Merge_variable": [
                   "Succeeded"
                 ]
               },
@@ -444,6 +445,21 @@
               "inputs": {
                 "name": "Email Regarding",
                 "value": "/hs_agendaitems(@{items('Send_emails_for_each_Agenda_Item')?['hs_agendaitemid']})"
+              }
+            },
+            "Clear_Mail_Merge_variable": {
+              "runAfter": {
+                "Set_Email_Regarding_variable_to_Agenda_Item": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f9301fa0-76aa-4e30-8d09-0dc77375f3d0"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": []
               }
             }
           },
@@ -539,7 +555,8 @@
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }
