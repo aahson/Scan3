@@ -68,8 +68,8 @@ namespace Unify.SCAN {
             // Show 'OK' notification
             parent.Xrm.Navigation.openAlertDialog({
                 confirmButtonLabel: 'OK',
-                text: 'Please review grid to ensure all information has populated. Data will continue to update from ICMS, and will populate into fields upon page refresh.'
-            }, { height: 200, width: 260 }).then((_) => { });
+                text: 'Client information is being populated with data from ICMS.\n\u2800\nRecords are complete when addresses are visible - refresh grid to see updates.\n\u2800\nPlease note: blank fields may indicate client information needs to be updated in ICMS.'
+            }, { height: 300, width: 260 }).then((_) => { });
         }
 
         /**
