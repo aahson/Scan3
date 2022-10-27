@@ -12,8 +12,8 @@
             let hs_childparenttobeinformedcomments: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_childparenttobeinformedcomments");
             hs_childparenttobeinformedcomments.addOnChange((e) => AgendaItem.ClearNotification(e));
             let hs_agendatype: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_agendatype");
-            hs_agendatype.addOnChange((e) => AgendaItem.SetVisibilityRecommendationsGrid(e));
-            this.SetVisibilityRecommendationsGrid(executionContext);
+            hs_agendatype.addOnChange((e) => AgendaItem.SetVisibilities(e));
+            this.SetVisibilities(executionContext);
 
         }
 
@@ -202,9 +202,11 @@
         /*
          * 
          * User story 18628: This function checks the type of Agenda item and hides Recommendations grid
+         * Bug 56983: Recommendation function has been overloaded with code for other sections so renamining this function.
+         * 
          * 
          */
-        public static SetVisibilityRecommendationsGrid(executionContext) {
+        public static SetVisibilities(executionContext) {
             const formContext = executionContext.getFormContext();
             //always visible as per #56185
             this.setSectionVisibility(formContext, "meeting_minutes", "AgencyResponseSection", true);
@@ -212,7 +214,7 @@
             const PLANNINGDISCUSSION = 717710008;
             const type = (formContext.getAttribute("hs_agendatype") != null) ?
                 formContext.getAttribute("hs_agendatype").getValue() : null;
-            this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", type !== PLANNINGDISCUSSION);
+
 
 
             //User Story 52768, if the agenda type is case planning discussion then show the section planningdiscussion
@@ -237,29 +239,35 @@
             this.setSectionVisibility(formContext, "general", "{24d60563-4223-4555-b73f-ab13863c3a13}_section_6", setIsVisible);
 
             // User story 19269: This function checks the type of Agenda item. If agenda type is BUSINESS MEETING 'Information Forms' hidden.
-			// Additionally, hide  'details of discussion', recommendations' and 'transfer acceptance'sections in meeting minutes
+            // Additionally, hide  'details of discussion', recommendations' and 'transfer acceptance'sections in meeting minutes
             const BUSINESSMEETING = 717710005;
             var setIsVisiblebyBusinessmeeting = type === BUSINESSMEETING;
             this.setTabVisibility(formContext, "tab_information_forms", !setIsVisiblebyBusinessmeeting);
             this.setSectionVisibility(formContext, "meeting_minutes", "DiscussionSection", !setIsVisiblebyBusinessmeeting);
-            this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", !setIsVisiblebyBusinessmeeting);
+            //   this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", !setIsVisiblebyBusinessmeeting);
             this.setSectionVisibility(formContext, "meeting_minutes", "meeting_minutes_section_13", !setIsVisiblebyBusinessmeeting);
-           
+
             this.setSectionVisibility(formContext, "meeting_minutes", "ActionItems", setIsVisiblebyBusinessmeeting);
             //# 56006SCAN - Escalation, Subject Child, and Case Information section is displayed on business meeting agenda item
             this.setSectionVisibility(formContext, "meeting_minutes", "escalation", !setIsVisiblebyBusinessmeeting);
 
             //# 56006 56185, SCAN - Escalation, Subject Child, and Case Information section is displayed on business meeting agenda item
-            if (type === SESSIONBREAK || type === 717710005)
-            {
+            if (type === SESSIONBREAK || type === 717710005) {
                 this.setSectionVisibility(formContext, "general", "CaseInformationSection", false);
                 this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", false);
             }
-            else
-            {
+            else {
                 this.setSectionVisibility(formContext, "general", "CaseInformationSection", true);
                 this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", true);
             }
+            /*
+             * BUG 56983
+             * Combining logic for types Business Meeting and Case Planning discussion
+             */
+
+            this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", !((type == PLANNINGDISCUSSION) || (type == BUSINESSMEETING)) );
+
+
             // If we have an existing CRMID and if the Agenda Item Type is Session Break, do not allow it to be changed
             // unless this person has an Administrator or a SCAN Coordinator role. They are allowed to change the agenda item type.
             const CRMID = formContext.data.entity.getId();
