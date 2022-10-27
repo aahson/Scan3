@@ -418,7 +418,7 @@
               },
               "type": "If"
             },
-            "Update_Previous_Meeting": {
+            "Update_AgendaItem_(Previous_Meeting)": {
               "runAfter": {
                 "Condition_-_AgendaItems_from_new_MeetingSession_exist": [
                   "Succeeded"
@@ -452,14 +452,27 @@
           },
           "else": {
             "actions": {
-              "Terminate": {
+              "Update_AgendaItem_(set_starttime,_meetingsessiondate_to_null)": {
                 "runAfter": {},
                 "metadata": {
-                  "operationMetadataId": "2dbd0110-4770-49e5-8ba9-1b3f54c22eea"
+                  "operationMetadataId": "a89f3a52-e382-466c-80c4-d93449efd49f"
                 },
-                "type": "Terminate",
+                "type": "OpenApiConnection",
                 "inputs": {
-                  "runStatus": "Succeeded"
+                  "host": {
+                    "connectionName": "shared_commondataservice",
+                    "operationId": "PatchItem_V2",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                  },
+                  "parameters": {
+                    "dataset": "default.cds",
+                    "table": "hs_agendaitems",
+                    "id": "@triggerOutputs()?['body/hs_agendaitemid']",
+                    "item/hs_meetingsessiondate": "@null",
+                    "item/hs_starttime": "@null",
+                    "item/_ownerid_type": ""
+                  },
+                  "authentication": "@parameters('$authentication')"
                 }
               }
             }
