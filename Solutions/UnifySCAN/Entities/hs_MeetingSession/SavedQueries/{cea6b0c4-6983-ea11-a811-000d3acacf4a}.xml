@@ -9,6 +9,7 @@
       <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
         <row name="result" id="hs_meetingsessionid">
           <cell name="hs_name" width="300" />
+          <cell name="hs_agendaitemscount" width="100" />
           <cell name="hs_startdatetime" width="150" />
           <cell name="hs_enddatetime" width="150" />
           <cell name="hs_locationaddress" width="250" />
@@ -35,6 +36,7 @@
           </filter>
           <attribute name="hs_meetingsessionid" />
           <attribute name="hs_locationaddress" />
+          <attribute name="hs_agendaitemscount" />
         </entity>
       </fetch>
     </fetchxml>
