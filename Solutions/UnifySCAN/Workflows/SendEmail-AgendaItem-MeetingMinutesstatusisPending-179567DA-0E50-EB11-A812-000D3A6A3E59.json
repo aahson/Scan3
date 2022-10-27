@@ -178,7 +178,7 @@
             }
           },
           "runAfter": {
-            "Set_Agenda_Item_Url_variable": [
+            "Declare_Mail_Merge_variable": [
               "Succeeded"
             ]
           },
@@ -212,99 +212,9 @@
                 "value": "@outputs('Remove_duplicates_from_email_list')"
               }
             },
-            "Get_SCAN_Team_name": {
-              "runAfter": {
-                "Set_Email_To": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "be8f9ad0-e911-4a18-b813-eb811ccb66fa"
-              },
-              "type": "Compose",
-              "inputs": "@replace(outputs('Get_SCAN_team''s_email_address')?['body/name'], '\"', '\\\"')"
-            },
-            "Add_SCAN_Team_to_Mail_Merge": {
-              "runAfter": {
-                "Get_Agenda_Item_Start_Date": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "6263cd8d-6a07-4ee9-9bbd-1167352838f5"
-              },
-              "type": "AppendToArrayVariable",
-              "inputs": {
-                "name": "Mail Merge",
-                "value": {
-                  "token": "#SCANTeam#",
-                  "valStr": "@{outputs('Get_SCAN_Team_name')}"
-                }
-              }
-            },
-            "Get_Agenda_Item_url": {
-              "runAfter": {
-                "Get_SCAN_Team_name": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "92534fc6-df82-4b11-8c26-92c70d6d810e"
-              },
-              "type": "Compose",
-              "inputs": "@string(xml(variables('Agenda Item Url')))"
-            },
-            "Get_Agenda_Item_Start_Date": {
-              "runAfter": {
-                "Get_Agenda_Item_url": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "92534fc6-df82-4b11-8c26-92c70d6d810e"
-              },
-              "type": "Compose",
-              "inputs": "@convertFromUtc(triggerOutputs()?['body/hs_starttime'], 'E. Australia Standard Time', 'dd/MM/yyyy')"
-            },
-            "Add_Agenda_Item_Url_to_Mail_Merge": {
-              "runAfter": {
-                "Add_SCAN_Team_to_Mail_Merge": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "9c207456-5829-4f5d-91f0-ecd1bc7b5d84"
-              },
-              "type": "AppendToArrayVariable",
-              "inputs": {
-                "name": "Mail Merge",
-                "value": {
-                  "token": "#AgendaItem_Url#",
-                  "valStr": "@{outputs('Get_Agenda_Item_url')}"
-                }
-              }
-            },
-            "Add_Agenda_Item_Start_Date_to_Mail_Merge": {
-              "runAfter": {
-                "Add_Agenda_Item_Url_to_Mail_Merge": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "9c207456-5829-4f5d-91f0-ecd1bc7b5d84"
-              },
-              "type": "AppendToArrayVariable",
-              "inputs": {
-                "name": "Mail Merge",
-                "value": {
-                  "token": "#AgendaItem_StartDate#",
-                  "valStr": "@{outputs('Get_Agenda_Item_Start_Date')}"
-                }
-              }
-            },
             "MailMerge": {
               "runAfter": {
-                "Add_Agenda_Item_Start_Date_to_Mail_Merge": [
+                "Add_Agenda_Item_Record_Url_to_Mail_Merge": [
                   "Succeeded"
                 ]
               },
@@ -313,6 +223,38 @@
               },
               "type": "Compose",
               "inputs": "@concat('{ \"tokens\": [', string(join(variables('Mail Merge'), ', ')), '] }')"
+            },
+            "Get_Agenda_Item_name": {
+              "runAfter": {
+                "Set_Email_To": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "92534fc6-df82-4b11-8c26-92c70d6d810e"
+              },
+              "type": "Compose",
+              "inputs": "@replace(triggerOutputs()?['body/hs_name'], '\"', '\\\"')"
+            },
+            "Add_Agenda_Item_Record_Url_to_Mail_Merge": {
+              "runAfter": {
+                "Get_Agenda_Item_name": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9c207456-5829-4f5d-91f0-ecd1bc7b5d84"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": {
+                  "token": "#AgendaItemRecordUrl#",
+                  "type": "RecordUrlCRM",
+                  "id": "hs_agendaitems(@{triggerOutputs()?['body/hs_agendaitemid']})",
+                  "valStr": "@{outputs('Get_Agenda_Item_name')}"
+                }
+              }
             }
           },
           "runAfter": {
@@ -415,26 +357,6 @@
             ]
           }
         },
-        "Set_Agenda_Item_Url_variable": {
-          "runAfter": {
-            "Declare_Mail_Merge_variable": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "2244ba87-7c7c-4963-83de-2ca08e74a761"
-          },
-          "type": "InitializeVariable",
-          "inputs": {
-            "variables": [
-              {
-                "name": "Agenda Item Url",
-                "type": "string",
-                "value": "<a href=\"https://@{uriHost(body('Get_Active_Attendance_Coordinators')?['@odata.context'])}/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf&#38;pagetype=entityrecord&#38;etn=hs_agendaitem&#38;id=@{triggerOutputs()?['body/hs_agendaitemid']}\">@{replace(replace(replace(replace(triggerOutputs()?['body/hs_name'],'&','&#x26;'),'\"','&#x22;'),'<','&#x3C;'),'>','&#x3E;')}</a>"
-              }
-            ]
-          }
-        },
         "Declare_Mail_Merge_variable": {
           "runAfter": {
             "Declare_Email_To_variable": [
@@ -457,7 +379,8 @@
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }
