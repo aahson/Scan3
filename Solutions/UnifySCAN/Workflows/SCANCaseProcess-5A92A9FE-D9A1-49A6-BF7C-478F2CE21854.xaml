@@ -296,7 +296,7 @@
                       </Sequence>
                     </sco:Collection>
                     <sco:Collection x:TypeArguments="mcwo:StepLabel" x:Key="StepLabels">
-                      <mcwo:StepLabel Description="Referral Rejection Reason" LabelId="2e7f12d7-02d6-4d63-8348-5b7efb744e2c" LanguageCode="1033" />
+                      <mcwo:StepLabel Description="Reason for return" LabelId="2e7f12d7-02d6-4d63-8348-5b7efb744e2c" LanguageCode="1033" />
                     </sco:Collection>
                     <x:String x:Key="ProcessStepId">2e7f12d7-02d6-4d63-8348-5b7efb744e2c</x:String>
                     <x:Boolean x:Key="IsProcessRequired">False</x:Boolean>

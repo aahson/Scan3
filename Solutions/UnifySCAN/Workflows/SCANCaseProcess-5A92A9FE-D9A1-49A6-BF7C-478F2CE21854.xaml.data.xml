@@ -70,7 +70,7 @@
       <label languagecode="1033" description="Case Acceptance" />
     </steplabels>
     <steplabels id="{2e7f12d7-02d6-4d63-8348-5b7efb744e2c}">
-      <label languagecode="1033" description="Referral Rejection Reason" />
+      <label languagecode="1033" description="Reason for return" />
     </steplabels>
     <steplabels id="{eaf39122-550a-44fe-b5df-b9431d1352f1}">
       <label languagecode="1033" description="SCAN Meeting" />
