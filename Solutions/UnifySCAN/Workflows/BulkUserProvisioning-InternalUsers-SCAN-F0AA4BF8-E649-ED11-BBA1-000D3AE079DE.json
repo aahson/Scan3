@@ -19,6 +19,15 @@
           "name": "shared_commondataserviceforapps"
         }
       },
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
       "shared_office365_1": {
         "runtimeSource": "embedded",
         "connection": {
@@ -184,31 +193,9 @@
                     },
                     "Condition_7": {
                       "actions": {
-                        "List_rows_2": {
-                          "runAfter": {},
-                          "metadata": {
-                            "operationMetadataId": "414b14d6-7a8b-4042-af9c-63e67c1a2e0e"
-                          },
-                          "type": "OpenApiConnection",
-                          "inputs": {
-                            "host": {
-                              "connectionName": "shared_commondataserviceforapps",
-                              "operationId": "ListRecords",
-                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                            },
-                            "parameters": {
-                              "entityName": "businessunits",
-                              "$filter": "name eq '@{items('Apply_to_each_2')?['business unit']}'"
-                            },
-                            "authentication": {
-                              "type": "Raw",
-                              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
-                            }
-                          }
-                        },
                         "Increment_SuccessCount": {
                           "runAfter": {
-                            "Condition_3": [
+                            "Update_a_row": [
                               "Succeeded"
                             ]
                           },
@@ -354,56 +341,66 @@
                         },
                         "Condition_3": {
                           "actions": {
-                            "List_rows_5": {
+                            "Apply_to_each_-_Multiple_Teams": {
+                              "foreach": "@split(outputs('Get_a_row_2')?['body/SCAN Team'],';')",
+                              "actions": {
+                                "List_rows_5": {
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "8d21c83c-ea11-4d64-89cf-c918311053f3"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps",
+                                      "operationId": "ListRecords",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "teams",
+                                      "$filter": "name eq '@{items('Apply_to_each_-_Multiple_Teams')}'"
+                                    },
+                                    "authentication": {
+                                      "type": "Raw",
+                                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                    }
+                                  }
+                                },
+                                "Relate_rows_2": {
+                                  "runAfter": {
+                                    "List_rows_5": [
+                                      "Succeeded"
+                                    ]
+                                  },
+                                  "metadata": {
+                                    "operationMetadataId": "126f44cc-342a-40bf-b5a8-9f2661f8a064"
+                                  },
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "connectionName": "shared_commondataserviceforapps",
+                                      "operationId": "AssociateEntities",
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                    },
+                                    "parameters": {
+                                      "entityName": "systemusers",
+                                      "recordId": "@variables('SystemUserId')",
+                                      "associationEntityRelationship": "teammembership_association",
+                                      "item/@odata.id": "@{variables('BASE_ORG_URL_FOR_CRM')}/api/data/v9.1/teams(@{first(outputs('List_rows_5')?['body/value'])?['teamid']})"
+                                    },
+                                    "authentication": {
+                                      "type": "Raw",
+                                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                    }
+                                  },
+                                  "description": "Add SCAN Team To User"
+                                }
+                              },
                               "runAfter": {},
                               "metadata": {
-                                "operationMetadataId": "8d21c83c-ea11-4d64-89cf-c918311053f3"
+                                "operationMetadataId": "e8a11016-fa23-4570-ba55-93318da8f21d"
                               },
-                              "type": "OpenApiConnection",
-                              "inputs": {
-                                "host": {
-                                  "connectionName": "shared_commondataserviceforapps",
-                                  "operationId": "ListRecords",
-                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                                },
-                                "parameters": {
-                                  "entityName": "teams",
-                                  "$filter": "name eq '@{items('Apply_to_each_2')?['SCAN Team']}'"
-                                },
-                                "authentication": {
-                                  "type": "Raw",
-                                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
-                                }
-                              }
-                            },
-                            "Relate_rows_2": {
-                              "runAfter": {
-                                "List_rows_5": [
-                                  "Succeeded"
-                                ]
-                              },
-                              "metadata": {
-                                "operationMetadataId": "126f44cc-342a-40bf-b5a8-9f2661f8a064"
-                              },
-                              "type": "OpenApiConnection",
-                              "inputs": {
-                                "host": {
-                                  "connectionName": "shared_commondataserviceforapps",
-                                  "operationId": "AssociateEntities",
-                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                                },
-                                "parameters": {
-                                  "entityName": "systemusers",
-                                  "recordId": "@variables('SystemUserId')",
-                                  "associationEntityRelationship": "teammembership_association",
-                                  "item/@odata.id": "@{variables('BASE_ORG_URL_FOR_CRM')}/api/data/v9.1/teams(@{first(outputs('List_rows_5')?['body/value'])?['teamid']})"
-                                },
-                                "authentication": {
-                                  "type": "Raw",
-                                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
-                                }
-                              },
-                              "description": "Add SCAN Team To User"
+                              "type": "Foreach"
                             }
                           },
                           "runAfter": {
@@ -436,6 +433,219 @@
                           "inputs": {
                             "name": "BusinessUnitName",
                             "value": "@{replace(items('Apply_to_each_2')?['Business Unit'],'&','&amp;')}"
+                          }
+                        },
+                        "Update_a_row": {
+                          "runAfter": {
+                            "Apply_to_each_-_Apply_Existing_Roles": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "7b0791e8-9475-49b0-b225-6081146867a0",
+                            "tableId": "UserData"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_excelonlinebusiness",
+                              "operationId": "PatchItem",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness"
+                            },
+                            "parameters": {
+                              "source": "@variables('Sharepoint_Site_URL')",
+                              "drive": "@variables('BulkUserProvisioningDocumentLibraryID')",
+                              "file": "@items('Apply_to_each')?['Id']",
+                              "table": "UserData",
+                              "idColumn": "SCAN Role",
+                              "id": "@items('Apply_to_each_2')?['SCAN Role']",
+                              "item": {
+                                "Status": "Success"
+                              }
+                            },
+                            "authentication": {
+                              "type": "Raw",
+                              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                            }
+                          }
+                        },
+                        "Scope_-_Get_Existing_Roles": {
+                          "actions": {
+                            "List_rows_-_Get_Users_for_Existing_Roles": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "81300fbb-7d22-4be5-a26f-41bbc95ead49"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps_2",
+                                  "operationId": "ListRecords",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "systemusers",
+                                  "$select": "domainname,firstname,lastname,internalemailaddress,systemuserid",
+                                  "$filter": "systemuserid eq '@{variables('SystemUserId')}'",
+                                  "$expand": "systemuserroles_association",
+                                  "$top": 1000
+                                },
+                                "authentication": {
+                                  "type": "Raw",
+                                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                }
+                              }
+                            },
+                            "Apply_to_each_-_User": {
+                              "foreach": "@outputs('List_rows_-_Get_Users_for_Existing_Roles')?['body/value']",
+                              "actions": {
+                                "Apply_to_each_-_Existing_Security_Roles": {
+                                  "foreach": "@items('Apply_to_each_-_User')?['systemuserroles_association']",
+                                  "actions": {
+                                    "Append_to_array_variable": {
+                                      "runAfter": {},
+                                      "metadata": {
+                                        "operationMetadataId": "0970474b-b235-4c9d-8838-c4fa1965925d"
+                                      },
+                                      "type": "AppendToArrayVariable",
+                                      "inputs": {
+                                        "name": "ExistingSecurityRoles",
+                                        "value": "@items('Apply_to_each_-_Existing_Security_Roles')?['Name']"
+                                      }
+                                    }
+                                  },
+                                  "runAfter": {},
+                                  "metadata": {
+                                    "operationMetadataId": "c3a1e468-bd68-49f1-ad6f-543ea667e6b9"
+                                  },
+                                  "type": "Foreach"
+                                }
+                              },
+                              "runAfter": {
+                                "List_rows_-_Get_Users_for_Existing_Roles": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "41d9532c-6c76-4867-b925-f6c76ae5d3a2"
+                              },
+                              "type": "Foreach"
+                            }
+                          },
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "46c543f9-1540-46b2-923f-826ab0e77fbc"
+                          },
+                          "type": "Scope"
+                        },
+                        "List_rows_2": {
+                          "runAfter": {
+                            "Scope_-_Get_Existing_Roles": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "414b14d6-7a8b-4042-af9c-63e67c1a2e0e"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "ListRecords",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "businessunits",
+                              "$filter": "name eq '@{items('Apply_to_each_2')?['business unit']}'"
+                            },
+                            "authentication": {
+                              "type": "Raw",
+                              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                            }
+                          }
+                        },
+                        "Apply_to_each_-_Apply_Existing_Roles": {
+                          "foreach": "@variables('ExistingSecurityRoles')",
+                          "actions": {
+                            "List_rows_-_Existing_Role": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "805dc7a4-4541-4ac9-8c05-69d412acded6"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "ListRecords",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "roles",
+                                  "$filter": "name eq '@{items('Apply_to_each_-_Apply_Existing_Roles')}'",
+                                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"role\">\n    <attribute name=\"name\" />\n    <attribute name=\"businessunitid\" />\n    <attribute name=\"roleid\" />\n    <order attribute=\"name\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"name\" operator=\"eq\" value=\"@{items('Apply_to_each_-_Apply_Existing_Roles')}\" />\n      <condition attribute=\"businessunitid\" operator=\"eq\" uiname=\"@{variables('BusinessUnitName')}\" uitype=\"businessunit\" value=\"{@{first(outputs('List_rows_2')?['body/value'])?['businessunitid']}}\" />\n    </filter>\n  </entity>\n</fetch>"
+                                },
+                                "authentication": {
+                                  "type": "Raw",
+                                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                }
+                              }
+                            },
+                            "Relate_rows_-_Existing_Role": {
+                              "runAfter": {
+                                "List_rows_-_Existing_Role": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "metadata": {
+                                "operationMetadataId": "d67a4028-c852-43eb-9b45-a883bf0a919e"
+                              },
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "AssociateEntities",
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                                },
+                                "parameters": {
+                                  "entityName": "systemusers",
+                                  "recordId": "@variables('SystemUserId')",
+                                  "associationEntityRelationship": "systemuserroles_association",
+                                  "item/@odata.id": "@{variables('BASE_ORG_URL_FOR_CRM')}/api/data/v9.1/roles(@{first(outputs('List_rows_-_Existing_Role')?['body/value'])?['roleid']})"
+                                },
+                                "authentication": {
+                                  "type": "Raw",
+                                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                                }
+                              },
+                              "description": "Add Security Role to User"
+                            }
+                          },
+                          "runAfter": {
+                            "Condition_3": [
+                              "Succeeded",
+                              "Failed",
+                              "Skipped",
+                              "TimedOut"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "e4d7616e-b661-432a-9065-0957035b46b4"
+                          },
+                          "type": "Foreach"
+                        },
+                        "Set_variable_-_Reset_Roles_Array": {
+                          "runAfter": {
+                            "Increment_SuccessCount": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "ca28dda4-c31a-48bc-bc14-c4edaaeb4e61"
+                          },
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "ExistingSecurityRoles",
+                            "value": "@variables('EmptyArray')"
                           }
                         }
                       },
@@ -572,7 +782,10 @@
               },
               "runAfter": {
                 "Apply_to_each_2": [
-                  "Succeeded"
+                  "Succeeded",
+                  "Failed",
+                  "Skipped",
+                  "TimedOut"
                 ]
               },
               "metadata": {
@@ -583,7 +796,10 @@
             "Send_an_email_(V2)": {
               "runAfter": {
                 "Apply_to_each_3": [
-                  "Succeeded"
+                  "Succeeded",
+                  "Failed",
+                  "Skipped",
+                  "TimedOut"
                 ]
               },
               "metadata": {
@@ -785,7 +1001,7 @@
         },
         "List_rows_-_Parameter_Sharepoint_Site_URL": {
           "runAfter": {
-            "Initialize_variable_-_Bulk_User_Provisioning_Doclib_ID": [
+            "Initialize_variable_-_Exisiting_Security_Roles": [
               "Succeeded"
             ]
           },
@@ -1152,6 +1368,44 @@
           "inputs": {
             "name": "BulkUserProvisioningDocumentLibraryID",
             "value": "@{body('Filter_Drives_Array_on_Document_Library')[0]['Id']}"
+          }
+        },
+        "Initialize_variable_-_Exisiting_Security_Roles": {
+          "runAfter": {
+            "Initialize_variable_-_EmptyArray": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b3906f31-8c19-4adf-836c-6d804a3f2572"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ExistingSecurityRoles",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Initialize_variable_-_EmptyArray": {
+          "runAfter": {
+            "Initialize_variable_-_Bulk_User_Provisioning_Doclib_ID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5c71bff2-bb00-4ad3-8180-f0fe5674c38b"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "EmptyArray",
+                "type": "array"
+              }
+            ]
           }
         }
       }
