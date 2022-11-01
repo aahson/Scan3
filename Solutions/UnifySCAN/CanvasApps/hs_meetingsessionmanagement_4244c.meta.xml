@@ -1,17 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>hs_meetingsessionmanagement_4244c</Name>
-  <AppVersion>2022-09-23T07:19:32Z</AppVersion>
+  <AppVersion>2022-11-01T07:05:08Z</AppVersion>
   <Status>Ready</Status>
-  <CreatedByClientVersion>3.22091.11.0</CreatedByClientVersion>
-  <MinClientVersion>3.22091.11.0</MinClientVersion>
-  <Tags>{"primaryDeviceWidth":"1366","primaryDeviceHeight":"768","sienaVersion":"20220922T020629Z-3.22091.11.0","deviceCapabilities":"","supportsPortrait":"false","supportsLandscape":"true","primaryFormFactor":"Web","publisherVersion":"3.22091.11","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false"}</Tags>
+  <CreatedByClientVersion>3.22103.21.0</CreatedByClientVersion>
+  <MinClientVersion>3.22103.21.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"1366","primaryDeviceHeight":"768","sienaVersion":"20220923T071932Z-3.22091.11.0","deviceCapabilities":"","supportsPortrait":"false","supportsLandscape":"true","primaryFormFactor":"Web","publisherVersion":"3.22103.21","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false"}</Tags>
   <IsCdsUpgraded>0</IsCdsUpgraded>
   <GalleryItemId xsi:nil="true"></GalleryItemId>
   <BackgroundColor>rgba(0, 176, 240, 1)</BackgroundColor>
   <DisplayName>Meeting Session Management</DisplayName>
   <Description>App for management of meeting sessions</Description>
-  <CommitMessage>#37664 - Added Referring Agency Column</CommitMessage>
+  <CommitMessage xsi:nil="true"></CommitMessage>
   <Publisher></Publisher>
   <AuthorizationReferences>[]</AuthorizationReferences>
   <ConnectionReferences>{}</ConnectionReferences>
