@@ -1,0 +1,192 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps_1": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "f940c32a-86e1-430b-a7ee-0ada7b8913a3"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hs_meetingsession",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_startdatetime",
+              "subscriptionRequest/name": "11999066-7356-ed11-9562-002248151cdd"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Initialize_variable_-_currStartDateTime": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "3208f2cb-dc88-4102-8a3d-7c5ffc84d621"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "currStartTime",
+                "type": "string",
+                "value": "@triggerOutputs()?['body/hs_startdatetime']"
+              }
+            ]
+          }
+        },
+        "List_rows_-_Get_Agenda_Items": {
+          "runAfter": {
+            "Initialize_variable__-_currLineNumber": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d93efeb3-9392-4ec2-898c-d55229954f7e"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "hs_agendaitems",
+              "$filter": "_hs_meetingsession_value eq @{triggerOutputs()?['body/hs_meetingsessionid']}",
+              "$orderby": "hs_linenumber, hs_starttime"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each_-_AgendaItem": {
+          "foreach": "@outputs('List_rows_-_Get_Agenda_Items')?['body/value']",
+          "actions": {
+            "Update_a_row_-_AgendaItem": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "632118c7-5cef-48bf-bd54-e1d63c1dc202"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps_1",
+                  "operationId": "UpdateRecord"
+                },
+                "parameters": {
+                  "entityName": "hs_agendaitems",
+                  "recordId": "@items('Apply_to_each_-_AgendaItem')?['hs_agendaitemid']",
+                  "item/hs_linenumber": "@variables('currLineNumber')",
+                  "item/hs_starttime": "@variables('currStartTime')"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Increment_variable_-_currLineNumber": {
+              "runAfter": {
+                "Update_a_row_-_AgendaItem": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "5afda9aa-5559-42b8-ac71-87c37c961785"
+              },
+              "type": "IncrementVariable",
+              "inputs": {
+                "name": "currLineNumber",
+                "value": 1
+              }
+            },
+            "Set_variable": {
+              "runAfter": {
+                "Increment_variable_-_currLineNumber": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "10049ac4-e4f2-4bad-8f77-6688df850dc0"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "currStartTime",
+                "value": "@{addMinutes(outputs('Update_a_row_-_AgendaItem')?['body/hs_starttime'], outputs('Update_a_row_-_AgendaItem')?['body/hs_duration'])}"
+              }
+            }
+          },
+          "runAfter": {
+            "List_rows_-_Get_Agenda_Items": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9fc5ab9f-4c67-4606-b7b3-d6366b200c7c"
+          },
+          "type": "Foreach"
+        },
+        "Initialize_variable__-_currLineNumber": {
+          "runAfter": {
+            "Initialize_variable_-_currStartDateTime": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d7553cf8-f5da-4c9c-8358-794fcf78fcfb"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "currLineNumber",
+                "type": "integer",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

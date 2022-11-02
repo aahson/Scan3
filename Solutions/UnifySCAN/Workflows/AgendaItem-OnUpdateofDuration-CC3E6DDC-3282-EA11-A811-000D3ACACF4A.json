@@ -112,7 +112,7 @@
                 "parameters": {
                   "dataset": "default.cds",
                   "table": "hs_agendaitems",
-                  "$filter": "_hs_meetingsession_value eq @{triggerOutputs()?['body/_hs_meetingsession_value']} and hs_linenumber gt @{variables('CurrentLineNum')} and statecode eq 0",
+                  "$filter": "_hs_meetingsession_value eq @{triggerOutputs()?['body/_hs_meetingsession_value']} and hs_linenumber gt @{variables('CurrentLineNum')}",
                   "$orderby": "hs_linenumber asc"
                 },
                 "authentication": "@parameters('$authentication')"
