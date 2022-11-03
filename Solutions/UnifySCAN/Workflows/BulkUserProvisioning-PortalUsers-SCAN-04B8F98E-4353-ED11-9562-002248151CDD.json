@@ -719,6 +719,19 @@
                       "id": {
                         "type": "string"
                       },
+                      "lastModifiedBy": {
+                        "type": "object",
+                        "properties": {
+                          "user": {
+                            "type": "object",
+                            "properties": {
+                              "displayName": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      },
                       "lastModifiedDateTime": {
                         "type": "string"
                       },
@@ -734,13 +747,10 @@
                       "owner": {
                         "type": "object",
                         "properties": {
-                          "user": {
+                          "group": {
                             "type": "object",
                             "properties": {
                               "email": {
-                                "type": "string"
-                              },
-                              "id": {
                                 "type": "string"
                               },
                               "displayName": {
@@ -753,29 +763,9 @@
                       "quota": {
                         "type": "object",
                         "properties": {}
-                      },
-                      "lastModifiedBy": {
-                        "type": "object",
-                        "properties": {
-                          "user": {
-                            "type": "object",
-                            "properties": {
-                              "email": {
-                                "type": "string"
-                              },
-                              "id": {
-                                "type": "string"
-                              },
-                              "displayName": {
-                                "type": "string"
-                              }
-                            }
-                          }
-                        }
                       }
                     },
                     "required": [
-                      "createdBy",
                       "createdDateTime",
                       "description",
                       "id",
@@ -795,7 +785,10 @@
         "Filter_Drives_Array_on_Document_Library": {
           "runAfter": {
             "Parse_JSON": [
-              "Succeeded"
+              "Succeeded",
+              "Failed",
+              "Skipped",
+              "TimedOut"
             ]
           },
           "metadata": {
