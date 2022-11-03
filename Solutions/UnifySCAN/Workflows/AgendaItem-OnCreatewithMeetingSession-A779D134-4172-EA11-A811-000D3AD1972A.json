@@ -356,7 +356,7 @@
                 "parameters": {
                   "dataset": "default.cds",
                   "table": "hs_agendaitems",
-                  "$filter": "_hs_meetingsession_value eq @{triggerOutputs()?['body/_hs_meetingsession_value']} and hs_agendaitemid ne @{triggerOutputs()?['body/hs_agendaitemid']} and statecode eq 0",
+                  "$filter": "_hs_meetingsession_value eq @{triggerOutputs()?['body/_hs_meetingsession_value']} and hs_agendaitemid ne @{triggerOutputs()?['body/hs_agendaitemid']}",
                   "$orderby": "hs_linenumber desc",
                   "$top": 1
                 },
