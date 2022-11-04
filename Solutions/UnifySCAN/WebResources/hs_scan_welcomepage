@@ -1,4 +1,12 @@
-<html><head><meta><style>
+<html><head><meta>
+<script type="text/javascript">
+// We are inside an iframe. We need to interact with the parent document. This is possible as it is all 'same' domain, not cross-origin.
+var tickybox = parent.document.getElementById('dialogSubtitleContainer');
+if(!!tickybox) {
+    tickybox.parentNode.removeChild(tickybox);
+}
+</script>
+<style>
 p, li {
 	font-style: normal;
 	font-variant: normal;
@@ -17,18 +25,23 @@ span {
 	margin: 0px;
 }
 h3 {
-	min-height: 3rem;
+	margin-top: 3rem;
 	font-weight: normal;
 	font-size: 1rem;
-	line-height: 3rem;
 	font-family: SegoeUI-Semibold, "Segoe UI Semibold", "Segoe UI Regular", "Segoe UI";
 	text-overflow: ellipsis;
 	color: rgb(51, 51, 51);
 	font-style: normal;
 	font-variant: normal;
 }
-</style><meta><meta></head><body onfocusout="parent.setEmailRange();" style="overflow-wrap: break-word;">
-    <span>Unify SCAN</span>
+.underlined {
+	text-decoration: underline;
+}
+span.underlined {
+	font-size: 14px;
+}
+</style><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta></head><body onfocusout="parent.setEmailRange();" style="overflow-wrap: break-word;">
+    <span style="font-family: undefined;">Unify SCAN</span>
     <div style="font-family: undefined;">
         <p class="page-section-override">The Suspected Child Abuse and Neglect (SCAN) team system promotes a shared responsibility to meet the protection needs of children across Queensland. 
             The <em>Child Protection Act 1999</em>, sections 159I-159L, provides the legislative basis for the establishment and activities undertaken by the SCAN team system. 
@@ -82,4 +95,17 @@ h3 {
             Unify SCAN was developed in collaboration with all core member agencies of the SCAN team system.
         </p>
     </div>
-</body></html>
+    <div style="font-family: undefined;">
+		<h3>SCAN team confidentiality acknowledgment:</h3>
+        <p class="page-section-override">
+            By clicking '<span class="underlined">continue</span>', I acknowledge my role and responsibility as a participant in a SCAN team, as outlined in the SCAN Team System Manual and in accordance with the <em>Child Protection Act 1999</em>, section 159J. I acknowledge and understand that as a participant of a SCAN team, I am subject to the confidentiality provisions of the <em>Child Protection Act 1999</em> which require that I do not use, disclose or give access to information about another person’s affairs that I acquire in that capacity, except in limited circumstances which include:
+        </p>
+		<ul>
+			<li>For purposes directly related to a child’s protection or welfare</li>
+			<li>If the use, disclosure or giving of access is otherwise required or permitted by law, such as in compliance with a subpoena or court order</li>
+		</ul>
+		<p class="page-section-override">
+			I acknowledge that if I receive a subpoena or court order to produce any information acquired in my capacity as a participant of a SCAN team, or if I am considering disclosing the information for any other reason, I must notify the SCAN team coordinator, DCYJMA prior to the disclosure.
+		</p>
+    </div>
+<meta></body></html>
