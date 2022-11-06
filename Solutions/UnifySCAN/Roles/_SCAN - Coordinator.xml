@@ -271,7 +271,6 @@
     <RolePrivilege name="prvCreatehs_linkedaddress" level="Global" />
     <RolePrivilege name="prvCreatehs_MeetingSession" level="Global" />
     <RolePrivilege name="prvCreatehs_offence" level="Global" />
-    <RolePrivilege name="prvCreatehs_organisationtype" level="Global" />
     <RolePrivilege name="prvCreatehs_othercontactdetails" level="Global" />
     <RolePrivilege name="prvCreatehs_outcome" level="Global" />
     <RolePrivilege name="prvCreatehs_PortalTeamMembership" level="Global" />
@@ -416,7 +415,6 @@
     <RolePrivilege name="prvWritehs_linkedaddress" level="Global" />
     <RolePrivilege name="prvWritehs_MeetingSession" level="Global" />
     <RolePrivilege name="prvWritehs_offence" level="Basic" />
-    <RolePrivilege name="prvWritehs_organisationtype" level="Basic" />
     <RolePrivilege name="prvWritehs_othercontactdetails" level="Global" />
     <RolePrivilege name="prvWritehs_outcome" level="Global" />
     <RolePrivilege name="prvWritehs_PortalTeamMembership" level="Global" />
