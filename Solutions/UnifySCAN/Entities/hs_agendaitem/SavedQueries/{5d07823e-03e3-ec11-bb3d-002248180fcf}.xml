@@ -34,10 +34,7 @@
               <value>717710000</value>
               <value>717710003</value>
             </condition>
-            <filter type="or">
-              <condition attribute="hs_meetingsessiondate" operator="olderthan-x-days" value="1" />
-              <condition attribute="hs_meetingsessiondate" operator="today" />
-            </filter>
+            <condition attribute="hs_meetingsessiondate" operator="olderthan-x-minutes" value="1" />
           </filter>
           <link-entity alias="a_25c5070698964bcf926e87f4dd09eed9" name="incident" to="hs_case" from="incidentid" link-type="inner">
             <attribute name="title" />
