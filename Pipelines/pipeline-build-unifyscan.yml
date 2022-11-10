@@ -18,7 +18,6 @@ stages:
 - stage: Build
   displayName: Build SCAN Solution 
   jobs:
-  
   - job: BuildSolution
     displayName: Build SCAN Solution
     steps:
@@ -137,12 +136,13 @@ stages:
         cliProjectKey: 'Unify_unify-products-scan'
         projectName: 'unify-products-scan'
         cliSources: '.'
-      enabled: false
+      enabled: true
 
     - task: SonarQubeAnalyze@4
-      enabled: false
+      enabled: true
 
     - task: SonarQubePublish@4
       inputs:
         pollingTimeoutSec: '300'
-      enabled: false
+      enabled: true
+  dependsOn: []
