@@ -11,6 +11,7 @@
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\activitypointer_DeliveryPriorityCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\appaction_ClientType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\card_Sizes.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\ComponentState.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_AccountRoleCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\Contact_Address1_AddressTypeCode.cs" />
@@ -90,6 +91,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_Frequency.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_HarmType.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_intakeharmnotification_hs_HarmType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_involvedperson_StatusCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_language_hs_LanguageUse.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_MeetingMinutesStatus.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_notifier_hs_TypeofAbuseInportal.cs" />
@@ -127,6 +129,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_TeamMeetingPlan_StatusCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yesno.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yesnoonly.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yesnounknown.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yesreviewrequired.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsattendances_hs_Status.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsreferral_hs_Coremodulesthatapplytothisreferral.cs" />
@@ -145,6 +148,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\msdyn_forecastsettingsandsummary_msdyn_ForecastJobStatus.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\msdyn_knowledgemanagementsetting_msdyn_actionlist.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\msdyn_msdyn_requirementrelationship_msdyn_resourcegroupings.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\msdyn_oc_daysofweek.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\msdyn_Weekday.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\OptionSets.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\ServiceStage.cs" />
@@ -158,6 +162,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_agendaitem.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_attendance.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_ConditionsAddressed.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_involvedperson.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_parameter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_PortalTeamMembership.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_Recommendation.cs" />

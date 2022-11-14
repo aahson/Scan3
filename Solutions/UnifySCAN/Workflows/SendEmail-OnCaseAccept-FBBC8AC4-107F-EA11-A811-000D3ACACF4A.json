@@ -64,7 +64,7 @@
             },
             "authentication": "@parameters('$authentication')"
           },
-          "description": "This Flow is related to Case Acceptance - Add Team Members to Case which updates a flag (hs_isteammembersgenerated) in the Case that cause a trigger to this Flow."
+          "description": "This Flow is related to Case Acceptance - Add Team Members to Case which updates a flag (hs_isteammembersgenerated) in the Case that cause a trigger to this Flow. hs_caseacceptance 717710000 is Accepted. hs_casescope 717710000 is Family."
         }
       },
       "actions": {
@@ -89,29 +89,9 @@
             "authentication": "@parameters('$authentication')"
           }
         },
-        "Declare_Crm_Case_Url": {
-          "runAfter": {
-            "Get_SCAN_team's_email_address": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "ddc4b857-8abc-4104-8c64-a6174d7a3ca5"
-          },
-          "type": "InitializeVariable",
-          "inputs": {
-            "variables": [
-              {
-                "name": "Crm Case Url",
-                "type": "string",
-                "value": "https://@{uriHost(body('Get_SCAN_team''s_email_address')?['@odata.id'])}/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf&pagetype=entityrecord&etn=incident&id="
-              }
-            ]
-          }
-        },
         "Set_Email_Template_ID_variable": {
           "runAfter": {
-            "Declare_Portal_Url": [
+            "Get_SCAN_team's_email_address": [
               "Succeeded"
             ]
           },
@@ -283,7 +263,7 @@
             }
           },
           "runAfter": {
-            "Set_Portal_Base_Url": [
+            "Declare_Mail_Merge_variable": [
               "Succeeded"
             ]
           },
@@ -356,6 +336,62 @@
                 "name": "Email To",
                 "value": "@outputs('Remove_duplicates_from_email_list')"
               }
+            },
+            "Get_Case_Title": {
+              "runAfter": {
+                "Set_Email_To": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "47073557-638e-4752-b94c-4ba1a0f82a4c"
+              },
+              "type": "Compose",
+              "inputs": "@replace(triggerOutputs()?['body/title'], '\"', '\\\"')"
+            },
+            "Add_Case_Record_Url_to_Mail_Merge": {
+              "runAfter": {
+                "Get_Case_Title": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9c207456-5829-4f5d-91f0-ecd1bc7b5d84"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": {
+                  "token": "#CaseRecordUrl#",
+                  "type": "RecordUrlCRM",
+                  "id": "incidents(@{triggerOutputs()?['body/incidentid']})",
+                  "valStr": "@{outputs('Get_Case_Title')}"
+                }
+              }
+            },
+            "Mail_Merge_for_CRM": {
+              "runAfter": {
+                "Add_Case_Record_Url_to_Mail_Merge": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0837650d-1cc5-4221-8b2d-21baf312245b"
+              },
+              "type": "Compose",
+              "inputs": "@concat('{ \"tokens\": [', string(join(variables('Mail Merge'), ', ')), '] }')"
+            },
+            "Mail_Merge_for_Portal": {
+              "runAfter": {
+                "Mail_Merge_for_CRM": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0837650d-1cc5-4221-8b2d-21baf312245b"
+              },
+              "type": "Compose",
+              "inputs": "@replace(outputs('Mail_Merge_for_CRM'), '\"RecordUrlCRM\"', '\"RecordUrlPortal\"')"
             }
           },
           "runAfter": {
@@ -365,7 +401,7 @@
           },
           "else": {
             "actions": {
-              "Terminate_3": {
+              "Cancel": {
                 "runAfter": {},
                 "metadata": {
                   "operationMetadataId": "81256589-0a57-4e47-8f10-c52f4b3c008e"
@@ -420,7 +456,7 @@
             },
             "Send_email": {
               "runAfter": {
-                "Set_Case_Record_Url": [
+                "MailMerge": [
                   "Succeeded"
                 ]
               },
@@ -440,47 +476,24 @@
                   "item/Sender": "@variables('Email Sender')",
                   "item/ToRecipient": "@outputs('ToRecipient')",
                   "item/Regarding": "@variables('Email Regarding')",
-                  "item/MailMerge": "{ \"tokens\": [\n{ \"token\": \"#RecordUrl#\", \"valStr\": \"@{outputs('Set_Case_Record_Url')}\" } ] }",
+                  "item/MailMerge": "@outputs('MailMerge')",
                   "item/UseSharedMailbox": true
                 },
                 "authentication": "@parameters('$authentication')"
               }
             },
-            "Set_Record_Base_Url": {
+            "MailMerge": {
               "runAfter": {
                 "ToRecipient": [
                   "Succeeded"
                 ]
               },
               "metadata": {
-                "operationMetadataId": "43a43663-63b4-4fc4-9147-6dbd8892e742"
+                "operationMetadataId": "71c63d9d-0222-4eff-a66b-e34f7e174563"
               },
               "type": "Compose",
-              "inputs": "@if(contains(outputs('ToRecipient'),'contacts('),variables('Portal Case Url'),variables('Crm Case Url'))"
-            },
-            "Get_Case_Title": {
-              "runAfter": {
-                "Set_Record_Base_Url": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "47073557-638e-4752-b94c-4ba1a0f82a4c"
-              },
-              "type": "Compose",
-              "inputs": "@replace(triggerOutputs()?['body/title'],'\"','\\\"')"
-            },
-            "Set_Case_Record_Url": {
-              "runAfter": {
-                "Get_Case_Title": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "1a40e03b-b0f2-4d05-89cd-f8763db2b116"
-              },
-              "type": "Compose",
-              "inputs": "<a href='@{outputs('Set_Record_Base_Url')}@{triggerOutputs()?['body/incidentid']}'>@{outputs('Get_Case_Title')}</a>"
+              "inputs": "@if(startsWith(outputs('ToRecipient'), 'systemusers('), outputs('Mail_Merge_for_CRM'), outputs('Mail_Merge_for_Portal'))",
+              "description": "If the To Recipient is user then use the Mail Merge for CRM else use the Mail Merge for Portal"
             }
           },
           "runAfter": {
@@ -493,67 +506,30 @@
           },
           "type": "Foreach"
         },
-        "Get_Portal_URL_from_Parameters": {
+        "Declare_Mail_Merge_variable": {
           "runAfter": {
             "Declare_Email_To_variable": [
               "Succeeded"
             ]
           },
           "metadata": {
-            "operationMetadataId": "97f51e3d-336a-4a79-967f-23dbc0763619"
-          },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataserviceforapps_2",
-              "operationId": "ListRecords",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-            },
-            "parameters": {
-              "entityName": "hs_parameters",
-              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_parameter\">\n    <attribute name=\"hs_parameterid\" />\n    <attribute name=\"hs_value\" />\n    <attribute name=\"hs_key\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_key\" operator=\"eq\" value=\"Portal_URL\" />\n    </filter>\n  </entity>\n</fetch>",
-              "$top": 1
-            },
-            "authentication": "@parameters('$authentication')"
-          }
-        },
-        "Declare_Portal_Url": {
-          "runAfter": {
-            "Declare_Crm_Case_Url": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "4ae9f85a-979b-4c37-99d3-c3d073b91691"
+            "operationMetadataId": "2d4b2eae-aea8-4a3c-b263-4b9b23e705d4"
           },
           "type": "InitializeVariable",
           "inputs": {
             "variables": [
               {
-                "name": "Portal Case Url",
-                "type": "string"
+                "name": "Mail Merge",
+                "type": "array",
+                "value": []
               }
             ]
-          }
-        },
-        "Set_Portal_Base_Url": {
-          "runAfter": {
-            "Get_Portal_URL_from_Parameters": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "d527a790-cf02-4377-a920-31ad9d645a41"
-          },
-          "type": "SetVariable",
-          "inputs": {
-            "name": "Portal Case Url",
-            "value": "@{first(body('Get_Portal_URL_from_Parameters')?['value'])?['hs_value']}SCANTeamCases/SCANTeamCaseForm/?id="
           }
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

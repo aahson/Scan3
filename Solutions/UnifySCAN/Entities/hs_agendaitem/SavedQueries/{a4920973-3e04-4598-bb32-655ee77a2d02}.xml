@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{a4920973-3e04-4598-bb32-655ee77a2d02}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_agendaitemid">
+          <cell name="hs_name" width="300" />
+          <cell name="statuscode" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_topic" width="200" disableSorting="1" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="createdon" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hs_agendaitem">
+          <attribute name="hs_name" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <attribute name="statuscode" />
+          <attribute name="hs_topic" />
+          <order attribute="hs_name" descending="false" />
+          <attribute name="hs_agendaitemid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.0.2</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Agenda Items" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

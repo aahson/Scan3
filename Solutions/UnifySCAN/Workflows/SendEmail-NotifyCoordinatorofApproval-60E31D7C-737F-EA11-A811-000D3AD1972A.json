@@ -89,33 +89,8 @@
             "authentication": "@parameters('$authentication')"
           }
         },
-        "Get_coordinators_in_team's_current_meeting_schedule": {
-          "runAfter": {
-            "Get_SCAN_team's_email_address": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "5b0d4677-c524-425c-afb3-041c7032accc"
-          },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataserviceforapps_3",
-              "operationId": "ListRecords",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-            },
-            "parameters": {
-              "entityName": "hs_portalteammemberships",
-              "$select": "hs_portalteammembershipid,hs_name,_hs_teammeetingschedule_value,_hs_user_value",
-              "$filter": "_hs_teammeetingschedule_value eq @{outputs('Get_SCAN_team''s_email_address')?['body/_hs_currentmeetingschedule_value']} and\nhs_role eq 717710000 and\n_hs_user_value ne null and\nstatecode eq 0"
-            },
-            "authentication": "@parameters('$authentication')"
-          },
-          "description": "717710000 = Coordinator"
-        },
         "Add_coordinators_to_email_list": {
-          "foreach": "@outputs('Get_coordinators_in_team''s_current_meeting_schedule')?['body/value']",
+          "foreach": "@outputs('Get_coordinators_and_admins_in_team''s_current_meeting_schedule')?['body/value']",
           "actions": {
             "Add_coordinator_(DCSYW_User)_to_email_list": {
               "runAfter": {},
@@ -142,7 +117,7 @@
         },
         "Set_Email_Template_ID_variable": {
           "runAfter": {
-            "Get_coordinators_in_team's_current_meeting_schedule": [
+            "Get_coordinators_and_admins_in_team's_current_meeting_schedule": [
               "Succeeded"
             ]
           },
@@ -390,10 +365,36 @@
             "operationMetadataId": "9bf14a84-18c7-4f5c-be43-13db99b9ce07"
           },
           "type": "Foreach"
+        },
+        "Get_coordinators_and_admins_in_team's_current_meeting_schedule": {
+          "runAfter": {
+            "Get_SCAN_team's_email_address": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5b0d4677-c524-425c-afb3-041c7032accc"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_3",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_portalteammemberships",
+              "$select": "hs_portalteammembershipid,hs_name,_hs_teammeetingschedule_value,_hs_user_value",
+              "$filter": "_hs_teammeetingschedule_value eq @{outputs('Get_SCAN_team''s_email_address')?['body/_hs_currentmeetingschedule_value']} and\n(hs_role eq 717710000 or hs_role eq 717710001) and\n_hs_user_value ne null and\nstatecode eq 0"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "description": "717710000 = Coordinator, 717710001= Administrator"
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

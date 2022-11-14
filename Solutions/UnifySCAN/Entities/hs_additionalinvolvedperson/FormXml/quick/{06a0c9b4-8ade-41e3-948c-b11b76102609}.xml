@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{06a0c9b4-8ade-41e3-948c-b11b76102609}</formid>
+    <IntroducedVersion>0.0.0.1</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{5f49b328-c755-4bd3-92fb-9acc28af25ce}" IsUserDefined="1">
+          <labels>
+            <label description="" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{bad1d817-70dd-4bcb-942b-d31bcaef8cd8}">
+                  <labels>
+                    <label description="GENERAL" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{c9928b99-fad1-4be8-806b-f5b6929d25ad}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="hs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_name" uniqueid="{6d7277a7-619b-82d5-1116-81949c5b2a4e}" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5a01e9eb-e65d-0402-d461-e15ede998d55}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Involvement Role" languagecode="1033" />
+                        </labels>
+                        <control id="hs_involvementrole" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_involvementrole" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{424d8562-d0ce-a55a-00a7-901505c39c01}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="DOB" languagecode="1033" />
+                        </labels>
+                        <control id="hs_dob" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="hs_dob" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{dee02a7e-4c04-adda-5449-4b0d92750137}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Sex" languagecode="1033" />
+                        </labels>
+                        <control id="hs_sexref" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_sexref" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{04d14ad8-2499-8c42-bea2-1bb972625899}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Address" languagecode="1033" />
+                        </labels>
+                        <control id="hs_address" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_address" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{14629b4e-5de6-b1ce-db8a-ae0475906ac6}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Aboriginal and/or Torres Strait Islander Identify" languagecode="1033" />
+                        </labels>
+                        <control id="hs_aboriginalandortorresstraitislanderidenti" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="hs_aboriginalandortorresstraitislanderidenti" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6ea137eb-6eb3-7dc7-8e58-aa412c2741c6}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Ethnicity" languagecode="1033" />
+                        </labels>
+                        <control id="hs_ethnicity2" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_ethnicity2" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{16ad5a79-269c-9048-dba1-ca7cc04728e7}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Primary Language" languagecode="1033" />
+                        </labels>
+                        <control id="hs_primarylanguage2" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_primarylanguage2" disabled="false" uniqueid="{209a0a55-3721-414b-86a1-caa863d49210}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e70b094f-a944-4ffa-bb55-62fbd6ec3ab9}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

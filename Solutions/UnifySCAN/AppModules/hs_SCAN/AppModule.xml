@@ -6,6 +6,7 @@
   <OptimizedFor></OptimizedFor>
   <statecode>0</statecode>
   <statuscode>1</statuscode>
+  <WelcomePageId>36f09762-e645-ed11-bba2-000d3ae079de</WelcomePageId>
   <FormFactor>1</FormFactor>
   <ClientType>4</ClientType>
   <NavigationType>0</NavigationType>
@@ -17,12 +18,21 @@
     <AppModuleComponent type="60" id="{55d83a91-2b6e-ea11-a811-000d3ad1cf6f}" />
     <AppModuleComponent type="60" id="{0a3d957b-d7c1-ea11-a812-000d3acacf4a}" />
     <AppModuleComponent type="60" id="{6becfa2a-6436-ea11-a813-000d3a795fc7}" />
+    <AppModuleComponent type="1" schemaName="hs_actionitems" />
+    <AppModuleComponent type="60" id="{9f50fe29-195c-4116-a50f-40fb9ec78b4e}" />
+    <AppModuleComponent type="26" id="{f4c12f97-d673-4c1c-b558-e4d52fb6fc95}" />
+    <AppModuleComponent type="26" id="{a5b38558-648d-414c-a7e5-79596f727010}" />
+    <AppModuleComponent type="26" id="{3ec0d015-2127-49cc-9c0e-6852ed68df46}" />
+    <AppModuleComponent type="26" id="{1e663e75-b04b-4db1-963f-51bfcdf1af3f}" />
+    <AppModuleComponent type="26" id="{79c3773a-0d24-4453-b40a-51fc56a6cb94}" />
     <AppModuleComponent type="1" schemaName="activitypointer" />
     <AppModuleComponent type="26" id="{00000000-0000-0000-00aa-000010001902}" />
     <AppModuleComponent type="26" id="{1eaeeb4d-21ef-e911-a812-000d3a794392}" />
     <AppModuleComponent type="26" id="{00000000-0000-0000-00aa-000010001899}" />
     <AppModuleComponent type="26" id="{00000000-0000-0000-00aa-000010001900}" />
     <AppModuleComponent type="26" id="{1795e537-6270-4c62-8175-77cf045315f3}" />
+    <AppModuleComponent type="1" schemaName="hs_additionalinvolvedperson" />
+    <AppModuleComponent type="60" id="{0bf9b650-28da-4d16-a46d-df4890312c43}" />
     <AppModuleComponent type="1" schemaName="hs_agendaitem" />
     <AppModuleComponent type="60" id="{6b7e3fad-beb7-4ce3-b98f-889503fdf159}" />
     <AppModuleComponent type="60" id="{5740db9f-b76c-ea11-a811-000d3acacf4a}" />
@@ -67,6 +77,7 @@
     <AppModuleComponent type="1" schemaName="hs_meetingsession" />
     <AppModuleComponent type="60" id="{d673431a-8e1c-4317-8372-7d422fbef9b4}" />
     <AppModuleComponent type="60" id="{f4a7bdc0-c3c6-4f3e-813f-01da508dd1b9}" />
+    <AppModuleComponent type="60" id="{46cfb86d-0f50-ed11-bba2-000d3ae079de}" />
     <AppModuleComponent type="1" schemaName="account" />
     <AppModuleComponent type="60" id="{b63243e1-7a4f-4eb3-b6d8-223dddaa5dfd}" />
     <AppModuleComponent type="26" id="{c28a7425-82d3-e911-a812-000d3a793530}" />
@@ -152,4 +163,10 @@
   <Descriptions>
     <Description description="Application for SCAN Case Management" languagecode="1033" />
   </Descriptions>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AllowNotificationsEarlyAccess">
+      <iscustomizable>1</iscustomizable>
+      <value>true</value>
+    </appsetting>
+  </appsettings>
 </AppModule>

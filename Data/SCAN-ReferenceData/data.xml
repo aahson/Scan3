@@ -1,5 +1,50 @@
 
 <entities xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" timestamp="2022-09-08T01:57:25.2166980Z">
+	<entity name="hs_formsubmissionpromptreferences" displayname="Form Submission Prompt References">
+		<records>
+			<record id="74fb8c0e-9c8e-ea11-a811-000d3acacf4a">
+				<field name="hs_formsubmissionpromptreferencesid" value="74fb8c0e-9c8e-ea11-a811-000d3acacf4a" />
+				<field name="hs_name" value="Referral Summary Prompt" />
+				<field name="hs_prompttext" value="Include information relevant to your service such as:&#xA;&#xA;	- purpose of your involvement&#xA;	- level of engagement and attendance/contact including important dates/events&#xA;	- services or care provided&#xA;	- referrals made to other services&#xA;	- safety concerns/safety plans&#xA;&#xA;Include an analysis of the risk and protective factors in the context of the child’s situation, to help form an overall professional judgement about the severity and likelihood of future harm to the child." />
+			</record>
+			<record id="8b2b5739-9c8e-ea11-a811-000d3acacf4a">
+				<field name="hs_formsubmissionpromptreferencesid" value="8b2b5739-9c8e-ea11-a811-000d3acacf4a" />
+				<field name="hs_name" value="Information Summary Prompt" />
+				<field name="hs_prompttext" value="Include information relevant to your service such as:&#xA;&#xA;	- purpose of your involvement&#xA;	- level of engagement and attendance/contact including important dates/events&#xA;	- services or care provided&#xA;	- referrals made to other services&#xA;	- safety concerns/safety plans&#xA;&#xA;Include an analysis of the risk and protective factors in the context of the child’s situation, to help form an overall professional judgement about the severity and likelihood of future harm to the child.&#xA;&#xA;For reviews, please include only new information that has not been previously provided." />
+			</record>
+			<record id="00e5c134-9d6d-ea11-a811-000d3ad1972a">
+				<field name="hs_formsubmissionpromptreferencesid" value="00e5c134-9d6d-ea11-a811-000d3ad1972a" />
+				<field name="hs_name" value="Cultural Information" />
+				<field name="hs_prompttext" value="This section should include any information known about the child, young person and family&amp;#39;s ethnicity and cultural heritage, identification and connections.  This could include information about what languages are spoken, the need for a translator, and whether the family are connected with any cultural supports and services.&#xA;&#xA;For Aboriginal and Torres Strait Islander children and families, include information about language group and mob, context around the child&amp;#39;s current living arrangements, matters impacting the family and community (such as Sorry Business), key Elders and community members involved with the family, and any other information known about the child&amp;#39;s cultural strengths and needs. Consider the elements of the Aboriginal and Torres Strait Islander Child Placement Principle." />
+			</record>
+			<record id="7aca2b6f-9d6d-ea11-a811-000d3ad1972a">
+				<field name="hs_formsubmissionpromptreferencesid" value="7aca2b6f-9d6d-ea11-a811-000d3ad1972a" />
+				<field name="hs_name" value="Aboriginal and Torres Strait Islander Information" />
+				<field name="hs_prompttext" value="This section should include information about language group and mob, context around the child&amp;#39;s current living arrangements, matters impacting the family and community (such as sorry business), key Elders and community members involved with the child and family, and any other information known about the child&amp;#39;s cultural connections, safety and well-being. When completing this section consider the elements of the Aboriginal and Torres Strait Islander Child Placement Principle." />
+			</record>
+			<record id="884c978f-9d6d-ea11-a811-000d3ad1972a">
+				<field name="hs_formsubmissionpromptreferencesid" value="884c978f-9d6d-ea11-a811-000d3ad1972a" />
+				<field name="hs_name" value="Invited Stakeholders" />
+				<field name="hs_prompttext" value="Please provide the details of other known stakeholders from your agency, or from another service that the family is engaged with, who should be invited to attend the SCAN team meeting, including from a cultural perspective. For further information about invited stakeholders, please refer to the SCAN Team System Manual" />
+			</record>
+			<record id="56a09579-56bf-ea11-a812-000d3ad1972a">
+				<field name="hs_formsubmissionpromptreferencesid" value="56a09579-56bf-ea11-a812-000d3ad1972a" />
+				<field name="hs_name" value="Referral Criteria Prompt" />
+				<field name="hs_prompttext" value="Referrals must require coordination of multi-agency actions and/or expert advice from more than one SCAN team core representative to effectively assess and respond to the protection needs of the child." />
+			</record>
+			<record id="5ee2cb7f-56bf-ea11-a812-000d3ad1972a">
+				<field name="hs_formsubmissionpromptreferencesid" value="5ee2cb7f-56bf-ea11-a812-000d3ad1972a" />
+				<field name="hs_name" value="CCR Consult Prompt" />
+				<field name="hs_prompttext" value="To meet this criteria you must confirm you have had a discussion with the approving Senior Team Leader" />
+			</record>
+			<record id="fdf67fc7-10c2-ea11-a812-000d3ad1972a">
+				<field name="hs_formsubmissionpromptreferencesid" value="fdf67fc7-10c2-ea11-a812-000d3ad1972a" />
+				<field name="hs_name" value="Key Issues Prompt" />
+				<field name="hs_prompttext" value="Please list in bulleted or number form the key issues for consideration by the SCAN team." />
+			</record>
+		</records>
+		<m2mrelationships />
+	</entity>
   <entity name="team" displayname="Team">
     <records>
       <record id="7f5888fa-796d-ea11-a811-000d3ad199c8">

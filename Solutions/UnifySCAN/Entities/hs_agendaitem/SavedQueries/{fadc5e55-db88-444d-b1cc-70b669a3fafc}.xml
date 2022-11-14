@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{fadc5e55-db88-444d-b1cc-70b669a3fafc}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_agendaitemid">
+          <cell name="hs_name" width="266" />
+          <cell name="hs_team" width="100" />
+          <cell name="hs_meetingsession" width="100" />
+          <cell name="hs_starttime" width="100" />
+          <cell name="hs_duration" width="100" />
+          <cell name="a_25c5070698964bcf926e87f4dd09eed9.title" width="186" />
+          <cell name="hs_agendatype" width="157" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="hs_agendaitem">
+          <attribute name="hs_agendatype" />
+          <attribute name="hs_name" />
+          <attribute name="hs_meetingsession" />
+          <attribute name="hs_team" />
+          <attribute name="hs_starttime" />
+          <attribute name="hs_duration" />
+          <order attribute="hs_starttime" descending="true" />
+          <filter type="and">
+            <condition attribute="hs_agendatype" operator="ne" value="717710006" />
+            <condition attribute="statuscode" operator="ne" value="2" />
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="incident" from="incidentid" to="hs_case" visible="false" link-type="outer" alias="a_25c5070698964bcf926e87f4dd09eed9">
+            <attribute name="title" />
+          </link-entity>
+          <attribute name="hs_agendaitemid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.0.2</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Agenda Items" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

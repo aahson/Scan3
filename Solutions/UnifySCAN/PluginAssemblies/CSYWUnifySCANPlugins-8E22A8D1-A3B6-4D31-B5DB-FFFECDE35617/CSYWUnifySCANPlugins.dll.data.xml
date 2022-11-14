@@ -5,6 +5,9 @@
   <IntroducedVersion>1.0</IntroducedVersion>
   <FileName>/PluginAssemblies/CSYWUnifySCANPlugins-8E22A8D1-A3B6-4D31-B5DB-FFFECDE35617/CSYWUnifySCANPlugins.dll</FileName>
   <PluginTypes>
+    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.contact.UpdatePersonDetailsInSubjectChildAndInvolvedPersonOnCreateUpdate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="d076e4b0-f64b-43f3-aca3-9fffe6525b3e" Name="CSYW.Unify.SCAN.Plugins.Tables.contact.UpdatePersonDetailsInSubjectChildAndInvolvedPersonOnCreateUpdate">
+      <FriendlyName>08b19874-1ef5-4a73-a5a3-875f30c7e6cf</FriendlyName>
+    </PluginType>
     <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.email.SendTemplatedEmailAction, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="bf458609-bcad-42eb-8d50-7891e793ecfe" Name="CSYW.Unify.SCAN.Plugins.Tables.email.SendTemplatedEmailAction">
       <FriendlyName>c227b3a6-bf0a-4beb-a4d3-a1cec9306a8f</FriendlyName>
     </PluginType>

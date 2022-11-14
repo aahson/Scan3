@@ -1,0 +1,34 @@
+<settings>
+	<environment
+		orgName=				"unify-dev08"
+		connectionString=		"AuthType=OAuth;Url=https://unify-dev08.crm6.dynamics.com;ClientId=2ad88395-b77d-4561-9441-d0e40824f9bc;ReplyUrl=app://5d3e90d6-aa8e-48a8-8f2c-58b45cc67315"
+	/>
+	<solution
+		solutionName=			"UnifySCAN"	
+		solutionExtractPath =	"..\Solutions\UnifySCAN\"
+		mappingFile=			"..\Solutions\mapping.xml"
+		tempFolderForSolutionExtracts="temp"
+	/>
+	<workflowSettings>
+		<workFlowDeactivationRule	 		pattern="DEPRECATED"/>
+		<cloudFlowSettings>
+			<connectionOwner			domainname="gpatiban@communities.qld.gov.au"/>
+			<connectionReferences>
+				<connectionReference 	ForConnectionType="shared_commondataserviceforapps"		ConnectionReferenceName="hs_sharedcommondataserviceforapps_53ef3" />
+				<connectionReference 	ForConnectionType="shared_commondataservice" 			ConnectionReferenceName="hs_sharedcommondataservice_5a5a0" />
+				<connectionReference 	ForConnectionType="shared_sharepointonline" 			ConnectionReferenceName="hs_sharedsharepointonline_ff935" />
+				<connectionReference 	ForConnectionType="shared_onedriveforbusiness"			ConnectionReferenceName="hs_onedriveforbusinesscr"	/>
+			</connectionReferences>
+		</cloudFlowSettings>
+	</workflowSettings>
+	<documentTemplates exportFolderPath="..\Data\Document Templates\">
+		<fetchXmlFilter><![CDATA[
+			<filter type="and">
+			  <filter type="or">
+				<condition attribute="name" operator="like" value="%SCAN%" />
+				<condition attribute="name" operator="eq" value="Case Planning Discussion" />
+			  </filter>
+			</filter>
+		]]></fetchXmlFilter>
+	</documentTemplates>
+</settings>

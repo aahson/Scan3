@@ -1,4 +1,12 @@
 <entities >
+	<entity name="hs_formsubmissionpromptreferences" displayname="Form Submission Prompt References" etc="10831" primaryidfield="hs_formsubmissionpromptreferencesid" primarynamefield="hs_name" disableplugins="false">
+		<fields>
+			<field displayname="Form Submission Prompt References" name="hs_formsubmissionpromptreferencesid" type="guid" primaryKey="true" />
+			<field displayname="Name" name="hs_name" type="string" customfield="true" />
+			<field displayname="Prompt Text" name="hs_prompttext" type="string" customfield="true" />
+			<field displayname="Reference URL" name="hs_referenceurl" type="string" customfield="true" />
+		</fields>
+	</entity>
   <entity name="team" displayname="Team" etc="9" primaryidfield="teamid" primarynamefield="name" disableplugins="false">
     <fields>
       <field displayname="(Deprecated) Process Stage" name="stageid" type="guid" />

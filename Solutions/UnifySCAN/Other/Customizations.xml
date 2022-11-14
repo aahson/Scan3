@@ -40,6 +40,7 @@
   <AppModuleSiteMaps />
   <AppModules />
   <EntityDataProviders />
+  <CanvasApps />
   <connectionreferences>
     <connectionreference connectionreferencelogicalname="hs_onedriveforbusinesscr">
       <connectionreferencedisplayname>One Drive For Business SCAN</connectionreferencedisplayname>
@@ -61,6 +62,20 @@
       <connectionreferencedisplayname>Common Data Service (current environment) SCAN</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
       <description>Common Data Service (current environment) SCAN</description>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedexcelonlinebusiness_78879">
+      <connectionreferencedisplayname>Excel Online (Business) UnifySCAN-78879</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedoffice365_0d3ab">
+      <connectionreferencedisplayname>Office 365 Outlook UnifySCAN-0d3ab</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid>
       <iscustomizable>1</iscustomizable>
       <statecode>0</statecode>
       <statuscode>1</statuscode>

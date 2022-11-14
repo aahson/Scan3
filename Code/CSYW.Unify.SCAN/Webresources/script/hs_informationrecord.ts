@@ -4,11 +4,36 @@
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             this.LockApprovalFieldsForCSO(executionContext);
             this.SetPromptText(executionContext);
+            this.SetDefaultAgencyToDCSYW(executionContext);
             //OnChange events
             let hs_approve: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approve");
             hs_approve.addOnChange((e) => this.SetDCSYWApprover(e));
-        }
 
+            //User story #53787
+            let hs_submit: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_submitforapproval");
+            hs_submit.addOnChange((e) => this.SetDCSYWSubmitter(e));
+        }
+        /**
+        * On submit set DCSYW user to current user (User story #53787)
+        * @param executionContext
+        */
+        private static SetDCSYWSubmitter(executionContext) {
+            let formContext: Xrm.FormContext = executionContext.getFormContext();
+            let hs_submit: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_submitforapproval");
+            //Check value contains data
+            if (hs_submit.getValue()) {
+                let hs_submittinguser: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_submittinguser");
+                //Set to current user
+                let userSettings: Xrm.UserSettings = Xrm.Utility.getGlobalContext().userSettings;
+                let currentUserLookup = new Array();
+                currentUserLookup[0] = new Object();
+                currentUserLookup[0].id = userSettings.userId;
+                currentUserLookup[0].name = userSettings.userName;
+                currentUserLookup[0].entityType = "systemuser";
+                hs_submittinguser.setValue(currentUserLookup);
+            }
+
+        }
         /**
          * On Approve set DCSYW user to current user
          * Also, auto populate the ApprovedDate to today.
@@ -50,7 +75,8 @@
          */
         private static LockApprovalFieldsForCSO(executionContext) {
             var formContext = executionContext.getFormContext();
-            if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Child Safety Officer")) {
+            // #39196 excluding TL role  
+            if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Child Safety Officer") && !Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Team Leader")) {
                 formContext.getControl("hs_approve").setDisabled(true);
                 formContext.getControl("hs_returntosubmitter").setDisabled(true);
                 formContext.getControl("hs_approvalcomments").setDisabled(true);
@@ -91,5 +117,42 @@
             }
         }
 
+        /**
+         * See Bug 50507: Default Agency to DCSYW on create
+         * @param e 
+         */
+        private static SetDefaultAgencyToDCSYW(executionContext) {
+            let formContext: Xrm.FormContext = executionContext.getFormContext();
+            //Check form type is create
+            if (formContext.ui.getFormType() === 1) {
+                let hs_agency: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_agency");
+                let hs_submittinguser: Xrm.Controls.LookupControl = formContext.getControl("hs_submittinguser");
+
+                Xrm.WebApi.retrieveMultipleRecords("hs_parameter", "?$select=hs_value&$filter= (hs_key eq 'DCSYW_Organisation_Id')").then(
+                    function success(result) {
+                        if (result.entities.length > 0) {
+                            let agencyLookup = new Array();
+                            agencyLookup[0] = new Object();
+                            agencyLookup[0].id = result.entities[0].hs_value;
+                            agencyLookup[0].name = "Department of Child Safety, Youth and Women";
+                            agencyLookup[0].entityType = "account";
+                            hs_agency.setValue(agencyLookup);
+
+                            //Set to current user
+                            let userSettings: Xrm.UserSettings = Xrm.Utility.getGlobalContext().userSettings;
+                            let currentUserLookup = new Array();
+                            currentUserLookup[0] = new Object();
+                            currentUserLookup[0].id = userSettings.userId;
+                            currentUserLookup[0].name = userSettings.userName;
+                            currentUserLookup[0].entityType = "systemuser";
+                            hs_submittinguser.getAttribute().setValue(currentUserLookup);
+                        }
+                    },
+                    function (error) {
+                        console.log(error.message);
+                    }
+                );
+            }
+        }
     }
 }

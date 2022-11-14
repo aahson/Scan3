@@ -41,6 +41,18 @@ namespace CSYW.Unify.SCAN.Plugins
             return true;
         }
 
+        /// <summary>
+        /// Helper method to get the string value from a D365 entity attribute. 
+        /// </summary>
+        /// <param name="entity">The D365 entity object</param>
+        /// <param name="attributeName">The namne of the D365 attribute</param>
+        /// <param name="defaultValue">The default value to use if the attribute does not existing. Default is null</param>
+        /// <returns>The string value of the attribute. If the attribute does not exists then returns defaultValue</returns>
+        public static string GetAttrStringValue(Entity entity, string attributeName, string defaultValue = null)
+        {
+            return entity != null && attributeName != null && entity.Contains(attributeName) ? entity.GetAttributeValue<string>(attributeName) : defaultValue;
+        }
+
         public static EntityReference GetAttrEntityReferenceValue(Entity entity, string attributeName, EntityReference defaultValue = null)
         {
             return entity != null && attributeName != null && entity.Contains(attributeName) ? entity.GetAttributeValue<EntityReference>(attributeName) : defaultValue;

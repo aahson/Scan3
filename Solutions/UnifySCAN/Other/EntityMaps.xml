@@ -13,10 +13,6 @@
         <AttributeTarget>hs_familyname</AttributeTarget>
       </AttributeMap>
       <AttributeMap>
-        <AttributeSource>hs_referringagency</AttributeSource>
-        <AttributeTarget>hs_agency</AttributeTarget>
-      </AttributeMap>
-      <AttributeMap>
         <AttributeSource>hs_team</AttributeSource>
         <AttributeTarget>hs_team</AttributeTarget>
       </AttributeMap>

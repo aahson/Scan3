@@ -26,7 +26,7 @@
                       <cell id="{c8124c2c-b5b5-4a0c-b330-521416170c75}" showlabel="true" locklevel="0" labelid="{7ac541e2-c772-48f4-8b86-9f0a7cd1e45f}" ordinalvalue="10011" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{67532296-f167-48dd-8cea-1cef5810e783}" showlabel="true" locklevel="0" ordinalvalue="10012" solutionaction="Modified" />
+                      <cell id="{67532296-f167-48dd-8cea-1cef5810e783}" showlabel="true" locklevel="0" ordinalvalue="10011" solutionaction="Removed" />
                     </row>
                     <row>
                       <cell id="{b6e3ea26-5e05-e082-184c-7dee8c0915ac}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Added">
@@ -46,6 +46,10 @@
       <Navigation>
         <NavBar />
       </Navigation>
+      <events>
+        <event name="onchange" application="false" active="false" attribute="header_statuscode" solutionaction="Removed" />
+        <event name="onchange" application="false" active="false" attribute="hs_statusdetails" solutionaction="Removed" />
+      </events>
     </form>
     <LocalizedNames>
       <LocalizedName description="SCAN Team Referral Creation Form - Portal" languagecode="1033" />

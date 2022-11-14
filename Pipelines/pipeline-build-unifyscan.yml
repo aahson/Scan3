@@ -22,18 +22,6 @@ stages:
   - job: BuildSolution
     displayName: Build SCAN Solution
     steps:
-    # - powershell: |
-        # echo "Building Unify SCAN solution"
-        # $xml = [xml](Get-Content "$(solutionPath)\$(solutionName)\Other\Solution.xml")
-        # $solutionVersion = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version/text()').Value
-        # $solutionVersionFormatted = $solutionVersion.Replace('.', '_')
-        # $buildNumber = "DYN-SCAN-$solutionVersion-$(Build.BuildNumber)"
-        # echo "Build $buildNumber"
-        # Write-Host "##vso[task.setvariable variable=solutionVersionZip;]$solutionVersionFormatted"
-        # Write-Host "##vso[build.updatebuildnumber]$buildNumber"
-
-    
-
     - task: MSCRMToolInstaller@12
       displayName: 'INIT: Power DevOps Tool Installer'
 
@@ -92,24 +80,6 @@ stages:
           -DefaultWorkingDirectory $(System.DefaultWorkingDirectory)
           -coreToolsPath $(System.DefaultWorkingDirectory)/Pipelines/packages/Microsoft.CrmSdk.CoreTools.9.1.0.111\content\bin\coretools
 
-    # - task: PowerPlatformToolInstaller@0
-      # inputs:
-        # DefaultVersion: true
-
-    # - task: PowerPlatformPackSolution@0
-      # displayName: Pack Unmanaged Solution
-      # inputs:
-        # SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
-        # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_$(solutionVersionZip)_unmanaged.zip'
-        # SolutionType: Unmanaged
-
-    # - task: PowerPlatformPackSolution@0
-      # displayName: Pack Managed Solution
-      # inputs:
-        # SolutionSourceFolder: '$(solutionPath)/$(solutionName)'
-        # SolutionOutputFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)_managed.zip'
-        # SolutionType: Managed
-
     - task: ArchiveFiles@2
       displayName: 'Create SCAN specific reference data package'
       inputs:
@@ -118,29 +88,6 @@ stages:
        archiveType: 'zip'
        archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-ReferenceData.zip' 
        replaceExistingArchive: true
-
-
-    - task: NuGetCommand@2
-      displayName: 'NUGET: restore DataverseCmdlets packages'
-      inputs:
-        command: restore
-        restoreSolution: '$(System.DefaultWorkingDirectory)/Tools/DataverseCmdlets.sln'
-        
-    - task: MSBuild@1
-      displayName: 'BUILD: DataverseCmdlets'
-      inputs:
-        solution: '$(System.DefaultWorkingDirectory)/Tools/DataverseCmdlets.sln'
-        clean: true
-        createLogFile: true
-        logFileVerbosity: diagnostic
-        configuration: release
-        
-    - task: CopyFiles@2
-      displayName: 'COPY: DataverseCmdlets dll to ArtifactStagingDirectory'
-      inputs:
-        SourceFolder: '$(Build.SourcesDirectory)\Tools\DataverseCmdlets\bin\Release'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)\DataverseCmdlets'
-
 
     - task: CopyFiles@2
       displayName: 'COPY: DocumentTemplates to ArtifactStagingDirectory'
@@ -155,11 +102,47 @@ stages:
         Contents: 'optionset-value-removals.xml'
         TargetFolder: '$(Build.ArtifactStagingDirectory)'
 
-
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Solution Files'
       inputs:
         pathToPublish: '$(Build.ArtifactStagingDirectory)'
         artifactName: 'artifacts'
         
+- stage: 'Security'
+  displayName: 'Security Check'
+  jobs: 
+  - job: 'WhiteSource'
+    timeoutInMinutes: 10
+    steps:
+    - task: WhiteSource@21
+      inputs:
+        cwd: '$(System.DefaultWorkingDirectory)'
+        projectName: 'Unify Sandbox'
+      enabled: true
 
+- stage: 'SonarQube'
+  displayName: 'SonarQube Check'
+  jobs: 
+  - job: 'SonarQube'
+    timeoutInMinutes: 10
+    pool:
+      name: SonarQube - self hosted
+
+    steps:
+    - task: SonarQubePrepare@4
+      inputs:
+        SonarQube: 'SonarQube-Unify-integration-connection'
+        scannerMode: 'CLI'
+        configMode: 'manual'
+        cliProjectKey: 'Unify_unify-products-scan'
+        projectName: 'unify-products-scan'
+        cliSources: '.'
+      enabled: false
+
+    - task: SonarQubeAnalyze@4
+      enabled: false
+
+    - task: SonarQubePublish@4
+      inputs:
+        pollingTimeoutSec: '300'
+      enabled: false
