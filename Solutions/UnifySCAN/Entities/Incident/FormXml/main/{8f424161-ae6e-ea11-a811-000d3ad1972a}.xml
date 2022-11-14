@@ -62,14 +62,14 @@
                       <cell id="{ac56b5cb-8074-4b63-bd58-c4b9b57c9b97}" showlabel="true" locklevel="0" labelid="{053671b8-b083-457f-a6f8-8f551f381742}" visible="false" ordinalvalue="10022" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell locklevel="0" id="{d04adc53-7088-4202-985a-62db48873786}" ordinalvalue="20013" solutionaction="Added">
+                      <cell locklevel="0" id="{d04adc53-7088-4202-985a-62db48873786}" showlabel="false" ordinalvalue="20013" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
                       </cell>
                     </row>
                     <row>
-                      <cell locklevel="0" id="{a4c8fc53-664e-4963-8eda-b33d43d61bd8}" ordinalvalue="20015" solutionaction="Added">
+                      <cell locklevel="0" id="{a4c8fc53-664e-4963-8eda-b33d43d61bd8}" showlabel="false" ordinalvalue="20015" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -82,14 +82,14 @@
                         </labels>
                         <control id="hs_onbehalfof" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_onbehalfof" disabled="false" />
                       </cell>
-                      <cell locklevel="0" id="{d7d59d21-14b9-4a0a-80be-40e6263a895b}" ordinalvalue="20017" solutionaction="Added">
+                      <cell locklevel="0" id="{d7d59d21-14b9-4a0a-80be-40e6263a895b}" showlabel="false" ordinalvalue="20017" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
                       </cell>
                     </row>
                     <row>
-                      <cell locklevel="0" id="{b5fc2df6-8b3d-44bf-bf6e-5b0c29906f0e}" ordinalvalue="20019" solutionaction="Added">
+                      <cell locklevel="0" id="{b5fc2df6-8b3d-44bf-bf6e-5b0c29906f0e}" showlabel="false" ordinalvalue="20019" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -102,14 +102,14 @@
                         </labels>
                         <control id="hs_agencyreferencenumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_agencyreferencenumber" disabled="false" />
                       </cell>
-                      <cell locklevel="0" id="{d8c437c5-aea3-42fe-9947-ddc47dfd8417}" ordinalvalue="20021" solutionaction="Added">
+                      <cell locklevel="0" id="{d8c437c5-aea3-42fe-9947-ddc47dfd8417}" showlabel="false" ordinalvalue="20021" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
                       </cell>
                     </row>
                     <row>
-                      <cell locklevel="0" id="{13aba880-6282-4736-85e3-ca6091e3b3e3}" ordinalvalue="20023" solutionaction="Added">
+                      <cell locklevel="0" id="{13aba880-6282-4736-85e3-ca6091e3b3e3}" showlabel="false" ordinalvalue="20023" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -138,6 +138,18 @@
                   <labels>
                     <label description="CASE ACTIVITY" languagecode="1033" solutionaction="Modified" />
                   </labels>
+                  <rows>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{7d01d534-039c-43ba-b64c-fabfa50514d2}" rowspan="7" colspan="1" labelid="{35bc7f1d-1337-4100-b4c3-97acaef24884}" auto="false" ordinalvalue="10000">
+                        <control id="Subgrid_5" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{716b5d10-627d-9299-713e-6c0d734812dc}">
+                          <parameters>
+                            <ViewId solutionaction="Modified">{536E22AE-CED2-EA11-A813-000D3AD1972A}</ViewId>
+                            <ViewIds solutionaction="Modified">{FADC5E55-DB88-444D-B1CC-70B669A3FAFC},{536E22AE-CED2-EA11-A813-000D3AD1972A}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
                 </section>
               </sections>
             </column>
@@ -159,12 +171,15 @@
       <Navigation>
         <NavBar />
       </Navigation>
+      <events>
+        <event name="onchange" application="false" active="false" attribute="header_statuscode" solutionaction="Removed" />
+      </events>
     </form>
     <LocalizedNames>
       <LocalizedName description="SCAN Team Case Form - Portal" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
-      <Description description="SCAN Case Form for Unify" languagecode="1033" />
+      <Description description="SCAN Team Case Form - Portal" languagecode="1033" />
     </Descriptions>
   </systemform>
 </forms>
