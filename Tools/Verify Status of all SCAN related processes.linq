@@ -229,7 +229,7 @@ void Main()
 ("b5e3c47f-755e-ea11-a811-000d3acacf4a", "SCAN: Information to Provide", "Activated", "Business Rule"),
 ("53c55885-aa6d-ea11-a811-000d3ad1972a", "Set A&TSI Prompt", "Activated", "Business Rule"),
 ("31511352-300C-EB11-A813-000D3ACACF4A", "Set A&TSI Prompt", "Activated", "Business Rule"),  //GUID IN SIT?
-
+("0ee1fed6-a96c-49c8-a06a-9227c90caa72", "Attendance - Send Adhoc Confidentiality Acknowledgement", "Activated", "Workflow"),
 ("a0e24905-c471-ea11-a811-000d3acacf4a", "Set Absence Fields Required", "Activated", "Business Rule"),
 ("7198b4b8-aa6d-ea11-a811-000d3ad1972a", "Set Cultural Prompt", "Activated", "Business Rule"),
 ("cbbf102d-70da-e911-a812-000d3a794392", "Set Default Start Date", "Activated", "Business Rule"),
