@@ -28,6 +28,15 @@
           "name": "shared_commondataserviceforapps"
         }
       },
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
       "shared_office365_1": {
         "runtimeSource": "embedded",
         "connection": {
@@ -295,6 +304,90 @@
                             "name": "SuccessCount",
                             "value": 1
                           }
+                        },
+                        "Set_variable_-_reset": {
+                          "runAfter": {
+                            "Increment_variable": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "1abc9cfb-78d5-4544-b4a1-e105facf7602"
+                          },
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "External Identity",
+                            "value": "@variables('Empty Variable')"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Apply_to_each_3": [
+                          "Succeeded"
+                        ]
+                      },
+                      "expression": {
+                        "equals": [
+                          "@empty(variables('External Identity'))",
+                          true
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "2bbe1118-04d0-46f8-b7b8-621332d2ac88"
+                      },
+                      "type": "If",
+                      "description": "empty(first(outputs('List_rows')?['body/value'])?['contactid'])"
+                    },
+                    "Apply_to_each_3": {
+                      "foreach": "@outputs('List_rows')?['body/value']",
+                      "actions": {
+                        "List_rows_-_ADX_External_Identity": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "219f4690-8648-45b3-a6cb-4754bcec5240"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps_2",
+                              "operationId": "ListRecords",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "adx_externalidentities",
+                              "$select": "adx_contactid,adx_externalidentityid",
+                              "$filter": "_adx_contactid_value eq '@{items('Apply_to_each_3')?['contactid']}'"
+                            },
+                            "authentication": {
+                              "type": "Raw",
+                              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                            }
+                          }
+                        },
+                        "Apply_to_each_4": {
+                          "foreach": "@outputs('List_rows_-_ADX_External_Identity')?['body/value']",
+                          "actions": {
+                            "Set_variable": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "ce545cc8-bda3-4ed2-9e8f-f30948177a04"
+                              },
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "External Identity",
+                                "value": "@items('Apply_to_each_4')?['adx_externalidentityid']"
+                    }
+                            }
+                  },
+                          "runAfter": {
+                            "List_rows_-_ADX_External_Identity": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "c5f49559-d645-436e-afd2-126163ad5471"
+                          },
+                          "type": "Foreach"
                         }
                       },
                       "runAfter": {
@@ -302,16 +395,10 @@
                           "Succeeded"
                         ]
                       },
-                      "expression": {
-                        "equals": [
-                          "@empty(first(outputs('List_rows')?['body/value'])?['contactid'])",
-                          true
-                        ]
-                      },
                       "metadata": {
-                        "operationMetadataId": "2bbe1118-04d0-46f8-b7b8-621332d2ac88"
+                        "operationMetadataId": "3debc596-e8dc-4287-9bdc-1096ef98949a"
                       },
-                      "type": "If"
+                      "type": "Foreach"
                     }
                   },
                   "runAfter": {},
@@ -368,7 +455,7 @@
             }
           },
           "runAfter": {
-            "Set_variable_-_Document_Library_ID": [
+            "Initialize_variable_-_Empty_Variable": [
               "Succeeded"
             ]
           },
@@ -813,6 +900,44 @@
           "inputs": {
             "name": "BulkUserProvisioningDocumentLibraryID",
             "value": "@{body('Filter_Drives_Array_on_Document_Library')[0]['Id']}"
+          }
+        },
+        "Initialize_variable_-_External_Identity": {
+          "runAfter": {
+            "Set_variable_-_Document_Library_ID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "83cf192f-7a3f-448f-b141-b6973bf29bc8"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "External Identity",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Initialize_variable_-_Empty_Variable": {
+          "runAfter": {
+            "Initialize_variable_-_External_Identity": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "08a2842e-0e2f-4b82-aaec-d0c8d6b86108"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Empty Variable",
+                "type": "string"
+              }
+            ]
           }
         }
       }
