@@ -376,9 +376,9 @@
                               "inputs": {
                                 "name": "External Identity",
                                 "value": "@items('Apply_to_each_4')?['adx_externalidentityid']"
-                              }
+                    }
                             }
-                          },
+                  },
                           "runAfter": {
                             "List_rows_-_ADX_External_Identity": [
                               "Succeeded"
