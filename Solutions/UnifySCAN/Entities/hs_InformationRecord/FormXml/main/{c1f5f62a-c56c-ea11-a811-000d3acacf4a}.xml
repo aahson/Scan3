@@ -240,7 +240,9 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{c01cb21b-7ff9-4f71-9e94-bbac259d36d3}" showlabel="true" locklevel="1" ordinalvalue="10003" solutionaction="Modified" />
+                      <cell id="{c01cb21b-7ff9-4f71-9e94-bbac259d36d3}" showlabel="true" locklevel="1" ordinalvalue="10003" solutionaction="Modified">
+                        <control id="hs_approvingexternaluser" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_approvingexternaluser" disabled="true" uniqueid="{2cdea527-31b9-7beb-4635-4a4aea338a9b}" solutionaction="Modified" />
+                      </cell>
                     </row>
                     <row>
                       <cell id="{078c555c-6aad-45a1-8a6c-1f391da00753}" showlabel="true" locklevel="0" labelid="{c069abd6-137f-4fd4-b359-111a0cb369b9}" ordinalvalue="10005">
