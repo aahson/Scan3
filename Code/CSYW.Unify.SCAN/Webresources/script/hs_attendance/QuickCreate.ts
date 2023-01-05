@@ -67,6 +67,28 @@
 
         private static OpenQuickCreateForm(primaryControl, selectedControl, primaryEntityTypeName,firstPrimaryItemId) {
             var formContext = primaryControl;
+
+            /* #56984
+             * 
+             * In case the parent record is inactive, show error and block Quick Create form from opening
+             * 
+             */
+
+            if (formContext.getAttribute("statecode").getValue() == 1) {
+
+                var alertStrings = {
+                    confirmButtonLabel: "Ok",
+                    text: "Can not create attendance for inactive records.",
+                    title: "Error"
+                };
+                var alertOptions = { height: 120, width: 260 };
+                Xrm.Navigation.openAlertDialog(alertStrings, alertOptions).then(function (success) {
+                    console.log("Warning presented to user.");
+                }, function (error) {
+                    console.log("Parent record is inactive");
+                });
+                return false;
+            }
             var subGridName = selectedControl.getName();
             var entityFormOptions = {};
             entityFormOptions["entityName"] = "hs_attendance";
