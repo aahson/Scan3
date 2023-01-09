@@ -730,7 +730,15 @@
       <events>
         <event name="onload" application="false" active="false">
           <Handlers>
+            <Handler functionName="SectionVisibility" libraryName="hs_BusinessMeetingFields" handlerUniqueId="{1daaede4-1d32-cd7e-0eb6-93701a3b1e6a}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Removed" />
+            <Handler functionName="SectionVisibility" libraryName="hs_BusinessMeetingFields" handlerUniqueId="{12c4f8ee-c7aa-43b8-ae8d-8e674312d735}" enabled="false" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Added" />
             <Handler functionName="Unify.SCAN.AgendaItem.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{c8c02d71-4155-5cec-bc4c-c090b253c940}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="2" solutionaction="Added" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="hs_agendatype">
+          <Handlers>
+            <Handler functionName="SectionVisibility" libraryName="hs_BusinessMeetingFields" handlerUniqueId="{8ca88c59-6803-92e7-839d-eea674c9d6d2}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Removed" />
+            <Handler functionName="SectionVisibility" libraryName="hs_BusinessMeetingFields" handlerUniqueId="{5fc61814-efe4-4c26-aa7f-5fea56b8a5a6}" enabled="false" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Added" />
           </Handlers>
         </event>
         <event name="onrecordselect" application="false" active="false" relationship="" control="InternalAttendeeGrid" solutionaction="Added">
