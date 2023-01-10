@@ -9,6 +9,9 @@
       <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
         <row name="result" id="hs_outcomeid">
           <cell name="hs_outcometype" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_responsibleagencies" width="100" />
+          <cell name="hs_reviewdate" width="100" />
+          <cell name="hs_reviewmeeting" width="100" />
           <cell name="hs_outcomedetails" width="143" />
           <cell name="hs_team" width="132" />
         </row>
@@ -22,9 +25,12 @@
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
           <attribute name="hs_outcometype" />
-          <attribute name="hs_outcomeid" />
           <attribute name="hs_team" />
           <attribute name="hs_outcomedetails" />
+          <attribute name="hs_reviewmeeting" />
+          <attribute name="hs_reviewdate" />
+          <attribute name="hs_responsibleagencies" />
+          <attribute name="hs_outcomeid" />
         </entity>
       </fetch>
     </fetchxml>
