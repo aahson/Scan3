@@ -358,7 +358,7 @@
           },
           "type": "Foreach"
         },
-        "Sleep_for_5_days": {
+        "Sleep_for_6_days": {
           "runAfter": {},
           "metadata": {
             "operationMetadataId": "f4342baa-6735-40ee-a0a4-86c8fe3e217c"
@@ -366,13 +366,13 @@
           "type": "Wait",
           "inputs": {
             "until": {
-              "timestamp": "@{addDays(utcNow(), 5)}"
+              "timestamp": "@{addDays(utcNow(), 6)}"
             }
           }
         },
         "Get_Agenda_Item": {
           "runAfter": {
-            "Sleep_for_5_days": [
+            "Sleep_for_6_days": [
               "Succeeded"
             ]
           },
@@ -397,7 +397,8 @@
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }
