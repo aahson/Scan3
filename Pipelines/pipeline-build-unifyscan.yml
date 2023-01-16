@@ -105,35 +105,39 @@ stages:
         pathToPublish: '$(Build.ArtifactStagingDirectory)'
         artifactName: 'artifacts'
         
-- stage: 'Security'
-  displayName: 'Security Check'
+# DevSecOps
+# version 1.0.1
+# Do not edit the stages Security_Check_1 and Security_Check_2
+# Contact: acanigli@communities.qld.gov.au
+- stage: 'Security_Check_1'
+  displayName: 'Check Open Source APIs'
   jobs: 
-  - job: 'WhiteSource'
-    timeoutInMinutes: 10
+  - job: 'Mend_Bolt'
+    timeoutInMinutes: 20
     steps:
     - task: WhiteSource@21
       inputs:
         cwd: '$(System.DefaultWorkingDirectory)'
-        projectName: 'Unify Sandbox'
+        projectName: 'Unify'
       enabled: true
   dependsOn: []
   
-- stage: 'SonarQube'
-  displayName: 'SonarQube Check'
+- stage: 'Security_Check_2'
+  displayName: 'Check Code Quality'
   jobs: 
   - job: 'SonarQube'
-    timeoutInMinutes: 10
+    timeoutInMinutes: 20
     pool:
       name: SonarQube - self hosted
 
     steps:
     - task: SonarQubePrepare@4
       inputs:
-        SonarQube: 'SonarQube-Unify-integration-connection'
+        SonarQube: '$(SonarQubeName)'
         scannerMode: 'CLI'
         configMode: 'manual'
-        cliProjectKey: 'Unify_unify-products-scan'
-        projectName: 'unify-products-scan'
+        cliProjectKey: '$(SonarQubeKey)'
+        projectName: '$(SonarQubeProject)'
         cliSources: '.'
       enabled: true
 
