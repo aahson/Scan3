@@ -101,7 +101,7 @@
         },
         "Set_Email_Regarding_variable": {
           "runAfter": {
-            "Declare_Email_Template_ID_variable": [
+            "Declare_Mail_Merge_variable": [
               "Succeeded"
             ]
           },
@@ -247,6 +247,50 @@
                 "name": "Email To",
                 "value": "@outputs('Remove_duplicates_from_email_list')"
               }
+            },
+            "Append_to_array_variable": {
+              "runAfter": {
+                "Set_Email_To": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "a5b681f9-722e-4cbe-a53a-2659197b63d2"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": {
+                  "token": "#CaseRecordUrl#",
+                  "type": "RecordUrlCRM",
+                  "id": "incidents(@{triggerOutputs()?['body/incidentid']})",
+                  "valStr": "@{triggerOutputs()?['body/title']}"
+                }
+              }
+            },
+            "Mail_Merge_for_CRM": {
+              "runAfter": {
+                "Append_to_array_variable": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1781c810-3a2b-4035-af76-899f0e4dcc1d"
+              },
+              "type": "Compose",
+              "inputs": "@concat('{ \"tokens\": [', string(join(variables('Mail Merge'), ', ')), '] }')"
+            },
+            "Mail_Merge_for_Portal": {
+              "runAfter": {
+                "Mail_Merge_for_CRM": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "beb10b16-b8c1-4c03-96f0-b555925204ce"
+              },
+              "type": "Compose",
+              "inputs": "@replace(outputs('Mail_Merge_for_CRM'), '\"RecordUrlCRM\"', '\"EditRecordUrlPortal\"')"
             }
           },
           "runAfter": {
@@ -292,7 +336,7 @@
             },
             "Send_email": {
               "runAfter": {
-                "ToRecipient": [
+                "MailMerge": [
                   "Succeeded"
                 ]
               },
@@ -312,10 +356,24 @@
                   "item/Sender": "@variables('Email Sender')",
                   "item/ToRecipient": "@outputs('ToRecipient')",
                   "item/Regarding": "@variables('Email Regarding')",
+                  "item/MailMerge": "@if(equals(variables('Email Template ID'),variables('Returned Email Template ID')),outputs('MailMerge'),'')",
                   "item/UseSharedMailbox": true
                 },
                 "authentication": "@parameters('$authentication')"
               }
+            },
+            "MailMerge": {
+              "runAfter": {
+                "ToRecipient": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "952df738-6413-4246-8068-de49221e1f60"
+              },
+              "type": "Compose",
+              "inputs": "@if(startsWith(outputs('ToRecipient'), 'systemusers('), outputs('Mail_Merge_for_CRM'), outputs('Mail_Merge_for_Portal'))",
+              "description": "If the To Recipient is user then use the Mail Merge for CRM else use the Mail Merge for Portal"
             }
           },
           "runAfter": {
@@ -415,10 +473,31 @@
           },
           "type": "If",
           "description": "If Case status is Approved"
+        },
+        "Declare_Mail_Merge_variable": {
+          "runAfter": {
+            "Declare_Email_Template_ID_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "804e19d1-9058-4ff3-8ffb-457a03e74b11"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Mail Merge",
+                "type": "array",
+                "value": []
+              }
+            ]
+          }
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }
