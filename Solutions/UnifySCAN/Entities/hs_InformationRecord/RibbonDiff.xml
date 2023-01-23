@@ -19,6 +19,7 @@
         <DisplayRule Id="Mscrm.AppendSelected" />
         <DisplayRule Id="Mscrm.CanWriteSelected" />
         <DisplayRule Id="hs.hs_informationrecord.HideOnCase.DisplayRule" />
+        <DisplayRule Id="hs.hs_informationrecord.HideAddExistingInAgendaItem" />
       </DisplayRules>
       <Actions>
         <JavaScriptFunction FunctionName="XrmCore.Commands.AddFromSubGrid.addExistingFromSubGridStandard" Library="$webresource:Main_system_library.js">
@@ -55,6 +56,9 @@
   <RuleDefinitions>
     <TabDisplayRules />
     <DisplayRules>
+      <DisplayRule Id="hs.hs_informationrecord.HideAddExistingInAgendaItem">
+        <EntityRule EntityName="hs_agendaitem" AppliesTo="PrimaryEntity" Context="SubGridStandard" Default="false" InvertResult="true" />
+      </DisplayRule>
       <DisplayRule Id="hs.hs_informationrecord.HideOnCase.DisplayRule">
         <FormEntityContextRule EntityName="incident" Default="true" InvertResult="true" />
       </DisplayRule>
