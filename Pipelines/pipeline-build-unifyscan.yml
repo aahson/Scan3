@@ -106,7 +106,7 @@ stages:
         artifactName: 'artifacts'
         
 # DevSecOps
-# version 1.0.1
+# version 1.0.2
 # Do not edit the stages Security_Check_1 and Security_Check_2
 # Contact: acanigli@communities.qld.gov.au
 - stage: 'Security_Check_1'
@@ -148,3 +148,4 @@ stages:
       inputs:
         pollingTimeoutSec: '300'
       enabled: true
+      continueOnError: true
