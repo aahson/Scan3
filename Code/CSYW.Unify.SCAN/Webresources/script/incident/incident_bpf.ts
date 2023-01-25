@@ -14,6 +14,7 @@ namespace Unify.SCAN.Incident {
              */
             formContext.data.process.addOnStageSelected(BPF.StageSelectedEvent);
             formContext.data.process.addOnPreStageChange(BPF.PreStageChangeEvent);
+            formContext.data.process.addOnStageChange(BPF.OnStageChangeEvent);
             //Field on change events of BPF
             let header_process_hs_caseacceptance: Xrm.Controls.OptionSetControl = formContext.getControl('header_process_hs_caseacceptance');
             if (header_process_hs_caseacceptance !== null && header_process_hs_caseacceptance !== undefined) {
@@ -23,6 +24,8 @@ namespace Unify.SCAN.Incident {
 
             BPF.LockApprovalFieldsForCSO(executionContext);
             BPF.LockAcceptanceFieldsForSTL(executionContext);
+            BPF.SetBPFFieldsStatus(executionContext);
+        
         }
 
         /**
@@ -110,6 +113,7 @@ namespace Unify.SCAN.Incident {
          * @param executionContext
          */
         private static StageSelectedEvent(executionContext) {
+
             let formContext: Xrm.FormContext = executionContext.getFormContext();
 
             let selectedStage = executionContext.getEventArgs().getStage();
@@ -124,6 +128,7 @@ namespace Unify.SCAN.Incident {
 
             let hs_submitforapproval: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_submitforapproval");
             hs_submitforapproval.addOnChange((e) => BPF.HandleSubmitForApprovalFieldChange(executionContext));
+
         }
 
         /**
@@ -157,6 +162,101 @@ namespace Unify.SCAN.Incident {
             BPF.SetBooleanFieldValue('header_process_hs_submitforapproval', !!submitForApproval, formContext);
         }
 
+
+       /**
+      * See 59712
+      * This function disable fieldss of BPF stages that are Inactive
+      * @param executionContext
+      */
+        private static DisableInactiveStages(executionContext) {
+
+            var formContext = executionContext.getFormContext();
+            var activeProcess = formContext.data.process.getActiveProcess();
+            if (activeProcess !== null) {
+                var stageCollection = activeProcess.getStages();
+                var activeStage = formContext.data.process.getActiveStage();
+                var activeStageName = activeStage.getName();
+                if (stageCollection !== null) {
+                    stageCollection.forEach(function (stage, stageIndex) {
+
+                        if (stage.getName() !== activeStageName) {
+                            var stepsCollection = stage.getSteps();
+                            stepsCollection.forEach(function (step, stepIndex) {
+                            var attributeName = step.getAttribute();
+                            if (attributeName != "" || attributeName != null) {
+
+                                BPF.FindAllControlsForAttributeAndSetState(formContext,attributeName, true);
+                                   
+                                }
+                            });
+                        }
+                    });
+                }
+            }
+
+        }
+
+
+        /**
+         * See 59712
+        * Finds all repeated controls for an attribute. All repeated fields will have the same locked or unlocked stage of the 
+        * currently Active Stage
+        * @param executionContext
+        */
+
+        private static FindAllControlsForAttributeAndSetState(formContext, attributeName, lockingFlag) {
+
+            var controlIndex = 0; var bpfField;
+            bpfField = formContext.getControl("header_process_" + attributeName);
+            //Go through all instances of the same field repeated fields in the BPF
+            while (bpfField !== null) {
+
+                if (bpfField !== null) {
+                    bpfField.setDisabled(true);
+                }
+                controlIndex++;
+                bpfField = formContext.getControl("header_process_" + attributeName + "_" + controlIndex);
+            }
+
+
+        }
+
+        /**
+         * See 59712
+        * Locks down BPF fields of Inactive Stages and after that enable fields of Active Stage. The reason of this sequence
+        * is that some fields are duplicated in multiple stages of BPF e.g. Cancel Referral, Status Detail etc. and all of the 
+        * repeated fields will have the same locked or unlocked stage of the currently Active Stage
+        * @param executionContext
+        */
+        private static SetBPFFieldsStatus(executionContext) {
+        
+            //First disable fields in all currently inactive stages. Duplicate fields also in Active stage will be disabled
+            var lockingStatus = true;
+            BPF.DisableInactiveStages(executionContext);
+
+            //Enablle fields in currently active stage. Duplicate fields in Inactive stage will be enabled
+            var formContext = executionContext.getFormContext();
+            var activeStage = formContext.data.process.getActiveStage();
+            var stepsCollection = activeStage.getSteps();
+        
+            stepsCollection.forEach(function (step, stepIndex) {
+
+                var attributeName = step.getAttribute();
+                if (attributeName != "" || attributeName != null) {
+
+                    BPF.FindAllControlsForAttributeAndSetState(formContext, attributeName, false);
+
+                }
+            });
+        }
+
+        /*
+         */
+        private static OnStageChangeEvent(executionContext) {
+
+            BPF.SetBPFFieldsStatus(executionContext);  
+           
+        }
 
         /**
          * Set the default view to be used in the 'Case - SCAN Team Case Form' fom
@@ -215,12 +315,14 @@ namespace Unify.SCAN.Incident {
         */
         private static LockApprovalFieldsForCSO(executionContext) {
             var formContext = executionContext.getFormContext();
+           
             // #55806 SCAN - CSO should not be able to approve a referral (INC200514857)
             if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Administrator") ||
                 Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Coordinator") ||
                 Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Team Leader")) {
+                
                 formContext.getControl("header_process_hs_approve").setDisabled(false);
-                formContext.getControl("hs_approve").setDisabled(false);
+                formContext.getControl("hs_approve").setDisabled(true);
             } else {
                 formContext.getControl("header_process_hs_approve").setDisabled(true);
                 formContext.getControl("hs_approve").setDisabled(true);
@@ -232,11 +334,12 @@ namespace Unify.SCAN.Incident {
          * @param executionContext
          */
         private static LockAcceptanceFieldsForSTL(executionContext) {
+           
             var formContext = executionContext.getFormContext();
             // 55808 SCAN - STL should not be able to Acceptance a referral (INC200514857)
             if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Administrator") || Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Coordinator")) {
                 formContext.getControl("header_process_hs_caseacceptance").setDisabled(false);
-                formContext.getControl("hs_caseacceptance").setDisabled(false);
+                formContext.getControl("hs_caseacceptance").setDisabled(true);
             } else {
                 formContext.getControl("header_process_hs_caseacceptance").setDisabled(true);
                 formContext.getControl("hs_caseacceptance").setDisabled(true);
