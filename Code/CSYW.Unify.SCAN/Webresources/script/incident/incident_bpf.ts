@@ -118,6 +118,7 @@ namespace Unify.SCAN.Incident {
 
             let selectedStage = executionContext.getEventArgs().getStage();
             let selectedStageName = !!selectedStage ? selectedStage.getName() : '';
+           
             if (!selectedStageName || selectedStageName.indexOf('New Referral') < 0) {
                 return;
             }
@@ -128,6 +129,8 @@ namespace Unify.SCAN.Incident {
 
             let hs_submitforapproval: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_submitforapproval");
             hs_submitforapproval.addOnChange((e) => BPF.HandleSubmitForApprovalFieldChange(executionContext));
+
+           
 
         }
 
@@ -162,7 +165,58 @@ namespace Unify.SCAN.Incident {
             BPF.SetBooleanFieldValue('header_process_hs_submitforapproval', !!submitForApproval, formContext);
         }
 
+        /*
+         * See 45260 Blocking user from going back to a previous stage
+         * Index the stages in sequence they appear in BPF. Then by catching the pre-event of stage change check the index of both stages to
+         * disallow going back to a previous stage 
+         */
 
+        private static BlockFromGoingToAPreviousStage(executionContext) {
+            
+            var formContext = executionContext.getFormContext();
+            var activeProcess = formContext.data.process.getActiveProcess();
+            var processStages = [];
+            if (activeProcess !== null) {//create an index of stages in sequence per the BPF and populate an array
+                var stageCollection = activeProcess.getStages();
+                var activeStage = formContext.data.process.getActiveStage();
+                var activeStageName = activeStage.getName();
+                if (stageCollection !== null) {
+                    stageCollection.forEach(function (stage, stageIndex) {
+
+                        processStages[stageIndex] = stage.getName();
+                        
+                    });
+                }
+                //get the stage user is trying to switch to and the active stage
+                var selectedStage = executionContext.getEventArgs().getStage();
+                var selectedStageName = selectedStage.getName();
+                var activeStageIndex = processStages.indexOf(activeStageName);
+                var selectedStageIndex = processStages.indexOf(selectedStageName);
+
+                //In case user is going down the index, raise an error and block transition
+                if (activeStageIndex !== -1 && selectedStageIndex !== -1) {
+                    if (activeStageIndex > selectedStageIndex) {//Backward                    
+                        executionContext.getEventArgs().preventDefault();
+                        var alertStrings = {
+                            confirmButtonLabel: "Ok",
+                            text: 'Sorry, it is not possible to go back to a previous stage.',
+                            title: "Error"
+                        };
+                        var alertOptions = { height: 120, width: 260 };
+                        Xrm.Navigation.openAlertDialog(alertStrings, alertOptions).then(function (success) {
+                            console.log("Error presented to user trying to go back to a previous stage on the BPF.");
+                        }, function (error) {
+                            console.log("Error occured trying to stop user from going back to a previous stage on the BPF.");
+                        });
+                        
+
+                    }
+                }
+
+            }
+
+        }
+         
        /**
       * See 59712
       * This function disable fieldss of BPF stages that are Inactive
@@ -181,11 +235,12 @@ namespace Unify.SCAN.Incident {
 
                         if (stage.getName() !== activeStageName) {
                             var stepsCollection = stage.getSteps();
+
                             stepsCollection.forEach(function (step, stepIndex) {
                             var attributeName = step.getAttribute();
                             if (attributeName != "" || attributeName != null) {
 
-                                BPF.FindAllControlsForAttributeAndSetState(formContext,attributeName, true);
+                                BPF.FindAllControlsInProcesForAttributeAndSetState(formContext,attributeName, true);
                                    
                                 }
                             });
@@ -204,15 +259,16 @@ namespace Unify.SCAN.Incident {
         * @param executionContext
         */
 
-        private static FindAllControlsForAttributeAndSetState(formContext, attributeName, lockingFlag) {
+        private static FindAllControlsInProcesForAttributeAndSetState(formContext, attributeName, lockingFlag) {
 
             var controlIndex = 0; var bpfField;
             bpfField = formContext.getControl("header_process_" + attributeName);
             //Go through all instances of the same field repeated fields in the BPF
+          //  debugger;
             while (bpfField !== null) {
 
                 if (bpfField !== null) {
-                    bpfField.setDisabled(true);
+                    bpfField.setDisabled(lockingFlag);
                 }
                 controlIndex++;
                 bpfField = formContext.getControl("header_process_" + attributeName + "_" + controlIndex);
@@ -229,7 +285,8 @@ namespace Unify.SCAN.Incident {
         * @param executionContext
         */
         private static SetBPFFieldsStatus(executionContext) {
-        
+
+           
             //First disable fields in all currently inactive stages. Duplicate fields also in Active stage will be disabled
             var lockingStatus = true;
             BPF.DisableInactiveStages(executionContext);
@@ -238,18 +295,18 @@ namespace Unify.SCAN.Incident {
             var formContext = executionContext.getFormContext();
             var activeStage = formContext.data.process.getActiveStage();
             var stepsCollection = activeStage.getSteps();
-        
+
             stepsCollection.forEach(function (step, stepIndex) {
 
                 var attributeName = step.getAttribute();
                 if (attributeName != "" || attributeName != null) {
 
-                    BPF.FindAllControlsForAttributeAndSetState(formContext, attributeName, false);
+                    BPF.FindAllControlsInProcesForAttributeAndSetState(formContext, attributeName, false);
 
                 }
             });
         }
-
+        
         /*
          */
         private static OnStageChangeEvent(executionContext) {
@@ -284,7 +341,7 @@ namespace Unify.SCAN.Incident {
          */
         private static PreStageChangeEvent(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
-
+            BPF.BlockFromGoingToAPreviousStage(executionContext);
             // Check this is the 'New Referral' stage
             let selectedStage = executionContext.getEventArgs().getStage();
             let selectedStageName = !!selectedStage ? selectedStage.getName() : '';
@@ -308,12 +365,14 @@ namespace Unify.SCAN.Incident {
                 // Both cancel and submit are No. Prevent moving on
                 executionContext.getEventArgs().preventDefault();
             }
+            
         }
         /**
         * Runs on form load and locks down approval fields for Child Safety Officer
         * @param executionContext
         */
         private static LockApprovalFieldsForCSO(executionContext) {
+            
             var formContext = executionContext.getFormContext();
            
             // #55806 SCAN - CSO should not be able to approve a referral (INC200514857)
@@ -334,7 +393,8 @@ namespace Unify.SCAN.Incident {
          * @param executionContext
          */
         private static LockAcceptanceFieldsForSTL(executionContext) {
-           
+
+          
             var formContext = executionContext.getFormContext();
             // 55808 SCAN - STL should not be able to Acceptance a referral (INC200514857)
             if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Administrator") || Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Coordinator")) {
