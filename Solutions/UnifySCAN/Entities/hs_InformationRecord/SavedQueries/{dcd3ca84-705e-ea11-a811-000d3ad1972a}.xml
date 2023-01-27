@@ -32,10 +32,10 @@
               <value>2</value>
             </condition>
           </filter>
-          <link-entity name="account" from="accountid" to="hs_agency" visible="false" link-type="outer" alias="a_c452da1748fb4db788d572a3a6023180">
+          <link-entity name="account" from="accountid" to="hs_agency" link-type="inner" alias="a_c452da1748fb4db788d572a3a6023180" visible="false">
             <attribute name="hs_organisationabbreviation" />
           </link-entity>
-          <link-entity alias="a_f35b98602e4546d68485177a5358a3cb" name="hs_agendaitem" to="hs_agendaitem" from="hs_agendaitemid" link-type="outer" visible="false">
+          <link-entity alias="a_f35b98602e4546d68485177a5358a3cb" name="hs_agendaitem" to="hs_agendaitem" from="hs_agendaitemid" link-type="inner" visible="false">
             <attribute name="hs_meetingsessiondate" />
           </link-entity>
           <attribute name="hs_informationtoprovide" />
