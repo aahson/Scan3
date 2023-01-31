@@ -74,6 +74,7 @@
     <Content Include="images\hs_add_icon.svg" />
     <Content Include="rollup.config.js" />
     <Content Include="Web.config" />
+    <TypeScriptCompile Include="script\Common\FilterOutcomesByAgendaType.ts" />
     <TypeScriptCompile Include="script\Common\Helpers.ts" />
     <TypeScriptCompile Include="script\Common\FilterPersonsByAgency.ts" />
     <TypeScriptCompile Include="script\hs_informationrecord.ts" />
