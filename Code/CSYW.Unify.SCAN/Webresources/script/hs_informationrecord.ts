@@ -12,6 +12,11 @@
             //User story #53787
             let hs_submit: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_submitforapproval");
             hs_submit.addOnChange((e) => this.SetDCSYWSubmitter(e));
+
+            //User Story #63567
+            let hs_requeststakeholders: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_requestfurtherinvitedstakeholders");
+            hs_requeststakeholders.addOnChange((e) => this.ShowHideContributingStakeholdersGird(e));
+            this.ShowHideContributingStakeholdersGird(executionContext);
         }
         /**
         * On submit set DCSYW user to current user (User story #53787)
@@ -152,6 +157,28 @@
                         console.log(error.message);
                     }
                 );
+            }
+        }
+
+        /**
+        * SCAN - (Requested Stakeholder) - Hide [Information Form] 'Requested Invited Stakeholder' 
+        * information until 'yes' is selected (US #63567)
+        * @param executionContext
+        */
+
+        private static ShowHideContributingStakeholdersGird(executionContext) {
+            var formContext = executionContext.getFormContext();
+            let invitiedstakeholders = (formContext.getAttribute("hs_requestfurtherinvitedstakeholders") != null) ?
+                formContext.getAttribute("hs_requestfurtherinvitedstakeholders").getValue() : null;
+
+            let stakeholderssubgrid = formContext.getControl("subgrid_contributing_stakeholders")
+            if (stakeholderssubgrid != null) {
+                if (invitiedstakeholders === true) {
+                    stakeholderssubgrid.setVisible(true);
+                }
+                else {
+                    stakeholderssubgrid.setVisible(false);
+                }
             }
         }
     }
