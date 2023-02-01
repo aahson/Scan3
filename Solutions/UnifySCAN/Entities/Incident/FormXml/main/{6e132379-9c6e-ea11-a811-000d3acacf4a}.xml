@@ -68,7 +68,7 @@
                       <cell id="{343ebc6d-597a-4908-b8f5-02d5321bf575}" showlabel="true" locklevel="0" labelid="{099cd679-40d7-42e8-8a06-443c28cb3b0c}" ordinalvalue="20009" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{c8124c2c-b5b5-4a0c-b330-521416170c75}" showlabel="true" locklevel="0" labelid="{8efde2e6-3fa3-40f5-ab69-780eea13e50e}" ordinalvalue="20013" solutionaction="Modified" />
+                      <cell id="{c8124c2c-b5b5-4a0c-b330-521416170c75}" showlabel="true" locklevel="0" labelid="{8efde2e6-3fa3-40f5-ab69-780eea13e50e}" ordinalvalue="10014" solutionaction="Removed" />
                     </row>
                     <row>
                       <cell id="{910d54d8-57de-41a7-b924-b2c12877ea8b}" locklevel="0" ordinalvalue="20011" solutionaction="Modified" />
