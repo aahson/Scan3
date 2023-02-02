@@ -2,7 +2,7 @@
     export class InformationRecord {
         public static OnLoad(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
-            this.LockApprovalFieldsForCSO(executionContext);
+            this.LockApprovalFields(executionContext);
             this.SetPromptText(executionContext);
             this.SetDefaultAgencyToDCSYW(executionContext);
             //OnChange events
@@ -68,33 +68,39 @@
                 if (!dateEl) return;
                 dateEl.removeAttribute('disabled');
             }
-            else
-            {
+            else {
                 formContext.getAttribute("hs_approveddate").setValue(null);
             }
         }
 
         /**
          * Runs on form load and locks down approval fields for Child Safety Officer
+         * 
+         * 65609 - Updated function name to make it generic as approver field is locked for all
          * @param executionContext
          */
-        private static LockApprovalFieldsForCSO(executionContext) {
+        private static LockApprovalFields(executionContext) {
             var formContext = executionContext.getFormContext();
+
+            /*See #65609
+             * Lock Agency Approver for CRM users ONLY not portal
+             */
+            formContext.getControl("hs_approvingexternaluser").setDisabled(true);
             // #39196 excluding TL role  
             if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Child Safety Officer") && !Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Team Leader")) {
                 formContext.getControl("hs_approve").setDisabled(true);
                 formContext.getControl("hs_returntosubmitter").setDisabled(true);
                 formContext.getControl("hs_approvalcomments").setDisabled(true);
-                formContext.getControl("hs_approvingexternaluser").setDisabled(true);
+
                 formContext.getControl("hs_approveddate").setDisabled(true);
-            }            
+            }
         }
 
         private static SetPromptText(executionContext) {
             var formContext = executionContext.getFormContext();
             var formType = formContext.ui.getFormType();
             //If formtype is Create, set information related fields on form     
-            if (formType === 1) {                
+            if (formType === 1) {
                 var CI = "Cultural Information";
                 var ISP = "Information Summary Prompt";
                 var IS = "Invited Stakeholders";
@@ -102,7 +108,7 @@
                     function success(result) {
                         for (var i = 0; i < result.entities.length; i++) {
                             var hs_name = result.entities[i].hs_name;
-                            var hs_prompttext = result.entities[i].hs_prompttext;                            
+                            var hs_prompttext = result.entities[i].hs_prompttext;
                             if (hs_name == CI) {
                                 formContext.getAttribute("hs_culturalprompttext").setValue(hs_prompttext);
                             }
@@ -112,13 +118,13 @@
                             else if (hs_name == IS) {
                                 formContext.getAttribute("hs_stakeholderprompttext").setValue(hs_prompttext);
                             }
-                        }                        
+                        }
                     },
                     function (error) {
-                        console.log(error.message);                        
+                        console.log(error.message);
                     }
                 );
-                
+
             }
         }
 
