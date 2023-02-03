@@ -170,7 +170,7 @@ namespace Unify.SCAN.Incident {
          * Index the stages in sequence they appear in BPF. Then by catching the pre-event of stage change check the index of both stages to
          * disallow going back to a previous stage 
          */
-
+/*
         private static BlockFromGoingToAPreviousStage(executionContext) {
             
             var formContext = executionContext.getFormContext();
@@ -216,6 +216,7 @@ namespace Unify.SCAN.Incident {
             }
 
         }
+        */
          
        /**
       * See 59712
@@ -341,7 +342,7 @@ namespace Unify.SCAN.Incident {
          */
         private static PreStageChangeEvent(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
-            BPF.BlockFromGoingToAPreviousStage(executionContext);
+          //  BPF.BlockFromGoingToAPreviousStage(executionContext);
             // Check this is the 'New Referral' stage
             let selectedStage = executionContext.getEventArgs().getStage();
             let selectedStageName = !!selectedStage ? selectedStage.getName() : '';
