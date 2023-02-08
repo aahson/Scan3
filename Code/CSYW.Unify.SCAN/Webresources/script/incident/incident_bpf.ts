@@ -373,19 +373,25 @@ namespace Unify.SCAN.Incident {
         * @param executionContext
         */
         private static LockApprovalFieldsForCSO(executionContext) {
-            
+
             var formContext = executionContext.getFormContext();
-           
+            let headerControl = formContext.getControl("header_process_hs_approve");
+            let approveControl = formContext.getControl("hs_approve");
+            debugger;
             // #55806 SCAN - CSO should not be able to approve a referral (INC200514857)
             if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Administrator") ||
                 Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Coordinator") ||
                 Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Team Leader")) {
-                
-                formContext.getControl("header_process_hs_approve").setDisabled(false);
-                formContext.getControl("hs_approve").setDisabled(true);
+
+                if (headerControl !== null) {
+                    headerControl.setDisabled(false);
+                }
+                approveControl.setDisabled(true);
             } else {
-                formContext.getControl("header_process_hs_approve").setDisabled(true);
-                formContext.getControl("hs_approve").setDisabled(true);
+                if (headerControl !== null) {
+                    headerControl.setDisabled(true);
+                }
+                approveControl.setDisabled(true);
             }
         }
 
@@ -395,17 +401,23 @@ namespace Unify.SCAN.Incident {
          */
         private static LockAcceptanceFieldsForSTL(executionContext) {
 
-          
             var formContext = executionContext.getFormContext();
+            let headerControl = formContext.getControl("hheader_process_hs_caseacceptance");
+            let acceptanceControl = formContext.getControl("hs_caseacceptance");
             // 55808 SCAN - STL should not be able to Acceptance a referral (INC200514857)
             if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Administrator") || Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Coordinator")) {
-                formContext.getControl("header_process_hs_caseacceptance").setDisabled(false);
-                formContext.getControl("hs_caseacceptance").setDisabled(true);
+                if (headerControl !== null) {
+                    headerControl.setDisabled(false);
+                }
+                acceptanceControl.setDisabled(true);
             } else {
-                formContext.getControl("header_process_hs_caseacceptance").setDisabled(true);
-                formContext.getControl("hs_caseacceptance").setDisabled(true);
+                if (headerControl !== null) {
+                    headerControl.setDisabled(true);
+                }
+                acceptanceControl.setDisabled(true);
 
             }
         }
+    
     }
 }
