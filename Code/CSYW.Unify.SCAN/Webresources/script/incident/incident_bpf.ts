@@ -287,8 +287,6 @@ namespace Unify.SCAN.Incident {
         */
         private static SetBPFFieldsStatus(executionContext) {
 
-            debugger;
-
             //First disable fields in all currently inactive stages. Duplicate fields also in Active stage will be disabled
             var lockingStatus = true;
             BPF.DisableInactiveStages(executionContext);
