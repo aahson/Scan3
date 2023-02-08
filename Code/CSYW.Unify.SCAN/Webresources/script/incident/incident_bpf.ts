@@ -403,7 +403,7 @@ namespace Unify.SCAN.Incident {
         private static LockAcceptanceFieldsForSTL(executionContext) {
 
             var formContext = executionContext.getFormContext();
-            let headerControl = formContext.getControl("hheader_process_hs_caseacceptance");
+            let headerControl = formContext.getControl("header_process_hs_caseacceptance");
             let acceptanceControl = formContext.getControl("hs_caseacceptance");
             // 55808 SCAN - STL should not be able to Acceptance a referral (INC200514857)
             if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Administrator") || Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Coordinator")) {
