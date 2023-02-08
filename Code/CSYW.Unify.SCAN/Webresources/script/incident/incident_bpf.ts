@@ -287,7 +287,8 @@ namespace Unify.SCAN.Incident {
         */
         private static SetBPFFieldsStatus(executionContext) {
 
-           
+            debugger;
+
             //First disable fields in all currently inactive stages. Duplicate fields also in Active stage will be disabled
             var lockingStatus = true;
             BPF.DisableInactiveStages(executionContext);
@@ -295,17 +296,19 @@ namespace Unify.SCAN.Incident {
             //Enablle fields in currently active stage. Duplicate fields in Inactive stage will be enabled
             var formContext = executionContext.getFormContext();
             var activeStage = formContext.data.process.getActiveStage();
-            var stepsCollection = activeStage.getSteps();
+            if (activeStage !== null) {
+                var stepsCollection = activeStage.getSteps();
 
-            stepsCollection.forEach(function (step, stepIndex) {
+                stepsCollection.forEach(function (step, stepIndex) {
 
-                var attributeName = step.getAttribute();
-                if (attributeName != "" || attributeName != null) {
+                    var attributeName = step.getAttribute();
+                    if (attributeName != "" || attributeName != null) {
 
-                    BPF.FindAllControlsInProcesForAttributeAndSetState(formContext, attributeName, false);
+                        BPF.FindAllControlsInProcesForAttributeAndSetState(formContext, attributeName, false);
 
-                }
-            });
+                    }
+                });
+            }
         }
         
         /*
