@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{f6261c14-72a1-ea11-a812-000d3ad1972a}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="title" select="1" icon="1" preview="1">
+        <row name="result" id="incidentid">
+          <cell name="parentcaseid" width="300" />
+          <cell name="title" width="300" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_team" width="100" />
+          <cell name="casetypecode" width="100" />
+          <cell name="statuscode" width="150" />
+          <cell name="hs_statusdetails" width="100" />
+          <cell name="ticketnumber" width="150" />
+          <cell name="hs_submitteddate" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="incident">
+          <attribute name="ticketnumber" />
+          <attribute name="title" />
+          <attribute name="statuscode" />
+          <attribute name="casetypecode" />
+          <attribute name="hs_team" />
+          <attribute name="hs_statusdetails" />
+          <attribute name="parentcaseid" />
+          <attribute name="hs_submitteddate" />
+          <order attribute="statuscode" descending="false" />
+          <order attribute="hs_submitteddate" descending="false" />
+          <attribute name="incidentid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.30</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team - Subject Case History" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
