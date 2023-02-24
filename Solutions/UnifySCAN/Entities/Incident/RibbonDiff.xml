@@ -7,6 +7,11 @@
         <Button Alt="$LocLabels:hs.incident.AddRelevantPeople.Button.Alt" Command="hs.incident.AddRelevantPeople.Command" Id="hs.incident.AddRelevantPeople.Button" Image32by32="/_imgs/ribbon/newrecord32.png" Image16by16="/_imgs/ribbon/New_16.png" LabelText="$LocLabels:hs.incident.AddRelevantPeople.Button.LabelText" Sequence="6" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.incident.AddRelevantPeople.Button.ToolTipTitle" ToolTipDescription="$LocLabels:hs.incident.AddRelevantPeople.Button.ToolTipDescription" ModernImage="New" />
       </CommandUIDefinition>
     </CustomAction>
+    <CustomAction Id="hs.incident.InvolvedPersons.Button.CustomAction" Location="Mscrm.SubGrid.incident.MainTab.Management.Controls._children" Sequence="8">
+      <CommandUIDefinition>
+        <Button Alt="$LocLabels:hs.incident.InvolvedPersons.Button.Alt" Command="hs.incident.InvolvedPerson.Command" Id="hs.incident.InvolvedPersons.Button" Image32by32="/_imgs/ribbon/newrecord32.png" Image16by16="/_imgs/ribbon/New_16.png" LabelText="$LocLabels:hs.incident.InvolvedPersons.Button.LabelText" Sequence="8" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.incident.InvolvedPersons.Button.ToolTipTitle" ToolTipDescription="$LocLabels:hs.incident.InvolvedPersons.Button.ToolTipDescription" ModernImage="New" />
+      </CommandUIDefinition>
+    </CustomAction>
     <CustomAction Id="hs.incident.PersonSearch.Button.CustomAction" Location="Mscrm.Form.incident.MainTab.Save.Controls._children" Sequence="51">
       <CommandUIDefinition>
         <Button Alt="$LocLabels:hs.incident.PersonSearch.Button.Alt" Command="hs.incident.PersonSearch.Command" Id="hs.incident.PersonSearch.Button" Image32by32="/_imgs/ribbon/SaveAsCompleted_32.png" Image16by16="/_imgs/ribbon/MarkAsComplete_16.png" LabelText="$LocLabels:hs.incident.PersonSearch.Button.LabelText" Sequence="51" TemplateAlias="o1" ToolTipTitle="$LocLabels:hs.incident.PersonSearch.Button.ToolTipTitle" ToolTipDescription="$LocLabels:hs.incident.PersonSearch.Button.ToolTipDescription" ModernImage="$webresource:Service/_imgs/Controls/EmbeddedKnowledgeSearch/EmbeddedKnowledgeSearch.svg" />
@@ -33,7 +38,7 @@
   <CommandDefinitions>
     <CommandDefinition Id="hs.incident.AddRelevantPeople.Command">
       <EnableRules>
-        <EnableRule Id="hs.incident.AddRelevantPeople.EnableRule" />
+        <EnableRule Id="hs.incident.RelevantPeople.EnableRule" />
       </EnableRules>
       <DisplayRules>
         <DisplayRule Id="hs.incident.IncidentIsActive.DisplayRule" />
@@ -56,6 +61,18 @@
           <CrmParameter Value="SelectedControlSelectedItemReferences" />
           <CrmParameter Value="SelectedEntityTypeCode" />
           <StringParameter Value="D9E30500-57F9-4C4A-9042-9CBD641C9C41" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="hs.incident.InvolvedPerson.Command">
+      <EnableRules>
+        <EnableRule Id="hs.incident.InvolvedPerson.EnableRule" />
+      </EnableRules>
+      <DisplayRules />
+      <Actions>
+        <JavaScriptFunction FunctionName="Unify.SCAN.Incident.RibbonCommand.AddRelevantPeople" Library="$webresource:hs_scan.js">
+          <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControl" />
         </JavaScriptFunction>
       </Actions>
     </CommandDefinition>
@@ -190,9 +207,6 @@
       </DisplayRule>
     </DisplayRules>
     <EnableRules>
-      <EnableRule Id="hs.incident.AddRelevantPeople.EnableRule">
-        <SelectionCountRule AppliesTo="SelectedEntity" Minimum="0" Maximum="1" Default="true" />
-      </EnableRule>
       <EnableRule Id="hs.incident.EnableRule3.EnableRule">
         <SelectionCountRule AppliesTo="SelectedEntity" Minimum="1" Maximum="1" Default="true" />
       </EnableRule>
@@ -204,10 +218,16 @@
           <CrmParameter Value="PrimaryControl" />
         </CustomRule>
       </EnableRule>
+      <EnableRule Id="hs.incident.InvolvedPerson.EnableRule">
+        <SelectionCountRule AppliesTo="SelectedEntity" Minimum="1" Default="true" InvertResult="false" />
+      </EnableRule>
       <EnableRule Id="hs.incident.PersonSearch.EnableRule">
         <CustomRule FunctionName="Unify.SCAN.Incident.RibbonCommand.ShowPersonSearchRibbonCommand" Library="$webresource:hs_scan.js">
           <CrmParameter Value="PrimaryControl" />
         </CustomRule>
+      </EnableRule>
+      <EnableRule Id="hs.incident.RelevantPeople.EnableRule">
+        <SelectionCountRule AppliesTo="SelectedEntity" Minimum="0" Maximum="0" Default="true" InvertResult="false" />
       </EnableRule>
       <EnableRule Id="Mscrm.AppendToPrimary">
         <RecordPrivilegeRule PrivilegeType="AppendTo" AppliesTo="PrimaryEntity" />
@@ -233,22 +253,42 @@
   <LocLabels>
     <LocLabel Id="hs.incident.AddRelevantPeople.Button.Alt">
       <Titles>
-        <Title description="Add Relevant People" languagecode="1033" />
+        <Title description="Add Subject Child" languagecode="1033" />
       </Titles>
     </LocLabel>
     <LocLabel Id="hs.incident.AddRelevantPeople.Button.LabelText">
       <Titles>
-        <Title description="Add Relevant People" languagecode="1033" />
+        <Title description="Add Subject Child" languagecode="1033" />
       </Titles>
     </LocLabel>
     <LocLabel Id="hs.incident.AddRelevantPeople.Button.ToolTipDescription">
       <Titles>
-        <Title description="Add Relevant People" languagecode="1033" />
+        <Title description="Add Subject Child" languagecode="1033" />
       </Titles>
     </LocLabel>
     <LocLabel Id="hs.incident.AddRelevantPeople.Button.ToolTipTitle">
       <Titles>
-        <Title description="Add Relevant People" languagecode="1033" />
+        <Title description="Add Subject Child" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.incident.InvolvedPersons.Button.Alt">
+      <Titles>
+        <Title description="Add Relatives" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.incident.InvolvedPersons.Button.LabelText">
+      <Titles>
+        <Title description="Add Relatives" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.incident.InvolvedPersons.Button.ToolTipDescription">
+      <Titles>
+        <Title description="Add Relatives" languagecode="1033" />
+      </Titles>
+    </LocLabel>
+    <LocLabel Id="hs.incident.InvolvedPersons.Button.ToolTipTitle">
+      <Titles>
+        <Title description="Add Relatives" languagecode="1033" />
       </Titles>
     </LocLabel>
     <LocLabel Id="hs.incident.PersonSearch.Button.Alt">
