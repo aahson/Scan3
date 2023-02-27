@@ -9,10 +9,8 @@
       <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
         <row name="result" id="hs_outcomeid">
           <cell name="hs_outcometype" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
-          <cell name="hs_responsibleagencies" width="100" />
-          <cell name="hs_reviewdate" width="100" />
-          <cell name="hs_reviewmeeting" width="100" />
-          <cell name="hs_outcomedetails" width="143" />
+          <cell name="hs_reviewmeeting" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_outcomedetails" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="hs_team" width="132" />
         </row>
       </grid>
