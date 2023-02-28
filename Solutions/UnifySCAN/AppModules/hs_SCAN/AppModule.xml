@@ -35,7 +35,7 @@
     <AppModuleComponent type="60" id="{0bf9b650-28da-4d16-a46d-df4890312c43}" />
     <AppModuleComponent type="1" schemaName="hs_agendaitem" />
     <AppModuleComponent type="60" id="{6b7e3fad-beb7-4ce3-b98f-889503fdf159}" />
-    <AppModuleComponent type="60" id="{5740db9f-b76c-ea11-a811-000d3acacf4a}" />
+    <AppModuleComponent type="60" id="{4887dfef-e4b0-ed11-83fe-000d3ae1e0bd}" />
     <AppModuleComponent type="1" schemaName="msdyn_agreement" />
     <AppModuleComponent type="1" schemaName="msdyn_agreementbookingsetup" />
     <AppModuleComponent type="1" schemaName="msdyn_bpf_baa0a411a239410cb8bded8b5fdd88e3" />

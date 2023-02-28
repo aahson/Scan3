@@ -1,0 +1,1689 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{4887dfef-e4b0-ed11-83fe-000d3ae1e0bd}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" shownavigationbar="true" showImage="false" maxWidth="1920">
+      <tabs>
+        <tab verticallayout="true" id="{24d60563-4223-4555-b73f-ab13863c3a13}" IsUserDefined="1" name="general" locklevel="0" expanded="true" showlabel="false" labelid="{64b9ecca-a017-4619-8f27-31c6468d5d23}">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{c8f4d453-def3-4e83-813c-50ff92c08373}" name="Schedule" labelid="{3e9e8ee3-d212-46e1-9f6f-599a4481d6d2}">
+                  <labels>
+                    <label description="Scheduling Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{996648c8-0785-91b9-4979-b36219bd91b4}" showlabel="true" locklevel="0" labelid="{edd856de-27ad-4aea-9819-758f2faeee96}">
+                        <labels>
+                          <label description="Status Reason" languagecode="1033" />
+                        </labels>
+                        <control id="header_statuscode" classid="{5D68B988-0661-4db2-BC3E-17598AD3BE6C}" datafieldname="statuscode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3ae394b4-98b5-4e51-a9ae-d41b9066d7a6}" labelid="{d6a945c4-80c0-421f-810c-bd165194ea77}" locklevel="0">
+                        <labels>
+                          <label description="Agenda Item Title" languagecode="1033" />
+                        </labels>
+                        <control id="hs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_name" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{75f77c95-fe43-4e4a-a597-36a7c7c02ce4}" showlabel="true" locklevel="0" labelid="{4f285031-0bfe-4152-bad2-c9a14e9c294f}">
+                        <labels>
+                          <label description="Agenda Type" languagecode="1033" />
+                        </labels>
+                        <control id="hs_agendatype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hs_agendatype" disabled="false" uniqueid="{4657d23b-0ea9-759e-7500-3a67ee6685a6}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{86dc71ad-6e11-d975-b5e5-8ac561594338}" showlabel="true" locklevel="0" labelid="{c8a7aa83-d1ff-4277-b7b7-28fa886ce341}">
+                        <labels>
+                          <label description="Emergency Meeting Requested" languagecode="1033" />
+                        </labels>
+                        <control id="hs_emergencymeetingrequested" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_emergencymeetingrequested" disabled="false" uniqueid="{d25a558b-279a-8e56-c9b5-c95c245a14b2}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6a0d5a33-9969-4a96-8fa6-2d8d376d484d}" showlabel="true" locklevel="0" labelid="{25f603d0-df0a-4564-a2d0-7f73322b2602}">
+                        <labels>
+                          <label description="SCAN Team" languagecode="1033" />
+                        </labels>
+                        <control id="hs_team" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_team" disabled="false" uniqueid="{4c83793b-e4e9-9956-05b5-bae243ddeace}">
+                          <parameters>
+                            <DisableViewPicker>true</DisableViewPicker>
+                            <DefaultViewId>{C1592911-B96D-EA11-A811-000D3ACACF4A}</DefaultViewId>
+                            <AvailableViewIds>{023E8FD1-8872-46AC-82B6-76F9EECECC20},{DEA89BA4-EED0-41FE-ADFC-35AA73456462},{C64C0CA6-B76D-EA11-A811-000D3ACACF4A},{00000000-0000-0000-00AA-000010001026},{C1592911-B96D-EA11-A811-000D3ACACF4A},{0F771D8C-B76D-EA11-A811-000D3ACACF4A},{1811613A-143D-40FD-8D7B-7356EC7C9DF5},{93725C35-B96D-EA11-A811-000D3ACACF4A},{00000000-0000-0000-00AA-000010001024},{A596FF84-88FD-4EEA-84F6-335B357E176A},{00000000-0000-0000-00AA-000010001027},{57E39843-404C-48E5-B1D9-1889098FB65C}</AvailableViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a229526b-8459-4b75-95f8-80d838657032}" showlabel="true" locklevel="0" labelid="{cc840f24-7346-4396-b134-0c5fd48ebe6b}">
+                        <labels>
+                          <label description="Meeting Session" languagecode="1033" />
+                        </labels>
+                        <control id="hs_meetingsession" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_meetingsession" disabled="false" uniqueid="{7d436b52-c5e6-e521-3dce-4199828bb80d}">
+                          <parameters>
+                            <DefaultViewId>{CEA6B0C4-6983-EA11-A811-000D3ACACF4A}</DefaultViewId>
+                            <AvailableViewIds>{7441C219-47D8-4B46-B39B-6B2DDAAD5DC4},{CEA6B0C4-6983-EA11-A811-000D3ACACF4A}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b171a4d3-7de0-043e-97a2-7aad56779c77}" showlabel="true" locklevel="0" visible="false" labelid="{998d3779-5369-4cdf-bc23-a13dfbb6afc3}">
+                        <labels>
+                          <label description="Meeting Session Date" languagecode="1033" />
+                        </labels>
+                        <control id="hs_meetingsessiondate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="hs_meetingsessiondate" disabled="false" uniqueid="{63972539-be48-8ba3-1eb8-34b045d3214c}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8a6354c9-28ec-4487-8d19-cd53c33e584f}" showlabel="true" locklevel="0" visible="false" labelid="{c1114f63-c048-4e59-bb01-7898510a9f2c}">
+                        <labels>
+                          <label description="Previous Meeting" languagecode="1033" />
+                        </labels>
+                        <control id="hs_previousmeeting" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_previousmeeting" disabled="false">
+                          <parameters>
+                            <DisableViewPicker>true</DisableViewPicker>
+                            <DefaultViewId>{7441C219-47D8-4B46-B39B-6B2DDAAD5DC4}</DefaultViewId>
+                            <AvailableViewIds>{FC15BBDE-DAA3-4C9A-9301-BBA04560B44C},{D489E6E5-7E7D-EA11-A811-000D3AD1972A},{4EF05186-9A56-4646-9180-90D94E46D0F2},{7441C219-47D8-4B46-B39B-6B2DDAAD5DC4},{1E0D4179-5B82-EA11-A811-000D3AD1972A},{37E88ECA-7E7D-EA11-A811-000D3AD1972A},{30E9522A-3F37-EA11-A813-000D3A795FC7}</AvailableViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4204f850-6040-44e1-8343-da7e6c931661}" showlabel="true" locklevel="0" visible="false" labelid="{f71ed511-7402-45cd-8455-fc5e37720f2a}">
+                        <labels>
+                          <label description="Line Number" languagecode="1033" />
+                        </labels>
+                        <control id="hs_linenumber" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="hs_linenumber" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{54683d7d-7753-405d-9db1-82ee708270e9}" showlabel="true" locklevel="0" labelid="{7f66adbf-dacf-476d-9192-972a84015550}">
+                        <labels>
+                          <label description="Start Date/Time" languagecode="1033" />
+                        </labels>
+                        <control id="hs_starttime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hs_starttime" disabled="true" uniqueid="{b824cb5e-7979-8d58-174e-16a886193ddd}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a09d126d-12ac-4e45-b425-49f856a1c0a6}" showlabel="true" locklevel="0" labelid="{f30ca2b8-184d-402a-8030-47005eb1fe78}">
+                        <labels>
+                          <label description="Agenda Duration" languagecode="1033" />
+                        </labels>
+                        <control id="hs_agendaduration" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="hs_agendaduration" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{55479c0a-d32f-41ee-aee1-bf35ff78d559}" showlabel="true" locklevel="0" labelid="{43e43ceb-0cb0-4b94-bc26-8ee5a5061d90}">
+                        <labels>
+                          <label description="Linked Appointment" languagecode="1033" />
+                        </labels>
+                        <control id="hs_meeting" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_meeting" disabled="false">
+                          <parameters>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="CaseInformationSection" id="fe17f59a-0c64-4c12-b3c6-8121b5aaa35f" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ef4353c8-4c0d-4f88-8c93-0cf5c469da91}">
+                  <labels>
+                    <label description="Case Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2a05137d-f5d0-41c2-95d2-ad859809173f}" showlabel="true" locklevel="0" labelid="{06fb7738-1538-40d3-804e-af6d3e98e831}">
+                        <labels>
+                          <label description="SCAN Team Case" languagecode="1033" />
+                        </labels>
+                        <control id="hs_case" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_case" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{66418fe1-84dc-46f9-a0cb-375b70aa5076}" showlabel="true" locklevel="0" labelid="{00fe4d09-5a42-4636-bf3f-f68d1128ec23}">
+                        <labels>
+                          <label description="Child Safety Service Centre" languagecode="1033" />
+                        </labels>
+                        <control id="hs_managingcssc" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_managingcssc" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{C64C0CA6-B76D-EA11-A811-000D3ACACF4A}</DefaultViewId>
+                            <AvailableViewIds>{023E8FD1-8872-46AC-82B6-76F9EECECC20},{DEA89BA4-EED0-41FE-ADFC-35AA73456462},{C64C0CA6-B76D-EA11-A811-000D3ACACF4A},{00000000-0000-0000-00AA-000010001026},{C1592911-B96D-EA11-A811-000D3ACACF4A},{0F771D8C-B76D-EA11-A811-000D3ACACF4A},{1811613A-143D-40FD-8D7B-7356EC7C9DF5},{93725C35-B96D-EA11-A811-000D3ACACF4A},{00000000-0000-0000-00AA-000010001024},{A596FF84-88FD-4EEA-84F6-335B357E176A},{00000000-0000-0000-00AA-000010001027},{57E39843-404C-48E5-B1D9-1889098FB65C}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b38ab5da-6af6-4a4a-b491-c574b231fb6a}" showlabel="true" locklevel="0" labelid="{a7becdde-4a61-4f45-ad27-908f12190839}">
+                        <labels>
+                          <label description="Family Name" languagecode="1033" />
+                        </labels>
+                        <control id="hs_familyname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_familyname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{be618b89-ef88-4f6e-aba5-d62e601ce65a}" showlabel="true" locklevel="0" labelid="{f36b193d-8f1b-4b18-a20a-78a133736448}">
+                        <labels>
+                          <label description="Referring Agency" languagecode="1033" />
+                        </labels>
+                        <control id="hs_referringagency" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_referringagency" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{512F6768-7257-EA11-A811-000D3A795150}</DefaultViewId>
+                            <AvailableViewIds>{61273827-328E-E011-95AE-00155D9CFA03},{61273827-328E-E011-95AE-00155D9CFA02},{15C63745-0A6E-4322-8416-A62C84D90279},{CFBCD7AF-AEE5-4E45-8ECC-C040D4020581},{49FB9771-09E1-4E70-B193-198752493577},{C28A7425-82D3-E911-A812-000D3A793530},{617A80D0-8CDA-E911-A812-000D3A794392},{00000000-0000-0000-00AA-000010001002},{FA44B485-82D3-E911-A812-000D3A793530},{65FFAF9A-E8C5-432D-860B-32F841B00D87},{17414F02-82D3-E911-A812-000D3A793530},{CBDE385C-793B-EA11-A812-000D3A795FC7},{4203FCF9-3C56-E411-80CA-00155DB9B402},{7DE498C2-508F-49A4-B2E8-D550D5B1B9EE},{00000000-0000-0000-00AA-000010001031},{00000000-0000-0000-00AA-000010001001},{D234426E-1F37-4944-9255-50E19B541C4C},{A9AF0AB8-861D-4CFA-92A5-C6281FED7FAB},{512F6768-7257-EA11-A811-000D3A795150},{D15E48F6-E8FE-E811-8165-000D3AF92C6E},{0F928982-20D3-E811-815B-000D3AFD1036},{CBE2BFD8-3D56-E411-80CA-00155DB9B402}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4ad851ce-8061-447d-b7fe-c2f21bf85edf}" locklevel="0" colspan="1" rowspan="1" labelid="{6472765a-cf8c-4ddd-896c-6a02b5dcf7f3}">
+                        <labels>
+                          <label description="Previous Referral Case" languagecode="1033" />
+                        </labels>
+                        <control id="hs_previousreferralcase" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_previousreferralcase" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4cb600bb-adc7-4ef2-807e-cac71f88c5c2}" locklevel="0" colspan="1" rowspan="1" labelid="{32c52ed4-6bc5-4463-a312-9457b3c998bb}">
+                        <labels>
+                          <label description="Previous Referral Date" languagecode="1033" />
+                        </labels>
+                        <control id="hs_previousreferraldate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hs_previousreferraldate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{30f36c49-5278-4531-9ae5-fcd1f00612ed}" locklevel="0" colspan="1" rowspan="1" labelid="{d768a0d0-7689-41f0-b766-9252489bfcbd}">
+                        <labels>
+                          <label description="Previous Referral SCAN Team" languagecode="1033" />
+                        </labels>
+                        <control id="hs_previousreferralteam" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_previousreferralteam" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="SubjectChildrenSection" id="a807e6e3-7a60-4161-90ab-5eb6aabed394" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{97e8f971-33bb-40a3-9c17-6196f8c0c7ce}">
+                  <labels>
+                    <label description="Subject Children" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{1747b996-82bb-460b-924a-6e8d93869894}" rowspan="1" colspan="1" labelid="{136f88c7-60c3-4088-931d-d6581c56b3f3}">
+                        <labels>
+                          <label description="Subject Children" languagecode="1033" />
+                        </labels>
+                        <control id="SubjectSubgrid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <TargetEntityType>hs_subjectchildcase</TargetEntityType>
+                            <ViewId>{D4B1D2B8-6B57-EA11-A811-000D3A795150}</ViewId>
+                            <ViewIds>{41C48C6E-40CF-4437-821D-4A28962CB39E},{D4B1D2B8-6B57-EA11-A811-000D3A795150}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_SubjectChildCase_AgendaItem_hs_agendai</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="{24d60563-4223-4555-b73f-ab13863c3a13}_section_6" id="06c72b07-9d82-40f9-b48a-0768cfd9134d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{e53ecb21-54dc-4940-8876-64be13f53daa}">
+                  <labels>
+                    <label description="Attendees" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{16a17e4d-dbf5-4f29-9690-9fc264e85a03}" rowspan="23" colspan="1" auto="false" labelid="{51264001-4c0f-410f-9bbe-7c5238c34224}">
+                        <labels>
+                          <label description="Meeting Facilitators" languagecode="1033" />
+                        </labels>
+                        <control id="InternalAttendeeGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{BCA889E5-D341-B793-6099-4E3BDBC05E1B}">
+                          <parameters>
+                            <TargetEntityType>hs_attendance</TargetEntityType>
+                            <ViewId>{5317473C-F790-EA11-A811-000D3ACACF4A}</ViewId>
+                            <ViewIds>{91DCFF41-DA31-485D-9BB8-8A2F081AF339},{A80B7527-385F-EA11-A811-000D3ACACF4A},{5317473C-F790-EA11-A811-000D3ACACF4A}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                            <RecordsPerPage>20</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{ee9e43d1-129f-44b6-a0ba-5ef037f24b8c}" rowspan="23" colspan="1" labelid="{5389aae5-0f01-4945-afe9-d380f6c457c6}" auto="false">
+                        <labels>
+                          <label description="Attending DCSYW Users" languagecode="1033" />
+                        </labels>
+                        <control id="ExternalAttendeeGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{0AD7D313-1889-C6E9-6888-A540D6E4EB8C}">
+                          <parameters>
+                            <TargetEntityType>hs_attendance</TargetEntityType>
+                            <ViewId>{0B5C6965-F790-EA11-A811-000D3ACACF4A}</ViewId>
+                            <ViewIds>{91DCFF41-DA31-485D-9BB8-8A2F081AF339},{0B5C6965-F790-EA11-A811-000D3ACACF4A}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                            <RecordsPerPage>20</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{e0f9dca5-e390-471b-83bd-aac31992daff}" rowspan="23" colspan="1" auto="false" labelid="{a78c6993-eb3a-49ee-8da8-ba7f00ea0217}">
+                        <labels>
+                          <label description="Attending Agency Users" languagecode="1033" />
+                        </labels>
+                        <control id="AttendingAgencyGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{B9E5E19D-AB47-32D8-438B-07E8763739C5}">
+                          <parameters>
+                            <TargetEntityType>hs_attendance</TargetEntityType>
+                            <ViewId>{57279271-F790-EA11-A811-000D3ACACF4A}</ViewId>
+                            <ViewIds>{57279271-F790-EA11-A811-000D3ACACF4A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                            <RecordsPerPage>20</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{9856e9a1-9192-40cb-9785-43a028ebfad5}" rowspan="23" colspan="1" auto="false" labelid="{0b106431-9770-4751-bfd2-e3180ab96955}">
+                        <labels>
+                          <label description="Invited Stakeholders" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_invited_stakeholders" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{A8E1D12A-C810-8463-A517-2204DEBEEBB4}">
+                          <parameters>
+                            <TargetEntityType>hs_attendance</TargetEntityType>
+                            <ViewId>{890465AC-EB94-EA11-A812-000D3AD1972A}</ViewId>
+                            <ViewIds>{890465AC-EB94-EA11-A812-000D3AD1972A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                            <RecordsPerPage>20</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{d226dda7-c667-8cd8-a4cc-467c26191e77}" showlabel="true" colspan="1" auto="false" rowspan="23" labelid="{5e86cec0-98b8-465f-a65e-2b2a984bd56a}">
+                        <labels>
+                          <label description="Observers" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_invited_observers" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{B1A9ECA9-A659-3264-37B3-ACA53846D682}">
+                          <parameters>
+                            <ViewId>{BBA36FB3-5CEF-EC11-BB3D-002248180D76}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                            <TargetEntityType>hs_attendance</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{1EABE5F5-C071-EA11-A811-000D3AD1972A},{BBA36FB3-5CEF-EC11-BB3D-002248180D76}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>20</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="meeting_minutes" id="8d843ca6-32aa-430e-8a87-1264ad3f518a" IsUserDefined="0" locklevel="0" showlabel="true" labelid="{369407c8-21a7-432f-8b99-a874a59871c0}" expanded="true">
+          <labels>
+            <label description="Meeting Minutes" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="meeting_minutes_section_14" id="64ca5ab1-6dbf-44a0-bce0-5d9fdf956533" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{b205b733-0588-4151-b00e-3da77a0ae632}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7a9af23e-8f0e-4b75-8e28-c2d19efc0d9c}" showlabel="true" locklevel="0" labelid="{4d6bddd2-ab3b-4298-88ea-6e8fb060f6a9}">
+                        <labels>
+                          <label description="Meeting Minutes Status" languagecode="1033" />
+                        </labels>
+                        <control id="header_hs_meetingminutesstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hs_meetingminutesstatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3512ca70-23da-e838-c7c8-decd7b13b960}" showlabel="true" locklevel="0" visible="false" labelid="{7428aad4-0a13-46e4-9e81-4bfa774969c2}">
+                        <labels>
+                          <label description="Finalized Coordinator" languagecode="1033" />
+                        </labels>
+                        <control id="hs_finalizedcoordinator" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_finalizedcoordinator" disabled="false" uniqueid="{de618789-8b4c-93c9-bcd8-8597363cec5e}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{105461aa-70c6-7e13-85e5-d6e364985c56}" showlabel="true" locklevel="0" visible="false" labelid="{67f412aa-2b68-47d5-910a-13c4ed0fe63c}">
+                        <labels>
+                          <label description="Finalized Date" languagecode="1033" />
+                        </labels>
+                        <control id="hs_finalizeddate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="hs_finalizeddate" disabled="false" uniqueid="{9144ac3e-bcb9-70c7-d95d-da932b7764e8}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="DiscussionPoints" id="12377a0b-4e01-4262-86df-6b752797ae5a" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{f0f7c1cb-a210-44ec-a2b2-a3e13ab2a5f7}">
+                  <labels>
+                    <label description="Business Meeting Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1ca02458-2251-4612-b6b5-6a5f0196833c}" showlabel="true" locklevel="0" labelid="{93f5ede8-ce6d-4ac5-9cb0-d31e8bf33073}">
+                        <labels>
+                          <label description="Reporting Period Start" languagecode="1033" />
+                        </labels>
+                        <control id="hs_reportingperiodstart" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hs_reportingperiodstart" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d7044d14-576a-42ea-83de-40cb43c97e1c}" showlabel="true" locklevel="0" labelid="{17c2ca55-f596-43de-aa00-cde4ae091fb2}">
+                        <labels>
+                          <label description="Reporting Period End" languagecode="1033" />
+                        </labels>
+                        <control id="hs_reportingperiodend" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hs_reportingperiodend" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7073d226-4d01-427e-854f-987cdcab1be6}" showlabel="true" locklevel="0" labelid="{1748498c-3a99-45a7-94e8-777a4d67e70e}">
+                        <labels>
+                          <label description="Next Business Meeting" languagecode="1033" />
+                        </labels>
+                        <control id="hs_nextbusinessmeeting" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_nextbusinessmeeting" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{23686162-e87e-4e78-b7c3-ead1a150e18b}" rowspan="6" colspan="1" auto="false" labelid="{5bd0651a-2e49-4265-8b78-1fcdf355e3d9}">
+                        <labels>
+                          <label description="Key Points of Discussion" languagecode="1033" />
+                        </labels>
+                        <control id="KeyIssuesGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{C9ED2126-9374-E855-DC62-70BB3E54B3CA}">
+                          <parameters>
+                            <TargetEntityType>hs_keyissues</TargetEntityType>
+                            <ViewId>{E3ADF771-2EB5-40C6-A030-8D589CCF7AC2}</ViewId>
+                            <ViewIds>{E3ADF771-2EB5-40C6-A030-8D589CCF7AC2}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_KeyIssues_AgendaItem_hs_agendaitem</RelationshipName>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="ActionItems" showlabel="false" showbar="false" locklevel="0" id="{6e4cc27a-b99e-84bc-30ae-db762c980a16}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{f67628c3-d8e7-4a81-8e7e-e4e4369aea63}">
+                  <labels>
+                    <label description="Action Items" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{cc9398ac-3e13-e794-b6a5-3cecccbcb47e}" showlabel="true" colspan="1" auto="false" rowspan="7" labelid="{9d56654a-119c-458c-b529-fba4b3a446b1}">
+                        <labels>
+                          <label description="Action Items (Agenda Item)" languagecode="1033" />
+                        </labels>
+                        <control id="ActionItems" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{81015dba-418e-8e8a-8b6a-d554354e2621}">
+                          <parameters>
+                            <ViewId>{1E663E75-B04B-4DB1-963F-51BFCDF1AF3F}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>hs_hs_agendaitem_hs_actionitems</RelationshipName>
+                            <TargetEntityType>hs_actionitems</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{1E663E75-B04B-4DB1-963F-51BFCDF1AF3F}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="CulturalResponsivenessSection" showlabel="true" showbar="false" locklevel="0" id="{95553ee5-2130-6068-511a-07e013eee096}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{a24718e2-5e10-4e7f-9b46-a71fe65339cf}">
+                  <labels>
+                    <label description="Cultural Responsiveness" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell rowspan="2" id="{2c5ab3b7-8c95-411e-865e-bffe0aedb4a1}" showlabel="false" colspan="1" labelid="{1be7a7f7-7576-4c79-a729-0f1df71f8154}">
+                        <labels>
+                          <label description="hs_CulturalResponsivenessdescription" languagecode="1033" />
+                        </labels>
+                        <control id="WebResource_CulturalResponsivenessdescription" classid="{9FDF5F91-88B1-47F4-AD53-C11EFC01A01D}">
+                          <parameters>
+                            <Url>hs_CulturalResponsivenessdescription</Url>
+                            <PassParameters>false</PassParameters>
+                            <Security>false</Security>
+                            <Scrolling>no</Scrolling>
+                            <Border>false</Border>
+                            <ShowOnMobileClient>false</ShowOnMobileClient>
+                            <WebResourceId>{a54c86c9-28a8-ed11-aad0-6045bd3fb1d9}</WebResourceId>
+                          </parameters>
+                        </control>
+                        <events>
+                          <event name="onload" application="false" active="false" />
+                        </events>
+                      </cell>
+                    </row>
+                    <row />
+                    <row>
+                      <cell id="{518813cc-ca3b-48d3-a85b-d225883c6bfa}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{6e809624-6a24-41f6-b2c9-a1ff55263911}">
+                        <labels>
+                          <label description="Cultural Responsiveness" languagecode="1033" />
+                        </labels>
+                        <control id="hs_culturalresponsiveness" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_culturalresponsiveness" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="SafetyProtectiveFactorsSection" showlabel="true" showbar="false" locklevel="0" id="{61d0a183-c29c-e413-b5d0-9b454d33a6ae}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{dc03dea1-3b7f-4910-9a2a-bb3e6cb26b34}">
+                  <labels>
+                    <label description="What’s working well? Safety / Protective Factors" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell rowspan="1" id="{758645da-7ac1-4287-afa5-bda9d29e0c27}" showlabel="false" colspan="1" labelid="{12d622ef-e951-4c76-93d1-f177d04d2171}">
+                        <labels>
+                          <label description="hs_SafetyProtectiveFactorsdescription" languagecode="1033" />
+                        </labels>
+                        <control id="WebResource_SafetyProtectiveFactorsdescription" classid="{9FDF5F91-88B1-47F4-AD53-C11EFC01A01D}">
+                          <parameters>
+                            <Url>hs_SafetyProtectiveFactorsdescription</Url>
+                            <PassParameters>false</PassParameters>
+                            <Security>false</Security>
+                            <Scrolling>no</Scrolling>
+                            <Border>false</Border>
+                            <ShowOnMobileClient>false</ShowOnMobileClient>
+                            <WebResourceId>{fb70509d-28a8-ed11-aad0-6045bd3fb1d9}</WebResourceId>
+                          </parameters>
+                        </control>
+                        <events>
+                          <event name="onload" application="false" active="false" />
+                        </events>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ea28014e-c1dc-4563-b0e3-0937b40ae9fe}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{2fd55d3b-c78c-4a81-b0fa-0c62df755140}">
+                        <labels>
+                          <label description="Safety Protective Factors" languagecode="1033" />
+                        </labels>
+                        <control id="hs_safetyprotectivefactors" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_safetyprotectivefactors" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="HistoricSection" showlabel="true" showbar="false" locklevel="0" id="{8120eee4-dd31-760b-15e9-cde80b480dd4}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{75ea30b1-f96d-475d-b516-38d2e4ed94d2}">
+                  <labels>
+                    <label description="Historic or Complicating Factors" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{29a77344-22e5-a4c8-749d-83389ccbee9d}" showlabel="false" colspan="1" auto="false" rowspan="2" labelid="{d315cf43-90ee-4d71-bdea-ae10492449d0}">
+                        <labels>
+                          <label description="HistoricComplicatingFactorsdescription" languagecode="1033" />
+                        </labels>
+                        <control id="WebResource_HistoricComplicatingFactorsdescription" classid="{9FDF5F91-88B1-47f4-AD53-C11EFC01A01D}">
+                          <parameters>
+                            <Url>hs_HistoricComplicatingFactorsdescription</Url>
+                            <PassParameters>false</PassParameters>
+                            <Security>false</Security>
+                            <Scrolling>no</Scrolling>
+                            <Border>false</Border>
+                            <ShowOnMobileClient>false</ShowOnMobileClient>
+                            <WebResourceId>{E2FDFD98-1BA8-ED11-AAD0-6045BD3FB1D9}</WebResourceId>
+                          </parameters>
+                        </control>
+                        <events>
+                          <event name="onload" application="false">
+                            <dependencies />
+                          </event>
+                        </events>
+                      </cell>
+                    </row>
+                    <row />
+                    <row>
+                      <cell id="{975d3ceb-de54-40bf-a087-7587f6504c68}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{441b952f-a6e9-42e2-87a9-8a4cfc5b8a3e}">
+                        <labels>
+                          <label description="Historic Complicating Factors" languagecode="1033" />
+                        </labels>
+                        <control id="hs_historiccomplicatingfactors" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_historiccomplicatingfactors" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="DiscussionSection" id="aa8dbbc1-b9f7-48e1-809b-82e0987e2158" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{b658da3e-b8c8-4894-89a7-42eba7f9f8fd}" height="auto">
+                  <labels>
+                    <label description="Current Worries, Risks and Concerns" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ce9d99c3-a6b3-43be-ee1c-886a694092b7}" showlabel="false" colspan="1" auto="false" rowspan="1" labelid="{82f48f48-7e30-477b-86f1-551c26d10926}">
+                        <labels>
+                          <label description="MeetingMinutesdescription" languagecode="1033" />
+                        </labels>
+                        <control id="WebResource_MeetingMinutesdescription" classid="{9FDF5F91-88B1-47f4-AD53-C11EFC01A01D}">
+                          <parameters>
+                            <Url>hs_MeetingMinutesdescription</Url>
+                            <PassParameters>false</PassParameters>
+                            <ShowOnMobileClient>false</ShowOnMobileClient>
+                            <Security>false</Security>
+                            <Scrolling>auto</Scrolling>
+                            <Border>false</Border>
+                            <WebResourceId>{E753CC2B-083B-ED11-9DB0-00224815171D}</WebResourceId>
+                          </parameters>
+                        </control>
+                        <events>
+                          <event name="onload" application="false">
+                            <dependencies />
+                          </event>
+                        </events>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4151412a-e8fd-484e-a496-f3e1b509524d}" showlabel="false" locklevel="0" labelid="{c3215067-0573-4fe2-816d-b5d20c918077}" rowspan="10" auto="true">
+                        <labels>
+                          <label description="DiscussionS" languagecode="1033" />
+                        </labels>
+                        <control id="hs_decision" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_decision" disabled="false" uniqueid="{e5d9e578-02b2-a764-27b1-d0a5be597b07}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row height="auto" />
+                  </rows>
+                </section>
+                <section name="OtherrelevantInformationSection" id="c7043864-d4d0-4f6a-90d3-a38b3e7430f5" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{fc1b9fec-bffd-405f-96b2-81ee6eec2a0d}">
+                  <labels>
+                    <label description="Other relevant Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{429844ff-91b9-4101-ba93-98315388248b}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{723aa9cd-95a6-4db8-b287-e50630e8d016}">
+                        <labels>
+                          <label description="Other Relevant Information" languagecode="1033" />
+                        </labels>
+                        <control id="hs_otherrelevantinformation" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_otherrelevantinformation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{c76ed85c-1144-4fd2-a0a7-fe2fd633459e}" labelid="{35fcf201-920f-4425-b770-da6c5e4a0523}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="planningdiscussion" id="3fae2852-a82a-4763-b627-d9d814471db7" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" visible="true" labelid="{7a7c7289-c915-44e4-82ee-e7f1080a2be9}">
+                  <labels>
+                    <label description="Please outline any relevant actions agencies will take arising from the case planning discussion" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{423e00ee-6ac1-b675-951a-a15cba874467}" showlabel="false" colspan="1" auto="false" rowspan="1" labelid="{46c50790-faa4-40f1-a697-b59d68bc45f0}">
+                        <labels>
+                          <label description="hs_caseplanningdiscussion" languagecode="1033" />
+                        </labels>
+                        <control id="WebResource_caseplanningdiscussion" classid="{9FDF5F91-88B1-47f4-AD53-C11EFC01A01D}">
+                          <parameters>
+                            <Url>hs_caseplanningdiscussion.htm</Url>
+                            <PassParameters>false</PassParameters>
+                            <ShowOnMobileClient>false</ShowOnMobileClient>
+                            <Security>false</Security>
+                            <Scrolling>auto</Scrolling>
+                            <Border>false</Border>
+                            <WebResourceId>{E0A81475-0B49-ED11-BBA1-000D3AE079DE}</WebResourceId>
+                          </parameters>
+                        </control>
+                        <events>
+                          <event name="onload" application="false">
+                            <dependencies />
+                          </event>
+                        </events>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6befcd5b-04b3-4360-a2d7-3558371273c9}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{60a9fc72-154e-4b31-896b-fb9e70635035}">
+                        <labels>
+                          <label description="Case planning Discussion" languagecode="1033" />
+                        </labels>
+                        <control id="hs_caseplanningdiscussion" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_caseplanningdiscussion" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                  </rows>
+                </section>
+                <section name="ConditionsSection" id="400f4a4d-0b7b-4a77-9637-a86f7e5035e0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{4e7085df-86a3-42be-b184-95ef19fa078c}">
+                  <labels>
+                    <label description="Conditions identified and being addressed" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{641b38e8-526f-4a6f-b20f-4c00391a4706}" rowspan="1" colspan="1" labelid="{15c31f45-4b43-4c4b-b770-58febf867236}">
+                        <labels>
+                          <label description="New SG control 1590037567145" languagecode="1033" />
+                        </labels>
+                        <control id="Subgrid_4" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <TargetEntityType>hs_conditionsaddressed</TargetEntityType>
+                            <ViewId>{8FE0776E-E58C-4623-A755-CA6D6B41B3D4}</ViewId>
+                            <ViewIds>{8FE0776E-E58C-4623-A755-CA6D6B41B3D4}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_ConditionsAddressed_AgendaItem_hs_agen</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="RecommendationSection" id="93526109-43dd-4a6f-9c6a-819cf38aeea0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{6c55e883-2034-4efc-ae6f-8fd23a706679}">
+                  <labels>
+                    <label description="Recommendations" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5e2d4548-7679-29b9-7e90-8e3702042266}" showlabel="false" colspan="1" auto="false" rowspan="22" labelid="{4d7e2274-7ac3-4d5d-bc6b-78e04738e745}">
+                        <labels>
+                          <label description="Recommendation Details" languagecode="1033" />
+                        </labels>
+                        <control id="RecDetailsGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{E2B9088B-C338-A07E-C8BB-1DD6331D65D3}">
+                          <parameters>
+                            <ViewId>{0454F224-85F6-EC11-82E7-0022481800C1}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>hs_hs_agendaitem_hs_recommendationdetail_AgendaItem</RelationshipName>
+                            <TargetEntityType>hs_recommendationdetail</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{8DBB9FB5-F8BE-469B-9446-49D4D431D18C},{0454F224-85F6-EC11-82E7-0022481800C1}</ViewIds>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <RecordsPerPage>20</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="DepartureSection" id="1ee7d2a0-5238-4d9f-840e-56c05196b267" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{3cbdd12e-3177-4e50-a630-cc699fefedef}">
+                  <labels>
+                    <label description="Departure from agreed recommendations" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{f3fdb0f7-b85a-41e1-add6-4a59280e3e32}" showlabel="true" locklevel="0" labelid="{27ac7531-f466-44a5-95ac-6172e60311d4}">
+                        <labels>
+                          <label description="Changes to Recommendations" languagecode="1033" />
+                        </labels>
+                        <control id="hs_changestorecommendations" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_changestorecommendations" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{30ebc329-6f33-4961-8b8b-5d0430958998}" locklevel="0" labelid="{59cf9d86-181e-4de5-b329-3a2fd9f294f6}">
+                        <labels>
+                          <label description="Changes Consensus" languagecode="1033" />
+                        </labels>
+                        <control id="hs_changeconsensus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="hs_changeconsensus" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="ContactParentSection" id="c003d52e-8c05-421b-bf10-575ef46889dd" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="250" labelid="{77214322-45b3-4aa0-a68a-106b15d3600e}">
+                  <labels>
+                    <label description="Child/Parent to be Informed" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{bc7247a0-241c-21b3-2ce2-eb5613219ebc}" showlabel="true" locklevel="0" labelid="{1f339e31-c98a-4470-b5ed-ac9fe2bbd544}">
+                        <labels>
+                          <label description="Child/Parent to be informed of SCAN referral?" languagecode="1033" />
+                        </labels>
+                        <control id="hs_childparenttobeinformedofscanreferralcode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="hs_childparenttobeinformedofscanreferralcode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bdd44948-58b2-3216-d6d5-8e6333d584a6}" showlabel="true" locklevel="0" labelid="{46785009-2c3d-4b8d-81ab-932c406c3f3a}">
+                        <labels>
+                          <label description="Comments" languagecode="1033" />
+                        </labels>
+                        <control id="hs_childparenttobeinformedcomments" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_childparenttobeinformedcomments" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="OutcomeSection" id="731d36e7-99ae-4ff6-9ba7-82684e3e7a84" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{9fac687e-b3b7-4a0d-b1d2-f281d48af523}">
+                  <labels>
+                    <label description="SCAN Team Outcomes" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{d43ac4c8-eb47-4763-8c1d-79674d5cdea2}" rowspan="1" colspan="1" labelid="{db823131-8de0-4755-9f20-8f37b7ef65d1}">
+                        <labels>
+                          <label description="SCAN Team Outcomes" languagecode="1033" />
+                        </labels>
+                        <control id="OutcomeGrid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <TargetEntityType>hs_outcome</TargetEntityType>
+                            <ViewId>{0C4E4751-04C1-496D-A6F1-1833B49DB7A4}</ViewId>
+                            <ViewIds>{0C4E4751-04C1-496D-A6F1-1833B49DB7A4}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_hs_outcome_hs_AgendaItem_hs_agendaitem</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="meeting_minutes_section_13" id="40ce0b41-f784-4eaa-a856-8b5bfb1ac5f6" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{a833dc6f-698e-4381-b282-c6cbbd303141}">
+                  <labels>
+                    <label description="Transfer Acceptance" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{70ab0b3b-01ed-4dcf-8c16-b5762f982130}" rowspan="1" colspan="1" labelid="{cf44f03c-9b76-4657-80d8-069c5d10042e}">
+                        <labels>
+                          <label description="New SG control 1587709030821" languagecode="1033" />
+                        </labels>
+                        <control id="Subgrid_2" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <TargetEntityType>hs_outcome</TargetEntityType>
+                            <ViewId>{B0BB4D2E-1477-EA11-A811-000D3ACACF4A}</ViewId>
+                            <ViewIds>{0C4E4751-04C1-496D-A6F1-1833B49DB7A4},{B0BB4D2E-1477-EA11-A811-000D3ACACF4A}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_hs_outcome_hs_TransferAgendaItem_hs_ag</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="escalation" id="040e4f56-f90d-44b2-a1af-177a3a7d2e52" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{9f93a970-ef84-4553-b29a-83d06de38cac}" visible="true">
+                  <labels>
+                    <label description="Escalation" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{85e18afd-c8d7-41b1-a74e-915369a199ab}" showlabel="true" locklevel="0" labelid="{fb462c3a-d33c-478c-a48a-cce0571dd28b}" visible="false">
+                        <labels>
+                          <label description="Escalation Decision" languagecode="1033" />
+                        </labels>
+                        <control id="hs_escalationdecision" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_escalationdecision" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{de182b2b-a55d-4818-a556-808f808e5433}" locklevel="0" colspan="1" rowspan="3" labelid="{fa7ed37b-6a57-42ad-8a1d-0064c88e14c8}">
+                        <labels>
+                          <label description="Issue" languagecode="1033" />
+                        </labels>
+                        <control id="hs_issue" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_issue" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{2db312cd-c664-4eee-b9cc-fe962a6ab9c6}" locklevel="0" colspan="1" rowspan="3" labelid="{2710f82e-4a27-4d1f-bf9b-7f4f37d15d11}">
+                        <labels>
+                          <label description="Proposed actions/timeframe" languagecode="1033" />
+                        </labels>
+                        <control id="hs_proposedactionstimeframe" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_proposedactionstimeframe" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="AgencyResponseSection" id="f6230021-5743-4a83-afd7-4834d407232d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{8a5d938d-2378-4ca4-94d2-ee37eb16f06a}">
+                  <labels>
+                    <label description="Agency Responses to Minutes" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{145374c1-08c4-44ef-af35-a6873bc2e351}" rowspan="1" colspan="1" labelid="{20d007bc-1814-4505-8d1c-b5aaf2c1e6a4}">
+                        <labels>
+                          <label description="New SG control 1582605626320" languagecode="1033" />
+                        </labels>
+                        <control id="ResponseGrid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <TargetEntityType>hs_agencyresponse</TargetEntityType>
+                            <ViewId>{E0C32D07-8557-EA11-A811-000D3A795150}</ViewId>
+                            <ViewIds>{DB940538-161D-4DF0-8238-9887A8180C66},{E0C32D07-8557-EA11-A811-000D3A795150}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_AgencyResponse_AgendaItem_hs_agendaite</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_3" id="982dcb61-6101-4aaa-a684-5855d1025c79" IsUserDefined="0" locklevel="0" showlabel="true" labelid="{247bd7db-b5fb-41ba-bf01-befb9620b94c}">
+          <labels>
+            <label description="Attachments" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="tab_3_section_1" id="267a6b86-5b9f-49d9-b9fc-8ca1454ed013" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{823bde8a-3ddf-497d-9059-2984dcdd5997}">
+                  <labels>
+                    <label description="Attachments" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{339841eb-6e5d-45ae-b87d-f617662aa878}" rowspan="7" colspan="1" auto="false" labelid="{329cd198-173e-452e-8edd-43b90771b352}">
+                        <labels>
+                          <label description="Attachments" languagecode="1033" />
+                        </labels>
+                        <control id="Subgrid_1" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{45cbde5a-5c0a-c2e9-41db-0aa13cad0c60}">
+                          <parameters>
+                            <TargetEntityType>hs_attachment</TargetEntityType>
+                            <ViewId>{A12DAB4E-72C1-4378-8F55-551B9FBA8950}</ViewId>
+                            <ViewIds>{A12DAB4E-72C1-4378-8F55-551B9FBA8950},{E47F0476-C177-47C0-9B8D-A4BCD33B8C94}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_attachment_AgendaItem_hs_agendaitem</RelationshipName>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_information_forms" id="41210fbd-724d-4d3f-9837-2b1dce1a3df7" IsUserDefined="0" locklevel="0" showlabel="true" labelid="{a8f05dcd-7c79-4912-aa71-7d0dbcea680f}">
+          <labels>
+            <label description="Information Forms" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="tab_information_forms_section_information_forms" id="ec8436e2-6b8a-4b8b-bfe9-0b9260463484" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{83bf351c-6b58-41de-99a2-58d0d3a56555}">
+                  <labels>
+                    <label description="Information Forms" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{65c6743c-e06a-4fc7-a7f9-8c6221bd7437}" rowspan="1" colspan="1" labelid="{efc868f0-11ab-4885-b808-4010b2068573}">
+                        <labels>
+                          <label description="Information Forms" languagecode="1033" />
+                        </labels>
+                        <control id="InformationGrid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <TargetEntityType>hs_informationrecord</TargetEntityType>
+                            <ViewId>{DCD3CA84-705E-EA11-A811-000D3AD1972A}</ViewId>
+                            <ViewIds>{D3601620-9E69-4AEC-826A-9C342B412D0C},{DCD3CA84-705E-EA11-A811-000D3AD1972A}</ViewIds>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <RelationshipName>hs_hs_informationrecord_hs_AgendaItem_hs_</RelationshipName>
+                            <RecordsPerPage>8</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{9cdc3601-00e5-43d5-ac2f-309177c0b071}" columns="111">
+        <rows>
+          <row>
+            <cell id="{0f47050f-f287-404a-8338-bc58408fb515}" labelid="{8efbedd5-831b-4869-9310-a52f79803ae8}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{81d3db93-8b46-a54e-e3ea-0e719655e2ae}" showlabel="true" locklevel="0" labelid="{229ff861-70db-4c1d-a106-b8b2b2c078e9}">
+              <labels>
+                <label description="Owner" languagecode="1033" />
+              </labels>
+              <control id="header_ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+            </cell>
+            <cell id="{1474a09d-e5a7-4fa6-b64e-770a17bb220b}" showlabel="false" labelid="{ee14b2a2-53d9-4d15-b086-d6de86401715}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{ee58e751-291f-4f42-a799-06c184f9a59d}" columns="1111" labelwidth="130" celllabelalignment="Left" celllabelposition="Left">
+        <rows>
+          <row>
+            <cell id="{8396e22d-b292-436c-c832-d8ede96e2399}" showlabel="true" locklevel="0" labelid="{ce4b4d1e-7eec-4b37-91cf-394598821549}">
+              <labels>
+                <label description="Created On" languagecode="1033" />
+              </labels>
+              <control id="footer_createdon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="true" />
+            </cell>
+            <cell id="{254604a5-84b7-5593-80ad-6e07a0a0e2b9}" showlabel="true" locklevel="0" labelid="{979f401c-6783-4dbe-baf9-43a9b4f28345}">
+              <labels>
+                <label description="Created By" languagecode="1033" />
+              </labels>
+              <control id="footer_createdby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="createdby" disabled="true" />
+            </cell>
+            <cell id="{ebe607c6-ec6b-7244-5aee-a6cb0e67eae4}" showlabel="true" locklevel="0" labelid="{b41a3bb4-cfc8-42f8-b1bd-e41c7d9e08a3}">
+              <labels>
+                <label description="Modified On" languagecode="1033" />
+              </labels>
+              <control id="footer_modifiedon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="modifiedon" disabled="true" />
+            </cell>
+            <cell id="{6c2db397-7ac0-b841-94bd-2ae693a3e25e}" showlabel="true" locklevel="0" labelid="{fc193721-784b-44eb-bc14-fda834b03a1f}">
+              <labels>
+                <label description="Modified By" languagecode="1033" />
+              </labels>
+              <control id="footer_modifiedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="modifiedby" disabled="true" />
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <Navigation>
+        <NavBar>
+          <NavBarByRelationshipItem RelationshipName="hardcoded_{B7196B13-6B9D-42CD-BD58-B19A3953126F}navAsyncOperations" Sequence="9500" Area="ProcessCenter" Id="navAsyncOperations" Show="false">
+            <Titles>
+              <Title LCID="1033" Text="Background Processes" />
+            </Titles>
+          </NavBarByRelationshipItem>
+          <NavBarByRelationshipItem RelationshipName="hardcoded_{B7196B13-6B9D-42CD-BD58-B19A3953126F}navProcessSessions" Sequence="9700" Area="ProcessCenter" Id="navProcessSessions" Show="false">
+            <Titles>
+              <Title LCID="1033" Text="Process Sessions" />
+            </Titles>
+          </NavBarByRelationshipItem>
+        </NavBar>
+        <NavBarAreas>
+          <NavBarArea Id="Info">
+            <Titles>
+              <Title LCID="1033" Text="Common" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Sales">
+            <Titles>
+              <Title LCID="1033" Text="Sales" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Service">
+            <Titles>
+              <Title LCID="1033" Text="Service" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Marketing">
+            <Titles>
+              <Title LCID="1033" Text="Marketing" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="ProcessCenter">
+            <Titles>
+              <Title LCID="1033" Text="Process Sessions" />
+            </Titles>
+          </NavBarArea>
+        </NavBarAreas>
+      </Navigation>
+      <controlDescriptions>
+        <controlDescription forControl="{C9ED2126-9374-E855-DC62-70BB3E54B3CA}">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
+            <parameters />
+          </customControl>
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="1">
+            <parameters />
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{E3ADF771-2EB5-40C6-A030-8D589CCF7AC2}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_KeyIssues_AgendaItem_hs_agendaitem</RelationshipName>
+                <TargetEntityType>hs_keyissues</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{E3ADF771-2EB5-40C6-A030-8D589CCF7AC2}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{B9E5E19D-AB47-32D8-438B-07E8763739C5}">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
+            <parameters />
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{57279271-F790-EA11-A811-000D3ACACF4A}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{57279271-F790-EA11-A811-000D3ACACF4A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{57279271-F790-EA11-A811-000D3ACACF4A}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{57279271-F790-EA11-A811-000D3ACACF4A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{BCA889E5-D341-B793-6099-4E3BDBC05E1B}">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
+            <parameters />
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{5317473C-F790-EA11-A811-000D3ACACF4A}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{91DCFF41-DA31-485D-9BB8-8A2F081AF339},{A80B7527-385F-EA11-A811-000D3ACACF4A},{5317473C-F790-EA11-A811-000D3ACACF4A}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{5317473C-F790-EA11-A811-000D3ACACF4A}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{91DCFF41-DA31-485D-9BB8-8A2F081AF339},{A80B7527-385F-EA11-A811-000D3ACACF4A},{5317473C-F790-EA11-A811-000D3ACACF4A}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{0AD7D313-1889-C6E9-6888-A540D6E4EB8C}">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
+            <parameters />
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{0B5C6965-F790-EA11-A811-000D3ACACF4A}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{91DCFF41-DA31-485D-9BB8-8A2F081AF339},{0B5C6965-F790-EA11-A811-000D3ACACF4A}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{0B5C6965-F790-EA11-A811-000D3ACACF4A}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{91DCFF41-DA31-485D-9BB8-8A2F081AF339},{0B5C6965-F790-EA11-A811-000D3ACACF4A}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{A8E1D12A-C810-8463-A517-2204DEBEEBB4}">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
+            <parameters />
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{890465AC-EB94-EA11-A812-000D3AD1972A}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{890465AC-EB94-EA11-A812-000D3AD1972A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{890465AC-EB94-EA11-A812-000D3AD1972A}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{890465AC-EB94-EA11-A812-000D3AD1972A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{B1A9ECA9-A659-3264-37B3-ACA53846D682}">
+          <customControl id="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" formFactor="0">
+            <parameters>
+              <ViewId>{BBA36FB3-5CEF-EC11-BB3D-002248180D76}</ViewId>
+              <IsUserView>false</IsUserView>
+              <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+              <TargetEntityType>hs_attendance</TargetEntityType>
+              <AutoExpand>Fixed</AutoExpand>
+              <EnableQuickFind>false</EnableQuickFind>
+              <EnableViewPicker>false</EnableViewPicker>
+              <ViewIds>{1EABE5F5-C071-EA11-A811-000D3AD1972A},{BBA36FB3-5CEF-EC11-BB3D-002248180D76}</ViewIds>
+              <EnableJumpBar>false</EnableJumpBar>
+              <ChartGridMode>All</ChartGridMode>
+              <VisualizationId />
+              <IsUserChart>false</IsUserChart>
+              <EnableChartPicker>true</EnableChartPicker>
+              <RecordsPerPage>20</RecordsPerPage>
+              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{BBA36FB3-5CEF-EC11-BB3D-002248180D76}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{1EABE5F5-C071-EA11-A811-000D3AD1972A},{BBA36FB3-5CEF-EC11-BB3D-002248180D76}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{BBA36FB3-5CEF-EC11-BB3D-002248180D76}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_attendance_AgendaItem_hs_agendaitem</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{1EABE5F5-C071-EA11-A811-000D3AD1972A},{BBA36FB3-5CEF-EC11-BB3D-002248180D76}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{E2B9088B-C338-A07E-C8BB-1DD6331D65D3}">
+          <customControl id="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" formFactor="0">
+            <parameters>
+              <ViewId>{0454F224-85F6-EC11-82E7-0022481800C1}</ViewId>
+              <IsUserView>false</IsUserView>
+              <RelationshipName>hs_hs_agendaitem_hs_recommendationdetail_AgendaItem</RelationshipName>
+              <TargetEntityType>hs_recommendationdetail</TargetEntityType>
+              <AutoExpand>Fixed</AutoExpand>
+              <EnableQuickFind>false</EnableQuickFind>
+              <EnableViewPicker>false</EnableViewPicker>
+              <ViewIds>{8DBB9FB5-F8BE-469B-9446-49D4D431D18C},{0454F224-85F6-EC11-82E7-0022481800C1}</ViewIds>
+              <EnableJumpBar>false</EnableJumpBar>
+              <ChartGridMode>All</ChartGridMode>
+              <VisualizationId />
+              <IsUserChart>false</IsUserChart>
+              <EnableChartPicker>true</EnableChartPicker>
+              <RecordsPerPage>20</RecordsPerPage>
+              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{0454F224-85F6-EC11-82E7-0022481800C1}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_hs_agendaitem_hs_recommendationdetail_AgendaItem</RelationshipName>
+                <TargetEntityType>hs_recommendationdetail</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{8DBB9FB5-F8BE-469B-9446-49D4D431D18C},{0454F224-85F6-EC11-82E7-0022481800C1}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">no</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{0454F224-85F6-EC11-82E7-0022481800C1}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_hs_agendaitem_hs_recommendationdetail_AgendaItem</RelationshipName>
+                <TargetEntityType>hs_recommendationdetail</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{8DBB9FB5-F8BE-469B-9446-49D4D431D18C},{0454F224-85F6-EC11-82E7-0022481800C1}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">no</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+      <formLibraries>
+        <Library name="hs_BusinessMeetingFields" libraryUniqueId="{580239be-4031-4068-4baa-3edbdcac1cd1}" />
+        <Library name="hs_AgendaEmergencyMeeting" libraryUniqueId="{dd1ec83c-cd4d-7108-7653-4cd9506498e2}" />
+        <Library name="hs_ShowAllCaseRecommendationInAgendaItem" libraryUniqueId="{222bce4d-8154-685e-7185-8423a034c591}" />
+        <Library name="hs_scan.js" libraryUniqueId="{aee49c87-d4d0-416d-7c39-7caa6c4b415c}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="SectionVisibility" libraryName="hs_BusinessMeetingFields" handlerUniqueId="{12c4f8ee-c7aa-43b8-ae8d-8e674312d735}" enabled="false" parameters="" passExecutionContext="true" />
+            <Handler functionName="filterSubGrid" libraryName="hs_ShowAllCaseRecommendationInAgendaItem" handlerUniqueId="{1b0748a7-53ca-da8a-c2b5-5b53edb13a35}" enabled="false" parameters="" passExecutionContext="true" />
+            <Handler functionName="Unify.SCAN.AgendaItem.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{c8c02d71-4155-5cec-bc4c-c090b253c940}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="hs_meetingsessiondate">
+          <Handlers>
+            <Handler functionName="CheckEmergencyMeetingDate" libraryName="hs_AgendaEmergencyMeeting" handlerUniqueId="{0201660b-62ab-c36a-3e02-133dd1e2bc65}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onsave" application="false" active="false">
+          <Handlers>
+            <Handler functionName="SetFinalizedDateCoordinator" libraryName="hs_AgendaEmergencyMeeting" handlerUniqueId="{a59302b4-14ce-e714-a23a-e120eaba1785}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onrecordselect" application="false" active="false" relationship="" control="InternalAttendeeGrid">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgendaItem.OnRecordSelectAttendance" libraryName="hs_scan.js" handlerUniqueId="{8c9e355b-cb41-a667-79ca-e77019c368ac}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onrecordselect" application="false" active="false" relationship="" control="ExternalAttendeeGrid">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgendaItem.OnRecordSelectAttendance" libraryName="hs_scan.js" handlerUniqueId="{5132b919-c346-0ade-ae8a-ad72060e9e18}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onrecordselect" application="false" active="false" relationship="" control="AttendingAgencyGrid">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgendaItem.OnRecordSelectAttendance" libraryName="hs_scan.js" handlerUniqueId="{71ace8a3-4ed5-e9c5-8622-2379d9d245eb}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onrecordselect" application="false" active="false" relationship="" control="subgrid_invited_stakeholders">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgendaItem.OnRecordSelectAttendance" libraryName="hs_scan.js" handlerUniqueId="{b063b001-6be7-c309-77a7-a6bd5d61616c}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onrecordselect" application="false" active="false" relationship="" control="subgrid_invited_observers">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgendaItem.OnRecordSelectAttendance" libraryName="hs_scan.js" handlerUniqueId="{c1d20cc7-78d7-b3e5-221b-ab4a01a910ac}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onrecordselect" application="false" active="false" relationship="" control="RecDetailsGrid">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.AgendaItem.CompareStatusOfRecommendation" libraryName="hs_scan.js" handlerUniqueId="{dd4b4d2a-9971-2e4a-0d2a-b8642531a34d}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="hs_agendatype">
+          <Handlers>
+            <Handler functionName="SectionVisibility" libraryName="hs_BusinessMeetingFields" handlerUniqueId="{5fc61814-efe4-4c26-aa7f-5fea56b8a5a6}" enabled="false" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <DisplayConditions Order="1" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Agenda Item Form  - Unify" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity  - Unify." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
