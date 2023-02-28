@@ -218,10 +218,8 @@
             var userid = null;
             var agencyid = null;
             let hs_approve: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approve");
-
             userid = Xrm.Utility.getGlobalContext().userSettings.userId;
             agencyid = formContext.getAttribute("hs_agency").getValue()[0].id;
-
             if (userid != null && agencyid != null) {
                 var fetchXml = "?fetchXml=<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>" +
                     "<entity name='hs_portalteammembership'>" +
@@ -236,20 +234,9 @@
                     "</filter>" +
                     "</entity>" +
                     "</fetch>";
-
                 Xrm.WebApi.retrieveMultipleRecords("account", fetchXml).then(function success(result) {
-
                     var infotab = formContext.ui.tabs.get("tab_3");
-
-                    /*if (result.entities.length > 0) {
-                        debugger;
-                       
-                        if (!!infotab)
-                            infotab.setVisible(true);
-
-
-                    } else */if (result.entities.length === 0) {
-
+                    if (result.entities.length === 0) {
                         if (hs_approve.getValue()) {
                             if (!!infotab)
                                 infotab.setVisible(true);
@@ -258,7 +245,6 @@
                             if (!!infotab)
                                 infotab.setVisible(false);
                         }
-
                     }
                 }, function (error) {
                     console.log(error.message);
