@@ -216,6 +216,14 @@
                         <control id="hs_previousreferralteam" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_previousreferralteam" disabled="false" />
                       </cell>
                     </row>
+                    <row>
+                      <cell id="{6f1122b2-e4e7-45bb-9a36-b2a5a50c5e5d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Aboriginal and/or Torres Strait Islander Identity" languagecode="1033" />
+                        </labels>
+                        <control id="hs_aboriginalandortorresstraitislanderidentity" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="hs_aboriginalandortorresstraitislanderidentity" disabled="false" />
+                      </cell>
+                    </row>
                   </rows>
                 </section>
                 <section name="SubjectChildrenSection" id="a807e6e3-7a60-4161-90ab-5eb6aabed394" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{97e8f971-33bb-40a3-9c17-6196f8c0c7ce}">
