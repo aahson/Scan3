@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>hs_meetingsessionmanagement_4244c</Name>
-  <AppVersion>2022-11-01T07:05:08Z</AppVersion>
+  <AppVersion>2023-02-28T08:33:43Z</AppVersion>
   <Status>Ready</Status>
-  <CreatedByClientVersion>3.22103.21.0</CreatedByClientVersion>
-  <MinClientVersion>3.22103.21.0</MinClientVersion>
-  <Tags>{"primaryDeviceWidth":"1366","primaryDeviceHeight":"768","sienaVersion":"20220923T071932Z-3.22091.11.0","deviceCapabilities":"","supportsPortrait":"false","supportsLandscape":"true","primaryFormFactor":"Web","publisherVersion":"3.22103.21","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false"}</Tags>
+  <CreatedByClientVersion>3.23022.25.0</CreatedByClientVersion>
+  <MinClientVersion>3.23022.25.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"1366","primaryDeviceHeight":"768","sienaVersion":"20230228T063110Z-3.23022.25.0","deviceCapabilities":"","supportsPortrait":"false","supportsLandscape":"true","primaryFormFactor":"Web","publisherVersion":"3.23022.25","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false"}</Tags>
   <IsCdsUpgraded>0</IsCdsUpgraded>
   <GalleryItemId xsi:nil="true"></GalleryItemId>
   <BackgroundColor>rgba(0, 176, 240, 1)</BackgroundColor>
@@ -18,6 +18,7 @@
   <DatabaseReferences>{"default.cds":{"databaseDetails":{"referenceType":"Environmental","environmentName":"default.cds","overrideValues":{"status":"NotSpecified"}},"dataSources":{"Meeting Sessions":{"entitySetName":"hs_meetingsessions","logicalName":"hs_meetingsession"},"Agenda Items":{"entitySetName":"hs_agendaitems","logicalName":"hs_agendaitem"},"Organisations":{"entitySetName":"accounts","logicalName":"account"},"Teams":{"entitySetName":"teams","logicalName":"team"},"Cases":{"entitySetName":"incidents","logicalName":"incident"},"Activities":{"entitySetName":"activitypointers","logicalName":"activitypointer"}}}}</DatabaseReferences>
   <AppComponents>[]</AppComponents>
   <AppComponentDependencies>[]</AppComponentDependencies>
+  <CanConsumeAppPass>1</CanConsumeAppPass>
   <CanvasAppType>0</CanvasAppType>
   <BypassConsent>0</BypassConsent>
   <AdminControlBypassConsent>0</AdminControlBypassConsent>
