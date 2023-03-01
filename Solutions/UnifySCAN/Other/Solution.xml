@@ -97,6 +97,7 @@
       <RootComponent type="1" schemaName="hs_personcategory" behavior="1" />
       <RootComponent type="1" schemaName="hs_recommendation" behavior="1" />
       <RootComponent type="1" schemaName="hs_recommendationdetail" behavior="0" />
+      <RootComponent type="1" schemaName="hs_subjectchildcase" behavior="2" />
       <RootComponent type="1" schemaName="hs_teammeetingplan" behavior="1" />
       <RootComponent type="1" schemaName="incident" behavior="2" />
       <RootComponent type="1" schemaName="new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" behavior="0" />
