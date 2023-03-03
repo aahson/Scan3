@@ -360,7 +360,7 @@
         },
         "Sleep_for_6_days": {
           "runAfter": {
-            "Condition": [
+            "Call_Calculate_Business_Day_flow": [
               "Succeeded"
             ]
           },
@@ -370,7 +370,7 @@
           "type": "Wait",
           "inputs": {
             "until": {
-              "timestamp": "@{body('Call_Calculate_Business_Day_Flow')?['business_day']}"
+              "timestamp": "@{body('Call_Calculate_Business_Day_flow')?['business_day']}"
             }
           }
         },
@@ -399,7 +399,7 @@
             "authentication": "@parameters('$authentication')"
           }
         },
-        "Call_Calculate_Business_Day_Flow": {
+        "Call_Calculate_Business_Day_flow": {
           "runAfter": {},
           "metadata": {
             "operationMetadataId": "ac38cbb9-467e-4f0d-b552-317b79ee63ab"
@@ -410,35 +410,6 @@
               "workflowReferenceName": "2d65d845-2da1-ed11-aad0-000d3ae1b122"
             }
           }
-        },
-        "Condition": {
-          "actions": {
-            "Terminate": {
-              "runAfter": {},
-              "metadata": {
-                "operationMetadataId": "887d6206-61c7-411b-a98a-c30c33725248"
-              },
-              "type": "Terminate",
-              "inputs": {
-                "runStatus": "Cancelled"
-              }
-            }
-          },
-          "runAfter": {
-            "Call_Calculate_Business_Day_Flow": [
-              "Succeeded"
-            ]
-          },
-          "expression": {
-            "equals": [
-              "@body('Call_Calculate_Business_Day_Flow')?['status']",
-              204
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "3d6a7d56-14c6-4f74-ace9-88963d805aa5"
-          },
-          "type": "If"
         }
       },
       "outputs": {}
