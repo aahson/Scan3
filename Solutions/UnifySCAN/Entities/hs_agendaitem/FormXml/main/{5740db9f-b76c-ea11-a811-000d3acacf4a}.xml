@@ -946,7 +946,11 @@
           </Handlers>
         </event>
       </events>
-      <DisplayConditions Order="4" FallbackForm="true" solutionaction="Modified" />
+      <DisplayConditions Order="4" FallbackForm="true" solutionaction="Modified">
+        <Everyone solutionaction="Removed" />
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" solutionaction="Added" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" solutionaction="Added" />
+      </DisplayConditions>
     </form>
     <LocalizedNames>
       <LocalizedName description="SCAN Agenda Item Form" languagecode="1033" />
