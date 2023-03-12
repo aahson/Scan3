@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{b7198d3f-6395-4800-9aac-989b195ef0a9}</formid>
+    <IntroducedVersion>0.0.1.1</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{855af0b8-35ce-47d4-bd91-03467c2cbc34}" IsUserDefined="1" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{3b7c126c-ddef-4c60-8263-cdbd0377b9b3}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{ad227ff1-689b-4d77-934b-64740bffba85}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10005" solutionaction="Added">
+                        <labels>
+                          <label description="Indigenous Status_Person" languagecode="1033" />
+                        </labels>
+                        <control id="hs_indigenousstatus_person" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_indigenousstatus_person" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{408cea54-6b66-4940-be87-62c445f38673}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10006" solutionaction="Added">
+                        <labels>
+                          <label description="Indigenous Status_Subject Child" languagecode="1033" />
+                        </labels>
+                        <control id="hs_indigenousstatus" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_indigenousstatus" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
