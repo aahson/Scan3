@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{d4b1d2b8-6b57-ea11-a811-000d3a795150}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_subjectchildcaseid">
+          <cell name="hs_personrecord" width="136" />
+          <cell name="a_264f3de5f28e4edaada116aa87e0e927.hs_birthdate" width="100" />
+          <cell name="a_264f3de5f28e4edaada116aa87e0e927.hs_genderreference" width="94" />
+          <cell name="a_264f3de5f28e4edaada116aa87e0e927.hs_indigenousstatus" width="148" />
+          <cell name="hs_indigenousstatus_person" width="143" />
+          <cell name="a_264f3de5f28e4edaada116aa87e0e927.hs_referringagency" width="145" />
+          <cell name="a_264f3de5f28e4edaada116aa87e0e927.hs_referringofficer" width="152" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="hs_subjectchildcase">
+          <attribute name="hs_personrecord" />
+          <link-entity alias="a_264f3de5f28e4edaada116aa87e0e927" name="incident" to="hs_subjectchild" from="incidentid" link-type="outer" visible="false">
+            <attribute name="hs_referringofficer" />
+            <attribute name="hs_indigenousstatus" />
+            <attribute name="hs_referringagency" />
+            <attribute name="hs_birthdate" />
+            <attribute name="hs_genderreference" />
+          </link-entity>
+          <attribute name="hs_subjectchildcaseid" />
+          <attribute name="hs_indigenousstatus_person" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.1</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Subject Child View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
