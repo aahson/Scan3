@@ -219,6 +219,8 @@
             var agencyid = null;
             let hs_approve: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approve");
             userid = Xrm.Utility.getGlobalContext().userSettings.userId;
+            if (formContext.getAttribute("hs_agency") === null)
+                return
             agencyid = formContext.getAttribute("hs_agency").getValue()[0].id;
             if (userid != null && agencyid != null) {
                 var fetchXml = "?fetchXml=<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>" +

@@ -232,7 +232,14 @@
             this.setSectionVisibility(formContext, "meeting_minutes", "planningdiscussion", true);
             this.setSectionVisibility(formContext, "general", "{24d60563-4223-4555-b73f-ab13863c3a13}_section_6", true);
 
-
+            /*
+           * BUG 68871
+           * SCAN | Agenda Type as 'Business Meetings' has additional meeting minutes fields which are not to be displayed for it
+           * */
+            this.setSectionVisibility(formContext, "meeting_minutes", "CulturalResponsivenessSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "SafetyProtectiveFactorsSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "HistoricSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "OtherrelevantInformationSection", true);
 
             if (type === CASEPLANNINGDISCUSSION) {
                 this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", false);
@@ -260,11 +267,18 @@
                 * Combining logic for types Business Meeting and Case Planning discussion
                 */
                 this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", false);
-
-                ///check this value --- Sraja
                 this.setSectionVisibility(formContext, "meeting_minutes", "planningdiscussion", false);
-
                 this.setTabVisibility(formContext, "tab_information_forms", false);
+
+                /*
+                 * BUG 68871
+                 * SCAN | Agenda Type as 'Business Meetings' has additional meeting minutes fields which are not to be displayed for it
+                 * */
+                this.setSectionVisibility(formContext, "meeting_minutes", "CulturalResponsivenessSection", false);
+                this.setSectionVisibility(formContext, "meeting_minutes", "SafetyProtectiveFactorsSection", false);
+                this.setSectionVisibility(formContext, "meeting_minutes", "HistoricSection", false);
+                this.setSectionVisibility(formContext, "meeting_minutes", "OtherrelevantInformationSection", false);
+
             }
             else if (type === SESSIONBREAK) {
                 this.setTabVisibility(formContext, "tab_3", false);
