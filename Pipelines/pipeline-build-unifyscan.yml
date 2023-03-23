@@ -105,3 +105,105 @@ stages:
         pathToPublish: '$(Build.ArtifactStagingDirectory)'
         artifactName: 'artifacts'
         
+# DevSecOps Non Blocking
+# version 1.0.3
+# Do not edit the stages Platform_Checker_1 and Platform_Checker_2
+# Contact: acanigli@communities.qld.gov.au
+- stage: Platform_Checker_1
+  displayName: Check Solution
+  dependsOn: Build
+  jobs:
+  - job: Check
+    displayName: Check Solutions
+    steps:
+      - checkout: none
+        persistCredentials: true
+        enabled: true
+        displayName: "git checkout none"
+        
+      - download: current
+        artifact: artifacts
+
+      - task: PowerPlatformToolInstaller@2
+        inputs:
+          DefaultVersion: true
+        
+      - task: PowerPlatformChecker@2
+        inputs:
+          authenticationType: 'PowerPlatformSPN'
+          PowerPlatformSPN: '$(PowerPlatformSPN)'
+          FilesToAnalyze: '$(Pipeline.Workspace)\**\*.zip'
+          RuleSet: '0ad12346-e108-40b8-a956-9a8f95ea18c9'
+        continueOnError: true
+        
+- stage: Platform_Checker_2
+  displayName: Check App
+  jobs:
+  - job: Check
+    displayName: Check App
+    steps:
+      - checkout: none
+        persistCredentials: true
+        enabled: true
+        displayName: "git checkout none"
+        
+      - download: current
+        artifact: artifacts
+
+      - task: PowerPlatformToolInstaller@2
+        inputs:
+          DefaultVersion: true
+        
+      - task: PowerPlatformChecker@2
+        inputs:
+          authenticationType: 'PowerPlatformSPN'
+          PowerPlatformSPN: '$(PowerPlatformSPN)'
+          FilesToAnalyze: '$(Pipeline.Workspace)\**\*.zip'
+          RuleSet: '083a2ef5-7e0e-4754-9d88-9455142dc08b'
+        continueOnError: true
+
+# DevSecOps Non Blocking
+# version 1.0.3
+# Do not edit the stages Security_Check_1 and Security_Check_2
+# Contact: acanigli@communities.qld.gov.au
+- stage: 'Security_Check_1'
+  displayName: 'Check Open Source APIs'
+  jobs: 
+  - job: 'Mend_Bolt'
+    timeoutInMinutes: 20
+    steps:
+    - task: WhiteSource@21
+      inputs:
+        cwd: '$(System.DefaultWorkingDirectory)'
+        projectName: 'Unify'
+      enabled: true
+      continueOnError: true
+  dependsOn: []
+  
+- stage: 'Security_Check_2'
+  displayName: 'Check Code Quality'
+  jobs: 
+  - job: 'SonarQube'
+    timeoutInMinutes: 20
+    pool:
+      name: SonarQube - self hosted
+
+    steps:
+    - task: SonarQubePrepare@4
+      inputs:
+        SonarQube: '$(SonarQubeName)'
+        scannerMode: 'CLI'
+        configMode: 'manual'
+        cliProjectKey: '$(SonarQubeKey)'
+        projectName: '$(SonarQubeProject)'
+        cliSources: '.'
+      enabled: true
+
+    - task: SonarQubeAnalyze@4
+      enabled: true
+
+    - task: SonarQubePublish@4
+      inputs:
+        pollingTimeoutSec: '300'
+      enabled: true
+      continueOnError: true
