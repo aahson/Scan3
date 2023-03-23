@@ -110,11 +110,11 @@ stages:
 # Do not edit the stages Platform_Checker_1
 # Contact: acanigli@communities.qld.gov.au
 - stage: Platform_Checker_1
-  displayName: Check Solution
+  displayName: Platform Checker
   dependsOn: Build
   jobs:
   - job: Check
-    displayName: Check Solutions
+    displayName: Platform Checker
     steps:
       - checkout: none
         persistCredentials: true
@@ -130,6 +130,7 @@ stages:
       
       # check solution        
       - task: PowerPlatformChecker@2
+        displayName: Check Solution
         inputs:
           authenticationType: 'PowerPlatformSPN'
           PowerPlatformSPN: '$(PowerPlatformSPN)'
@@ -139,6 +140,7 @@ stages:
 
       # check app  
       - task: PowerPlatformChecker@2
+        displayName: Check App
         inputs:
           authenticationType: 'PowerPlatformSPN'
           PowerPlatformSPN: '$(PowerPlatformSPN)'
