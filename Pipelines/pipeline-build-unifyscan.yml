@@ -107,7 +107,7 @@ stages:
         
 # DevSecOps Non Blocking
 # version 1.0.3
-# Do not edit the stages Platform_Checker_1
+# Do not edit the stage Platform_Checker_1
 # Contact: acanigli@communities.qld.gov.au
 - stage: Platform_Checker_1
   displayName: Platform Checker
