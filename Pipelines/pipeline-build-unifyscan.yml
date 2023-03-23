@@ -107,7 +107,7 @@ stages:
         
 # DevSecOps Non Blocking
 # version 1.0.3
-# Do not edit the stages Platform_Checker_1 and Platform_Checker_2
+# Do not edit the stages Platform_Checker_1
 # Contact: acanigli@communities.qld.gov.au
 - stage: Platform_Checker_1
   displayName: Check Solution
@@ -127,7 +127,8 @@ stages:
       - task: PowerPlatformToolInstaller@2
         inputs:
           DefaultVersion: true
-        
+      
+      # check solution        
       - task: PowerPlatformChecker@2
         inputs:
           authenticationType: 'PowerPlatformSPN'
@@ -135,25 +136,8 @@ stages:
           FilesToAnalyze: '$(Pipeline.Workspace)\**\*.zip'
           RuleSet: '0ad12346-e108-40b8-a956-9a8f95ea18c9'
         continueOnError: true
-        
-- stage: Platform_Checker_2
-  displayName: Check App
-  jobs:
-  - job: Check
-    displayName: Check App
-    steps:
-      - checkout: none
-        persistCredentials: true
-        enabled: true
-        displayName: "git checkout none"
-        
-      - download: current
-        artifact: artifacts
 
-      - task: PowerPlatformToolInstaller@2
-        inputs:
-          DefaultVersion: true
-        
+      # check app  
       - task: PowerPlatformChecker@2
         inputs:
           authenticationType: 'PowerPlatformSPN'
