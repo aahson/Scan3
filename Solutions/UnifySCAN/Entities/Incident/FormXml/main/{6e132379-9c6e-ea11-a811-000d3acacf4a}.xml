@@ -23,12 +23,12 @@
                       <cell id="{325e9840-176a-bdb9-9312-26e345bca6c6}" showlabel="true" locklevel="0" visible="true" labelid="{de118265-5f52-478f-8cda-2250ab55ff41}" ordinalvalue="10006" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{0aab6296-3594-4bab-a3dc-87692baaf35b}" showlabel="true" locklevel="0" labelid="{aa949991-e654-451c-a480-d506faea3f25}" ordinalvalue="10008" solutionaction="Modified">
+                      <cell id="{0aab6296-3594-4bab-a3dc-87692baaf35b}" showlabel="true" locklevel="0" labelid="{aa949991-e654-451c-a480-d506faea3f25}" ordinalvalue="10012" solutionaction="Modified">
                         <control id="header_statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="true" uniqueid="{a53d8243-d435-b251-1792-29e0066e50d6}" solutionaction="Modified" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{09f1d37e-21ae-4219-8839-104da389ad94}" showlabel="true" locklevel="0" labelid="{ccb8fe89-e125-4e35-afa2-d3bc4773657f}" ordinalvalue="10010" solutionaction="Modified">
+                      <cell id="{09f1d37e-21ae-4219-8839-104da389ad94}" showlabel="true" locklevel="0" labelid="{ccb8fe89-e125-4e35-afa2-d3bc4773657f}" ordinalvalue="10014" solutionaction="Modified">
                         <control id="hs_statusdetails" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_statusdetails" disabled="true" uniqueid="{28a9e33e-03de-5548-663e-d6e81a5d3456}" solutionaction="Modified">
                           <parameters solutionaction="Added">
                             <AutoResolve>true</AutoResolve>
@@ -42,13 +42,13 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{7d0cf70c-1c17-41d3-baf4-171364e5286b}" showlabel="true" locklevel="0" labelid="{37395063-294a-4621-86c6-378e9bd384b3}" ordinalvalue="10012" solutionaction="Modified" />
+                      <cell id="{7d0cf70c-1c17-41d3-baf4-171364e5286b}" showlabel="true" locklevel="0" labelid="{37395063-294a-4621-86c6-378e9bd384b3}" colspan="1" rowspan="1" ordinalvalue="10008" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{dd47fa81-ea87-46c1-abbe-e81276bfe79c}" showlabel="true" locklevel="0" ordinalvalue="10014" solutionaction="Modified" />
+                      <cell id="{dd47fa81-ea87-46c1-abbe-e81276bfe79c}" showlabel="true" locklevel="0" ordinalvalue="10016" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{8d9f4a1e-a8ed-45a0-a026-c468b69fb510}" showlabel="true" locklevel="0" ordinalvalue="10016" solutionaction="Modified" />
+                      <cell id="{8d9f4a1e-a8ed-45a0-a026-c468b69fb510}" showlabel="true" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10010" solutionaction="Modified" />
                     </row>
                     <row>
                       <cell id="{2dc26b94-9e02-4301-9515-15b85ffc9add}" showlabel="true" locklevel="0" labelid="{137c0bf5-3899-4f3b-8c26-7280cd3f3622}" ordinalvalue="20001" solutionaction="Modified">
@@ -71,17 +71,32 @@
                       <cell id="{c8124c2c-b5b5-4a0c-b330-521416170c75}" showlabel="true" locklevel="0" labelid="{8efde2e6-3fa3-40f5-ab69-780eea13e50e}" ordinalvalue="10014" solutionaction="Removed" />
                     </row>
                     <row>
-                      <cell id="{910d54d8-57de-41a7-b924-b2c12877ea8b}" locklevel="0" ordinalvalue="20011" solutionaction="Modified" />
+                      <cell id="{910d54d8-57de-41a7-b924-b2c12877ea8b}" locklevel="0" ordinalvalue="10015" solutionaction="Removed" />
                     </row>
                     <row>
-                      <cell id="{b5d2eb3d-24bc-aae7-63a8-367048505806}" showlabel="false" ordinalvalue="20015" solutionaction="Added">
+                      <cell id="{e3c17018-f79c-46a6-8510-3c7a96c553a2}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20011" solutionaction="Added">
+                        <labels>
+                          <label description="On behalf of" languagecode="1033" />
+                        </labels>
+                        <control id="hs_onbehalfof" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_onbehalfof" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b5d2eb3d-24bc-aae7-63a8-367048505806}" showlabel="false" ordinalvalue="20013" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
                       </cell>
                     </row>
                     <row>
-                      <cell id="{73c01366-7d56-a349-a0ab-a298b3727ca4}" showlabel="false" ordinalvalue="20017" solutionaction="Added">
+                      <cell id="{73c01366-7d56-a349-a0ab-a298b3727ca4}" showlabel="false" ordinalvalue="20015" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{9375121c-5f14-47b3-8099-23621b60dc29}" ordinalvalue="20017" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -376,7 +391,7 @@
                     </row>
                     <row>
                       <cell id="{6847f531-fbe1-41dc-9f2d-4b2ec9e9a2e0}" showlabel="true" locklevel="0" labelid="{154eef32-dffd-4cd2-ac60-aa00b3759bfa}" ordinalvalue="10003">
-                        <control id="hs_submitforapproval" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="hs_submitforapproval" disabled="true" solutionaction="Modified" />
+                        <control id="hs_submitforapproval" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_submitforapproval" disabled="true" uniqueid="{2b0dc716-7b6e-6966-b85d-7e7db8e26e18}" solutionaction="Modified" />
                       </cell>
                     </row>
                     <row>
