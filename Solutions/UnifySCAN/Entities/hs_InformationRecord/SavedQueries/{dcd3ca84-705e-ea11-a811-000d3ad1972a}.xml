@@ -12,7 +12,7 @@
           <cell name="hs_informationtoprovide" width="125" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="statecode" width="100" />
           <cell name="hs_approveddate" width="135" />
-          <cell name="hs_actionstaken" width="300" />
+          <cell name="hs_requestfurtherinvitedstakeholders" width="100" />
           <cell name="a_f35b98602e4546d68485177a5358a3cb.hs_meetingsessiondate" width="193" />
           <cell name="hs_agendaitem" width="300" />
         </row>
@@ -22,7 +22,6 @@
     <fetchxml>
       <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
         <entity name="hs_informationrecord">
-          <attribute name="hs_actionstaken" />
           <attribute name="hs_agendaitem" />
           <attribute name="hs_approveddate" />
           <attribute name="statecode" />
@@ -41,6 +40,7 @@
           <attribute name="hs_informationtoprovide" />
           <attribute name="hs_informationrecordid" />
           <order attribute="hs_approveddate" descending="true" />
+          <attribute name="hs_requestfurtherinvitedstakeholders" />
         </entity>
       </fetch>
     </fetchxml>
