@@ -170,6 +170,10 @@ namespace Unify.SCAN {
                 this.setSectionVisibility(formContext, "general", "Subject_Details", false);    // Hide "SUBJECT DETAILS" section.
                 this.setSectionVisibility(formContext, "general", "Case_Stakeholders", true);   // Show "INVITED STAKEHOLDERS" section.
                 this.setSectionVisibility(formContext, "general", "Subject_Children", true);    // Show "SUBJECT CHILDREN" section.
+
+                // 48259   SCAN - SCAN Team Case missing from subject child record
+                this.setfieldVisibility(formContext, "parentcaseid", false);
+                
             }
             else if (form == 2) {   // Subject Scope
                 this.setSectionVisibility(formContext, "general", "Subject_Details", true);     // Show "SUBJECT DETAILS" section.
@@ -187,6 +191,9 @@ namespace Unify.SCAN {
                 this.setSectionVisibility(formContext, "general", "Referral_Details", false);    // Hide "REFERRAL DETAILS" section.
                 this.setSectionVisibility(formContext, "general", "Referral_Criteria", false);   // Hide "REFERRAL CRITERIA" section.
                 this.setSectionVisibility(formContext, "general", "Involved_People", false);     // Hide "INVOLVED PERSONS" section.
+
+                // 48259   SCAN - SCAN Team Case missing from subject child record
+                this.setfieldVisibility(formContext, "parentcaseid", true);
             }
         }
 
@@ -200,6 +207,13 @@ namespace Unify.SCAN {
             var sectionObj = tabObj.sections.get(sectionName);
             sectionObj.setVisible(vis);
         }
+
+        private static setfieldVisibility(formContext, fieldname, vis): void {
+            var control = formContext.ui.controls.get(fieldname);
+            if (control !== null && control !== undefined)
+                control.setDisabled(vis);
+        }
+
     }
 
     export class PersonName {
