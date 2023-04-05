@@ -124,7 +124,8 @@
                 var CI = "Cultural Information";
                 var ISP = "Information Summary Prompt";
                 var IS = "Invited Stakeholders";
-                Xrm.WebApi.retrieveMultipleRecords("hs_formsubmissionpromptreferencese", "?$select=hs_name,hs_prompttext&$filter=hs_name eq '" + CI + "' or  hs_name eq  '" + ISP + "' or hs_name eq '" + IS + "'").then(
+                 //28987 PROD - Portal - Context for 'Cultural Information' and 'Summary of Relevant Information' is missing on New Information Form
+                Xrm.WebApi.retrieveMultipleRecords("hs_formsubmissionpromptreferences", "?$select=hs_name,hs_prompttext&$filter=hs_name eq '" + CI + "' or  hs_name eq  '" + ISP + "' or hs_name eq '" + IS + "'").then(
                     function success(result) {
                         for (var i = 0; i < result.entities.length; i++) {
                             var hs_name = result.entities[i].hs_name;
