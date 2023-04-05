@@ -54,11 +54,11 @@
           </Descriptions>
           <FormulaDefinitionFileName>/Formulas/hs_agendaitem-hs_aboriginalandortorresstraitislanderidentity.xaml</FormulaDefinitionFileName>
         </attribute>
-        <attribute PhysicalName="hs_AgendaType" unmodified="1">
+        <attribute PhysicalName="hs_AgendaType">
           <Type>picklist</Type>
           <Name>hs_agendatype</Name>
           <LogicalName>hs_agendatype</LogicalName>
-          <RequiredLevel>none</RequiredLevel>
+          <RequiredLevel>required</RequiredLevel>
           <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
           <ImeMode>auto</ImeMode>
           <ValidForUpdateApi>1</ValidForUpdateApi>
@@ -475,6 +475,38 @@
           </displaynames>
           <Descriptions>
             <Description description="Source Agenda Item from where the current record created. This field will be set when Outcome Type is either Review or refer to CCR or Case to be escalated" languagecode="1033" />
+          </Descriptions>
+        </attribute>
+        <attribute PhysicalName="hs_Team">
+          <Type>lookup</Type>
+          <Name>hs_team</Name>
+          <LogicalName>hs_team</LogicalName>
+          <RequiredLevel>required</RequiredLevel>
+          <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+          <ImeMode>auto</ImeMode>
+          <ValidForUpdateApi>1</ValidForUpdateApi>
+          <ValidForReadApi>1</ValidForReadApi>
+          <ValidForCreateApi>1</ValidForCreateApi>
+          <IsCustomField>1</IsCustomField>
+          <IsAuditEnabled>0</IsAuditEnabled>
+          <IsSecured>0</IsSecured>
+          <IntroducedVersion>0.0.1.1</IntroducedVersion>
+          <SourceType>0</SourceType>
+          <IsGlobalFilterEnabled>0</IsGlobalFilterEnabled>
+          <IsSortableEnabled>0</IsSortableEnabled>
+          <IsDataSourceSecret>0</IsDataSourceSecret>
+          <AutoNumberFormat></AutoNumberFormat>
+          <IsSearchable>0</IsSearchable>
+          <IsFilterable>0</IsFilterable>
+          <IsRetrievable>0</IsRetrievable>
+          <IsLocalizable>0</IsLocalizable>
+          <LookupStyle>single</LookupStyle>
+          <LookupTypes />
+          <displaynames>
+            <displayname description="Team" languagecode="1033" />
+          </displaynames>
+          <Descriptions>
+            <Description description="" languagecode="1033" />
           </Descriptions>
         </attribute>
       </attributes>
