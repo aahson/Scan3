@@ -15,6 +15,9 @@
             hs_agendatype.addOnChange((e) => AgendaItem.SetVisibilities(e));
             this.SetVisibilities(executionContext);
 
+            //57630 SCAN - SIT03/UAT - Hide the "Linked Appointment" field
+            let hs_meeting: Xrm.Controls.LookupControl = formContext.getControl("hs_meeting");
+            hs_meeting.setVisible(false);
         }
 
         /**
