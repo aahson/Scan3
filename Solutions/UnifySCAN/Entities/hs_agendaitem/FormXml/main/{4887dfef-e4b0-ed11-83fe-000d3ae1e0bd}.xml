@@ -641,7 +641,7 @@
                 </section>
                 <section name="CulturalResponsivenessSection" showlabel="true" showbar="false" locklevel="0" id="{95553ee5-2130-6068-511a-07e013eee096}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{a24718e2-5e10-4e7f-9b46-a71fe65339cf}">
                   <labels>
-                    <label description="Cultural Responsiveness" languagecode="1033" />
+                    <label description="Cultural Information" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
@@ -678,7 +678,7 @@
                 </section>
                 <section name="SafetyProtectiveFactorsSection" showlabel="true" showbar="false" locklevel="0" id="{61d0a183-c29c-e413-b5d0-9b454d33a6ae}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{dc03dea1-3b7f-4910-9a2a-bb3e6cb26b34}">
                   <labels>
-                    <label description="What’s working well? Safety / Protective Factors" languagecode="1033" />
+                    <label description="Factors that provide safety and protection for the child " languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
@@ -714,7 +714,7 @@
                 </section>
                 <section name="HistoricSection" showlabel="true" showbar="false" locklevel="0" id="{8120eee4-dd31-760b-15e9-cde80b480dd4}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" labelid="{75ea30b1-f96d-475d-b516-38d2e4ed94d2}">
                   <labels>
-                    <label description="Historic or Complicating Factors" languagecode="1033" />
+                    <label description="Historic information" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
@@ -753,7 +753,7 @@
                 </section>
                 <section name="DiscussionSection" id="aa8dbbc1-b9f7-48e1-809b-82e0987e2158" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{b658da3e-b8c8-4894-89a7-42eba7f9f8fd}" height="auto">
                   <labels>
-                    <label description="Current Worries, Risks and Concerns" languagecode="1033" />
+                    <label description="Current risks and concerns to a child’s safety" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
@@ -1681,8 +1681,7 @@
         </event>
       </events>
       <DisplayConditions Order="1" FallbackForm="true">
-        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
-        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+        <Everyone />
       </DisplayConditions>
     </form>
     <IsCustomizable>1</IsCustomizable>

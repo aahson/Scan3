@@ -22,17 +22,29 @@
           <Variable x:TypeArguments="x:Boolean" Default="False" Name="RollupRuleStep1_1" />
           <Variable x:TypeArguments="x:Boolean" Default="False" Name="RollupRuleStep1_2" />
           <Variable x:TypeArguments="x:Boolean" Default="False" Name="RollupRuleStep1_3" />
-          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_4" />
-          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_5" />
+          <Variable x:TypeArguments="x:Boolean" Default="False" Name="RollupRuleStep1_4" />
+          <Variable x:TypeArguments="x:Boolean" Default="False" Name="RollupRuleStep1_5" />
           <Variable x:TypeArguments="x:Boolean" Default="False" Name="RollupRuleStep1_6" />
           <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_7" />
           <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_8" />
           <Variable x:TypeArguments="x:Boolean" Default="False" Name="RollupRuleStep1_9" />
           <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_10" />
           <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_11" />
+          <Variable x:TypeArguments="x:Boolean" Default="False" Name="RollupRuleStep1_12" />
+          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_13" />
+          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_14" />
+          <Variable x:TypeArguments="x:Boolean" Default="False" Name="RollupRuleStep1_15" />
+          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_16" />
+          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_17" />
+          <Variable x:TypeArguments="x:Boolean" Default="False" Name="RollupRuleStep1_18" />
+          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_19" />
+          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_20" />
+          <Variable x:TypeArguments="x:Boolean" Default="False" Name="RollupRuleStep1_21" />
+          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_22" />
+          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_23" />
         </Sequence.Variables>
         <mcwc:SetAttributeValue DisplayName="hs_subjectchildcase.hs_agendaitem.hs_SubjectChildCase_AgendaItem_hs_agendai" Entity="[CreatedEntities(&quot;relatedlinked_hs_SubjectChildCase_AgendaItem_hs_agendai#hs_agendaitem#hs_subjectchildcase#Temp&quot;)]" EntityName="hs_subjectchildcase" />
-        <mxswa:GetEntityProperty Attribute="hs_indigenousstatus" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_subjectchildcase" Value="[RollupRuleStep1_4]">
+        <mxswa:GetEntityProperty Attribute="hs_indigenousstatus" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_subjectchildcase" Value="[RollupRuleStep1_7]">
           <mxswa:GetEntityProperty.TargetType>
             <InArgument x:TypeArguments="s:Type">
               <mxswa:ReferenceLiteral x:TypeArguments="s:Type">
@@ -48,33 +60,6 @@
             <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
               <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:String" />
             </InArgument>
-            <OutArgument x:TypeArguments="x:Object" x:Key="Result">[RollupRuleStep1_5]</OutArgument>
-          </mxswa:ActivityReference.Arguments>
-        </mxswa:ActivityReference>
-        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateCondition, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateCondition">
-          <mxswa:ActivityReference.Arguments>
-            <InArgument x:TypeArguments="mxsq:ConditionOperator" x:Key="ConditionOperator">Equal</InArgument>
-            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { RollupRuleStep1_5 }]</InArgument>
-            <InArgument x:TypeArguments="x:Object" x:Key="Operand">[RollupRuleStep1_4]</InArgument>
-            <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[RollupRuleStep1_3]</OutArgument>
-          </mxswa:ActivityReference.Arguments>
-        </mxswa:ActivityReference>
-        <mxswa:GetEntityProperty Attribute="hs_indigenousstatus" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_subjectchildcase" Value="[RollupRuleStep1_7]">
-          <mxswa:GetEntityProperty.TargetType>
-            <InArgument x:TypeArguments="s:Type">
-              <mxswa:ReferenceLiteral x:TypeArguments="s:Type">
-                <x:Null />
-              </mxswa:ReferenceLiteral>
-            </InArgument>
-          </mxswa:GetEntityProperty.TargetType>
-        </mxswa:GetEntityProperty>
-        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
-          <mxswa:ActivityReference.Arguments>
-            <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
-            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.String, "Both Aboriginal &amp;amp; Torres Strait Islander", "String" }]</InArgument>
-            <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
-              <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:String" />
-            </InArgument>
             <OutArgument x:TypeArguments="x:Object" x:Key="Result">[RollupRuleStep1_8]</OutArgument>
           </mxswa:ActivityReference.Arguments>
         </mxswa:ActivityReference>
@@ -84,14 +69,6 @@
             <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { RollupRuleStep1_8 }]</InArgument>
             <InArgument x:TypeArguments="x:Object" x:Key="Operand">[RollupRuleStep1_7]</InArgument>
             <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[RollupRuleStep1_6]</OutArgument>
-          </mxswa:ActivityReference.Arguments>
-        </mxswa:ActivityReference>
-        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateLogicalCondition, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateLogicalCondition">
-          <mxswa:ActivityReference.Arguments>
-            <InArgument x:TypeArguments="mxsq:LogicalOperator" x:Key="LogicalOperator">Or</InArgument>
-            <InArgument x:TypeArguments="x:Boolean" x:Key="LeftOperand">[RollupRuleStep1_3]</InArgument>
-            <InArgument x:TypeArguments="x:Boolean" x:Key="RightOperand">[RollupRuleStep1_6]</InArgument>
-            <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[RollupRuleStep1_2]</OutArgument>
           </mxswa:ActivityReference.Arguments>
         </mxswa:ActivityReference>
         <mxswa:GetEntityProperty Attribute="hs_indigenousstatus" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_subjectchildcase" Value="[RollupRuleStep1_10]">
@@ -106,7 +83,7 @@
         <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
           <mxswa:ActivityReference.Arguments>
             <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
-            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.String, "Aboriginal but not Torres Strait Islander", "String" }]</InArgument>
+            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.String, "Both Aboriginal &amp;amp; Torres Strait Islander", "String" }]</InArgument>
             <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
               <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:String" />
             </InArgument>
@@ -124,18 +101,158 @@
         <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateLogicalCondition, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateLogicalCondition">
           <mxswa:ActivityReference.Arguments>
             <InArgument x:TypeArguments="mxsq:LogicalOperator" x:Key="LogicalOperator">Or</InArgument>
-            <InArgument x:TypeArguments="x:Boolean" x:Key="LeftOperand">[RollupRuleStep1_2]</InArgument>
+            <InArgument x:TypeArguments="x:Boolean" x:Key="LeftOperand">[RollupRuleStep1_6]</InArgument>
             <InArgument x:TypeArguments="x:Boolean" x:Key="RightOperand">[RollupRuleStep1_9]</InArgument>
+            <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[RollupRuleStep1_5]</OutArgument>
+          </mxswa:ActivityReference.Arguments>
+        </mxswa:ActivityReference>
+        <mxswa:GetEntityProperty Attribute="hs_indigenousstatus" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_subjectchildcase" Value="[RollupRuleStep1_13]">
+          <mxswa:GetEntityProperty.TargetType>
+            <InArgument x:TypeArguments="s:Type">
+              <mxswa:ReferenceLiteral x:TypeArguments="s:Type">
+                <x:Null />
+              </mxswa:ReferenceLiteral>
+            </InArgument>
+          </mxswa:GetEntityProperty.TargetType>
+        </mxswa:GetEntityProperty>
+        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
+          <mxswa:ActivityReference.Arguments>
+            <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
+            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.String, "Aboriginal but not Torres Strait Islander", "String" }]</InArgument>
+            <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
+              <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:String" />
+            </InArgument>
+            <OutArgument x:TypeArguments="x:Object" x:Key="Result">[RollupRuleStep1_14]</OutArgument>
+          </mxswa:ActivityReference.Arguments>
+        </mxswa:ActivityReference>
+        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateCondition, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateCondition">
+          <mxswa:ActivityReference.Arguments>
+            <InArgument x:TypeArguments="mxsq:ConditionOperator" x:Key="ConditionOperator">Equal</InArgument>
+            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { RollupRuleStep1_14 }]</InArgument>
+            <InArgument x:TypeArguments="x:Object" x:Key="Operand">[RollupRuleStep1_13]</InArgument>
+            <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[RollupRuleStep1_12]</OutArgument>
+          </mxswa:ActivityReference.Arguments>
+        </mxswa:ActivityReference>
+        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateLogicalCondition, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateLogicalCondition">
+          <mxswa:ActivityReference.Arguments>
+            <InArgument x:TypeArguments="mxsq:LogicalOperator" x:Key="LogicalOperator">Or</InArgument>
+            <InArgument x:TypeArguments="x:Boolean" x:Key="LeftOperand">[RollupRuleStep1_5]</InArgument>
+            <InArgument x:TypeArguments="x:Boolean" x:Key="RightOperand">[RollupRuleStep1_12]</InArgument>
+            <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[RollupRuleStep1_4]</OutArgument>
+          </mxswa:ActivityReference.Arguments>
+        </mxswa:ActivityReference>
+        <mxswa:GetEntityProperty Attribute="hs_indigenousstatus_person" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_subjectchildcase" Value="[RollupRuleStep1_16]">
+          <mxswa:GetEntityProperty.TargetType>
+            <InArgument x:TypeArguments="s:Type">
+              <mxswa:ReferenceLiteral x:TypeArguments="s:Type">
+                <x:Null />
+              </mxswa:ReferenceLiteral>
+            </InArgument>
+          </mxswa:GetEntityProperty.TargetType>
+        </mxswa:GetEntityProperty>
+        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
+          <mxswa:ActivityReference.Arguments>
+            <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
+            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.String, "Aboriginal", "String" }]</InArgument>
+            <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
+              <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:String" />
+            </InArgument>
+            <OutArgument x:TypeArguments="x:Object" x:Key="Result">[RollupRuleStep1_17]</OutArgument>
+          </mxswa:ActivityReference.Arguments>
+        </mxswa:ActivityReference>
+        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateCondition, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateCondition">
+          <mxswa:ActivityReference.Arguments>
+            <InArgument x:TypeArguments="mxsq:ConditionOperator" x:Key="ConditionOperator">Equal</InArgument>
+            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { RollupRuleStep1_17 }]</InArgument>
+            <InArgument x:TypeArguments="x:Object" x:Key="Operand">[RollupRuleStep1_16]</InArgument>
+            <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[RollupRuleStep1_15]</OutArgument>
+          </mxswa:ActivityReference.Arguments>
+        </mxswa:ActivityReference>
+        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateLogicalCondition, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateLogicalCondition">
+          <mxswa:ActivityReference.Arguments>
+            <InArgument x:TypeArguments="mxsq:LogicalOperator" x:Key="LogicalOperator">Or</InArgument>
+            <InArgument x:TypeArguments="x:Boolean" x:Key="LeftOperand">[RollupRuleStep1_4]</InArgument>
+            <InArgument x:TypeArguments="x:Boolean" x:Key="RightOperand">[RollupRuleStep1_15]</InArgument>
+            <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[RollupRuleStep1_3]</OutArgument>
+          </mxswa:ActivityReference.Arguments>
+        </mxswa:ActivityReference>
+        <mxswa:GetEntityProperty Attribute="hs_indigenousstatus_person" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_subjectchildcase" Value="[RollupRuleStep1_19]">
+          <mxswa:GetEntityProperty.TargetType>
+            <InArgument x:TypeArguments="s:Type">
+              <mxswa:ReferenceLiteral x:TypeArguments="s:Type">
+                <x:Null />
+              </mxswa:ReferenceLiteral>
+            </InArgument>
+          </mxswa:GetEntityProperty.TargetType>
+        </mxswa:GetEntityProperty>
+        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
+          <mxswa:ActivityReference.Arguments>
+            <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
+            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.String, "Torres Strait Islander", "String" }]</InArgument>
+            <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
+              <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:String" />
+            </InArgument>
+            <OutArgument x:TypeArguments="x:Object" x:Key="Result">[RollupRuleStep1_20]</OutArgument>
+          </mxswa:ActivityReference.Arguments>
+        </mxswa:ActivityReference>
+        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateCondition, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateCondition">
+          <mxswa:ActivityReference.Arguments>
+            <InArgument x:TypeArguments="mxsq:ConditionOperator" x:Key="ConditionOperator">Equal</InArgument>
+            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { RollupRuleStep1_20 }]</InArgument>
+            <InArgument x:TypeArguments="x:Object" x:Key="Operand">[RollupRuleStep1_19]</InArgument>
+            <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[RollupRuleStep1_18]</OutArgument>
+          </mxswa:ActivityReference.Arguments>
+        </mxswa:ActivityReference>
+        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateLogicalCondition, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateLogicalCondition">
+          <mxswa:ActivityReference.Arguments>
+            <InArgument x:TypeArguments="mxsq:LogicalOperator" x:Key="LogicalOperator">Or</InArgument>
+            <InArgument x:TypeArguments="x:Boolean" x:Key="LeftOperand">[RollupRuleStep1_3]</InArgument>
+            <InArgument x:TypeArguments="x:Boolean" x:Key="RightOperand">[RollupRuleStep1_18]</InArgument>
+            <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[RollupRuleStep1_2]</OutArgument>
+          </mxswa:ActivityReference.Arguments>
+        </mxswa:ActivityReference>
+        <mxswa:GetEntityProperty Attribute="hs_indigenousstatus_person" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_subjectchildcase" Value="[RollupRuleStep1_22]">
+          <mxswa:GetEntityProperty.TargetType>
+            <InArgument x:TypeArguments="s:Type">
+              <mxswa:ReferenceLiteral x:TypeArguments="s:Type">
+                <x:Null />
+              </mxswa:ReferenceLiteral>
+            </InArgument>
+          </mxswa:GetEntityProperty.TargetType>
+        </mxswa:GetEntityProperty>
+        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
+          <mxswa:ActivityReference.Arguments>
+            <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
+            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.String, "Both Aboriginal and Torres Strait Islander", "String" }]</InArgument>
+            <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
+              <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:String" />
+            </InArgument>
+            <OutArgument x:TypeArguments="x:Object" x:Key="Result">[RollupRuleStep1_23]</OutArgument>
+          </mxswa:ActivityReference.Arguments>
+        </mxswa:ActivityReference>
+        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateCondition, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateCondition">
+          <mxswa:ActivityReference.Arguments>
+            <InArgument x:TypeArguments="mxsq:ConditionOperator" x:Key="ConditionOperator">Equal</InArgument>
+            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { RollupRuleStep1_23 }]</InArgument>
+            <InArgument x:TypeArguments="x:Object" x:Key="Operand">[RollupRuleStep1_22]</InArgument>
+            <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[RollupRuleStep1_21]</OutArgument>
+          </mxswa:ActivityReference.Arguments>
+        </mxswa:ActivityReference>
+        <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateLogicalCondition, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateLogicalCondition">
+          <mxswa:ActivityReference.Arguments>
+            <InArgument x:TypeArguments="mxsq:LogicalOperator" x:Key="LogicalOperator">Or</InArgument>
+            <InArgument x:TypeArguments="x:Boolean" x:Key="LeftOperand">[RollupRuleStep1_2]</InArgument>
+            <InArgument x:TypeArguments="x:Boolean" x:Key="RightOperand">[RollupRuleStep1_21]</InArgument>
             <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[RollupRuleStep1_1]</OutArgument>
           </mxswa:ActivityReference.Arguments>
         </mxswa:ActivityReference>
       </Sequence>
       <Sequence DisplayName="Aggregate">
         <Sequence.Variables>
-          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_12" />
-          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_13" />
+          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_24" />
+          <Variable x:TypeArguments="x:Object" Name="RollupRuleStep1_25" />
         </Sequence.Variables>
-        <mxswa:GetEntityProperty Attribute="hs_subjectchildcaseid" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_subjectchildcase" Value="[RollupRuleStep1_13]">
+        <mxswa:GetEntityProperty Attribute="hs_subjectchildcaseid" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_subjectchildcase" Value="[RollupRuleStep1_25]">
           <mxswa:GetEntityProperty.TargetType>
             <InArgument x:TypeArguments="s:Type">
               <mxswa:ReferenceLiteral x:TypeArguments="s:Type">
@@ -147,13 +264,13 @@
         <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
           <mxswa:ActivityReference.Arguments>
             <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">Count</InArgument>
-            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { RollupRuleStep1_13 }]</InArgument>
+            <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { RollupRuleStep1_25 }]</InArgument>
             <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
               <mxswa:ReferenceLiteral x:TypeArguments="s:Type">
                 <x:Null />
               </mxswa:ReferenceLiteral>
             </InArgument>
-            <OutArgument x:TypeArguments="x:Object" x:Key="Result">[RollupRuleStep1_12]</OutArgument>
+            <OutArgument x:TypeArguments="x:Object" x:Key="Result">[RollupRuleStep1_24]</OutArgument>
           </mxswa:ActivityReference.Arguments>
         </mxswa:ActivityReference>
       </Sequence>
