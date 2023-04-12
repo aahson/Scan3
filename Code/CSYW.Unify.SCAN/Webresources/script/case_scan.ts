@@ -14,7 +14,8 @@ namespace Unify.SCAN {
             this.SetPersonId(executionContext);
 
             this.ShowPopupAfterAddingChild();
-
+            //68371 SCAN - CRM - Referral - Make 'Owner' read only
+            this.setOwnerFieldVisible(formContext);
             window.onunload = this.FormOnUnload;
         }
 
@@ -196,6 +197,19 @@ namespace Unify.SCAN {
                 this.setfieldVisibility(formContext, "parentcaseid", true);
             }
         }
+        //68371 SCAN - CRM - Referral - Make 'Owner' read only
+        private static setOwnerFieldVisible(formContext) {
+
+            let ownerid: Xrm.Controls.LookupControl = formContext.getControl("ownerid")
+            if (ownerid != null) {
+                if (this.isSysAdmin()) {
+                    ownerid.setDisabled(true);
+                } else {
+                    ownerid.setDisabled(false);
+                }
+            }
+            
+        }
 
         private static setTabVisibility(formContext, tabName, vis): void {
             var tabObj = formContext.ui.tabs.get(tabName);
@@ -212,6 +226,19 @@ namespace Unify.SCAN {
             var control = formContext.ui.controls.get(fieldname);
             if (control !== null && control !== undefined)
                 control.setDisabled(vis);
+        }
+        //68371 SCAN - CRM - Referral - Make 'Owner' read only
+        private static isSysAdmin() {
+            var roles = Xrm.Utility.getGlobalContext().userSettings.roles;
+            var response = false;
+            if (roles === null)
+                return response;
+            roles.forEach(function (item) {
+                if (item.name.toLowerCase() == "system administrator") {
+                    response = true;
+                }
+            });
+            return response;
         }
 
     }
