@@ -214,7 +214,7 @@
        * approved by other agencies (US #66508)
        * @param executionContext
        */
-        private static showHideInformationTab(executionContext): void {
+        private static showHideInformationTab(executionContext) {
             var formContext = executionContext.getFormContext();
             var userid = null;
             var agencyid = null;
