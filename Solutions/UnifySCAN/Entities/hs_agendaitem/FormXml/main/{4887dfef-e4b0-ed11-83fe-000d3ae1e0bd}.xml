@@ -667,7 +667,7 @@
                     </row>
                     <row />
                     <row>
-                      <cell id="{518813cc-ca3b-48d3-a85b-d225883c6bfa}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{6e809624-6a24-41f6-b2c9-a1ff55263911}">
+                      <cell id="{518813cc-ca3b-48d3-a85b-d225883c6bfa}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{6e809624-6a24-41f6-b2c9-a1ff55263911}" auto="true">
                         <labels>
                           <label description="Cultural Responsiveness" languagecode="1033" />
                         </labels>
@@ -703,7 +703,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{ea28014e-c1dc-4563-b0e3-0937b40ae9fe}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{2fd55d3b-c78c-4a81-b0fa-0c62df755140}">
+                      <cell id="{ea28014e-c1dc-4563-b0e3-0937b40ae9fe}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{2fd55d3b-c78c-4a81-b0fa-0c62df755140}" auto="true">
                         <labels>
                           <label description="Safety Protective Factors" languagecode="1033" />
                         </labels>
@@ -742,7 +742,7 @@
                     </row>
                     <row />
                     <row>
-                      <cell id="{975d3ceb-de54-40bf-a087-7587f6504c68}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{441b952f-a6e9-42e2-87a9-8a4cfc5b8a3e}">
+                      <cell id="{975d3ceb-de54-40bf-a087-7587f6504c68}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{441b952f-a6e9-42e2-87a9-8a4cfc5b8a3e}" auto="true">
                         <labels>
                           <label description="Historic Complicating Factors" languagecode="1033" />
                         </labels>
@@ -804,7 +804,7 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{429844ff-91b9-4101-ba93-98315388248b}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{723aa9cd-95a6-4db8-b287-e50630e8d016}">
+                      <cell id="{429844ff-91b9-4101-ba93-98315388248b}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{723aa9cd-95a6-4db8-b287-e50630e8d016}" auto="true">
                         <labels>
                           <label description="Other Relevant Information" languagecode="1033" />
                         </labels>
@@ -858,7 +858,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{6befcd5b-04b3-4360-a2d7-3558371273c9}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{60a9fc72-154e-4b31-896b-fb9e70635035}">
+                      <cell id="{6befcd5b-04b3-4360-a2d7-3558371273c9}" locklevel="0" colspan="1" rowspan="10" showlabel="false" labelid="{60a9fc72-154e-4b31-896b-fb9e70635035}" auto="true">
                         <labels>
                           <label description="Case planning Discussion" languagecode="1033" />
                         </labels>

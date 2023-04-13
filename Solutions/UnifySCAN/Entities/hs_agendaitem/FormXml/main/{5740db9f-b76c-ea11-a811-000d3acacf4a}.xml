@@ -349,7 +349,7 @@
                     </row>
                     <row />
                     <row>
-                      <cell id="{518813cc-ca3b-48d3-a85b-d225883c6bfa}" locklevel="0" colspan="1" rowspan="10" showlabel="false" ordinalvalue="10001">
+                      <cell id="{518813cc-ca3b-48d3-a85b-d225883c6bfa}" locklevel="0" colspan="1" rowspan="10" showlabel="false" auto="true" ordinalvalue="10001">
                         <labels>
                           <label description="Cultural Responsiveness" languagecode="1033" />
                         </labels>
@@ -385,7 +385,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{ea28014e-c1dc-4563-b0e3-0937b40ae9fe}" locklevel="0" colspan="1" rowspan="10" showlabel="false" ordinalvalue="10001">
+                      <cell id="{ea28014e-c1dc-4563-b0e3-0937b40ae9fe}" locklevel="0" colspan="1" rowspan="10" showlabel="false" auto="true" ordinalvalue="10001">
                         <labels>
                           <label description="Safety Protective Factors" languagecode="1033" />
                         </labels>
@@ -424,7 +424,7 @@
                     </row>
                     <row />
                     <row>
-                      <cell id="{975d3ceb-de54-40bf-a087-7587f6504c68}" locklevel="0" colspan="1" rowspan="10" showlabel="false" ordinalvalue="10001">
+                      <cell id="{975d3ceb-de54-40bf-a087-7587f6504c68}" locklevel="0" colspan="1" rowspan="10" showlabel="false" auto="true" ordinalvalue="10001">
                         <labels>
                           <label description="Historic Complicating Factors" languagecode="1033" />
                         </labels>
@@ -439,7 +439,7 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{429844ff-91b9-4101-ba93-98315388248b}" locklevel="0" colspan="1" rowspan="10" showlabel="false" ordinalvalue="10000">
+                      <cell id="{429844ff-91b9-4101-ba93-98315388248b}" locklevel="0" colspan="1" rowspan="10" showlabel="false" auto="true" ordinalvalue="10000">
                         <labels>
                           <label description="Other Relevant Information" languagecode="1033" />
                         </labels>
@@ -493,7 +493,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{6befcd5b-04b3-4360-a2d7-3558371273c9}" locklevel="0" colspan="1" rowspan="10" showlabel="false" ordinalvalue="10001">
+                      <cell id="{6befcd5b-04b3-4360-a2d7-3558371273c9}" locklevel="0" colspan="1" rowspan="10" showlabel="false" auto="true" ordinalvalue="10001">
                         <labels>
                           <label description="Case planning Discussion" languagecode="1033" />
                         </labels>
