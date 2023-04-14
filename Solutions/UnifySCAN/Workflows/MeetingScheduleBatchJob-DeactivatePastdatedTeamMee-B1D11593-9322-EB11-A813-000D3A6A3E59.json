@@ -52,7 +52,7 @@
             },
             "parameters": {
               "entityName": "hs_teammeetingplans",
-              "fetchXml": "<fetch>\n  <entity name=\"hs_teammeetingplan\">\n    <attribute name=\"hs_teammeetingplanid\" />\n    <attribute name=\"statuscode\" />\n    <attribute name=\"statecode\" />\n    <attribute name=\"hs_lastmeetingdate\" />\n    <order attribute=\"hs_name\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_lastmeetingdate\" operator=\"olderthan-x-days\" value=\"1\" />\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n    </filter>\n  </entity>\n</fetch>"
+              "fetchXml": "<fetch>\n  <entity name=\"hs_teammeetingplan\">\n    <attribute name=\"hs_teammeetingplanid\" />\n    <attribute name=\"statuscode\" />\n    <attribute name=\"statecode\" />\n    <attribute name=\"hs_lastmeetingdate\" />\n    <order attribute=\"hs_name\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_lastmeetingdate\" operator=\"olderthan-x-days\" value=\"14\" />\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n    </filter>\n  </entity>\n</fetch>"
             },
             "authentication": "@parameters('$authentication')"
           }
