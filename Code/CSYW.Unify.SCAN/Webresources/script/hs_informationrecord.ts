@@ -8,11 +8,9 @@
             //OnChange events
             let hs_approve: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approve");
             hs_approve.addOnChange((e) => this.SetDCSYWApprover(e));
-
             //User story #53787
             let hs_submit: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_submitforapproval");
-            hs_submit.addOnChange((e) => this.SetDCSYWSubmitter(e));
-
+            hs_submit.addOnChange((e) => this.SetDCSYWSubmitter(e))
             //User Story #63567
             let hs_requeststakeholders: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_requestfurtherinvitedstakeholders");
             hs_requeststakeholders.addOnChange((e) => this.ShowHideContributingStakeholdersGird(e));
