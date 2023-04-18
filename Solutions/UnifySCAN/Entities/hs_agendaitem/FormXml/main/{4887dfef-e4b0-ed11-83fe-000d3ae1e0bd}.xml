@@ -579,12 +579,12 @@
                             <ViewIds>{E3ADF771-2EB5-40C6-A030-8D589CCF7AC2}</ViewIds>
                             <EnableViewPicker>false</EnableViewPicker>
                             <RelationshipName>hs_KeyIssues_AgendaItem_hs_agendaitem</RelationshipName>
-                            <RecordsPerPage>4</RecordsPerPage>
+                            <RecordsPerPage>100</RecordsPerPage>
                             <HeaderColorCode>#F3F3F3</HeaderColorCode>
                             <IsUserView>false</IsUserView>
                             <EnableQuickFind>false</EnableQuickFind>
                             <EnableJumpBar>false</EnableJumpBar>
-                            <AutoExpand>Fixed</AutoExpand>
+                            <AutoExpand>Auto</AutoExpand>
                             <ChartGridMode>All</ChartGridMode>
                             <VisualizationId />
                             <IsUserChart>false</IsUserChart>
