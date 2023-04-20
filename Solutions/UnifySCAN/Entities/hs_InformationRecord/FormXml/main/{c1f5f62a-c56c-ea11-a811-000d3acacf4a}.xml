@@ -85,8 +85,23 @@
                     </row>
                   </rows>
                 </section>
-                <section name="tab_3_section_5" id="a8f1d97c-a577-4363-803a-1d9ff4a5fd95" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="2" solutionaction="Modified" />
-                <section name="tab_3_section_3_2" id="d70399b3-d230-4d32-9ae6-8b0ec53fc867" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="3" solutionaction="Modified" />
+                <section name="tab_3_section_5" id="a8f1d97c-a577-4363-803a-1d9ff4a5fd95" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="2" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{6ecd36ff-f0f7-4361-a70b-f319aa85981c}" showlabel="false" locklevel="0" labelid="{384c2ebc-b3f9-45d1-b1f7-ecf6cb04fe5f}" rowspan="20" auto="true" ordinalvalue="10000" solutionaction="Modified" />
+                    </row>
+                  </rows>
+                </section>
+                <section name="tab_3_section_3_2" id="d70399b3-d230-4d32-9ae6-8b0ec53fc867" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="3" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{3343b41c-31cd-4078-98fa-d8f8e4a6559b}" showlabel="false" locklevel="0" rowspan="4" auto="true" ordinalvalue="10000" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{02f6f3cf-d7a5-4eea-b22f-89781b41d764}" showlabel="false" locklevel="0" rowspan="10" auto="true" ordinalvalue="10001" solutionaction="Modified" />
+                    </row>
+                  </rows>
+                </section>
                 <section name="tab_3_section_4" id="2ffd92e4-b6b6-42da-95ea-6f49eff76b1d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" height="auto" ordinalvalue="4" solutionaction="Modified">
                   <labels>
                     <label description="Summary of your agency’s involvement with the child/ren and family" languagecode="1033" solutionaction="Modified" />
@@ -96,7 +111,10 @@
                       <cell id="{86a1d3e1-7a6c-41f7-815b-90f0b68171f5}" showlabel="false" locklevel="0" rowspan="5" ordinalvalue="10000" solutionaction="Removed" />
                     </row>
                     <row>
-                      <cell id="{4dbd6794-cbdf-4c35-9cac-fb420599f810}" locklevel="0" colspan="1" rowspan="12" showlabel="false" ordinalvalue="10000" solutionaction="Added">
+                      <cell id="{d6e8097f-998c-480f-83b0-256249d52748}" showlabel="false" locklevel="0" rowspan="20" labelid="{2dd1cd59-c7b8-4d1a-b0ee-1b33aa540fc2}" auto="true" ordinalvalue="10001" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{4dbd6794-cbdf-4c35-9cac-fb420599f810}" locklevel="0" colspan="1" rowspan="12" showlabel="false" auto="true" ordinalvalue="10000" solutionaction="Added">
                         <labels>
                           <label description="Information Summary Prompt" languagecode="1033" />
                         </labels>
@@ -121,7 +139,7 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{a827847c-27ef-4b66-aff3-7453e57f1c94}" showlabel="false" locklevel="0" rowspan="3" ordinalvalue="10000">
+                      <cell id="{a827847c-27ef-4b66-aff3-7453e57f1c94}" showlabel="false" locklevel="0" rowspan="3" auto="true" ordinalvalue="10000">
                         <labels>
                           <label description="Stakeholder Prompt Text" languagecode="1033" />
                         </labels>
@@ -131,7 +149,15 @@
                     <row />
                     <row />
                     <row>
-                      <cell id="{0e51daf3-e9f2-4cc5-9e05-a91205d34788}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001">
+                      <cell id="{9ba7536f-dc0b-4fa0-b05a-68049f3454f7}" locklevel="0" colspan="1" rowspan="1" visible="false" ordinalvalue="10001">
+                        <labels>
+                          <label description="IsPromptTextPopulated" languagecode="1033" />
+                        </labels>
+                        <control id="hs_isprompttextpopulated" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="hs_isprompttextpopulated" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0e51daf3-e9f2-4cc5-9e05-a91205d34788}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002">
                         <labels>
                           <label description="Do you wish to request further invited stakeholders?" languagecode="1033" />
                         </labels>
@@ -139,7 +165,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell showlabel="false" locklevel="0" id="{7d39caee-0e32-4f7f-af1f-6fc76da1d8f5}" rowspan="1" colspan="1" ordinalvalue="10002">
+                      <cell showlabel="false" locklevel="0" id="{7d39caee-0e32-4f7f-af1f-6fc76da1d8f5}" rowspan="1" colspan="1" ordinalvalue="10003">
                         <labels>
                           <label description="New SG control 1590725043379" languagecode="1033" />
                         </labels>

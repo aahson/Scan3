@@ -23,9 +23,10 @@
               <sco:Collection x:TypeArguments="Variable" x:Key="Variables">
                 <Variable x:TypeArguments="x:Boolean" Default="False" Name="ConditionBranchStep7_condition" />
                 <Variable x:TypeArguments="x:Object" Name="ConditionBranchStep7_1" />
+                <Variable x:TypeArguments="x:Object" Name="ConditionBranchStep7_2" />
               </sco:Collection>
               <sco:Collection x:TypeArguments="Activity" x:Key="Activities">
-                <mxswa:GetEntityProperty Attribute="hs_modifiedbyfromportalid" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_informationrecord" Value="[ConditionBranchStep7_1]">
+                <mxswa:GetEntityProperty Attribute="hs_isprompttextpopulated" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_informationrecord" Value="[ConditionBranchStep7_1]">
                   <mxswa:GetEntityProperty.TargetType>
                     <InArgument x:TypeArguments="s:Type">
                       <mxswa:ReferenceLiteral x:TypeArguments="s:Type">
@@ -34,10 +35,20 @@
                     </InArgument>
                   </mxswa:GetEntityProperty.TargetType>
                 </mxswa:GetEntityProperty>
+                <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
+                  <mxswa:ActivityReference.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
+                    <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.Boolean, "0" }]</InArgument>
+                    <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
+                      <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:Boolean" />
+                    </InArgument>
+                    <OutArgument x:TypeArguments="x:Object" x:Key="Result">[ConditionBranchStep7_2]</OutArgument>
+                  </mxswa:ActivityReference.Arguments>
+                </mxswa:ActivityReference>
                 <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateCondition, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateCondition">
                   <mxswa:ActivityReference.Arguments>
-                    <InArgument x:TypeArguments="mxsq:ConditionOperator" x:Key="ConditionOperator">NotNull</InArgument>
-                    <x:Null x:Key="Parameters" />
+                    <InArgument x:TypeArguments="mxsq:ConditionOperator" x:Key="ConditionOperator">Equal</InArgument>
+                    <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { ConditionBranchStep7_2 }]</InArgument>
                     <InArgument x:TypeArguments="x:Object" x:Key="Operand">[ConditionBranchStep7_1]</InArgument>
                     <OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[ConditionBranchStep7_condition]</OutArgument>
                   </mxswa:ActivityReference.Arguments>
