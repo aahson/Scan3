@@ -17,7 +17,18 @@
             let hs_requeststakeholders: Xrm.Attributes.OptionSetAttribute = formContext.getAttribute("hs_requestfurtherinvitedstakeholders");
             hs_requeststakeholders.addOnChange((e) => this.ShowHideContributingStakeholdersGird(e));
             this.ShowHideContributingStakeholdersGird(executionContext);
-            this.showHideInformationTab(executionContext);
+
+            let hs_agency: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_agency");
+            hs_agency.addOnChange((e) => this.showHideInformationTab(e));
+            let formType = formContext.ui.getFormType();
+            let isprompttextpopulate = formContext.getAttribute("hs_isprompttextpopulated");
+            if (formType == 1) {
+                if (isprompttextpopulate)
+                    isprompttextpopulate.setValue(true);
+            }
+            if (formType > 1) {
+                this.showHideInformationTab(executionContext);
+            }
         }
 
         /**
@@ -228,6 +239,8 @@
                     else {
                         this.setTabVisibility(formContext, "tab_3", false);
                     }
+                } else {
+                    this.setTabVisibility(formContext, "tab_3", true);
                 }
             }
         }
