@@ -200,7 +200,7 @@ namespace Unify.SCAN {
         //68371 SCAN - CRM - Referral - Make 'Owner' read only
         private static setOwnerFieldVisible(formContext) {
 
-            let ownerid: Xrm.Controls.LookupControl = formContext.getControl("ownerid")
+            let ownerid: Xrm.Controls.LookupControl = formContext.getControl("header_ownerid")
             if (ownerid != null) {
                 if (this.isSysAdmin()) {
                     ownerid.setDisabled(true);
