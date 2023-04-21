@@ -148,7 +148,11 @@
                   <rows>
                     <row>
                       <cell showlabel="true" locklevel="0" id="{23686162-e87e-4e78-b7c3-ead1a150e18b}" rowspan="6" colspan="1" auto="false" ordinalvalue="10003">
-                        <control id="KeyIssuesGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{C9ED2126-9374-E855-DC62-70BB3E54B3CA}" solutionaction="Modified" />
+                        <control id="KeyIssuesGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{C9ED2126-9374-E855-DC62-70BB3E54B3CA}" solutionaction="Modified">
+                          <parameters>
+                            <RecordsPerPage solutionaction="Modified">100</RecordsPerPage>
+                          </parameters>
+                        </control>
                       </cell>
                     </row>
                   </rows>
