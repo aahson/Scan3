@@ -105,8 +105,51 @@ stages:
         pathToPublish: '$(Build.ArtifactStagingDirectory)'
         artifactName: 'artifacts'
         
-# DevSecOps
-# version 1.0.2
+# DevSecOps Non Blocking
+# version 1.0.3
+# Do not edit the stage Platform_Checker_1
+# Contact: acanigli@communities.qld.gov.au
+- stage: Platform_Checker_1
+  displayName: Platform Checker
+  dependsOn: Build
+  jobs:
+  - job: Check
+    displayName: Platform Checker
+    steps:
+      - checkout: none
+        persistCredentials: true
+        enabled: true
+        displayName: "git checkout none"
+        
+      - download: current
+        artifact: artifacts
+
+      - task: PowerPlatformToolInstaller@2
+        inputs:
+          DefaultVersion: true
+      
+      # check solution        
+      - task: PowerPlatformChecker@2
+        displayName: Check Solution
+        inputs:
+          authenticationType: 'PowerPlatformSPN'
+          PowerPlatformSPN: '$(PowerPlatformSPN)'
+          FilesToAnalyze: '$(Pipeline.Workspace)\**\*.zip'
+          RuleSet: '0ad12346-e108-40b8-a956-9a8f95ea18c9'
+        continueOnError: true
+
+      # check app  
+      - task: PowerPlatformChecker@2
+        displayName: Check App
+        inputs:
+          authenticationType: 'PowerPlatformSPN'
+          PowerPlatformSPN: '$(PowerPlatformSPN)'
+          FilesToAnalyze: '$(Pipeline.Workspace)\**\*.zip'
+          RuleSet: '083a2ef5-7e0e-4754-9d88-9455142dc08b'
+        continueOnError: true
+
+# DevSecOps Non Blocking
+# version 1.0.3
 # Do not edit the stages Security_Check_1 and Security_Check_2
 # Contact: acanigli@communities.qld.gov.au
 - stage: 'Security_Check_1'
@@ -119,7 +162,8 @@ stages:
       inputs:
         cwd: '$(System.DefaultWorkingDirectory)'
         projectName: 'Unify'
-      enabled: false
+      enabled: true
+      continueOnError: true
   dependsOn: []
   
 - stage: 'Security_Check_2'
