@@ -39,7 +39,7 @@
                       <cell id="{2a1900ce-aa3c-42f7-8f3b-55bdc042b29c}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Removed" />
                     </row>
                     <row>
-                      <cell id="{dc045c29-2d94-4730-87dc-30f633690e1f}" locklevel="0" colspan="1" rowspan="10" auto="true" ordinalvalue="10002" solutionaction="Added">
+                      <cell id="{dc045c29-2d94-4730-87dc-30f633690e1f}" locklevel="0" colspan="1" rowspan="10" ordinalvalue="10002" solutionaction="Added">
                         <labels>
                           <label description="Points of Discussion" languagecode="1033" />
                         </labels>
@@ -47,7 +47,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{178e9e09-3028-4f35-ae68-ed85b624f156}" locklevel="0" colspan="1" rowspan="10" auto="true" ordinalvalue="10003" solutionaction="Added">
+                      <cell id="{178e9e09-3028-4f35-ae68-ed85b624f156}" locklevel="0" colspan="1" rowspan="10" ordinalvalue="10003" solutionaction="Added">
                         <labels>
                           <label description="Summary of Discussion" languagecode="1033" />
                         </labels>
