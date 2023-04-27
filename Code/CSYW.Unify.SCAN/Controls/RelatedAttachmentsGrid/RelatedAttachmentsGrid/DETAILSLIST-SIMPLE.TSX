@@ -1,27 +1,27 @@
-import * as React from 'react'; 
-import {  ThemeProvider, PartialTheme, Checkbox, CommandBar, BaseSelectedItemsList, TagItemSuggestionBase, values, FontSizes } from '@fluentui/react'; 
-import {  DetailsList,  DetailsListLayoutMode,  SelectionMode, Selection,  IColumn,  } from '@fluentui/react/lib/DetailsList'; 
-import { Link } from '@fluentui/react/lib/Link'; 
-import { Text } from '@fluentui/react/lib/Text';  
+import * as React from 'react'; 
+import {  ThemeProvider, PartialTheme, Checkbox, CommandBar, BaseSelectedItemsList, TagItemSuggestionBase, values, FontSizes } from '@fluentui/react'; 
+import {  DetailsList,  DetailsListLayoutMode,  SelectionMode, Selection,  IColumn,  } from '@fluentui/react/lib/DetailsList'; 
+import { Link } from '@fluentui/react/lib/Link'; 
+import { Text } from '@fluentui/react/lib/Text';  
 
 //initializeIcons(); 
-export interface IDetailsListState { 
-  columns: IColumn[]; 
-  items: IDetailsListItem[];  
-  announcedMessage?: string; 
-  selectionDetails: {};  
+export interface IDetailsListState { 
+  columns: IColumn[]; 
+  items: IDetailsListItem[];  
+  announcedMessage?: string; 
+  selectionDetails: {};  
 } 
 
-export interface IDetailsListItem { 
-  key: string; 
-  hs_attachmentid: string; 
-  hs_link:string; 
+export interface IDetailsListItem { 
+  key: string; 
+  hs_attachmentid: string; 
+  hs_link:string; 
   hs_attachmenttype:string; 
   hs_name:string; 
-  hs_organisation: string; 
+  hs_organisation: string; 
   hs_organisationname:string;
-  createdon: Date; 
-  createdby: string; 
+  relatedAgendaItem: string; 
+  createdby: string; 
   url: string;
   entityName: string;
   parentId: string;
