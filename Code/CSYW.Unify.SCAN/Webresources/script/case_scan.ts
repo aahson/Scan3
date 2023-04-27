@@ -203,9 +203,9 @@ namespace Unify.SCAN {
             let ownerid: Xrm.Controls.LookupControl = formContext.getControl("header_ownerid")
             if (ownerid != null) {
                 if (this.isSysAdmin()) {
-                    ownerid.setDisabled(false);
-                } else {
                     ownerid.setDisabled(true);
+                } else {
+                    ownerid.setDisabled(false);
                 }
             }
             
