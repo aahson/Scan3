@@ -38,25 +38,25 @@ const commandBarItems = [
   },
 
 ];
-export class AttachmentsGrid extends React.Component<any, IDetailsListState> { 
+export class AttachmentsGrid extends React.Component<any, IDetailsListState> { 
 
-  private _allItems: IDetailsListItem[]; 
-  private _tempItems: IDetailsListItem[]; 
-  private _spItems: IDetailsListItem[]; 
+  private _allItems: IDetailsListItem[]; 
+  private _tempItems: IDetailsListItem[]; 
+  private _spItems: IDetailsListItem[]; 
   private _selection: Selection;
-  private _pcfContext:any; 
-  private _incidentid: string; 
-  private _announcedMessage: string="Loading..."; 
+  private _pcfContext:any; 
+  private _incidentid: string; 
+  private _announcedMessage: string="Loading..."; 
   private orgName: string;
   private sharepointQueryHead: string;
   private sharepointQueryEnd: string;
   
-  constructor(props: any) { 
+  constructor(props: any) { 
 
-  super(props); 
-  let _allItems: any[]=[]; 
-  this._pcfContext= props.pcfContext; 
-  this._incidentid = props.incidentid; 
+  super(props); 
+  let _allItems: any[]=[]; 
+  this._pcfContext= props.pcfContext; 
+  this._incidentid = props.incidentid; 
 
   this._selection = new Selection({
 
@@ -67,11 +67,11 @@ export class AttachmentsGrid extends React.Component<any, IDetailsList
   });
   this._selection.setModal(true);
 
-  let _incidentAttachmentsItems: any[]=[]; 
-  let _relatedAgendaItemAttachmentsItems: any[]=[]; 
-  let _relatedInformationRecordsAttachmentsItems: any[]=[]; 
-  let _allAttachments: any[]=[]; 
-  let _sharepointDocuments :  any[]=[];
+  let _incidentAttachmentsItems: any[]=[]; 
+  let _relatedAgendaItemAttachmentsItems: any[]=[]; 
+  let _relatedInformationRecordsAttachmentsItems: any[]=[]; 
+  let _allAttachments: any[]=[]; 
+  let _sharepointDocuments :  any[]=[];
   let sharepointQueryHead : string = "<fetch distinct='false' mapping='logical' returntotalrecordcount='true' page='1' count='100' no-lock='false' >"+
   "<entity name='sharepointdocument' ><attribute name='documentid' /><attribute name='fullname' /><attribute name='relativelocation' />"+
   "<attribute name='sharepointcreatedon' /><attribute name='ischeckedout' /><attribute name='filetype' /><attribute name='modified' />"+
@@ -83,7 +83,7 @@ export class AttachmentsGrid extends React.Component<any, IDetailsList
   "<condition attribute='hs_attachmentid' operator='eq' uitype='hs_attachmentid' value='";
   let sharepointQueryEnd : string =  "' /></filter></link-entity></entity></fetch>" ;
               
-  const _incidentAttachmentsfetchXml: string ="<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>"+
+  const _incidentAttachmentsfetchXml: string ="<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>"+
   "<entity name='hs_attachment'><attribute name='hs_attachmentid' /><attribute name='hs_name' /><attribute name='createdon' />"+
   "<attribute name='hs_attachmenttype' /><attribute name='hs_organisation' />"+
   "<attribute name='hs_link' /><attribute name='createdby' />"+
@@ -102,11 +102,12 @@ export class AttachmentsGrid extends React.Component<any, IDetailsList
     "<filter type='and'><condition attribute='hs_informationrecord' operator='not-null' />"+
     "</filter><link-entity name='hs_informationrecord' from='hs_informationrecordid' to='hs_informationrecord' link-type='inner' alias='p' >"+
     "<filter type='and'><condition attribute='hs_case' operator='eq'  uitype='incident' value='"+this._incidentid+"' /></filter>"+
-    "<attribute name='hs_agency' />"+
+    "<attribute name='hs_agency' /><attribute name='hs_meetingdate' />"+
     "<attribute name='hs_informationrecordid' /><link-entity name='account' from='accountid' to='hs_agency' link-type='inner' alias='p1' > "+
-    "<attribute name='name' /></link-entity></link-entity><link-entity name='systemuser' from='systemuserid' to='createdby' link-type='inner' alias='p2' >"+
+    "<attribute name='name' /></link-entity><link-entity name='hs_agendaitem' from='hs_agendaitemid' to='hs_agendaitem' alias='p4' >"+
+    "<attribute name='hs_name' /></link-entity></link-entity>  <link-entity name='systemuser' from='systemuserid' to='createdby' link-type='inner' alias='p2' >"+
     "<attribute name='firstname' /></link-entity><link-entity name='hs_attachmenttype' from='hs_attachmenttypeid' to='hs_attachmenttype' alias='p3'>"+
-    "<attribute name='hs_name' /></link-entity></entity></fetch>"
+    "<attribute name='hs_name' /></link-entity></entity></fetch>";
 
     const _agendaItemAttachmentsfetchXml: string = "<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>"+
     "<entity name='hs_attachment'><attribute name='hs_attachmentid' /><attribute name='hs_name' /><attribute name='createdon' />"+
@@ -115,7 +116,7 @@ export class AttachmentsGrid extends React.Component<any, IDetailsList
     "<filter type='and'><condition attribute='hs_agendaitem' operator='not-null' />"+
     "</filter><link-entity name='hs_agendaitem' from='hs_agendaitemid' to='hs_agendaitem' link-type='inner' alias='p' >"+
     "<filter type='and'><condition attribute='hs_case' operator='eq'  uitype='incident' value='"+this._incidentid+"' /></filter>"+
-    "<attribute name='hs_agendaitemid' /><attribute name='hs_referringagency' /><link-entity name='account' from='accountid' to='hs_referringagency' link-type='inner' alias='p1' >"+
+    "<attribute name='hs_agendaitemid' /><attribute name='hs_name'/><attribute name='hs_referringagency' /><attribute name='hs_starttime' /><link-entity name='account' from='accountid' to='hs_referringagency' link-type='inner' alias='p1' >"+
     "<attribute name='name' /></link-entity></link-entity>"+
     "<link-entity name='systemuser' from='systemuserid' to='createdby' link-type='inner' alias='p2' >"+
     "<attribute name='firstname' /></link-entity><link-entity name='hs_attachmenttype' from='hs_attachmenttypeid' to='hs_attachmenttype' alias='p3'>"+
@@ -126,20 +127,20 @@ export class AttachmentsGrid extends React.Component<any, IDetailsList
   
 this._pcfContext.webAPI.retrieveMultipleRecords('hs_attachment',"?fetchXml="+encodeURIComponent(_incidentAttachmentsfetchXml)).then
   ( 
-    (results: any) => 
-    {          
-      _incidentAttachmentsItems=this.populateRecords(results,"ht_attachment","incident");   
+    (results: any) => 
+    {          
+      _incidentAttachmentsItems=this.populateRecords(results,"ht_attachment","incident");   
       this._pcfContext.webAPI.retrieveMultipleRecords('hs_attachment',"?fetchXml="+encodeURIComponent(_agendaItemAttachmentsfetchXml)).then
       ( 
-        (results: any) => 
-        {                   
-              _relatedAgendaItemAttachmentsItems=this.populateRecords(results,"ht_attachment","hs_agendaitem");  
+        (results: any) => 
+        {                   
+              _relatedAgendaItemAttachmentsItems=this.populateRecords(results,"ht_attachment","hs_agendaitem");  
               _allAttachments=_incidentAttachmentsItems.concat(_relatedAgendaItemAttachmentsItems); 
               this._pcfContext.webAPI.retrieveMultipleRecords('hs_attachment',"?fetchXml="+encodeURIComponent(_informationRecordAttachmentsfetchXml)).then
               ( 
-                  (results: any) => 
-                  {                
-                      _relatedInformationRecordsAttachmentsItems=this.populateRecords(results,"ht_attachment","hs_informationrecord"); 
+                  (results: any) => 
+                  {                
+                      _relatedInformationRecordsAttachmentsItems=this.populateRecords(results,"ht_attachment","hs_informationrecord"); 
                       _allAttachments=_allAttachments.concat(_relatedInformationRecordsAttachmentsItems);
                       const forLoop = async (_: any) => {
                           for (let index = 0; index < _allAttachments.length; index++) 
@@ -148,24 +149,24 @@ this._pcfContext.webAPI.retrieveMultipleRecords('hs_attachment',"?fetchXml="+enc
                               const attachsp = await getSPdocsforHSAtt(_allAttachments[index],att_id);
                          
                           }
-                          _sharepointDocuments.sort((itemA, itemB) =>
-                                     itemA.createdon.getTime() - itemB.createdon.getTime());  
+                      //    _sharepointDocuments.sort((itemA, itemB) =>
+                      //               itemA.createdon.getTime() - itemB.createdon.getTime());  
 
                           _allAttachments = _sharepointDocuments;
-                          if(_allAttachments==null ||_allAttachments.length>0) 
-                          { 
-                              this.setState({ items: _allAttachments });  
-                          }
+                          if(_allAttachments==null ||_allAttachments.length>0) 
+                          { 
+                              this.setState({ items: _allAttachments });  
+                          }
                           else
                           { 
-                              this.setState({announcedMessage: "No documents found."});  
+                              this.setState({announcedMessage: "No documents found."});  
                           } 
                       }
                       
                     const getSPdocsforHSAtt = async  (_attachment:any,attachids:string) => {    
                     let _sharepointq = sharepointQueryHead+attachids+sharepointQueryEnd;
                     await this._pcfContext.webAPI.retrieveMultipleRecords('sharepointdocument',"?fetchXml="+encodeURIComponent(_sharepointq)).then(
-                    (results: any) => {
+                    (results: any) => {
                           for(let m=0;m<results.entities.length;m++)
                           {
                               let e = results.entities[m];
@@ -183,8 +184,8 @@ this._pcfContext.webAPI.retrieveMultipleRecords('hs_attachment',"?fetchXml="+enc
                                   hs_name: e.fullname,//sharepoint
                                   entityName: _attachment["entityName"], //hardcoded
                                   friendlyName: _attachment["friendlyName"],  //harcoded 
-                                  createdon: new Date(e.sharepointcreatedon),//sharepoint
-                                  createdby: e.author,//sharepoint
+                                  relatedAgendaItem: _attachment["relatedAgendaItem"],//sharepoint
+                                  createdby: e.author,//sharepoint
                                   hs_link: '',
                                   url: e.absoluteurl,//sharepoint
                                     
@@ -197,56 +198,60 @@ this._pcfContext.webAPI.retrieveMultipleRecords('hs_attachment',"?fetchXml="+enc
                   forLoop(_allAttachments);
 
                  }, 
-                   (error: any) => 
-                  { 
-                      this.setState({ announcedMessage: "Error while fetching records" });  
+                   (error: any) => 
+                  { 
+                      this.setState({ announcedMessage: "Error while fetching records" });  
                   }
               )   
         },
       );    
     }          
-  );        
+  );        
           
 
     this._allItems=_allAttachments;
-    const columns: IColumn[] = [       
+    const columns: IColumn[] = [       
 
-      {key: 'hs_name', name: 'Document', fieldName: 'hs_name', minWidth: 300, maxWidth: 400, isResizable: true, 
+      {key: 'hs_name', name: 'Document', fieldName: 'hs_name', minWidth: 200, maxWidth: 300, isResizable: true, 
    
-      onRender: item => (<Link style={{ fontSize: FontSizes.size14 }}  key={item}  onClick={() => this.getDocumentURL(item.key,item.entityType,item.url) }> {item.hs_name} </Link> ), 
-      onColumnClick: this._onColumnClick },  
+      onRender: item => (<Link style={{ fontSize: FontSizes.size14 }}  key={item}  onClick={() => this.getDocumentURL(item.key,item.entityType,item.url) }> {item.hs_name} </Link> ), 
+      onColumnClick: this._onColumnClick },  
 
-      {key: 'hs_attachmentid', name: 'Related to', fieldName: 'hs_attachmentid',  minWidth: 200, maxWidth: 300, isResizable: true, 
-      onRender: item => (<Link style={{ fontSize: FontSizes.size14 }} key={item} onClick={() => this._pcfContext.navigation.openForm({entityName: item.parentEntity,entityId:item.parentId})}> 
-      {item.friendlyName} </Link> ), onColumnClick: this._onColumnClick },  
-     
-      {key: 'hs_organisation', name: 'Organisation', fieldName: 'hs_organisation', minWidth: 200, maxWidth: 400, isResizable: true, 
-      onRender: item => (<Link style={{ fontSize: FontSizes.size14 }} key={item} onClick={() => this._pcfContext.navigation.openForm({entityName: "account",entityId:item.hs_organisation})}> 
-      {item.hs_organisationname}</Link> ), onColumnClick: this._onColumnClick },
+      {key: 'hs_attachmentid', name: 'Document linked to', fieldName: 'hs_attachmentid',  minWidth: 100, maxWidth: 175, isResizable: true, 
+      onRender: item => (<Link style={{ fontSize: FontSizes.size14 }} key={item} onClick={() => this._pcfContext.navigation.openForm({entityName: item.parentEntity,entityId:item.parentId})}> 
+      {item.friendlyName} </Link> ), onColumnClick: this._onColumnClick },  
 
-      {key: 'hs_attachmenttype', name: 'Type', fieldName: 'hs_attachmenttype', minWidth: 100, maxWidth: 200, isResizable: true,data: 'number',
-      onRender: (item: IDetailsListItem) => {return <span style={{ fontSize: FontSizes.size14 }}>{item.hs_attachmenttype}</span>; }, onColumnClick: this._onColumnClick },  
+   
+  
+      {key: 'relatedAgendaItem', name: 'Related Agenda Item', fieldName: 'relatedAgendaItem',minWidth: 200, maxWidth: 250, isResizable: true,
+      onRender: (item: IDetailsListItem) => {return <span style={{ fontSize: FontSizes.size14 }}>{item.relatedAgendaItem}</span>; }, onColumnClick: this._onColumnClick }, 
+  
+     
+      {key: 'hs_organisation', name: 'Organisation', fieldName: 'hs_organisation', minWidth: 200, maxWidth: 200, isResizable: true, 
+      onRender: item => (<Link style={{ fontSize: FontSizes.size14 }} key={item} onClick={() => this._pcfContext.navigation.openForm({entityName: "account",entityId:item.hs_organisation})}> 
+      {item.hs_organisationname}</Link> ), onColumnClick: this._onColumnClick },
+
+      {key: 'hs_attachmenttype', name: 'Type', fieldName: 'hs_attachmenttype', minWidth: 100, maxWidth: 200, isResizable: true,data: 'number',
+      onRender: (item: IDetailsListItem) => {return <span style={{ fontSize: FontSizes.size14 }}>{item.hs_attachmenttype}</span>; }, onColumnClick: this._onColumnClick },  
     
-      {key: 'createdby', name: 'Created by', fieldName: 'createdby', minWidth: 100, maxWidth: 200, isResizable: true , data: 'number',
-      onRender: (item: IDetailsListItem) => {return <span style={{ fontSize: FontSizes.size14 }}>{item.createdby}</span>; }, onColumnClick: this._onColumnClick },     
+      {key: 'createdby', name: 'Created by', fieldName: 'createdby', minWidth: 100, maxWidth: 200, isResizable: true , data: 'number',
+      onRender: (item: IDetailsListItem) => {return <span style={{ fontSize: FontSizes.size14 }}>{item.createdby}</span>; }, onColumnClick: this._onColumnClick },     
 
-      {key: 'createdon', name: 'Created on', fieldName: 'createdon',minWidth: 100, maxWidth: 200, isResizable: true, data: 'number',
-      onRender: (item: IDetailsListItem) => {return <span style={{ fontSize: FontSizes.size14 }}>{this.ConvertDateTime(item.createdon)}</span>; }, onColumnClick: this._onColumnClick }, 
-   ];    
+     ];    
           
 
-       this.state = { 
+       this.state = { 
 
-            items: this._allItems,
-            columns: columns,       
-            announcedMessage: this._announcedMessage,
+            items: this._allItems,
+            columns: columns,       
+            announcedMessage: this._announcedMessage,
             selectionDetails: "",
 
-        }; 
-        (error: any) => { 
+        }; 
+        (error: any) => { 
               alert(error.message);
-        }     
-  } //End Constructor
+        }     
+  } //End Constructor
 
   private _getSelectionDetails(): string {
 
@@ -263,42 +268,42 @@ this._pcfContext.webAPI.retrieveMultipleRecords('hs_attachment',"?fetchXml="+enc
   
 }
 
-  public render(): JSX.Element { 
+  public render(): JSX.Element { 
 
-    const { columns,  items,  announcedMessage, selectionDetails} = this.state; 
+    const { columns,  items,  announcedMessage, selectionDetails} = this.state; 
 
-              return (   
-                  <div style={{ position: 'relative', maxHeight: '400px', overflow: "auto" }}> 
-                  <CommandBar  items={commandBarItems} onClick={() => this.BulkPrint() }></CommandBar>
-                    <DetailsList 
-                      items={items}            
-                      columns={columns} 
-                      selectionMode={SelectionMode.multiple} 
+              return (   
+                  <div style={{ position: 'relative', maxHeight: '400px', overflow: "auto" }}> 
+                  <CommandBar  items={commandBarItems} onClick={() => this.BulkPrint() }></CommandBar>
+                    <DetailsList 
+                      items={items}            
+                      columns={columns} 
+                      selectionMode={SelectionMode.multiple} 
                       selection={this._selection}
                       selectionPreservedOnEmptyClick={true}
                       getKey={this._getKey} 
                       setKey="none" 
-                      layoutMode={DetailsListLayoutMode.justified}              
+                      layoutMode={DetailsListLayoutMode.justified}              
                       isHeaderVisible={true} 
-                      onItemInvoked={(item:any)=>{               
+                      onItemInvoked={(item:any)=>{               
                       this._pcfContext.navigation.openForm( 
-                      {entityName: item.hs_attachment,entityId: item.key} 
+                      {entityName: item.hs_attachment,entityId: item.key} 
 
-                  ); 
-             } 
-            } 
-          />   
+                  ); 
+             } 
+            } 
+          />   
 
-           { !this.state.items.length && ( 
-              <Text>{announcedMessage}</Text> 
-              )} 
+           { !this.state.items.length && ( 
+              <Text>{announcedMessage}</Text> 
+              )} 
 
-          </div>        
-    ); 
-  } 
+          </div>        
+    ); 
+  } 
 
 
-public componentDidUpdate(previousProps: any, previousState: IDetailsListState) { } 
+public componentDidUpdate(previousProps: any, previousState: IDetailsListState) { } 
 
 public componentDidMount() {}
  
@@ -310,7 +315,7 @@ ConvertDateTime(dt:Date):string{
   }
 
 
-BulkPrint() { 
+BulkPrint() { 
 
     if(this._selection.count==0)
     {
@@ -325,28 +330,29 @@ BulkPrint() {
       
         selectedItem.key,
         "hs_attachment",
-        selectedItem.url) 
+        selectedItem.url) 
      
     }
   }
 
-   async getDocumentURL(id:string,entity:string,url:string) { 
+   async getDocumentURL(id:string,entity:string,url:string) { 
         this._pcfContext.navigation.openUrl(url+"?web=1");
   }
  
-  private populateRecords(results:any,entityName:string,parentEntity:string){  
+  private populateRecords(results:any,entityName:string,parentEntity:string){  
 
   let attachmentItems_ : any[]=[];
   let allObjectAttachments : any[]=[];
-   for (let i = 0; i < results.entities.length; i++) { 
-        let parentId:string = ''; let referringAgency:string='';let referringAgencyName:string=''; let entityNameUserFriendly:string='';
-        let e=results.entities[i];
+   for (let i = 0; i < results.entities.length; i++) { 
+        let parentId:string = ''; let referringAgency:string='';let referringAgencyName:string=''; let entityNameUserFriendly:string='';let relatedAI:string='';
+        let e=results.entities[i];
         if(parentEntity == "incident")
         {
             parentId = e["p.incidentid"];
             referringAgency =  e["p.hs_referringagency"];
             referringAgencyName = e["p1.name"];
             entityNameUserFriendly = "Case";
+            relatedAI="";
         }
         else if(parentEntity == "hs_agendaitem")
         {
@@ -354,6 +360,7 @@ BulkPrint() {
             referringAgency =  e["p.hs_referringagency"];
             referringAgencyName = e["p1.name"];
             entityNameUserFriendly = "Agenda Item";
+            relatedAI=e["p.hs_name"];
         }
         else if (parentEntity == "hs_informationrecord")
         {
@@ -361,6 +368,7 @@ BulkPrint() {
             referringAgency =  e["p.hs_agency"];
             referringAgencyName = e["p1.name"];
             entityNameUserFriendly = "Information Record";
+            relatedAI=e["p4.hs_name"];
         }
         
         attachmentItems_.push({
@@ -374,56 +382,57 @@ BulkPrint() {
           hs_attachmentid: e.hs_attachmentid,//attachmenT
           entityName: entityName, //hardcoded
           friendlyName: entityNameUserFriendly,  //harcoded
+          relatedAgendaItem:relatedAI,
           hs_link: '',
         
         });
        
 
-    } 
+    } 
     return attachmentItems_;
 } 
 
 
-  private _getKey(item: any, index?: number): string { 
-    return item.key; 
-  } 
+  private _getKey(item: any, index?: number): string { 
+    return item.key; 
+  } 
 
-  private _onColumnClick = (ev: React.MouseEvent<HTMLElement>, column: IColumn): void => { 
+  private _onColumnClick = (ev: React.MouseEvent<HTMLElement>, column: IColumn): void => { 
 
-    const { columns, items } = this.state; 
-    const newColumns: IColumn[] = columns.slice(); 
-    const currColumn: IColumn = newColumns.filter(currCol => column.key === currCol.key)[0]; 
-    newColumns.forEach((newCol: IColumn) => { 
-    if (newCol === currColumn) { 
-      currColumn.isSortedDescending = !currColumn.isSortedDescending; 
-      currColumn.isSorted = true; 
+    const { columns, items } = this.state; 
+    const newColumns: IColumn[] = columns.slice(); 
+    const currColumn: IColumn = newColumns.filter(currCol => column.key === currCol.key)[0]; 
+    newColumns.forEach((newCol: IColumn) => { 
+    if (newCol === currColumn) { 
+      currColumn.isSortedDescending = !currColumn.isSortedDescending; 
+      currColumn.isSorted = true; 
       this.setState({ 
-      //  announcedMessage: `${currColumn.name} is sorted ${ 
-       // currColumn.isSortedDescending ? 'descending' : 'ascending' }`, 
-        }); 
+      //  announcedMessage: `${currColumn.name} is sorted ${ 
+       // currColumn.isSortedDescending ? 'descending' : 'ascending' }`, 
+        }); 
 
-    } 
-    else { 
-        newCol.isSorted = false; 
-        newCol.isSortedDescending = true; 
+    } 
+    else { 
+        newCol.isSorted = false; 
+        newCol.isSortedDescending = true; 
 
-    } 
+    } 
 
-    }); 
+    }); 
 
-    const newItems = copyAndSort(items, currColumn.fieldName!, currColumn.isSortedDescending); 
+    const newItems = copyAndSort(items, currColumn.fieldName!, currColumn.isSortedDescending); 
 
-    this.setState({ 
-      columns: newColumns, 
-      items: newItems, 
-    }); 
+    this.setState({ 
+      columns: newColumns, 
+      items: newItems, 
+    }); 
 
-  }; 
+  }; 
 
 } 
 
  
-function copyAndSort<T>(items: T[], columnKey: string, isSortedDescending?: boolean): T[] { 
-  const key = columnKey as keyof T; 
-  return items.slice(0).sort((a: T, b: T) => ((isSortedDescending ? a[key] < b[key] : a[key] > b[key]) ? 1 : -1)); 
+function copyAndSort<T>(items: T[], columnKey: string, isSortedDescending?: boolean): T[] { 
+  const key = columnKey as keyof T; 
+  return items.slice(0).sort((a: T, b: T) => ((isSortedDescending ? a[key] < b[key] : a[key] > b[key]) ? 1 : -1)); 
 } 
