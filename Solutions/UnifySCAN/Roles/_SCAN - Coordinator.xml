@@ -399,7 +399,7 @@
     <RolePrivilege name="prvWritehs_agendaitem" level="Global" />
     <RolePrivilege name="prvWritehs_approval" level="Basic" />
     <RolePrivilege name="prvWritehs_assessment" level="Basic" />
-    <RolePrivilege name="prvWritehs_attachment" level="Basic" />
+    <RolePrivilege name="prvWritehs_attachment" level="Global" />
     <RolePrivilege name="prvWritehs_attendance" level="Global" />
     <RolePrivilege name="prvWritehs_ConditionsAddressed" level="Local" />
     <RolePrivilege name="prvWritehs_disability" level="Basic" />
