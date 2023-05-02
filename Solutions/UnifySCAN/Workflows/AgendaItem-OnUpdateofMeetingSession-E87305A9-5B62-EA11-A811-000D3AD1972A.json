@@ -178,20 +178,52 @@
                     "value": 1
                   }
                 },
-                "Set_Start_Time": {
+                "Condition_-_Duration_is_not_null": {
+                  "actions": {
+                    "Set_Start_Time": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "ed69dc9d-38c4-4b6c-8d15-55d09c948900"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "CurrentStart",
+                        "value": "@{addMinutes(outputs('Update_a_record_-_AgendaItem')?['body/hs_starttime'],outputs('Update_a_record_-_AgendaItem')?['body/hs_duration'])}"
+                      }
+                    }
+                  },
                   "runAfter": {
                     "Increment_Line_Number": [
                       "Succeeded"
                     ]
                   },
-                  "metadata": {
-                    "operationMetadataId": "ed69dc9d-38c4-4b6c-8d15-55d09c948900"
+                  "else": {
+                    "actions": {
+                      "Set_Start_Time_by_adding_a_duration_of_30_min": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "c0a9f430-ea97-4bca-98b5-b28e955ffb50"
+                        },
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "CurrentStart",
+                          "value": "@{addMinutes(outputs('Update_a_record_-_AgendaItem')?['body/hs_starttime'],30)}"
+                        }
+                      }
+                    }
                   },
-                  "type": "SetVariable",
-                  "inputs": {
-                    "name": "CurrentStart",
-                    "value": "@{addMinutes(outputs('Update_a_record_-_AgendaItem')?['body/hs_starttime'],outputs('Update_a_record_-_AgendaItem')?['body/hs_duration'])}"
-                  }
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@outputs('Update_a_record_-_AgendaItem')?['body/hs_duration']",
+                        "@null"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "33bd43f2-e29e-41a9-92a7-9fbc03d23acf"
+                  },
+                  "type": "If"
                 }
               },
               "runAfter": {
@@ -232,12 +264,24 @@
             ]
           },
           "expression": {
-            "not": {
-              "equals": [
-                "@triggerOutputs()?['body/_hs_previousmeeting_value']",
-                "@null"
-              ]
-            }
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_hs_previousmeeting_value']",
+                    "@null"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@length(variables('CurrentStart'))",
+                    0
+                  ]
+                }
+              }
+            ]
           },
           "metadata": {
             "operationMetadataId": "9492fbba-bd4f-428c-a9c9-e6250f0d3300"
@@ -273,32 +317,6 @@
                 "Apply_to_each_-_AgendaItem": {
                   "foreach": "@outputs('Get_AgendaItems_from_new_MeetingSession')?['body/value']",
                   "actions": {
-                    "Set_Start": {
-                      "runAfter": {},
-                      "metadata": {
-                        "operationMetadataId": "dec63a98-134c-4325-b1e7-e31d8cef6efd"
-                      },
-                      "type": "SetVariable",
-                      "inputs": {
-                        "name": "CurrentStart",
-                        "value": "@items('Apply_to_each_-_AgendaItem')?['hs_starttime']"
-                      }
-                    },
-                    "Set_Duration": {
-                      "runAfter": {
-                        "Set_Start": [
-                          "Succeeded"
-                        ]
-                      },
-                      "metadata": {
-                        "operationMetadataId": "749605e5-8e5a-4612-af73-8f8c0a70d25e"
-                      },
-                      "type": "SetVariable",
-                      "inputs": {
-                        "name": "CurrentDuration",
-                        "value": "@items('Apply_to_each_-_AgendaItem')?['hs_duration']"
-                      }
-                    },
                     "Set_Line_Number": {
                       "runAfter": {
                         "Set_Duration": [
@@ -339,6 +357,32 @@
                           "item/_ownerid_type": ""
                         },
                         "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Set_Start": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "91490657-2558-4a85-85be-00755e553ad3"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "CurrentStart",
+                        "value": "@items('Apply_to_each_-_AgendaItem')?['hs_starttime']"
+                      }
+                    },
+                    "Set_Duration": {
+                      "runAfter": {
+                        "Set_Start": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "d34187ec-24b0-4d7a-b34c-f48713f37d5b"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "CurrentDuration",
+                        "value": "@if(equals(items('Apply_to_each_-_AgendaItem')?['hs_duration'],null), 30, items('Apply_to_each_-_AgendaItem')?['hs_duration'])"
                       }
                     }
                   },
