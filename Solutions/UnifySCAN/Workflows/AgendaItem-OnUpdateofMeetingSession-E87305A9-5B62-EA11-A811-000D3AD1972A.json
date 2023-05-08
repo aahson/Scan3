@@ -533,6 +533,63 @@
             "operationMetadataId": "37a9a7bb-8c8c-40be-896f-b4c6a662456d"
           },
           "type": "If"
+        },
+        "Get_Information_Records_Associate_with_AgendaItem": {
+          "runAfter": {
+            "Condition_-_MeetingSession_is_not_null": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a7ca3cbf-114f-42f5-a46f-3cb2f6f042d5"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_informationrecords",
+              "fetchXml": "<fetch>\n  <entity name=\"hs_informationrecord\">\n    <attribute name=\"hs_name\" />\n<attribute name=\"hs_informationrecordid\" />\n    <filter>\n      <condition attribute=\"hs_agendaitem\" operator=\"eq\" value='@{triggerOutputs()?['body/hs_agendaitemid']}'/>\n    </filter>\n  </entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Update_each_Information_Records_Associate_with_AgendaItem": {
+          "foreach": "@outputs('Get_Information_Records_Associate_with_AgendaItem')?['body/value']",
+          "actions": {
+            "Update_a_record_-_Information_Records": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "28c88fd3-bdb1-48cb-b7a1-ca6233dd61dd"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_informationrecords",
+                  "recordId": "@items('Update_each_Information_Records_Associate_with_AgendaItem')?['hs_informationrecordid']",
+                  "item/hs_isagendanamechanged": "Yes"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Get_Information_Records_Associate_with_AgendaItem": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "755f31b0-43b7-403c-8dc9-67c82b111911"
+          },
+          "type": "Foreach"
         }
       },
       "outputs": {}

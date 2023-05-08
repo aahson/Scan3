@@ -7,7 +7,7 @@
   <Mode>1</Mode>
   <Scope>4</Scope>
   <OnDemand>0</OnDemand>
-  <TriggerOnUpdateAttributeList>hs_case,hs_agendaitem,hs_agency</TriggerOnUpdateAttributeList>
+  <TriggerOnUpdateAttributeList>hs_isagendanamechanged,hs_case,hs_agendaitem,hs_agency</TriggerOnUpdateAttributeList>
   <TriggerOnCreate>1</TriggerOnCreate>
   <TriggerOnDelete>0</TriggerOnDelete>
   <AsyncAutodelete>0</AsyncAutodelete>
