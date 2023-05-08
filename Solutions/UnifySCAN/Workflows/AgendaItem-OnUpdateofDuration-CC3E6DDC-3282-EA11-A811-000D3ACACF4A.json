@@ -203,7 +203,7 @@
               {
                 "name": "CurrentStart",
                 "type": "string",
-                "value": "@{addminutes(triggerOutputs()?['body/hs_starttime'],triggerOutputs()?['body/hs_duration'])}"
+                "value": "@{addminutes(outputs('Get_Meeting_Session_Start_Date')?['body/hs_startdatetime'],triggerOutputs()?['body/hs_duration'])}"
               }
             ]
           }
@@ -222,18 +222,71 @@
             }
           },
           "runAfter": {
+            "Get_Meeting_Session_Start_Date": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@outputs('Get_Meeting_Session_Start_Date')?['body/hs_startdatetime']",
+              "@null"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ec9bdd0b-11af-4159-86e1-95cd4ec7aef7"
+          },
+          "type": "If"
+        },
+        "Get_Meeting_Session_Start_Date": {
+          "runAfter": {
+            "Condition_-_Meeting_session_is_null": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "382e1aa4-c4d3-4328-a55a-490f54b1316d"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_meetingsessions",
+              "recordId": "@triggerOutputs()?['body/_hs_meetingsession_value']",
+              "$select": "hs_startdatetime"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition_-_Meeting_session_is_null": {
+          "actions": {
+            "Terminate_flow": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "5c704e80-05dd-4bef-93c2-5b391e485af1"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Cancelled"
+              }
+            }
+          },
+          "runAfter": {
             "Condition__-_currentLineNumber_less_than_1": [
               "Succeeded"
             ]
           },
           "expression": {
             "equals": [
-              "@triggerOutputs()?['body/hs_starttime']",
+              "@triggerOutputs()?['body/_hs_meetingsession_value']",
               "@null"
             ]
           },
           "metadata": {
-            "operationMetadataId": "ec9bdd0b-11af-4159-86e1-95cd4ec7aef7"
+            "operationMetadataId": "da10de25-5e01-4c46-84e8-6b3895669f53"
           },
           "type": "If"
         }
