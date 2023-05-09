@@ -534,19 +534,19 @@
           },
           "type": "If"
         },
-        "Get_Information_Records_Associate_with_AgendaItem": {
+        "Get_Information_Records_Associated_with_Agenda_Item": {
           "runAfter": {
             "Condition_-_MeetingSession_is_not_null": [
               "Succeeded"
             ]
           },
           "metadata": {
-            "operationMetadataId": "a7ca3cbf-114f-42f5-a46f-3cb2f6f042d5"
+            "operationMetadataId": "4988baac-67ce-4cfb-8de3-ad0cfa2bbc69"
           },
           "type": "OpenApiConnection",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_2",
               "operationId": "ListRecords",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
@@ -557,24 +557,24 @@
             "authentication": "@parameters('$authentication')"
           }
         },
-        "Update_each_Information_Records_Associate_with_AgendaItem": {
-          "foreach": "@outputs('Get_Information_Records_Associate_with_AgendaItem')?['body/value']",
+        "Update_each_Information_Records_Associated_with_Agenda_Item": {
+          "foreach": "@outputs('Get_Information_Records_Associated_with_Agenda_Item')?['body/value']",
           "actions": {
-            "Update_a_record_-_Information_Records": {
+            "Update_a_row": {
               "runAfter": {},
               "metadata": {
-                "operationMetadataId": "28c88fd3-bdb1-48cb-b7a1-ca6233dd61dd"
+                "operationMetadataId": "e24f9704-30be-4b13-a68c-fd4b525abd52"
               },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps_2",
                   "operationId": "UpdateRecord",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
                 "parameters": {
                   "entityName": "hs_informationrecords",
-                  "recordId": "@items('Update_each_Information_Records_Associate_with_AgendaItem')?['hs_informationrecordid']",
+                  "recordId": "@items('Update_each_Information_Records_Associated_with_Agenda_Item')?['hs_informationrecordid']",
                   "item/hs_isagendanamechanged": "Yes"
                 },
                 "authentication": "@parameters('$authentication')"
@@ -582,12 +582,12 @@
             }
           },
           "runAfter": {
-            "Get_Information_Records_Associate_with_AgendaItem": [
+            "Get_Information_Records_Associated_with_Agenda_Item": [
               "Succeeded"
             ]
           },
           "metadata": {
-            "operationMetadataId": "755f31b0-43b7-403c-8dc9-67c82b111911"
+            "operationMetadataId": "00ab1a0a-4042-4d41-bd9d-e10b0d7abbdc"
           },
           "type": "Foreach"
         }
