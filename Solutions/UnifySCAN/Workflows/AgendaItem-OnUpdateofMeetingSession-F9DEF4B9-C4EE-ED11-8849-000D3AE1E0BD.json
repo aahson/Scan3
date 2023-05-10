@@ -1,13 +1,22 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataservice": {
+      "shared_commondataserviceforapps": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_50c96"
         },
         "api": {
-          "name": "shared_commondataservice"
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_50c96"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
         }
       }
     },
@@ -27,22 +36,20 @@
       "triggers": {
         "When_Agenda_Item:_Meeting_Session_is_Updated": {
           "metadata": {
-            "operationMetadataId": "aabfcac7-e52b-4e53-8afb-d3bf7ff98661"
+            "operationMetadataId": "13cf20bc-ce22-4230-9b49-755cbb16670f"
           },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataservice",
-              "operationId": "SubscribeOnUpdatedItems",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
             "parameters": {
-              "dataset": "default.cds",
-              "table": "hs_agendaitems",
-              "scope": "Organization",
-              "subscriptionRequest/AttributeFilters": [
-                "hs_meetingsession"
-              ]
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hs_agendaitem",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_meetingsession"
             },
             "authentication": "@parameters('$authentication')"
           }
@@ -52,7 +59,7 @@
         "Initialize_variable_-_CurrentStartTime": {
           "runAfter": {},
           "metadata": {
-            "operationMetadataId": "675351ab-c24e-4eb0-b5f3-270f37832036"
+            "operationMetadataId": "441f547b-c8f7-487f-b00b-dc38ab89cbb5"
           },
           "type": "InitializeVariable",
           "inputs": {
@@ -72,7 +79,7 @@
             ]
           },
           "metadata": {
-            "operationMetadataId": "d31e37a3-e2b5-4ade-8fde-6959afe98e9b"
+            "operationMetadataId": "24479754-7827-4431-89cb-d9d025d975d0"
           },
           "type": "InitializeVariable",
           "inputs": {
@@ -92,7 +99,7 @@
             ]
           },
           "metadata": {
-            "operationMetadataId": "505428e1-4f2e-40d5-8afd-26cb0bb76ab8"
+            "operationMetadataId": "f34a96ba-b13d-4504-8f28-a3f6c3d6f4e2"
           },
           "type": "InitializeVariable",
           "inputs": {
@@ -110,7 +117,7 @@
             "Set_variable_-_currentLineNumber_to_40": {
               "runAfter": {},
               "metadata": {
-                "operationMetadataId": "7369ce2d-17bb-47e8-b9d2-c86b98013aaf"
+                "operationMetadataId": "dbdeef0c-676b-4a36-8375-aed7659eb9de"
               },
               "type": "SetVariable",
               "inputs": {
@@ -131,7 +138,7 @@
             ]
           },
           "metadata": {
-            "operationMetadataId": "6a97384f-6c29-4864-829b-7143ffd27321"
+            "operationMetadataId": "d5c2ee9c-f4c1-4a6d-a7ce-1ad1954cfa07"
           },
           "type": "If"
         },
@@ -143,22 +150,20 @@
                 "Update_a_record_-_AgendaItem": {
                   "runAfter": {},
                   "metadata": {
-                    "operationMetadataId": "c73276b5-b28e-44ee-bfd6-b7969a08888c"
+                    "operationMetadataId": "6a720417-9661-4db8-81d9-8e834ffc2885"
                   },
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "connectionName": "shared_commondataservice",
-                      "operationId": "PatchItem_V2",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                     },
                     "parameters": {
-                      "dataset": "default.cds",
-                      "table": "hs_agendaitems",
-                      "id": "@items('Update_each_AgendaItem_after_this_AgendaItem')?['hs_agendaitemid']",
+                      "entityName": "hs_agendaitems",
+                      "recordId": "@items('Update_each_AgendaItem_after_this_AgendaItem')?['hs_agendaitemid']",
                       "item/hs_linenumber": "@variables('CurrentLineNum')",
-                      "item/hs_starttime": "@variables('CurrentStart')",
-                      "item/_ownerid_type": ""
+                      "item/hs_starttime": "@variables('CurrentStart')"
                     },
                     "authentication": "@parameters('$authentication')"
                   }
@@ -170,7 +175,7 @@
                     ]
                   },
                   "metadata": {
-                    "operationMetadataId": "7a78f68c-ce7d-41bb-9ff4-be2b1eff6558"
+                    "operationMetadataId": "dcad314d-6d96-4bfa-93d4-72d0bb702205"
                   },
                   "type": "IncrementVariable",
                   "inputs": {
@@ -183,7 +188,7 @@
                     "Set_Start_Time": {
                       "runAfter": {},
                       "metadata": {
-                        "operationMetadataId": "ed69dc9d-38c4-4b6c-8d15-55d09c948900"
+                        "operationMetadataId": "f3ab8caa-acf9-4f8b-a2fe-7331a84c84ca"
                       },
                       "type": "SetVariable",
                       "inputs": {
@@ -202,7 +207,7 @@
                       "Set_Start_Time_by_adding_a_duration_of_30_min": {
                         "runAfter": {},
                         "metadata": {
-                          "operationMetadataId": "c0a9f430-ea97-4bca-98b5-b28e955ffb50"
+                          "operationMetadataId": "4f3f0330-1f1d-4e5f-9ef5-362d229e1fda"
                         },
                         "type": "SetVariable",
                         "inputs": {
@@ -221,7 +226,7 @@
                     }
                   },
                   "metadata": {
-                    "operationMetadataId": "33bd43f2-e29e-41a9-92a7-9fbc03d23acf"
+                    "operationMetadataId": "382edbd8-40a0-4113-8194-4cc510e116b9"
                   },
                   "type": "If"
                 }
@@ -232,25 +237,24 @@
                 ]
               },
               "metadata": {
-                "operationMetadataId": "33b3d334-0e03-48ab-b945-dc65d581f7b2"
+                "operationMetadataId": "dbebe7e5-2707-49a8-a93a-59563774db32"
               },
               "type": "Foreach"
             },
             "Get_AgendaItems_from_previous_MeetingSession": {
               "runAfter": {},
               "metadata": {
-                "operationMetadataId": "4f5f915d-971a-4074-9a28-c0892ecafb09"
+                "operationMetadataId": "0d80b30b-7857-4745-bb1e-c24785d1bd95"
               },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataservice",
-                  "operationId": "GetItems_V2",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
                 "parameters": {
-                  "dataset": "default.cds",
-                  "table": "hs_agendaitems",
+                  "entityName": "hs_agendaitems",
                   "$filter": "_hs_meetingsession_value eq @{triggerOutputs()?['body/_hs_previousmeeting_value']} and hs_linenumber gt @{variables('CurrentLineNum')}",
                   "$orderby": "hs_linenumber asc"
                 },
@@ -284,7 +288,7 @@
             ]
           },
           "metadata": {
-            "operationMetadataId": "9492fbba-bd4f-428c-a9c9-e6250f0d3300"
+            "operationMetadataId": "f15c6d93-e159-4ddb-be33-d25b2c4401cb"
           },
           "type": "If"
         },
@@ -293,18 +297,17 @@
             "Get_AgendaItems_from_new_MeetingSession": {
               "runAfter": {},
               "metadata": {
-                "operationMetadataId": "4c72ca77-0407-4b3b-a35b-dbb8f054bb37"
+                "operationMetadataId": "11346303-766d-4268-a191-f5faf2b164f1"
               },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataservice",
-                  "operationId": "GetItems_V2",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
                 "parameters": {
-                  "dataset": "default.cds",
-                  "table": "hs_agendaitems",
+                  "entityName": "hs_agendaitems",
                   "$filter": "_hs_meetingsession_value eq @{triggerOutputs()?['body/_hs_meetingsession_value']} and hs_agendaitemid ne @{triggerOutputs()?['body/hs_agendaitemid']}",
                   "$orderby": "hs_linenumber desc",
                   "$top": 1
@@ -324,7 +327,7 @@
                         ]
                       },
                       "metadata": {
-                        "operationMetadataId": "5658a118-6ed0-4d65-acbb-dde799424e85"
+                        "operationMetadataId": "e656b503-8d65-449d-b43c-d04826d2118c"
                       },
                       "type": "SetVariable",
                       "inputs": {
@@ -339,22 +342,20 @@
                         ]
                       },
                       "metadata": {
-                        "operationMetadataId": "f023aa70-3ba9-4bb0-85fb-98c7cf395b57"
+                        "operationMetadataId": "ce2b0246-9c8e-43df-9db5-558be6f7e692"
                       },
                       "type": "OpenApiConnection",
                       "inputs": {
                         "host": {
-                          "connectionName": "shared_commondataservice",
-                          "operationId": "PatchItem_V2",
-                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                         },
                         "parameters": {
-                          "dataset": "default.cds",
-                          "table": "hs_agendaitems",
-                          "id": "@triggerOutputs()?['body/hs_agendaitemid']",
+                          "entityName": "hs_agendaitems",
+                          "recordId": "@triggerOutputs()?['body/hs_agendaitemid']",
                           "item/hs_linenumber": "@add(variables('CurrentLineNum'),1)",
-                          "item/hs_starttime": "@addMinutes(variables('CurrentStart'),variables('CurrentDuration'))",
-                          "item/_ownerid_type": ""
+                          "item/hs_starttime": "@addMinutes(variables('CurrentStart'),variables('CurrentDuration'))"
                         },
                         "authentication": "@parameters('$authentication')"
                       }
@@ -362,7 +363,7 @@
                     "Set_Start": {
                       "runAfter": {},
                       "metadata": {
-                        "operationMetadataId": "91490657-2558-4a85-85be-00755e553ad3"
+                        "operationMetadataId": "8bf1d5ce-a8fb-412e-8050-96138b277e4c"
                       },
                       "type": "SetVariable",
                       "inputs": {
@@ -377,7 +378,7 @@
                         ]
                       },
                       "metadata": {
-                        "operationMetadataId": "d34187ec-24b0-4d7a-b34c-f48713f37d5b"
+                        "operationMetadataId": "cf1a39fe-9a73-42aa-83ed-0e025127371e"
                       },
                       "type": "SetVariable",
                       "inputs": {
@@ -388,7 +389,7 @@
                   },
                   "runAfter": {},
                   "metadata": {
-                    "operationMetadataId": "941129c7-dcb9-4a81-8587-ff41e54f5a3d"
+                    "operationMetadataId": "42322392-b592-42eb-a1c3-fd57019b3fe9"
                   },
                   "type": "Foreach"
                 }
@@ -403,19 +404,18 @@
                   "Get_Meeting_Session_Details": {
                     "runAfter": {},
                     "metadata": {
-                      "operationMetadataId": "c5449872-fdd6-494e-b394-5126aa348f8d"
+                      "operationMetadataId": "9dec2b6c-5350-4d62-84b3-2f2adab8e41d"
                     },
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
-                        "connectionName": "shared_commondataservice",
-                        "operationId": "GetItem_V2",
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                       },
                       "parameters": {
-                        "dataset": "default.cds",
-                        "table": "hs_meetingsessions",
-                        "id": "@triggerOutputs()?['body/_hs_meetingsession_value']"
+                        "entityName": "hs_meetingsessions",
+                        "recordId": "@triggerOutputs()?['body/_hs_meetingsession_value']"
                       },
                       "authentication": "@parameters('$authentication')"
                     }
@@ -427,22 +427,20 @@
                       ]
                     },
                     "metadata": {
-                      "operationMetadataId": "15d0ec2f-5c74-432c-bf41-79cc6b311d15"
+                      "operationMetadataId": "fff0bbda-b320-4177-952c-8e87384c02ef"
                     },
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
-                        "connectionName": "shared_commondataservice",
-                        "operationId": "PatchItem_V2",
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                       },
                       "parameters": {
-                        "dataset": "default.cds",
-                        "table": "hs_agendaitems",
-                        "id": "@triggerOutputs()?['body/hs_agendaitemid']",
+                        "entityName": "hs_agendaitems",
+                        "recordId": "@triggerOutputs()?['body/hs_agendaitemid']",
                         "item/hs_linenumber": 1,
-                        "item/hs_starttime": "@outputs('Get_Meeting_Session_Details')?['body/hs_startdatetime']",
-                        "item/_ownerid_type": ""
+                        "item/hs_starttime": "@outputs('Get_Meeting_Session_Details')?['body/hs_startdatetime']"
                       },
                       "authentication": "@parameters('$authentication')"
                     }
@@ -458,7 +456,7 @@
                 }
               },
               "metadata": {
-                "operationMetadataId": "af16c538-bafd-4ae9-af2b-c0920ed76d23"
+                "operationMetadataId": "bcd19da0-602e-494c-9b46-869bb391cc67"
               },
               "type": "If"
             },
@@ -469,21 +467,19 @@
                 ]
               },
               "metadata": {
-                "operationMetadataId": "a89f3a52-e382-466c-80c4-d93449efd49f"
+                "operationMetadataId": "e1854b88-faa8-4005-bc9a-7e3d02242205"
               },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataservice",
-                  "operationId": "PatchItem_V2",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
                 "parameters": {
-                  "dataset": "default.cds",
-                  "table": "hs_agendaitems",
-                  "id": "@triggerOutputs()?['body/hs_agendaitemid']",
-                  "item/_ownerid_type": "",
-                  "item/_hs_previousmeeting_value": "@triggerOutputs()?['body/_hs_meetingsession_value']"
+                  "entityName": "hs_agendaitems",
+                  "recordId": "@triggerOutputs()?['body/hs_agendaitemid']",
+                  "item/hs_PreviousMeeting@odata.bind": "hs_meetingsessions(@{triggerOutputs()?['body/_hs_meetingsession_value']})"
                 },
                 "authentication": "@parameters('$authentication')"
               }
@@ -499,22 +495,20 @@
               "Update_AgendaItem_(set_starttime,_meetingsessiondate_to_null)": {
                 "runAfter": {},
                 "metadata": {
-                  "operationMetadataId": "a89f3a52-e382-466c-80c4-d93449efd49f"
+                  "operationMetadataId": "4094f0b1-c35e-4441-8e4d-ebec633fe239"
                 },
                 "type": "OpenApiConnection",
                 "inputs": {
                   "host": {
-                    "connectionName": "shared_commondataservice",
-                    "operationId": "PatchItem_V2",
-                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                   },
                   "parameters": {
-                    "dataset": "default.cds",
-                    "table": "hs_agendaitems",
-                    "id": "@triggerOutputs()?['body/hs_agendaitemid']",
+                    "entityName": "hs_agendaitems",
+                    "recordId": "@triggerOutputs()?['body/hs_agendaitemid']",
                     "item/hs_meetingsessiondate": "@null",
-                    "item/hs_starttime": "@null",
-                    "item/_ownerid_type": ""
+                    "item/hs_starttime": "@null"
                   },
                   "authentication": "@parameters('$authentication')"
                 }
@@ -530,7 +524,7 @@
             }
           },
           "metadata": {
-            "operationMetadataId": "37a9a7bb-8c8c-40be-896f-b4c6a662456d"
+            "operationMetadataId": "832355b0-2e29-4af5-a4b2-0959198b8684"
           },
           "type": "If"
         },
@@ -541,7 +535,7 @@
             ]
           },
           "metadata": {
-            "operationMetadataId": "4988baac-67ce-4cfb-8de3-ad0cfa2bbc69"
+            "operationMetadataId": "75f9c07d-5b7e-4d0e-b091-7e9196011c21"
           },
           "type": "OpenApiConnection",
           "inputs": {
@@ -563,7 +557,7 @@
             "Update_a_row": {
               "runAfter": {},
               "metadata": {
-                "operationMetadataId": "e24f9704-30be-4b13-a68c-fd4b525abd52"
+                "operationMetadataId": "57cced68-4ea7-441a-9ced-616e885a5292"
               },
               "type": "OpenApiConnection",
               "inputs": {
@@ -587,7 +581,7 @@
             ]
           },
           "metadata": {
-            "operationMetadataId": "00ab1a0a-4042-4d41-bd9d-e10b0d7abbdc"
+            "operationMetadataId": "355ea4b9-0b0f-44f1-b673-0a9a03e9c27a"
           },
           "type": "Foreach"
         }

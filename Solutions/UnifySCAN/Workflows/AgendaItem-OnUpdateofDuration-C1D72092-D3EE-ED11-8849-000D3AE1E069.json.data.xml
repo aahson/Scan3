@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{cc3e6ddc-3282-ea11-a811-000d3acacf4a}" Name="Agenda Item - On Update of Duration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <JsonFileName>/Workflows/AgendaItem-OnUpdateofDuration-CC3E6DDC-3282-EA11-A811-000D3ACACF4A.json</JsonFileName>
+<Workflow WorkflowId="{c1d72092-d3ee-ed11-8849-000d3ae1e069}" Name="Agenda Item - On Update of Duration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/AgendaItem-OnUpdateofDuration-C1D72092-D3EE-ED11-8849-000D3AE1E069.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>5</Category>
@@ -15,7 +15,9 @@
   <StatusCode>2</StatusCode>
   <RunAs>1</RunAs>
   <IsTransacted>1</IsTransacted>
-  <IntroducedVersion>1.0</IntroducedVersion>
+  <IntroducedVersion>1.0.0.13</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>none</PrimaryEntity>
   <LocalizedNames>
