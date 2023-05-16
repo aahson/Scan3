@@ -253,65 +253,10 @@
                 },
                 "parameters": {
                   "entityName": "hs_parameters",
-                  "fetchXml": "<fetch>\n  <entity name=\"hs_parameter\">\n    <attribute name=\"hs_name\" />\n    <attribute name=\"hs_value\" />\n    <attribute name=\"hs_text\" />\n    <attribute name=\"hs_key\" />\n    <link-entity name=\"hs_parameter\" from=\"hs_parameterid\" to=\"hs_parent\" alias=\"parent\">\n      <attribute name=\"hs_name\" />\n      <attribute name=\"hs_value\" />\n      <filter>\n        <condition attribute=\"hs_value\" operator=\"eq\" value=\"@{workflow()['tags']['environmentName']}\" />\n      </filter>\n    </link-entity>\n  </entity>\n</fetch>"
+                  "fetchXml": "<fetch>\n  <entity name=\"hs_parameter\">\n    <attribute name=\"hs_name\" />\n    <attribute name=\"hs_value\" />\n    <filter type=\"or\">\n      <condition attribute=\"hs_name\" operator=\"eq\" value=\"SCAN_BASE_URL\" />\n      <condition attribute=\"hs_name\" operator=\"eq\" value=\"SCAN_ClientID\" />\n      <condition attribute=\"hs_name\" operator=\"eq\" value=\"SCAN_ClientSecret\" />\n    </filter>\n  </entity>\n</fetch>"
                 },
                 "authentication": "@parameters('$authentication')"
               }
-            },
-            "Update_URL_ClientID_and_ClientSecret": {
-              "foreach": "@outputs('Get_Base_URL_Client_ID_and_Client_Secrets')?['body/value']",
-              "actions": {
-                "Set_Base_URL": {
-                  "runAfter": {},
-                  "metadata": {
-                    "operationMetadataId": "c2e7f472-b2af-4949-95d6-f19758795016"
-                  },
-                  "type": "SetVariable",
-                  "inputs": {
-                    "name": "URL",
-                    "value": "@items('Update_URL_ClientID_and_ClientSecret')?['hs_text']"
-                  }
-                },
-                "Set_Client_ID": {
-                  "runAfter": {
-                    "Set_Base_URL": [
-                      "Succeeded"
-                    ]
-                  },
-                  "metadata": {
-                    "operationMetadataId": "3d876958-a323-4e81-bdbc-32ed169c0656"
-                  },
-                  "type": "SetVariable",
-                  "inputs": {
-                    "name": "Client ID",
-                    "value": "@items('Update_URL_ClientID_and_ClientSecret')?['hs_key']"
-                  }
-                },
-                "Set_Client_Secret": {
-                  "runAfter": {
-                    "Set_Client_ID": [
-                      "Succeeded"
-                    ]
-                  },
-                  "metadata": {
-                    "operationMetadataId": "6a430790-b021-4d81-8bb5-cae5442ca514"
-                  },
-                  "type": "SetVariable",
-                  "inputs": {
-                    "name": "Client Secret",
-                    "value": "@items('Update_URL_ClientID_and_ClientSecret')?['hs_value']"
-                  }
-                }
-              },
-              "runAfter": {
-                "Get_Base_URL_Client_ID_and_Client_Secrets": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "2ae949f0-6467-42be-870a-180faed95cd2"
-              },
-              "type": "Foreach"
             },
             "Check_URL_Client_ID_and_Client_Secret_fields_are_not_empty_": {
               "actions": {
@@ -327,7 +272,7 @@
                 }
               },
               "runAfter": {
-                "Update_URL_ClientID_and_ClientSecret": [
+                "Set_Client_Secret": [
                   "Succeeded"
                 ]
               },
@@ -357,6 +302,96 @@
                 "operationMetadataId": "42137913-bc75-4fd8-a884-08d81c9a8aec"
               },
               "type": "If"
+            },
+            "Filter_-_ClientID": {
+              "runAfter": {
+                "Get_Base_URL_Client_ID_and_Client_Secrets": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "fdc03add-6851-43db-b7f5-f90fba90b57d"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Get_Base_URL_Client_ID_and_Client_Secrets')?['body/value']",
+                "where": "@equals(item()?['hs_name'], 'SCAN_ClientID')"
+              }
+            },
+            "Set_URL": {
+              "runAfter": {
+                "Filter_-_Base_URL": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6085296e-5064-4608-8e67-4db0209d289e"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "URL",
+                "value": "@{if(equals(empty(body('Filter_-_Base_URL')), false), body('Filter_-_Base_URL')?[0]['hs_value'], '')}"
+              }
+            },
+            "Set_Client_Secret": {
+              "runAfter": {
+                "Filter_-_Client_Secret": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6a430790-b021-4d81-8bb5-cae5442ca514"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Client Secret",
+                "value": "@{if(equals(empty(body('Filter_-_Client_Secret')), false), body('Filter_-_Client_Secret')?[0]['hs_value'], '')}"
+              }
+            },
+            "Filter_-_Base_URL": {
+              "runAfter": {
+                "Set_Client_ID": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "59f0f71d-7ee5-498b-87f5-1157aec4587c"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Get_Base_URL_Client_ID_and_Client_Secrets')?['body/value']",
+                "where": "@equals(item()?['hs_name'], 'SCAN_BASE_URL')"
+              }
+            },
+            "Set_Client_ID": {
+              "runAfter": {
+                "Filter_-_ClientID": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3d876958-a323-4e81-bdbc-32ed169c0656"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Client ID",
+                "value": " @{if(equals(empty(body('Filter_-_ClientID')), false), body('Filter_-_ClientID')?[0]['hs_value'], '')}"
+              }
+            },
+            "Filter_-_Client_Secret": {
+              "runAfter": {
+                "Set_URL": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "42a138a0-85fa-4cea-9de0-1958dff2d127"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Get_Base_URL_Client_ID_and_Client_Secrets')?['body/value']",
+                "where": "@equals(item()?['hs_name'], 'SCAN_ClientSecret')"
+              }
             }
           },
           "runAfter": {
