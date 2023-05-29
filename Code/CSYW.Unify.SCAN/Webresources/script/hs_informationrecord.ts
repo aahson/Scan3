@@ -1,10 +1,15 @@
 ﻿namespace Unify.SCAN {
     export class InformationRecord {
-        public static OnLoad(executionContext) {
+        public static async OnLoad(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
+            let dcsywId = await this.getDCSYWOrganisationId();
+            let dcsywName = "";
+            if (dcsywId != "") {
+                dcsywName = await this.getDCSYWOrganisationName(dcsywId);
+            }
             this.LockApprovalFields(executionContext);
             this.SetPromptText(executionContext);
-            this.SetDefaultAgencyToDCSYW(executionContext);
+            this.SetDefaultAgencyToDCSYW(executionContext, dcsywId, dcsywName);
             //OnChange events
             let hs_approve: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approve");
             hs_approve.addOnChange((e) => this.SetDCSYWApprover(e));
@@ -19,7 +24,7 @@
             this.ShowHideContributingStakeholdersGird(executionContext);
 
             let hs_agency: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_agency");
-            hs_agency.addOnChange((e) => this.showHideInformationTab(e));
+            hs_agency.addOnChange((e) => this.showHideInformationTab(e, dcsywId));
             let formType = formContext.ui.getFormType();
             let isprompttextpopulate = formContext.getAttribute("hs_isprompttextpopulated");
             if (formType == 1) {
@@ -27,7 +32,7 @@
                     isprompttextpopulate.setValue(true);
             }
             if (formType > 1) {
-                this.showHideInformationTab(executionContext);
+                this.showHideInformationTab(executionContext, dcsywId);
             }
         }
 
@@ -36,8 +41,7 @@
         * approved by other agencies (US #66508)
         * @param executionContext
         */
-        public static OnSave(executionContext): void
-        {
+        public static OnSave(executionContext): void {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             let hs_approve: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approve");
 
@@ -135,7 +139,7 @@
                 var CI = "Cultural Information";
                 var ISP = "Information Summary Prompt";
                 var IS = "Invited Stakeholders";
-                 //28987 PROD - Portal - Context for 'Cultural Information' and 'Summary of Relevant Information' is missing on New Information Form
+                //28987 PROD - Portal - Context for 'Cultural Information' and 'Summary of Relevant Information' is missing on New Information Form
                 Xrm.WebApi.retrieveMultipleRecords("hs_formsubmissionpromptreferences", "?$select=hs_name,hs_prompttext&$filter=hs_name eq '" + CI + "' or  hs_name eq  '" + ISP + "' or hs_name eq '" + IS + "'").then(
                     function success(result) {
                         for (var i = 0; i < result.entities.length; i++) {
@@ -164,37 +168,30 @@
          * See Bug 50507: Default Agency to DCSYW on create
          * @param e 
          */
-        private static SetDefaultAgencyToDCSYW(executionContext) {
+        private static SetDefaultAgencyToDCSYW(executionContext, dcsywId, dcsywName) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             //Check form type is create
             if (formContext.ui.getFormType() === 1) {
                 let hs_agency: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_agency");
                 let hs_submittinguser: Xrm.Controls.LookupControl = formContext.getControl("hs_submittinguser");
 
-                Xrm.WebApi.retrieveMultipleRecords("hs_parameter", "?$select=hs_value&$filter= (hs_key eq 'DCSYW_Organisation_Id')").then(
-                    function success(result) {
-                        if (result.entities.length > 0) {
-                            let agencyLookup = new Array();
-                            agencyLookup[0] = new Object();
-                            agencyLookup[0].id = result.entities[0].hs_value;
-                            agencyLookup[0].name = "Department of Child Safety, Youth and Women";
-                            agencyLookup[0].entityType = "account";
-                            hs_agency.setValue(agencyLookup);
+                if (dcsywId != "" && dcsywName != "") {
+                    let agencyLookup = new Array();
+                    agencyLookup[0] = new Object();
+                    agencyLookup[0].id = dcsywId;
+                    agencyLookup[0].name = dcsywName;
+                    agencyLookup[0].entityType = "account";
+                    hs_agency.setValue(agencyLookup);
 
-                            //Set to current user
-                            let userSettings: Xrm.UserSettings = Xrm.Utility.getGlobalContext().userSettings;
-                            let currentUserLookup = new Array();
-                            currentUserLookup[0] = new Object();
-                            currentUserLookup[0].id = userSettings.userId;
-                            currentUserLookup[0].name = userSettings.userName;
-                            currentUserLookup[0].entityType = "systemuser";
-                            hs_submittinguser.getAttribute().setValue(currentUserLookup);
-                        }
-                    },
-                    function (error) {
-                        console.log(error.message);
-                    }
-                );
+                    //Set to current user
+                    let userSettings: Xrm.UserSettings = Xrm.Utility.getGlobalContext().userSettings;
+                    let currentUserLookup = new Array();
+                    currentUserLookup[0] = new Object();
+                    currentUserLookup[0].id = userSettings.userId;
+                    currentUserLookup[0].name = userSettings.userName;
+                    currentUserLookup[0].entityType = "systemuser";
+                    hs_submittinguser.getAttribute().setValue(currentUserLookup);
+                }
             }
         }
 
@@ -225,14 +222,15 @@
        * approved by other agencies (US #66508)
        * @param executionContext
        */
-        private static showHideInformationTab(executionContext): void {
+        private static showHideInformationTab(executionContext, dcsywId): void {
             var formContext = executionContext.getFormContext();
             var userid = null;
             var agencyid = null;
             let hs_approve: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_approve");
             userid = Xrm.Utility.getGlobalContext().userSettings.userId;
             if (userid !== null && formContext.getAttribute("hs_agency").getValue() !== null) {
-                if (formContext.getAttribute("hs_agency").getValue()[0].name != "Department of Child Safety, Youth and Women") {
+
+                if (formContext.getAttribute("hs_agency").getValue()[0].id.toUpperCase().replace("{", "").replace("}", "") != dcsywId.toUpperCase()) {
                     if (hs_approve.getValue()) {
                         this.setTabVisibility(formContext, "tab_3", true);
                     }
@@ -252,6 +250,36 @@
         private static setTabVisibility(formContext, tabName, vis): void {
             var tabObj = formContext.ui.tabs.get(tabName);
             if (!!tabObj) tabObj.setVisible(vis);
+        }
+
+        private static async getDCSYWOrganisationId() {
+
+            let orgID = null;
+            let id = "";
+            const query = "?$select=hs_value&$filter= (hs_key eq 'DCSYW_Organisation_Id')";
+            orgID = await Xrm.WebApi.retrieveMultipleRecords('hs_parameter', query).then((resultSet: Xrm.RetrieveMultipleResult) => {
+                return resultSet.entities;
+            });
+
+            if (orgID.length > 0) {
+                id = orgID[0].hs_value;
+            }
+            return id;
+        }
+
+        private static async getDCSYWOrganisationName(orgDCSYWId) {
+
+            let orgDCSYW = null;
+            let name = "";
+            const query = '?$select=name,hs_organisationabbreviation';
+            orgDCSYW = await Xrm.WebApi.retrieveRecord('account', orgDCSYWId, query).then((result) => {
+                return result;
+            });
+
+            if (orgDCSYW != null) {
+                name = orgDCSYW.name;
+            }
+            return name;
         }
     }
 }
