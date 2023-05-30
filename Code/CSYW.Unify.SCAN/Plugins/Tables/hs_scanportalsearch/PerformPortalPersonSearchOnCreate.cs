@@ -20,28 +20,40 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
             try
             {
-                if(context.Depth > 1)
-                {
-                    return;
-                }
-                Entity target = context.InputParameters["Target"] as Entity;
-                PersonSearchBusinessLogic PSBL = new PersonSearchBusinessLogic(svc, tracingService);
-                PSBL.RetrievePersonRecords(target.ToEntity<EarlyBoundClasses.Hs_ScanPortalSearch>());
+               
+                /* 
+                 * Option 1 - Use CRUD
+                 */
+                
+                  if(context.Depth > 1)
+                  {
+                      return;
+                  }
+                  Entity target = context.InputParameters["Target"] as Entity;
+                  PersonSearchBusinessLogic PSBL = new PersonSearchBusinessLogic(svc, tracingService);
+                  PSBL.InitializeSearchRecord(target.ToEntity<EarlyBoundClasses.Hs_ScanPortalSearch>());
+                 
 
                 /*
-                if(context.InputParameters.Contains("SearchQuery"))
+                 * Option 2 - Using API
+                 */
+                /*
+                if (context.InputParameters.Contains("hs_fname"))
                 {
-                    Array filters = (Array)context.InputParameters["SearchQuery"];
-                    if (context.InputParameters.Contains("SearchUser"))
+                    string user = "test user";
+                    string filters = (string)context.InputParameters["hs_fname"];
+                    string response = "";
+                   // if (context.InputParameters.Contains("SearchUser"))
                     {
-                        string user = (string)context.InputParameters["SearchUser"];
+                       // string user = (string)context.InputParameters["SearchUser"];
                         PersonSearchBusinessLogic PSBL = new PersonSearchBusinessLogic(svc, tracingService);
-                        string response = PSBL.RetrievePersonRecords(filters, user);
+                        response = PSBL.APIRetrieveRecords(filters, user);
                     }
+                    context.OutputParameters["hs_SearchResponse"] = response;
                 }
+                
+                
                 */
-                //  context.OutputParameters[""];
-
 
 
 
