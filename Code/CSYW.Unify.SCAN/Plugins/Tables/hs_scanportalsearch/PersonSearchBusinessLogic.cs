@@ -9,6 +9,7 @@ using Microsoft.Xrm.Sdk.Query;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Text.Json;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
@@ -36,19 +37,40 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
             JsonNode searchQuery = JsonNode.Parse(jsonString);
 
+            /*
+             [firstname, khkj][middlename, kjh][lastname, kjh][hs_dob, kjh]
+            [govspi, kjh][agencyrefnumber, kjh][address1_line1, kjh]
+            [address1_city, kjh][address1_postalcode, kjh][hs_calculatedage, kjh]
+            [hs_sex, ][hs_otherreferencenumbers, ]
+             */
+            string parameters = "";
+           
+            foreach (var n in searchQuery.AsObject())
+            {
+                if (n.Value.ToString()!="")
+                {
+                    parameters = parameters +  "<condition attribute = '"+n.Key+"' operator=" +
+                        " 'eq' value = '" + n.Value.ToString() + "' /> ";
+                }
+                
+               
+            }
+       
+
+
             string firstname = (string)searchQuery["firstname"];
             string middlename = (string)searchQuery["middlename"];
-            string familyname = (string)searchQuery["familyname"];
-            string datetimepicker1 = (string)searchQuery["datetimepicker1"];
+            string lastname = (string)searchQuery["lastname"];
+            string hs_dob = (string)searchQuery["hs_dob"];
             string govspi = (string)searchQuery["govspi"];
             string agencyrefnumber = (string)searchQuery["agencyrefnumber"];
-            string streetaddress = (string)searchQuery["streetaddress"];
-            string suburbtown = (string)searchQuery["suburbtown"];
-            string postcode = (string)searchQuery["postcode"];//
-            string age = (string)searchQuery["age"];
-            string sex = (string)searchQuery["sex"];
-            string otherrefnumber = (string)searchQuery["otherrefnumber"];
-            
+            string address1_line1 = (string)searchQuery["address1_line1"];
+            string address1_city = (string)searchQuery["address1_city"];
+            string address1_postalcode = (string)searchQuery["address1_postalcode"];//
+            string hs_calculatedage = (string)searchQuery["hs_calculatedage"];
+            string hs_sex = (string)searchQuery["hs_sex"];
+            string hs_otherreferencenumbers = (string)searchQuery["hs_otherreferencenumbers"];
+
 
 
 
@@ -65,18 +87,29 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             <attribute name='firstname' />
             <attribute name='hs_dob' />
             <order attribute='fullname' descending='false' />
-            <filter type='and'>
-              <condition attribute='firstname' operator='eq' value='"+target.Hs_SeArcHsQuery+@"' />
-             
-            </filter>
-          </entity>
-         </fetch>";
+            <filter type='and'>" + parameters + "</filter></entity></fetch>";
+            /*       <condition attribute='firstname' operator='eq' value='" + firstname + "' />" +
+                   "<condition attribute='middlename' operator='eq' value='" + middlename + "' />" +
+                   "<condition attribute='lastname' operator='eq' value='" + lastname + "' />" +
+                   "<condition attribute='hs_dob' operator='eq' value='" + hs_dob + "' />" +
+                   "<condition attribute='govspi' operator='eq' value='" + govspi + "' />" +
+                   "<condition attribute='agencyrefnumber' operator='eq' value='" + agencyrefnumber + "' />"+
+                   //hs_personid
+                   "< condition attribute = 'address1_line1' operator= 'eq' value = '" + address1_line1 + "' /> " +
+                   "<condition attribute='address1_city' operator='eq' value='" + address1_city + "' />" +
+                   "<condition attribute='address1_postalcode' operator='eq' value='" + address1_postalcode + "' />" +
+                   "<condition attribute='hs_calculatedage' operator='eq' value='" + hs_calculatedage + "' />" +
+                   "<condition attribute='hs_sex' operator='eq' value='" + hs_sex + "' />" +
+                   "<condition attribute='hs_otherreferencenumbers' operator='eq' value='" + hs_otherreferencenumbers + "' />" +
+   */
 
 
 
-            EntityCollection people = svc.RetrieveMultiple(new FetchExpression(fetchXML));
-            target.Hs_SearchResults = ConsolidateSearchResults(people);
-            //target.Hs_SearchResults = firstnametest;
+
+
+             EntityCollection people = svc.RetrieveMultiple(new FetchExpression(fetchXML));
+             target.Hs_SearchResults = ConsolidateSearchResults(people);
+           // target.Hs_SearchResults = fetchXML;
         }
 
         public string ConsolidateSearchResults(EntityCollection people)
@@ -99,7 +132,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             {
                 jsonResponse = "no results found";
             }
-
+            jsonResponse = "Total results "+ people.Entities.Count + "----"+jsonResponse;
             return jsonResponse;
         }
 
