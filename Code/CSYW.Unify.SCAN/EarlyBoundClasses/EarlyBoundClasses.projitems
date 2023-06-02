@@ -167,6 +167,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_PortalTeamMembership.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_Recommendation.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_recommendationdetail.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tables\Hs_ScanPortalSearch.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_SharedMailboxLink.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\hs_TeamMeetingPlan.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Tables\Incident.cs" />

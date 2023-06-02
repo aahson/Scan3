@@ -77,38 +77,17 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
             string fetchXML = @"<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>
           <entity name='contact'>
-            <attribute name='fullname' />
-        
-            <attribute name='contactid' />
-            <attribute name='hs_sexreference' />
-            <attribute name='hs_personid' />
+            <attribute name='firstname' />
             <attribute name='middlename' />
             <attribute name='lastname' />
-            <attribute name='firstname' />
-            <attribute name='hs_dob' />
-            <order attribute='fullname' descending='false' />
+            <attribute name='hs_calculatedage' />
+            <attribute name='contactid' />
+            <attribute name='hs_personid' />
+            <attribute name='hs_sex' />    
             <filter type='and'>" + parameters + "</filter></entity></fetch>";
-            /*       <condition attribute='firstname' operator='eq' value='" + firstname + "' />" +
-                   "<condition attribute='middlename' operator='eq' value='" + middlename + "' />" +
-                   "<condition attribute='lastname' operator='eq' value='" + lastname + "' />" +
-                   "<condition attribute='hs_dob' operator='eq' value='" + hs_dob + "' />" +
-                   "<condition attribute='govspi' operator='eq' value='" + govspi + "' />" +
-                   "<condition attribute='agencyrefnumber' operator='eq' value='" + agencyrefnumber + "' />"+
-                   //hs_personid
-                   "< condition attribute = 'address1_line1' operator= 'eq' value = '" + address1_line1 + "' /> " +
-                   "<condition attribute='address1_city' operator='eq' value='" + address1_city + "' />" +
-                   "<condition attribute='address1_postalcode' operator='eq' value='" + address1_postalcode + "' />" +
-                   "<condition attribute='hs_calculatedage' operator='eq' value='" + hs_calculatedage + "' />" +
-                   "<condition attribute='hs_sex' operator='eq' value='" + hs_sex + "' />" +
-                   "<condition attribute='hs_otherreferencenumbers' operator='eq' value='" + hs_otherreferencenumbers + "' />" +
-   */
-
-
-
-
 
              EntityCollection people = svc.RetrieveMultiple(new FetchExpression(fetchXML));
-             target.Hs_SearchResults = ConsolidateSearchResults(people);
+            target.Hs_SearchResults = ConsolidateSearchResults(people);
            // target.Hs_SearchResults = fetchXML;
         }
 
@@ -116,23 +95,41 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
         {
             string jsonResponse = "";
             int i = 0;
-            if (people.Entities.Count > 0)
+            int resultCount = people.Entities.Count;
+            jsonResponse = "[";
+            if (resultCount > 0)
             {
-                //  while (i<people.Entities.Count)
-                // {
-                EarlyBoundClasses.Contact person = (EarlyBoundClasses.Contact)people.Entities[i];
-                jsonResponse = person.FirstName + ", " + person.MiddleName + ", " +
-                                            person.LastName + ", " + person.hs_DOB + ", " +
-                                            person.hs_SexReference + ", " + person.hs_PersonID;
-                //     i++;
-                // }
+                while (i < resultCount)
+                {
+                    if(i!=0)
+                    {
+                        jsonResponse += ",";
+                    }
+                    jsonResponse += "{";
 
+                    EarlyBoundClasses.Contact person = (EarlyBoundClasses.Contact)people.Entities[i];
+                    jsonResponse += "\"firstname\":" + "\"" + person.FirstName + "\"," +
+                                    "\"middlename\":" + "\"" + person.MiddleName + "\"," +
+                                    "\"lastname\":" + "\"" + person.LastName + "\"," +
+                                    "\"hs_calculdatedage\":" + "\"" + person.hs_CalculatedAge + "\"," +
+                                    "\"hs_sex\":" + "\"" + person.hs_Sex + "\"," +
+                                    "\"contactid\":" + "\"" + person.ContactId + "\"," +
+                                    "\"hs_personid\":" + "\"" + person.hs_PersonID + "\"";
+
+                    
+                    jsonResponse += "}";
+                    i++;
+                }
+                jsonResponse = jsonResponse + "]";
             }
+
+
             else
             {
                 jsonResponse = "no results found";
             }
-            jsonResponse = "Total results "+ people.Entities.Count + "----"+jsonResponse;
+            
+            //jsonResponse = "Total results "+ people.Entities.Count + "----"+jsonResponse;
             return jsonResponse;
         }
 
@@ -144,15 +141,13 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
             string fetchXML = @"<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>
           <entity name='contact'>
-            <attribute name='fullname' />
-        
-            <attribute name='contactid' />
-            <attribute name='hs_sexreference' />
-            <attribute name='hs_personid' />
+            <attribute name='firstname' />
             <attribute name='middlename' />
             <attribute name='lastname' />
-            <attribute name='firstname' />
-            <attribute name='hs_dob' />
+            <attribute name='calculated_age' />
+            <attribute name='contactid' />
+            <attribute name='hs_personid' />
+            <attribute name='sex' />      
             <order attribute='fullname' descending='false' />
             <filter type='and'>
               <condition attribute='firstname' operator='eq' value='" + searchQuery + @"' />
