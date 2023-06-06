@@ -9,7 +9,7 @@
 
   <PropertyGroup>
     <Name>RelatedAttachmentsGrid</Name>
-    <ProjectGuid>43247447-e06c-4205-a2f9-b9e3f90a47fc</ProjectGuid>
+    <ProjectGuid>82d3550b-56a7-4210-aede-f5e34f609210</ProjectGuid>
     <OutputPath>$(MSBuildThisFileDirectory)out\controls</OutputPath>
   </PropertyGroup>
 

@@ -62,6 +62,24 @@
   </entity>
   <entity name="hs_parameter" displayname="Parameter">
     <records>
+	 <record id="db99f211-7ef3-ed11-8849-000d3ae1e0bd">
+	      <field name="hs_key" value="SCAN_BASE_URL" />
+        <field name="hs_name" value="SCAN_BASE_URL" />
+        <field name="hs_parameterid" value="db99f211-7ef3-ed11-8849-000d3ae1e0bd" />
+        <field name="hs_type" value="717710001" />
+      </record>
+	  <record id="58359280-7ef3-ed11-8849-000d3ae1e0bd">
+		    <field name="hs_key" value="SCAN_ClientID" />
+        <field name="hs_name" value="SCAN_ClientID" />
+        <field name="hs_parameterid" value="58359280-7ef3-ed11-8849-000d3ae1e0bd" />
+        <field name="hs_type" value="717710002" />
+      </record>
+	  <record id="ed1d259d-7ef3-ed11-8849-000d3ae1e0bd">
+	      <field name="hs_key" value="SCAN_ClientSecret" />
+        <field name="hs_name" value="SCAN_ClientSecret" />
+        <field name="hs_parameterid" value="ed1d259d-7ef3-ed11-8849-000d3ae1e0bd" />
+        <field name="hs_type" value="717710002" />
+      </record>
       <record id="894e9e1c-620d-ed11-b83d-0022481514ae">
         <field name="hs_key" value="Sharepoint_Site_URL" />
         <field name="hs_name" value="Sharepoint Site URL" />

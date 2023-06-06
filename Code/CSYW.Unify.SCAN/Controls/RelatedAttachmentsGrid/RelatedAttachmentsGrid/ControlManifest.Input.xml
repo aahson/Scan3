@@ -1,6 +1,6 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <manifest>
-  <control namespace="Unify.PCFControls" constructor="RelatedAttachmentsGrid" version="0.0.16" display-name-key="RelatedAttachmentsGrid" description-key="RelatedAttachmentsGrid pulls all attachments related to a case in one grid" control-type="standard">
+  <control namespace="Unify.PCFControls" constructor="RelatedAttachmentsGrid" version="0.0.23" display-name-key="RelatedAttachmentsGrid" description-key="RelatedAttachmentsGrid pulls all attachments related to a case in one grid" control-type="standard">
     <property name="sampleProperty" display-name-key="Property_Display_Key" description-key="Property_Desc_Key" of-type="SingleLine.Text" usage="bound" required="true" />
     <property name="incidentid" display-name-key="incidentid_Name_Key" description-key="incidentid_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
     <resources>

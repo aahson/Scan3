@@ -1,13 +1,13 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataservice_1": {
+      "shared_commondataserviceforapps_2": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
         },
         "api": {
-          "name": "shared_commondataservice"
+          "name": "shared_commondataserviceforapps"
         }
       }
     },
@@ -27,22 +27,20 @@
       "triggers": {
         "When_AgendaItem:_Duration_is_Updated": {
           "metadata": {
-            "operationMetadataId": "0fa81229-21f2-4bdb-854b-bfa2584029a3"
+            "operationMetadataId": "c881ccc5-79f0-446b-ae07-7ab515a678ce"
           },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataservice_1",
-              "operationId": "SubscribeOnUpdatedItems",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+              "connectionName": "shared_commondataserviceforapps_2",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
             "parameters": {
-              "dataset": "default.cds",
-              "table": "hs_agendaitems",
-              "scope": "Organization",
-              "subscriptionRequest/AttributeFilters": [
-                "hs_duration"
-              ]
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hs_agendaitem",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_duration"
             },
             "authentication": "@parameters('$authentication')"
           }
@@ -50,9 +48,13 @@
       },
       "actions": {
         "Initialize_variable_-_CurrentLineNumber": {
-          "runAfter": {},
+          "runAfter": {
+            "Condition_-_Meeting_session_is_null": [
+              "Succeeded"
+            ]
+          },
           "metadata": {
-            "operationMetadataId": "dbcb3139-72e7-483c-9397-9c4c7f900036"
+            "operationMetadataId": "75f013a7-1802-4ba8-b6c5-a116c4774fc6"
           },
           "type": "InitializeVariable",
           "inputs": {
@@ -70,7 +72,7 @@
             "Set_variable_-_currentLineNumber_to_40": {
               "runAfter": {},
               "metadata": {
-                "operationMetadataId": "4a8fbc00-9781-45ae-ba85-f49ab4b7947d"
+                "operationMetadataId": "1369cd47-b268-4b7e-9d31-54110da6a86f"
               },
               "type": "SetVariable",
               "inputs": {
@@ -91,7 +93,7 @@
             ]
           },
           "metadata": {
-            "operationMetadataId": "e28af03c-eb1f-49f6-a535-6141038f46b8"
+            "operationMetadataId": "f1e86c91-6054-41ce-a0be-5872ddf04a33"
           },
           "type": "If"
         },
@@ -100,18 +102,17 @@
             "Get_Later_AgendaItems": {
               "runAfter": {},
               "metadata": {
-                "operationMetadataId": "98e23862-82c6-4e7f-aafd-fe66b343f1de"
+                "operationMetadataId": "08a98015-9340-4412-bd7d-a15ac3937a62"
               },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataservice_1",
-                  "operationId": "GetItems_V2",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                  "connectionName": "shared_commondataserviceforapps_2",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
                 "parameters": {
-                  "dataset": "default.cds",
-                  "table": "hs_agendaitems",
+                  "entityName": "hs_agendaitems",
                   "$filter": "_hs_meetingsession_value eq @{triggerOutputs()?['body/_hs_meetingsession_value']} and hs_linenumber gt @{variables('CurrentLineNum')}",
                   "$orderby": "hs_linenumber asc"
                 },
@@ -124,21 +125,19 @@
                 "Update_a_record_-_AgendaItem": {
                   "runAfter": {},
                   "metadata": {
-                    "operationMetadataId": "d57dac19-f983-4158-bb78-2e78bd022353"
+                    "operationMetadataId": "660d80ae-ba5a-45a0-aca7-9751baf12fbb"
                   },
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "connectionName": "shared_commondataservice_1",
-                      "operationId": "PatchItem_V2",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                      "connectionName": "shared_commondataserviceforapps_2",
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                     },
                     "parameters": {
-                      "dataset": "default.cds",
-                      "table": "hs_agendaitems",
-                      "id": "@items('Update_Each_AgendaItem_after_this_AgendaItem')?['hs_agendaitemid']",
-                      "item/hs_starttime": "@variables('CurrentStart')",
-                      "item/_ownerid_type": ""
+                      "entityName": "hs_agendaitems",
+                      "recordId": "@items('Update_Each_AgendaItem_after_this_AgendaItem')?['hs_agendaitemid']",
+                      "item/hs_starttime": "@variables('CurrentStart')"
                     },
                     "authentication": "@parameters('$authentication')"
                   }
@@ -150,7 +149,7 @@
                     ]
                   },
                   "metadata": {
-                    "operationMetadataId": "4bf86203-2336-4af6-8ae7-6a6a118a482f"
+                    "operationMetadataId": "6581a43d-3735-4863-a83f-6a4edde3c262"
                   },
                   "type": "SetVariable",
                   "inputs": {
@@ -165,7 +164,7 @@
                 ]
               },
               "metadata": {
-                "operationMetadataId": "1d53dece-e4aa-437d-9074-81f2dbee8a09"
+                "operationMetadataId": "70e9acf5-f6ed-4ec3-ab4f-04cbae5ef1b6"
               },
               "type": "Foreach"
             }
@@ -184,7 +183,7 @@
             }
           },
           "metadata": {
-            "operationMetadataId": "c39d97d3-35d1-4941-a787-2104bc8fa6b4"
+            "operationMetadataId": "6e979be2-404b-40a0-beef-0e1066f9a8ef"
           },
           "type": "If"
         },
@@ -195,7 +194,7 @@
             ]
           },
           "metadata": {
-            "operationMetadataId": "e80fee6d-a39c-440b-8967-6670d82cc4a2"
+            "operationMetadataId": "29986b08-ddd3-41a4-bf07-e638c77c9d2b"
           },
           "type": "InitializeVariable",
           "inputs": {
@@ -213,7 +212,7 @@
             "Terminate": {
               "runAfter": {},
               "metadata": {
-                "operationMetadataId": "91ee3db2-5f21-44c1-96af-5b0c2c45b1ac"
+                "operationMetadataId": "04f4ad8c-122b-4693-89fa-58d633a5f602"
               },
               "type": "Terminate",
               "inputs": {
@@ -233,7 +232,44 @@
             ]
           },
           "metadata": {
-            "operationMetadataId": "ec9bdd0b-11af-4159-86e1-95cd4ec7aef7"
+            "operationMetadataId": "1a141ea2-d85e-4d2c-b123-79e851537f31"
+          },
+          "type": "If"
+        },
+        "Condition_-_Meeting_session_is_null": {
+          "actions": {
+            "Terminate_flow": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "bbb0795d-3fa1-40d1-8830-10a414a208d9"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Cancelled"
+              }
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/_hs_meetingsession_value']",
+                  "@null"
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_hs_meetingsession_value']",
+                    "@triggerOutputs()?['body/_hs_previousmeeting_value']"
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9c19ba94-2dfe-4190-a1f2-146db8d42871"
           },
           "type": "If"
         }

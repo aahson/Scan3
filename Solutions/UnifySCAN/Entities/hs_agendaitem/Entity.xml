@@ -54,6 +54,39 @@
           </Descriptions>
           <FormulaDefinitionFileName>/Formulas/hs_agendaitem-hs_aboriginalandortorresstraitislanderidentity.xaml</FormulaDefinitionFileName>
         </attribute>
+        <attribute PhysicalName="hs_AgendaDuration">
+          <Type>int</Type>
+          <Name>hs_agendaduration</Name>
+          <LogicalName>hs_agendaduration</LogicalName>
+          <RequiredLevel>required</RequiredLevel>
+          <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+          <ImeMode>disabled</ImeMode>
+          <ValidForUpdateApi>1</ValidForUpdateApi>
+          <ValidForReadApi>1</ValidForReadApi>
+          <ValidForCreateApi>1</ValidForCreateApi>
+          <IsCustomField>1</IsCustomField>
+          <IsAuditEnabled>1</IsAuditEnabled>
+          <IsSecured>0</IsSecured>
+          <IntroducedVersion>0.0.1.31</IntroducedVersion>
+          <SourceType>0</SourceType>
+          <IsGlobalFilterEnabled>0</IsGlobalFilterEnabled>
+          <IsSortableEnabled>0</IsSortableEnabled>
+          <IsDataSourceSecret>0</IsDataSourceSecret>
+          <AutoNumberFormat></AutoNumberFormat>
+          <IsSearchable>1</IsSearchable>
+          <IsFilterable>0</IsFilterable>
+          <IsRetrievable>0</IsRetrievable>
+          <IsLocalizable>0</IsLocalizable>
+          <Format>none</Format>
+          <MinValue>5</MinValue>
+          <MaxValue>600</MaxValue>
+          <displaynames>
+            <displayname description="Agenda Duration" languagecode="1033" />
+          </displaynames>
+          <Descriptions>
+            <Description description="" languagecode="1033" />
+          </Descriptions>
+        </attribute>
         <attribute PhysicalName="hs_AgendaType">
           <Type>picklist</Type>
           <Name>hs_agendatype</Name>

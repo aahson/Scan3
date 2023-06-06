@@ -38,6 +38,18 @@
                     </row>
                   </rows>
                 </section>
+                <section name="Section_CCR" id="a00d6d4e-d1a5-4346-8179-61b3506d8fb6" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="3">
+                  <labels>
+                    <label description="Child Concern Report Consult" languagecode="1033" solutionaction="Modified" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{50bb372f-7e7e-4dcc-8bfc-51ce55a19aba}" showlabel="false" locklevel="0" ordinalvalue="10000">
+                        <control id="hs_ccrprompttext" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_ccrprompttext" disabled="true" uniqueid="{dd3e7e4d-13d8-9031-de6b-eae76d6ddbba}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>

@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{e87305a9-5b62-ea11-a811-000d3ad1972a}" Name="Agenda Item - On Update of Meeting Session" Description="BUG 19329 - HumanServicesPatchMS 1.2.2.5 - Nov 12, 2020&#xA;Bug -  21775 -  HumanServicesR3PatchMS - 1.2.6.5 - 2nd Nov 2020" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <JsonFileName>/Workflows/AgendaItem-OnUpdateofMeetingSession-E87305A9-5B62-EA11-A811-000D3AD1972A.json</JsonFileName>
+<Workflow WorkflowId="{f9def4b9-c4ee-ed11-8849-000d3ae1e0bd}" Name="Agenda Item - On Update of Meeting Session" Description="BUG 19329 - HumanServicesPatchMS 1.2.2.5 - Nov 12, 2020&#xA;Bug -  21775 -  HumanServicesR3PatchMS - 1.2.6.5 - 2nd Nov 2020" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/AgendaItem-OnUpdateofMeetingSession-F9DEF4B9-C4EE-ED11-8849-000D3AE1E0BD.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>5</Category>
@@ -15,7 +15,9 @@
   <StatusCode>2</StatusCode>
   <RunAs>1</RunAs>
   <IsTransacted>1</IsTransacted>
-  <IntroducedVersion>1.0</IntroducedVersion>
+  <IntroducedVersion>1.0.0.13</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>none</PrimaryEntity>
   <LocalizedNames>

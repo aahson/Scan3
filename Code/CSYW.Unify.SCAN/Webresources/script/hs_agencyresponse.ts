@@ -1,52 +1,50 @@
 ﻿namespace Unify.SCAN {
     export class AgencyResponse {
-        public static OnLoad(executionContext) {  
+        public static async OnLoad(executionContext) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             let hs_respondingagency: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_respondingagency");
-            this.SetDefaultAgencyToDCSYW(executionContext);
+            let dcsywId = await this.getDCSYWOrganisationId();
+            let dcsywName = "";
+            if (dcsywId != "") {
+                dcsywName = await this.getDCSYWOrganisationName(dcsywId);
+            }
+            this.SetDefaultAgencyToDCSYW(executionContext, dcsywId, dcsywName);
             this.SetDCSYWUserFiedlVisibility(executionContext);
             //OnChange events
-            hs_respondingagency.addOnChange((e) => this.SetRespondingFieldsVisibility(e)); 
+            hs_respondingagency.addOnChange((e) => this.SetRespondingFieldsVisibility(e));
         }
 
         /**
          * See Bug 28244: Default Agency to DCSYW on create
          * @param e 
          */
-        private static SetDefaultAgencyToDCSYW(executionContext) {
+        private static SetDefaultAgencyToDCSYW(executionContext, dcsywId, dcsywName) {
             let formContext: Xrm.FormContext = executionContext.getFormContext();
             //Check form type is create
             if (formContext.ui.getFormType() === 1) {
                 let hs_respondingagency: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_respondingagency");
                 let hs_respondingagencymember: Xrm.Controls.LookupControl = formContext.getControl("hs_respondingagencymember");
-                let hs_respondingdcsywuserid: Xrm.Controls.LookupControl = formContext.getControl("hs_respondingdcsywuserid");
+                let hs_respondingdcsywuserid: Xrm.Controls.LookupControl = formContext.getControl("hs_respondingdcsywuserid")
 
-                Xrm.WebApi.retrieveMultipleRecords("hs_parameter", "?$select=hs_value&$filter= (hs_key eq 'DCSYW_Organisation_Id')").then(
-                    function success(result) {
-                        if (result.entities.length > 0) {
-                            let agencyLookup = new Array();
-                            agencyLookup[0] = new Object();
-                            agencyLookup[0].id = result.entities[0].hs_value;
-                            agencyLookup[0].name = "Department of Child Safety, Youth and Women";
-                            agencyLookup[0].entityType = "account";
+                if (dcsywId != "" && dcsywName != "") {
+                    let agencyLookup = new Array();
+                    agencyLookup[0] = new Object();
+                    agencyLookup[0].id = dcsywId;
+                    agencyLookup[0].name = dcsywName;
+                    agencyLookup[0].entityType = "account";
 
-                            hs_respondingagency.setValue(agencyLookup);
-                            hs_respondingagencymember.setVisible(false);
-                            hs_respondingdcsywuserid.setVisible(true);
-                            //Set to current user
-                            let userSettings: Xrm.UserSettings = Xrm.Utility.getGlobalContext().userSettings;
-                            let currentUserLookup = new Array();
-                            currentUserLookup[0] = new Object();
-                            currentUserLookup[0].id = userSettings.userId;
-                            currentUserLookup[0].name = userSettings.userName;
-                            currentUserLookup[0].entityType = "systemuser";
-                            hs_respondingdcsywuserid.getAttribute().setValue(currentUserLookup);
-                        }
-                    },
-                    function (error) {
-                        console.log(error.message);
-                    }
-                );
+                    hs_respondingagency.setValue(agencyLookup);
+                    hs_respondingagencymember.setVisible(false);
+                    hs_respondingdcsywuserid.setVisible(true);
+                    //Set to current user
+                    let userSettings: Xrm.UserSettings = Xrm.Utility.getGlobalContext().userSettings;
+                    let currentUserLookup = new Array();
+                    currentUserLookup[0] = new Object();
+                    currentUserLookup[0].id = userSettings.userId;
+                    currentUserLookup[0].name = userSettings.userName;
+                    currentUserLookup[0].entityType = "systemuser";
+                    hs_respondingdcsywuserid.getAttribute().setValue(currentUserLookup);
+                }
             }
         }
 
@@ -58,7 +56,7 @@
             let formContext: Xrm.FormContext = e.getFormContext();
             let hs_respondingagency: Xrm.Attributes.LookupAttribute = formContext.getAttribute("hs_respondingagency");
             let hs_respondingagencymember: Xrm.Controls.LookupControl = formContext.getControl("hs_respondingagencymember");
-            let hs_respondingdcsywuserid: Xrm.Controls.LookupControl = formContext.getControl("hs_respondingdcsywuserid");           
+            let hs_respondingdcsywuserid: Xrm.Controls.LookupControl = formContext.getControl("hs_respondingdcsywuserid");
             if (hs_respondingagency.getValue() && hs_respondingagency.getValue().length != 0) {
                 Xrm.WebApi.retrieveMultipleRecords("hs_parameter", "?$select=hs_value&$filter= (hs_key eq 'DCSYW_Organisation_Id')").then(
                     function success(result) {
@@ -112,6 +110,36 @@
                     hs_respondingdcsywuserid.setVisible(false);
                 }
             }
+        }
+
+        private static async getDCSYWOrganisationId() {
+
+            let orgID = null;
+            let id = "";
+            const query = "?$select=hs_value&$filter= (hs_key eq 'DCSYW_Organisation_Id')";
+            orgID = await Xrm.WebApi.retrieveMultipleRecords('hs_parameter', query).then((resultSet: Xrm.RetrieveMultipleResult) => {
+                return resultSet.entities;
+            });
+
+            if (orgID.length > 0) {
+                id = orgID[0].hs_value;
+            }
+            return id;
+        }
+
+        private static async getDCSYWOrganisationName(orgDCSYWId) {
+
+            let orgDCSYW = null;
+            let name = "";
+            const query = '?$select=name,hs_organisationabbreviation';
+            orgDCSYW = await Xrm.WebApi.retrieveRecord('account', orgDCSYWId, query).then((result) => {
+                return result;
+            });
+
+            if (orgDCSYW != null) {
+                name = orgDCSYW.name;
+            }
+            return name;
         }
     }
 }
