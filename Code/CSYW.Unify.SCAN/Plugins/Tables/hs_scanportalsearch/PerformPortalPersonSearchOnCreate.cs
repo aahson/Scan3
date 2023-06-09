@@ -31,40 +31,9 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                   }
                   Entity target = context.InputParameters["Target"] as Entity;
                   PersonSearchBusinessLogic PSBL = new PersonSearchBusinessLogic(svc, tracingService);
+                  
                   PSBL.InitializeSearchRecord(target.ToEntity<EarlyBoundClasses.Hs_ScanPortalSearch>());
                  
-
-                /*
-                 * Option 2 - Using API
-                 */
-                /*
-                if (context.InputParameters.Contains("hs_fname"))
-                {
-                    string user = "test user";
-                    string filters = (string)context.InputParameters["hs_fname"];
-                    string response = "";
-                   // if (context.InputParameters.Contains("SearchUser"))
-                    {
-                       // string user = (string)context.InputParameters["SearchUser"];
-                        PersonSearchBusinessLogic PSBL = new PersonSearchBusinessLogic(svc, tracingService);
-                        response = PSBL.APIRetrieveRecords(filters, user);
-                    }
-                    context.OutputParameters["hs_SearchResponse"] = response;
-                }
-                
-                
-                */
-
-
-
-
-
-                /*   if (context.InputParameters.Contains("Target"))
-                   {
-                       Entity target = context.InputParameters["Target"] as Entity;
-                       ContactBusinessLogic CBL = new ContactBusinessLogic(svc, tracingService);
-                     //  ABL.AddRecommendationsFromCase(target.ToEntity<EarlyBoundClasses.hs_agendaitem>());
-                   }*/
             }
             catch (FaultException<OrganizationServiceFault> ex)
             {

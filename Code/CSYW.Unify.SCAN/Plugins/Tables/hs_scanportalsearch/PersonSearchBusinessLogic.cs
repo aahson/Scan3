@@ -1,17 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.Xrm.Sdk;
-using CSYW.Unify.SCAN.EarlyBoundClasses;
+﻿using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Query;
+using System.IdentityModel.Metadata;
 using System.Text.Json.Nodes;
-using System.Text.Json.Serialization;
-using System.Text.Json;
-using static System.Net.Mime.MediaTypeNames;
-using System.Security.Cryptography.X509Certificates;
-using Microsoft.Xrm.Sdk.Client;
+
 
 namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
@@ -29,55 +20,62 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
         public void InitializeSearchRecord(EarlyBoundClasses.Hs_ScanPortalSearch target)
         {
-            // tracer.Trace("Plugin execution started for portal person search: " + target.Id);
+            //tracer.Trace("Plugin execution started for portal person search: " + target.Id);
             // tracer.Trace("Person Search ID: " + target.Hs_ScanPortalSearchId.ToString());
-            string jsonString = target.Hs_SeArcHsQuery;
-            JsonNode searchQuery = JsonNode.Parse(jsonString);
-            /*
-             [firstname, khkj][middlename, kjh][lastname, kjh][hs_dob, kjh]
-            [govspi, kjh][agencyrefnumber, kjh][address1_line1, kjh]
-            [address1_city, kjh][address1_postalcode, kjh][hs_calculatedage, kjh]
-            [hs_sex, ][hs_otherreferencenumbers, ]
-             */
-            string parameters = "";
-           
-            foreach (var n in searchQuery.AsObject())
+            // OptionSetValue stateType = (OptionSetValue)target.Attributes["hs_ction"];
+            //string sState = stateType.Value.ToString();
+            tracer.Trace("Action ID: " + target.Hs_Action.ToString());
+            if (target.Hs_Action.ToString() == "Search")
             {
-                if (n.Value.ToString()!="")
+                string jsonString = target.Hs_SeArcHsQuery;
+                JsonNode searchQuery = JsonNode.Parse(jsonString);
+
+                string parameters = "";
+
+                foreach (var n in searchQuery.AsObject())
                 {
-                    parameters = parameters +  "<condition attribute = '"+n.Key+"' operator=" +
-                        " 'eq' value = '" + n.Value.ToString() + "' /> ";
+                    if (n.Value.ToString() != "")
+                    {
+                        parameters = parameters + "<condition attribute = '" + n.Key + "' operator=" +
+                            " 'eq' value = '" + n.Value.ToString() + "' /> ";
+                    }
                 }
-                
-               
+
+                string firstname = (string)searchQuery["firstname"];
+                string middlename = (string)searchQuery["middlename"];
+                string lastname = (string)searchQuery["lastname"];
+                string hs_dob = (string)searchQuery["hs_dob"];
+                string govspi = (string)searchQuery["govspi"];
+                string agencyrefnumber = (string)searchQuery["agencyrefnumber"];
+                string address1_line1 = (string)searchQuery["address1_line1"];
+                string address1_city = (string)searchQuery["address1_city"];
+                string address1_postalcode = (string)searchQuery["address1_postalcode"];//
+                string hs_calculatedage = (string)searchQuery["hs_calculatedage"];
+                string hs_sex = (string)searchQuery["hs_sex"];
+                string hs_otherreferencenumbers = (string)searchQuery["hs_otherreferencenumbers"];
+                string username = (string)searchQuery["username"];
+
+                string fetchXML = @"<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>
+                                <entity name='contact'>
+                                <attribute name='firstname' />
+                                <attribute name='middlename' />
+                                <attribute name='lastname' />
+                                <attribute name='hs_dob' />
+                                <attribute name='contactid' />
+                                <attribute name='hs_personid' />
+                                <attribute name='hs_sex' />    
+                                <filter type='and'>" + parameters + "</filter></entity></fetch>";
+
+                EntityCollection people = svc.RetrieveMultiple(new FetchExpression(fetchXML));
+               // target.Hs_User = username;
+                target.Hs_SearchResults = ConsolidateSearchResults(people);
             }
-       
-            string firstname = (string)searchQuery["firstname"];
-            string middlename = (string)searchQuery["middlename"];
-            string lastname = (string)searchQuery["lastname"];
-            string hs_dob = (string)searchQuery["hs_dob"];
-            string govspi = (string)searchQuery["govspi"];
-            string agencyrefnumber = (string)searchQuery["agencyrefnumber"];
-            string address1_line1 = (string)searchQuery["address1_line1"];
-            string address1_city = (string)searchQuery["address1_city"];
-            string address1_postalcode = (string)searchQuery["address1_postalcode"];//
-            string hs_calculatedage = (string)searchQuery["hs_calculatedage"];
-            string hs_sex = (string)searchQuery["hs_sex"];
-            string hs_otherreferencenumbers = (string)searchQuery["hs_otherreferencenumbers"];
+            else
+            {
 
-            string fetchXML = @"<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>
-          <entity name='contact'>
-            <attribute name='firstname' />
-            <attribute name='middlename' />
-            <attribute name='lastname' />
-            <attribute name='hs_dob' />
-            <attribute name='contactid' />
-            <attribute name='hs_personid' />
-            <attribute name='hs_sex' />    
-            <filter type='and'>" + parameters + "</filter></entity></fetch>";
 
-            EntityCollection people = svc.RetrieveMultiple(new FetchExpression(fetchXML));
-            target.Hs_SearchResults = ConsolidateSearchResults(people);
+            }
+     
            // target.Hs_SearchResults = fetchXML;
         }
 
@@ -129,10 +127,12 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             involvedPersonCondition1.Operator = ConditionOperator.Equal;
             involvedPersonCondition1.Values.Add(contactId);
             tracer.Trace("After adding Involved Person condition");
+         
             ConditionExpression involvedPersonCondition2 = new ConditionExpression();
-            involvedPersonCondition2.AttributeName = "statuscode";
+            involvedPersonCondition2.AttributeName = "statecode";
             involvedPersonCondition2.Operator = ConditionOperator.Equal;
             involvedPersonCondition2.Values.Add(0);
+
             FilterExpression involvedPersonFilter = new FilterExpression();
             involvedPersonFilter.Conditions.Add(involvedPersonCondition1);
             involvedPersonFilter.Conditions.Add(involvedPersonCondition2);
@@ -141,33 +141,33 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             involvedPersonQuery.ColumnSet.AddColumns("hs_involvedpersonid");
             involvedPersonQuery.Criteria.AddFilter(involvedPersonFilter);
             EntityCollection involvedPersonResults = svc.RetrieveMultiple(involvedPersonQuery);
-            tracer.Trace("Count of records" + involvedPersonResults.Entities.Count);
+            tracer.Trace("Count of IP records" + involvedPersonResults.Entities.Count);
             if (involvedPersonResults.Entities.Count > 0)
             {              
                 return true;
             }
             else
             {
-                tracer.Trace("Inside checking the Case records");
+                tracer.Trace("Inside checking the Case records for " + contactId);
                 ConditionExpression caseCondition1 = new ConditionExpression();
                 caseCondition1.AttributeName = "hs_subjectchild";
                 caseCondition1.Operator = ConditionOperator.Equal;
                 caseCondition1.Values.Add(contactId);
 
-             /*   ConditionExpression caseCondition2 = new ConditionExpression();
-                caseCondition2.AttributeName = "hs_casescope";
-                caseCondition2.Operator = ConditionOperator.Equal;
-                caseCondition2.Values.Add("Subject");*/
+            //    ConditionExpression caseCondition2 = new ConditionExpression();
+              //  caseCondition2.AttributeName = "hs_casescope";
+               // caseCondition2.Operator = ConditionOperator.Equal;
+               // caseCondition2.Values.Add(717710001);
 
-              /*  ConditionExpression caseCondition3 = new ConditionExpression();
+                ConditionExpression caseCondition3 = new ConditionExpression();
                 caseCondition3.AttributeName = "statecode";
                 caseCondition3.Operator = ConditionOperator.Equal;
-                caseCondition3.Values.Add("Active");*/
+                caseCondition3.Values.Add(0);
 
                 FilterExpression caseFilter = new FilterExpression();
                 caseFilter.Conditions.Add(caseCondition1);
-             //   caseFilter.Conditions.Add(caseCondition2);
-              //  caseFilter.Conditions.Add(caseCondition3);
+               // caseFilter.Conditions.Add(caseCondition2);
+                //caseFilter.Conditions.Add(caseCondition3);
 
                 QueryExpression caseQuery = new QueryExpression("incident");
                 caseQuery.ColumnSet.AddColumns("contactid");
@@ -175,7 +175,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 
 
                 EntityCollection caseResults = svc.RetrieveMultiple(caseQuery);
-                if(caseResults.Entities.Count>0)
+                tracer.Trace("Count of Caserecords are" + caseResults.Entities.Count);
+                if (caseResults.Entities.Count>0)
                 {
                     return true;
                 }

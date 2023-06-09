@@ -46,6 +46,19 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 	}
 	
 	[System.Runtime.Serialization.DataContractAttribute()]
+	public enum Hs_ScanPortalSearch_Hs_Action
+	{
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Search", 0, "#0000ff")]
+		Search = 717710000,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("View Record", 1, "#0000ff")]
+		ViewRecord = 717710001,
+	}
+	
+	[System.Runtime.Serialization.DataContractAttribute()]
 	[Microsoft.Xrm.Sdk.Client.EntityLogicalNameAttribute("hs_scanportalsearch")]
 	public partial class Hs_ScanPortalSearch : Microsoft.Xrm.Sdk.Entity
 	{
@@ -60,11 +73,17 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string CreatedOn = "createdon";
 			public const string CreatedOnBehalfBy = "createdonbehalfby";
 			public const string CreatedOnBehalfByName = "createdonbehalfbyname";
+			public const string Hs_Action = "hs_action";
+			public const string ReferencingHs_Hs_ScanPortalSearch_Hs_ScanPortalSearch_ParentSearch = "hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch";
 			public const string Hs_Name = "hs_name";
+			public const string Hs_ParentSearch = "hs_parentsearch";
+			public const string Hs_ParentSearchName = "hs_parentsearchname";
+			public const string Hs_PersonId = "hs_personid";
 			public const string Hs_ScanPortalSearchId = "hs_scanportalsearchid";
 			public const string Id = "hs_scanportalsearchid";
 			public const string Hs_SearchResults = "hs_searchresults";
 			public const string Hs_SeArcHsQuery = "hs_searchsquery";
+			public const string Hs_User = "hs_user";
 			public const string ImportSequenceNumber = "importsequencenumber";
 			public const string ModifiedBy = "modifiedby";
 			public const string ModifiedByName = "modifiedbyname";
@@ -74,6 +93,7 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			public const string OrganizationId = "organizationid";
 			public const string OrganizationIdName = "organizationidname";
 			public const string OverriddenCreatedOn = "overriddencreatedon";
+			public const string ReferencedHs_Hs_ScanPortalSearch_Hs_ScanPortalSearch_ParentSearch = "ReferencedHs_Hs_ScanPortalSearch_Hs_ScanPortalSearch_ParentSearch";
 			public const string StateCode = "statecode";
 			public const string StatusCode = "statuscode";
 			public const string TimeZoneRuleVersionNumber = "timezoneruleversionnumber";
@@ -164,6 +184,21 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			}
 		}
 		
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_action")]
+		public virtual Hs_ScanPortalSearch_Hs_Action? Hs_Action
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return ((Hs_ScanPortalSearch_Hs_Action?)(EntityOptionSetEnum.GetEnum(this, "hs_action")));
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.SetAttributeValue("hs_action", value.HasValue ? new Microsoft.Xrm.Sdk.OptionSetValue((int)value) : null);
+			}
+		}
+		
 		/// <summary>
 		/// The name of the custom entity.
 		/// </summary>
@@ -179,6 +214,36 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			set
 			{
 				this.SetAttributeValue("hs_name", value);
+			}
+		}
+		
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_parentsearch")]
+		public Microsoft.Xrm.Sdk.EntityReference Hs_ParentSearch
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("hs_parentsearch");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.SetAttributeValue("hs_parentsearch", value);
+			}
+		}
+		
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_personid")]
+		public string Hs_PersonId
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_personid");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.SetAttributeValue("hs_personid", value);
 			}
 		}
 		
@@ -250,6 +315,21 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			set
 			{
 				this.SetAttributeValue("hs_searchsquery", value);
+			}
+		}
+		
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_user")]
+		public string Hs_User
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_user");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.SetAttributeValue("hs_user", value);
 			}
 		}
 		
@@ -428,6 +508,43 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 			get
 			{
 				return this.GetAttributeValue<System.Nullable<long>>("versionnumber");
+			}
+		}
+		
+		/// <summary>
+		/// 1:N hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
+		public System.Collections.Generic.IEnumerable<DataverseModel.Hs_ScanPortalSearch> ReferencedHs_Hs_ScanPortalSearch_Hs_ScanPortalSearch_ParentSearch
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<DataverseModel.Hs_ScanPortalSearch>("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referenced);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.SetRelatedEntities<DataverseModel.Hs_ScanPortalSearch>("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_parentsearch")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referencing)]
+		public DataverseModel.Hs_ScanPortalSearch ReferencingHs_Hs_ScanPortalSearch_Hs_ScanPortalSearch_ParentSearch
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<DataverseModel.Hs_ScanPortalSearch>("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referencing);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.SetRelatedEntity<DataverseModel.Hs_ScanPortalSearch>("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
 			}
 		}
 		
