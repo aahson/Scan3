@@ -293,22 +293,22 @@
     </LocLabel>
     <LocLabel Id="hs.incident.PersonSearch.Button.Alt">
       <Titles>
-        <Title description="Person Search" languagecode="1033" />
+        <Title description="ICMS Search" languagecode="1033" />
       </Titles>
     </LocLabel>
     <LocLabel Id="hs.incident.PersonSearch.Button.LabelText">
       <Titles>
-        <Title description="Person Search" languagecode="1033" />
+        <Title description="ICMS Search" languagecode="1033" />
       </Titles>
     </LocLabel>
     <LocLabel Id="hs.incident.PersonSearch.Button.ToolTipDescription">
       <Titles>
-        <Title description="Person Search" languagecode="1033" />
+        <Title description="ICMS Search" languagecode="1033" />
       </Titles>
     </LocLabel>
     <LocLabel Id="hs.incident.PersonSearch.Button.ToolTipTitle">
       <Titles>
-        <Title description="Person Search" languagecode="1033" />
+        <Title description="ICMS Search" languagecode="1033" />
       </Titles>
     </LocLabel>
     <LocLabel Id="Mscrm.Form.incident.Reactivate.Alt">
