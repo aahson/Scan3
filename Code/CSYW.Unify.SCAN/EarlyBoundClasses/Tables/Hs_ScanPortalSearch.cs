@@ -515,17 +515,17 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		/// 1:N hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
-		public System.Collections.Generic.IEnumerable<DataverseModel.Hs_ScanPortalSearch> ReferencedHs_Hs_ScanPortalSearch_Hs_ScanPortalSearch_ParentSearch
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.SCAN.EarlyBoundClasses.Hs_ScanPortalSearch> ReferencedHs_Hs_ScanPortalSearch_Hs_ScanPortalSearch_ParentSearch
 		{
 			[System.Diagnostics.DebuggerNonUserCode()]
 			get
 			{
-				return this.GetRelatedEntities<DataverseModel.Hs_ScanPortalSearch>("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referenced);
+				return this.GetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Hs_ScanPortalSearch>("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referenced);
 			}
 			[System.Diagnostics.DebuggerNonUserCode()]
 			set
 			{
-				this.SetRelatedEntities<DataverseModel.Hs_ScanPortalSearch>("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
+				this.SetRelatedEntities<CSYW.Unify.SCAN.EarlyBoundClasses.Hs_ScanPortalSearch>("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
 			}
 		}
 		
@@ -534,17 +534,17 @@ namespace CSYW.Unify.SCAN.EarlyBoundClasses
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_parentsearch")]
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referencing)]
-		public DataverseModel.Hs_ScanPortalSearch ReferencingHs_Hs_ScanPortalSearch_Hs_ScanPortalSearch_ParentSearch
+		public CSYW.Unify.SCAN.EarlyBoundClasses.Hs_ScanPortalSearch ReferencingHs_Hs_ScanPortalSearch_Hs_ScanPortalSearch_ParentSearch
 		{
 			[System.Diagnostics.DebuggerNonUserCode()]
 			get
 			{
-				return this.GetRelatedEntity<DataverseModel.Hs_ScanPortalSearch>("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referencing);
+				return this.GetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Hs_ScanPortalSearch>("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referencing);
 			}
 			[System.Diagnostics.DebuggerNonUserCode()]
 			set
 			{
-				this.SetRelatedEntity<DataverseModel.Hs_ScanPortalSearch>("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
+				this.SetRelatedEntity<CSYW.Unify.SCAN.EarlyBoundClasses.Hs_ScanPortalSearch>("hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
 			}
 		}
 		
