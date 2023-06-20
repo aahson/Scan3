@@ -78,7 +78,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
         public string ConsolidateSearchResults(EntityCollection people)
         {
             string jsonResponse = "";
-            int i = 0;
+            int i = 0;int countFound = 0;
             int resultCount = people.Entities.Count;
             jsonResponse = "[";
             if (resultCount > 0)
@@ -89,19 +89,30 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                     tracer.Trace("Result consolidation.");
                     if (ExistsAsSubChildOrInvolvedPerson(person.ContactId.ToString()))
                     {
-                        if (i != 0)
+                        if (countFound != 0)
                         {
                             jsonResponse += ",";
+                        }
+                        string gender = "";
+                        if (person.hs_sexref != null)
+                        {
+                            Entity genderRef = new Entity("hs_genderreference", person.hs_sexref.Id);
+                            if(genderRef.Contains("hs_name"))
+                            {                        
+                                gender = (string) genderRef.Attributes["hs_name"];                            
+                            }
+
                         }
                         jsonResponse += "{";
                         jsonResponse += "\"firstname\":" + "\"" + person.FirstName + "\"," +
                                         "\"middlename\":" + "\"" + person.MiddleName + "\"," +
                                         "\"lastname\":" + "\"" + person.LastName + "\"," +
                                         "\"hs_birthdate\":" + "\"" + person.hs_Birthdate + "\"," +
-                                        "\"hs_sexref\":" + "\"" + person.hs_sexref + "\"," +
+                                        "\"hs_sexref\":" + "\"" + gender + "\"," +
                                         "\"contactid\":" + "\"" + person.ContactId + "\"," +
                                         "\"hs_personid\":" + "\"" + person.hs_PersonID + "\"";
                         jsonResponse += "}";
+                        countFound++;
                     }
                     i++;
                 }
@@ -145,7 +156,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             }
             else
             {
-                tracer.Trace("Contant ID: " + contactId);
+                tracer.Trace("Contact ID: " + contactId);
 
                 //Case has this person as the subjectchild 
                 ConditionExpression caseCondition1 = new ConditionExpression();
@@ -176,7 +187,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 
 
                 EntityCollection caseResults = svc.RetrieveMultiple(caseQuery);
-                tracer.Trace("Count of records:" + caseResults.Entities.Count);
+                tracer.Trace("Count of SC records:" + caseResults.Entities.Count);
                 if (caseResults.Entities.Count>0)
                 {
                     return true;
@@ -192,37 +203,6 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
 
 
-        public string APIRetrieveRecords(string searchQuery,string searchUser)
-        {
-
-            // tracer.Trace("Plugin execution started for portal person search: " + target.Id);
-            // tracer.Trace("Person Search ID: " + target.Hs_ScanPortalSearchId.ToString());
-
-            string fetchXML = @"<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>
-          <entity name='contact'>
-            <attribute name='firstname' />
-            <attribute name='middlename' />
-            <attribute name='lastname' />
-            <attribute name='hs_estimatedage' />
-            <attribute name='contactid' />
-            <attribute name='hs_personid' />
-            <attribute name='hs_sexref' />      
-            <order attribute='fullname' descending='false' />
-            <filter type='and'>
-              <condition attribute='firstname' operator='eq' value='" + searchQuery + @"' />
-             
-            </filter>
-          </entity>
-         </fetch>";
-
-
-
-            EntityCollection people = svc.RetrieveMultiple(new FetchExpression(fetchXML));
-            string jsonResponse = ConsolidateSearchResults(people);
-            return jsonResponse;
-
-
-        }
 
     }
 }
