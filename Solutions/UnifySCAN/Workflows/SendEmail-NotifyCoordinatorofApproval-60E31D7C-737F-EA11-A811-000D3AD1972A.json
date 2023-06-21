@@ -10,7 +10,7 @@
           "name": "shared_commondataserviceforapps"
         }
       },
-      "shared_commondataserviceforapps_3": {
+      "shared_commondataserviceforapps": {
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
@@ -19,7 +19,7 @@
           "name": "shared_commondataserviceforapps"
         }
       },
-      "shared_commondataserviceforapps": {
+      "shared_commondataserviceforapps_3": {
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
@@ -225,21 +225,6 @@
               "type": "Compose",
               "inputs": "@union(variables('Email To'), variables('Email To'))"
             },
-            "Set_Email_To": {
-              "runAfter": {
-                "Remove_duplicates_from_email_list": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
-              },
-              "type": "SetVariable",
-              "inputs": {
-                "name": "Email To",
-                "value": "@outputs('Remove_duplicates_from_email_list')"
-              }
-            },
             "Mail_Merge_for_CRM": {
               "runAfter": {
                 "Add_Case_Record_Url_to_Mail_Merge": [
@@ -274,7 +259,7 @@
             },
             "Get_Case_Title": {
               "runAfter": {
-                "Set_Email_To": [
+                "Check_SHARED_MAILBOX_FEATURE_ENABLED": [
                   "Succeeded"
                 ]
               },
@@ -283,6 +268,116 @@
               },
               "type": "Compose",
               "inputs": "@replace(triggerOutputs()?['body/title'], '\"', '\\\"')"
+            },
+            "Get_SHARED_MAILBOX_FEATURE_ENABLED_value": {
+              "runAfter": {
+                "Remove_duplicates_from_email_list": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "5daf4a88-4217-41ca-9efa-46101e756de0"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_parameters",
+                  "fetchXml": "<fetch>\n  <entity name=\"hs_parameter\">\n    <attribute name=\"hs_parameterid\" />\n    <attribute name=\"hs_name\" />\n    <attribute name=\"hs_value\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_name\" operator=\"eq\" value=\"SHARED_MAILBOX_FEATURE_ENABLED\" />\n    </filter>\n  </entity>\n</fetch>",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Check_SHARED_MAILBOX_FEATURE_ENABLED": {
+              "actions": {
+                "Get_Shared_Email_Address_List": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "a0b25631-7de1-4ee1-8a39-d24c18c5a774"
+                  },
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "b3314e11-5401-ee11-8f6d-000d3ae1e00a"
+                    },
+                    "body": {
+                      "text": "@string(outputs('Remove_duplicates_from_email_list'))"
+                    }
+                  }
+                },
+                "Set_Shared_Email_To": {
+                  "runAfter": {
+                    "Shared_Mailbox_List": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "e10b3bd6-3cac-467d-9603-8d068313ff69"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Email To",
+                    "value": "@outputs('Shared_Mailbox_List')"
+                  }
+                },
+                "Shared_Mailbox_List": {
+                  "runAfter": {
+                    "Get_Shared_Email_Address_List": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "e17d1e5a-8814-425e-b041-d048014cc2f4"
+                  },
+                  "type": "Compose",
+                  "inputs": "@split(replace(replace(replace(outputs('Get_Shared_Email_Address_List')?['Body']?['attendances'],'\"',''),'[',''),']',''),',')"
+                }
+              },
+              "runAfter": {
+                "Get_SHARED_MAILBOX_FEATURE_ENABLED_value": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Set_Email_To": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "Email To",
+                      "value": "@outputs('Remove_duplicates_from_email_list')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@empty(outputs('Get_SHARED_MAILBOX_FEATURE_ENABLED_value')?['body/value'])",
+                      false
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@outputs('Get_SHARED_MAILBOX_FEATURE_ENABLED_value')?['body/value'][0]['hs_value']",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "eafdfffb-7871-4909-a54b-17376955153b"
+              },
+              "type": "If"
             }
           },
           "runAfter": {

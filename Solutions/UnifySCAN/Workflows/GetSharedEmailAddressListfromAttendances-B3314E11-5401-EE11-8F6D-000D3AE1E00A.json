@@ -1,0 +1,290 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "defaaf4d-bb7b-479e-adf8-4dfea2277625"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "Attendees",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "''",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Compose": {
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c51e1db4-487c-4ee7-9250-2b8bc2613e10"
+          },
+          "type": "Compose",
+          "inputs": "@split(replace(replace(replace(triggerBody()['text'],'\"',''),'[',''),']',''),',')"
+        },
+        "Respond_to_a_PowerApp_or_flow": {
+          "runAfter": {
+            "Combine_Systems_and_Contact_Email": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "705193a2-4a21-4716-9a65-7d7cf2c985a5"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "attendances": "@{outputs('Combine_Systems_and_Contact_Email')}"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "attendances": {
+                  "title": "Attendances",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "Iterate_contacts_list": {
+          "foreach": "@body('Filter_Contact_users')",
+          "actions": {
+            "Remove_contacts_string": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "54ee6ef4-0183-463c-9b1d-e9fc8174bbcc"
+              },
+              "type": "Compose",
+              "inputs": "@replace(replace(items('Iterate_contacts_list'),'contacts(',''),')','')"
+            },
+            "Get_Shared_MailBox_Link": {
+              "runAfter": {
+                "Remove_contacts_string": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6b096a5e-bb8d-4897-8c39-81a85e99b3e3"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_sharedmailboxlinks",
+                  "fetchXml": "<fetch>\n  <entity name=\"hs_sharedmailboxlink\">\n    <attribute name=\"hs_person\" />\n    <attribute name=\"hs_queue\" />\n    <attribute name=\"hs_sharedmailboxlinkid\" />\n    <filter>\n      <condition attribute=\"hs_person\" operator=\"eq\" value='@{outputs('Remove_contacts_string')}'  uitype=\"contact\" />\n    </filter>\n  </entity>\n</fetch>"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Check_Shared_MailBox_List": {
+              "actions": {
+                "Iterate_Share_MailBox_List": {
+                  "foreach": "@outputs('Get_Shared_MailBox_Link')?['body/value']",
+                  "actions": {
+                    "Check_Queue_is_Empty": {
+                      "actions": {
+                        "Append_to_queue_in_attendances_array": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "c36b5353-9019-4180-9a18-923149ce6b67"
+                          },
+                          "type": "AppendToArrayVariable",
+                          "inputs": {
+                            "name": "Attendances",
+                            "value": "@concat('queues(',item()?['_hs_queue_value'],')')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "else": {
+                        "actions": {
+                          "Append_contacts_in_attendances_array": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "6a6da7cd-c7d1-41b4-b369-c2f839c6fca8"
+                            },
+                            "type": "AppendToArrayVariable",
+                            "inputs": {
+                              "name": "Attendances",
+                              "value": "@items('Iterate_contacts_list')"
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "equals": [
+                          "@empty(items('Iterate_Share_MailBox_List')?['_hs_queue_value'])",
+                          false
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "f5d792da-ae5d-47f7-ad2c-9a1a1ca10882"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "3278fb90-a1fa-47cf-a64e-3704c1745d72"
+                  },
+                  "type": "Foreach"
+                }
+              },
+              "runAfter": {
+                "Get_Shared_MailBox_Link": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Append_contact_in_attendances_array": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "b350c591-b719-47ef-99e1-3ee2d0a33643"
+                    },
+                    "type": "AppendToArrayVariable",
+                    "inputs": {
+                      "name": "Attendances",
+                      "value": "@items('Iterate_contacts_list')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@empty(outputs('Get_Shared_MailBox_Link')?['body/value'])",
+                  false
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f4737120-78e2-4ab8-8a8e-42353e8f4228"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Filter_Contact_users": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c1f9d209-0710-4c0d-a77d-5b4c5ba9d75a"
+          },
+          "type": "Foreach"
+        },
+        "Filter_Contact_users": {
+          "runAfter": {
+            "Compose": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f6bf8cc0-588d-491f-a965-4945fc337f21"
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('Compose')",
+            "where": "@contains(item(), 'contacts')"
+          }
+        },
+        "Initialize_variable": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "f119b4c4-bdf0-475a-960d-1a531bd58dd6"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Attendances",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Combine_Systems_and_Contact_Email": {
+          "runAfter": {
+            "Filter_System_users": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5b074afb-44dc-4cc2-9f9d-591a63909887"
+          },
+          "type": "Compose",
+          "inputs": "@union(body('Filter_System_users'),variables('Attendances'))"
+        },
+        "Filter_System_users": {
+          "runAfter": {
+            "Iterate_contacts_list": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8ab0bf45-863b-4787-9426-ce2e57477a9b"
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('Compose')",
+            "where": "@contains(item(), 'systemusers')"
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}
