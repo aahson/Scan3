@@ -39,7 +39,7 @@
                   "title": "Attendees",
                   "type": "string",
                   "x-ms-dynamically-added": true,
-                  "description": "''",
+                  "description": "Pass Attendees Array",
                   "x-ms-content-hint": "TEXT"
                 }
               },

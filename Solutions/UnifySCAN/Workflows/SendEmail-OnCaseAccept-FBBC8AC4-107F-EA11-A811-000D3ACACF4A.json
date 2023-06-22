@@ -324,7 +324,7 @@
             },
             "Get_Case_Title": {
               "runAfter": {
-                "Check_SHARED_MAILBOX_FEATURE_ENABLED": [
+                "Catch": [
                   "Succeeded"
                 ]
               },
@@ -378,31 +378,7 @@
               "type": "Compose",
               "inputs": "@replace(outputs('Mail_Merge_for_CRM'), '\"RecordUrlCRM\"', '\"RecordUrlPortal\"')"
             },
-            "Get_SHARED_MAILBOX_FEATURE_ENABLED_value": {
-              "runAfter": {
-                "Remove_duplicates_from_email_list": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "5daf4a88-4217-41ca-9efa-46101e756de0"
-              },
-              "type": "OpenApiConnection",
-              "inputs": {
-                "host": {
-                  "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "ListRecords",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                },
-                "parameters": {
-                  "entityName": "hs_parameters",
-                  "fetchXml": "<fetch>\n  <entity name=\"hs_parameter\">\n    <attribute name=\"hs_parameterid\" />\n    <attribute name=\"hs_name\" />\n    <attribute name=\"hs_value\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_name\" operator=\"eq\" value=\"SHARED_MAILBOX_FEATURE_ENABLED\" />\n    </filter>\n  </entity>\n</fetch>",
-                  "$top": 1
-                },
-                "authentication": "@parameters('$authentication')"
-              }
-            },
-            "Check_SHARED_MAILBOX_FEATURE_ENABLED": {
+            "Try": {
               "actions": {
                 "Get_Shared_Email_Address_List": {
                   "runAfter": {},
@@ -419,6 +395,18 @@
                     }
                   }
                 },
+                "Shared_Mailbox_List": {
+                  "runAfter": {
+                    "Get_Shared_Email_Address_List": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "e17d1e5a-8814-425e-b041-d048014cc2f4"
+                  },
+                  "type": "Compose",
+                  "inputs": "@split(replace(replace(replace(outputs('Get_Shared_Email_Address_List')?['Body']?['attendances'],'\"',''),'[',''),']',''),',')"
+                },
                 "Set_Shared_Email_To": {
                   "runAfter": {
                     "Shared_Mailbox_List": [
@@ -433,60 +421,42 @@
                     "name": "Email To",
                     "value": "@outputs('Shared_Mailbox_List')"
                   }
-                },
-                "Shared_Mailbox_List": {
-                  "runAfter": {
-                    "Get_Shared_Email_Address_List": [
-                      "Succeeded"
-                    ]
-                  },
-                  "metadata": {
-                    "operationMetadataId": "e17d1e5a-8814-425e-b041-d048014cc2f4"
-                  },
-                  "type": "Compose",
-                  "inputs": "@split(replace(replace(replace(outputs('Get_Shared_Email_Address_List')?['Body']?['attendances'],'\"',''),'[',''),']',''),',')"
                 }
               },
               "runAfter": {
-                "Get_SHARED_MAILBOX_FEATURE_ENABLED_value": [
+                "Remove_duplicates_from_email_list": [
                   "Succeeded"
                 ]
               },
-              "else": {
-                "actions": {
-                  "Set_Email_To": {
-                    "runAfter": {},
-                    "metadata": {
-                      "operationMetadataId": "050a0281-b99f-450f-9d0c-f796b0a580a4"
-                    },
-                    "type": "SetVariable",
-                    "inputs": {
-                      "name": "Email To",
-                      "value": "@outputs('Remove_duplicates_from_email_list')"
-                    }
+              "metadata": {
+                "operationMetadataId": "410ed8e3-b320-4fba-a201-7abee942fda6"
+              },
+              "type": "Scope"
+            },
+            "Catch": {
+              "actions": {
+                "Set_Email_To": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "050a0281-b99f-450f-9d0c-f796b0a580a4"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Email To",
+                    "value": "@outputs('Remove_duplicates_from_email_list')"
                   }
                 }
               },
-              "expression": {
-                "and": [
-                  {
-                    "equals": [
-                      "@empty(outputs('Get_SHARED_MAILBOX_FEATURE_ENABLED_value')?['body/value'])",
-                      false
-                    ]
-                  },
-                  {
-                    "equals": [
-                      "@outputs('Get_SHARED_MAILBOX_FEATURE_ENABLED_value')?['body/value'][0]['hs_value']",
-                      "1"
-                    ]
-                  }
+              "runAfter": {
+                "Try": [
+                  "Failed",
+                  "TimedOut"
                 ]
               },
               "metadata": {
-                "operationMetadataId": "eafdfffb-7871-4909-a54b-17376955153b"
+                "operationMetadataId": "39f74701-cd6d-411a-b8f4-34ce6f90cbe9"
               },
-              "type": "If"
+              "type": "Scope"
             }
           },
           "runAfter": {
