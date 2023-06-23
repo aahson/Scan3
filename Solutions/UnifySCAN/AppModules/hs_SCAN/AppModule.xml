@@ -145,6 +145,7 @@
     <AppModuleComponent type="1" schemaName="hs_portalteammembership" />
     <AppModuleComponent type="1" schemaName="systemuser" />
     <AppModuleComponent type="26" id="{abcbaac6-fd5a-eb11-a812-000d3acb11f2}" />
+    <AppModuleComponent type="60" id="{c2cd9e55-d4b4-4b55-9951-16ead79643e5}" />
     <AppModuleComponent type="1" schemaName="msdyn_workorder" />
     <AppModuleComponent type="1" schemaName="msdyn_bpf_d3d97bac8c294105840e99e37a9d1c39" />
     <AppModuleComponent type="60" id="{689bc12a-6536-ea11-a813-000d3a795fc7}" />
