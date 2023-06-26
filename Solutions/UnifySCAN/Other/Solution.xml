@@ -97,6 +97,7 @@
       <RootComponent type="1" schemaName="hs_personcategory" behavior="1" />
       <RootComponent type="1" schemaName="hs_recommendation" behavior="1" />
       <RootComponent type="1" schemaName="hs_recommendationdetail" behavior="0" />
+      <RootComponent type="1" schemaName="hs_scanportalsearch" behavior="1" />
       <RootComponent type="1" schemaName="hs_subjectchildcase" behavior="2" />
       <RootComponent type="1" schemaName="hs_teammeetingplan" behavior="1" />
       <RootComponent type="1" schemaName="incident" behavior="2" />
@@ -293,6 +294,7 @@
       <RootComponent type="66" schemaName="hs_Unify.PCFControls.RelatedAttachmentsGrid" behavior="0" />
       <RootComponent type="80" schemaName="hs_SCAN" behavior="0" />
       <RootComponent type="91" id="{8e22a8d1-a3b6-4d31-b5db-fffecde35617}" schemaName="CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" behavior="0" />
+      <RootComponent type="92" id="{020fd072-8efe-ed11-8f6d-000d3ae1e00a}" behavior="0" />
       <RootComponent type="92" id="{02d2d10d-adfd-ec11-82e6-002248180422}" behavior="0" />
       <RootComponent type="92" id="{0d30218c-bdfc-ec11-82e6-0022481803b8}" behavior="0" />
       <RootComponent type="92" id="{25cdcafe-133b-ed11-9db0-002248e1d775}" behavior="0" />
