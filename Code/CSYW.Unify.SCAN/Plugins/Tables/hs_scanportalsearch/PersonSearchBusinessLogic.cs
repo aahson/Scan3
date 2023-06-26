@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Query;
+using System;
 using System.Text.Json.Nodes;
 
 
@@ -42,14 +43,14 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 string middlename = (string)searchQuery["middlename"];
                 string lastname = (string)searchQuery["lastname"];
                 string hs_birthdate = (string)searchQuery["hs_birthdate"];
-                string govspi = (string)searchQuery["govspi"];
+               /* string govspi = (string)searchQuery["govspi"];
                 string agencyrefnumber = (string)searchQuery["agencyrefnumber"];
                 string address1_line1 = (string)searchQuery["address1_line1"];
                 string address1_city = (string)searchQuery["address1_city"];
                 string address1_postalcode = (string)searchQuery["address1_postalcode"];//
                 string hs_estimatedage = (string)searchQuery["hs_estimatedage"];
                 string hs_sexref = (string)searchQuery["hs_sexref"];
-                string hs_otherreferencenumbers = (string)searchQuery["hs_otherreferencenumbers"];
+                string hs_otherreferencenumbers = (string)searchQuery["hs_otherreferencenumbers"];*/
                 string username = (string)searchQuery["username"];
 
                 string fetchXML = @"<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>
@@ -67,11 +68,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                // target.Hs_User = username;
                 target.Hs_SearchResults = ConsolidateSearchResults(people);
             }
-            else
-            {
 
-
-            }
      
         }
 
@@ -103,6 +100,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                             }
 
                         }
+                        
                         jsonResponse += "{";
                         jsonResponse += "\"firstname\":" + "\"" + person.FirstName + "\"," +
                                         "\"middlename\":" + "\"" + person.MiddleName + "\"," +
@@ -133,31 +131,34 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             involvedPersonCondition1.AttributeName = "hs_person";
             involvedPersonCondition1.Operator = ConditionOperator.Equal;
             involvedPersonCondition1.Values.Add(contactId);
-            tracer.Trace("After adding Involved Person condition");
-         
+                 
             //Involved person record is activated
             ConditionExpression involvedPersonCondition2 = new ConditionExpression();
             involvedPersonCondition2.AttributeName = "statecode";
             involvedPersonCondition2.Operator = ConditionOperator.Equal;
             involvedPersonCondition2.Values.Add(0);
 
+            //Adding conditions
             FilterExpression involvedPersonFilter = new FilterExpression();
             involvedPersonFilter.Conditions.Add(involvedPersonCondition1);
             involvedPersonFilter.Conditions.Add(involvedPersonCondition2);
 
+            tracer.Trace("After adding Involved Person conditions for:" + contactId);
+
             QueryExpression involvedPersonQuery = new QueryExpression("hs_involvedperson");
             involvedPersonQuery.ColumnSet.AddColumns("hs_involvedpersonid");
             involvedPersonQuery.Criteria.AddFilter(involvedPersonFilter);
+
             EntityCollection involvedPersonResults = svc.RetrieveMultiple(involvedPersonQuery);
             tracer.Trace("Count of IP records" + involvedPersonResults.Entities.Count);
+            
+            //If this person is Involved person, include in result set
             if (involvedPersonResults.Entities.Count > 0)
             {              
                 return true;
             }
             else
             {
-                tracer.Trace("Contact ID: " + contactId);
-
                 //Case has this person as the subjectchild 
                 ConditionExpression caseCondition1 = new ConditionExpression();
                 caseCondition1.AttributeName = "hs_subjectchild";
@@ -181,19 +182,23 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 caseFilter.Conditions.Add(caseCondition2);
                 caseFilter.Conditions.Add(caseCondition3);
 
+                tracer.Trace("After adding SC conditions for Contact ID: " + contactId);
+
                 QueryExpression caseQuery = new QueryExpression("incident");
                 caseQuery.ColumnSet.AddColumns("contactid");
                 caseQuery.Criteria.AddFilter(caseFilter);
                 
-
                 EntityCollection caseResults = svc.RetrieveMultiple(caseQuery);
                 tracer.Trace("Count of SC records:" + caseResults.Entities.Count);
+
+                //If this person exists as a Subject Child, include in result set
                 if (caseResults.Entities.Count>0)
                 {
                     return true;
                 }
                 else
-                { 
+                {   
+                    //Neither an Involved Person or a Subject Child, exclude from result set
                     return false; 
                 }
             }
