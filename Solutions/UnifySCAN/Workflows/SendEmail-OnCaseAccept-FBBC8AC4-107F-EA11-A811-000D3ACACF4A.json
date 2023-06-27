@@ -324,7 +324,7 @@
             },
             "Get_Case_Title": {
               "runAfter": {
-                "Catch": [
+                "Check_Shared_Email_Address_list_is_empty": [
                   "Succeeded"
                 ]
               },
@@ -378,29 +378,29 @@
               "type": "Compose",
               "inputs": "@replace(outputs('Mail_Merge_for_CRM'), '\"RecordUrlCRM\"', '\"RecordUrlPortal\"')"
             },
-            "Try": {
-              "actions": {
-                "Get_Shared_Email_Address_List": {
-                  "runAfter": {},
-                  "metadata": {
-                    "operationMetadataId": "a0b25631-7de1-4ee1-8a39-d24c18c5a774"
-                  },
-                  "type": "Workflow",
-                  "inputs": {
-                    "host": {
-                      "workflowReferenceName": "b3314e11-5401-ee11-8f6d-000d3ae1e00a"
-                    },
-                    "body": {
-                      "text": "@string(outputs('Remove_duplicates_from_email_list'))"
-                    }
-                  }
+            "Get_Shared_Email_Address_List": {
+              "runAfter": {
+                "Remove_duplicates_from_email_list": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "a0b25631-7de1-4ee1-8a39-d24c18c5a774"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "b3314e11-5401-ee11-8f6d-000d3ae1e00a"
                 },
+                "body": {
+                  "text": "@string(outputs('Remove_duplicates_from_email_list'))"
+                }
+              }
+            },
+            "Check_Shared_Email_Address_list_is_empty": {
+              "actions": {
                 "Shared_Mailbox_List": {
-                  "runAfter": {
-                    "Get_Shared_Email_Address_List": [
-                      "Succeeded"
-                    ]
-                  },
+                  "runAfter": {},
                   "metadata": {
                     "operationMetadataId": "e17d1e5a-8814-425e-b041-d048014cc2f4"
                   },
@@ -424,39 +424,37 @@
                 }
               },
               "runAfter": {
-                "Remove_duplicates_from_email_list": [
+                "Get_Shared_Email_Address_List": [
                   "Succeeded"
                 ]
               },
-              "metadata": {
-                "operationMetadataId": "410ed8e3-b320-4fba-a201-7abee942fda6"
-              },
-              "type": "Scope"
-            },
-            "Catch": {
-              "actions": {
-                "Set_Email_To": {
-                  "runAfter": {},
-                  "metadata": {
-                    "operationMetadataId": "050a0281-b99f-450f-9d0c-f796b0a580a4"
-                  },
-                  "type": "SetVariable",
-                  "inputs": {
-                    "name": "Email To",
-                    "value": "@outputs('Remove_duplicates_from_email_list')"
+              "else": {
+                "actions": {
+                  "Set_Email_To": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "050a0281-b99f-450f-9d0c-f796b0a580a4"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "Email To",
+                      "value": "@outputs('Remove_duplicates_from_email_list')"
+                    }
                   }
                 }
               },
-              "runAfter": {
-                "Try": [
-                  "Failed",
-                  "TimedOut"
-                ]
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(outputs('Get_Shared_Email_Address_List')?['Body'])",
+                    true
+                  ]
+                }
               },
               "metadata": {
-                "operationMetadataId": "39f74701-cd6d-411a-b8f4-34ce6f90cbe9"
+                "operationMetadataId": "881324a7-3256-49c8-bbca-040bc6dc3d8e"
               },
-              "type": "Scope"
+              "type": "If"
             }
           },
           "runAfter": {

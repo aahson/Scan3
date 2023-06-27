@@ -263,29 +263,29 @@
               "type": "Compose",
               "inputs": "@union(variables('Email To'), variables('Email To'))"
             },
-            "Try": {
-              "actions": {
-                "Get_Shared_Email_Address_List": {
-                  "runAfter": {},
-                  "metadata": {
-                    "operationMetadataId": "a0b25631-7de1-4ee1-8a39-d24c18c5a774"
-                  },
-                  "type": "Workflow",
-                  "inputs": {
-                    "host": {
-                      "workflowReferenceName": "b3314e11-5401-ee11-8f6d-000d3ae1e00a"
-                    },
-                    "body": {
-                      "text": "@string(outputs('Remove_duplicates_from_email_list'))"
-                    }
-                  }
+            "Get_Shared_Email_Address_List": {
+              "runAfter": {
+                "Remove_duplicates_from_email_list": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "a0b25631-7de1-4ee1-8a39-d24c18c5a774"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "b3314e11-5401-ee11-8f6d-000d3ae1e00a"
                 },
+                "body": {
+                  "text": "@string(outputs('Remove_duplicates_from_email_list'))"
+                }
+              }
+            },
+            "Check_Shared_Email_Address_list_is_empty": {
+              "actions": {
                 "Shared_Mailbox_List": {
-                  "runAfter": {
-                    "Get_Shared_Email_Address_List": [
-                      "Succeeded"
-                    ]
-                  },
+                  "runAfter": {},
                   "metadata": {
                     "operationMetadataId": "e17d1e5a-8814-425e-b041-d048014cc2f4"
                   },
@@ -309,39 +309,37 @@
                 }
               },
               "runAfter": {
-                "Remove_duplicates_from_email_list": [
+                "Get_Shared_Email_Address_List": [
                   "Succeeded"
                 ]
               },
-              "metadata": {
-                "operationMetadataId": "021413ae-fb8c-4ef1-9692-a2e1fa75a467"
-              },
-              "type": "Scope"
-            },
-            "Catch": {
-              "actions": {
-                "Set_Email_To": {
-                  "runAfter": {},
-                  "metadata": {
-                    "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
-                  },
-                  "type": "SetVariable",
-                  "inputs": {
-                    "name": "Email To",
-                    "value": "@outputs('Remove_duplicates_from_email_list')"
+              "else": {
+                "actions": {
+                  "Set_Email_To": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "Email To",
+                      "value": "@outputs('Remove_duplicates_from_email_list')"
+                    }
                   }
                 }
               },
-              "runAfter": {
-                "Try": [
-                  "Failed",
-                  "TimedOut"
-                ]
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(outputs('Get_Shared_Email_Address_List')?['Body'])",
+                    true
+                  ]
+                }
               },
               "metadata": {
-                "operationMetadataId": "e67761c3-771f-4109-9c94-2bb871b58768"
+                "operationMetadataId": "7cb384d3-41c6-4ffd-be80-ab05aa823e2c"
               },
-              "type": "Scope"
+              "type": "If"
             }
           },
           "runAfter": {

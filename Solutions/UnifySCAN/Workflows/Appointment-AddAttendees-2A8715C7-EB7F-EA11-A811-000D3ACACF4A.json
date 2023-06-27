@@ -647,7 +647,7 @@
                 },
                 "Get_Case_Title": {
                   "runAfter": {
-                    "Catch": [
+                    "Check_Shared_Email_Address_list_is_empty": [
                       "Succeeded"
                     ]
                   },
@@ -705,29 +705,29 @@
                     }
                   }
                 },
-                "Try": {
-                  "actions": {
-                    "Get_Shared_Email_Address_List": {
-                      "runAfter": {},
-                      "metadata": {
-                        "operationMetadataId": "a0b25631-7de1-4ee1-8a39-d24c18c5a774"
-                      },
-                      "type": "Workflow",
-                      "inputs": {
-                        "host": {
-                          "workflowReferenceName": "b3314e11-5401-ee11-8f6d-000d3ae1e00a"
-                        },
-                        "body": {
-                          "text": "@string(variables('Email To'))"
-                        }
-                      }
+                "Get_Shared_Email_Address_List": {
+                  "runAfter": {
+                    "Add_Agenda_Item_Date_to_Mail_Merge": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "a0b25631-7de1-4ee1-8a39-d24c18c5a774"
+                  },
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "b3314e11-5401-ee11-8f6d-000d3ae1e00a"
                     },
+                    "body": {
+                      "text": "@string(variables('Email To'))"
+                    }
+                  }
+                },
+                "Check_Shared_Email_Address_list_is_empty": {
+                  "actions": {
                     "Shared_Mailbox_List": {
-                      "runAfter": {
-                        "Get_Shared_Email_Address_List": [
-                          "Succeeded"
-                        ]
-                      },
+                      "runAfter": {},
                       "metadata": {
                         "operationMetadataId": "e17d1e5a-8814-425e-b041-d048014cc2f4"
                       },
@@ -751,39 +751,37 @@
                     }
                   },
                   "runAfter": {
-                    "Add_Agenda_Item_Date_to_Mail_Merge": [
+                    "Get_Shared_Email_Address_List": [
                       "Succeeded"
                     ]
                   },
-                  "metadata": {
-                    "operationMetadataId": "e4ee2fbc-6552-4ea9-bf52-761a7e02ae14"
-                  },
-                  "type": "Scope"
-                },
-                "Catch": {
-                  "actions": {
-                    "Set_Email_To": {
-                      "runAfter": {},
-                      "metadata": {
-                        "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
-                      },
-                      "type": "SetVariable",
-                      "inputs": {
-                        "name": "Email To",
-                        "value": "@outputs('Remove_duplicates_from_email_list')"
+                  "else": {
+                    "actions": {
+                      "Set_Email_To": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
+                        },
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "Email To",
+                          "value": "@outputs('Remove_duplicates_from_email_list')"
+                        }
                       }
                     }
                   },
-                  "runAfter": {
-                    "Try": [
-                      "Failed",
-                      "TimedOut"
-                    ]
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('Get_Shared_Email_Address_List')?['Body'])",
+                        true
+                      ]
+                    }
                   },
                   "metadata": {
-                    "operationMetadataId": "f1042dfa-a291-486b-aaa5-fca41824f1fd"
+                    "operationMetadataId": "10d74437-f1c7-4f5e-8458-c9faaf2036b9"
                   },
-                  "type": "Scope"
+                  "type": "If"
                 }
               },
               "runAfter": {
