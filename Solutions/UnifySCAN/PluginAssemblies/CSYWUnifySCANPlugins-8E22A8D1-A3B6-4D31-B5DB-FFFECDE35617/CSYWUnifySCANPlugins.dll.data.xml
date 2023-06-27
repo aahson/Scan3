@@ -29,6 +29,9 @@
     <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail.UpdateRecommendationDetailsPreCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="dd4f3447-5d30-4bbb-a8c1-fbe85078931f" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_recommendationdetail.UpdateRecommendationDetailsPreCreate">
       <FriendlyName>cf305571-3b96-471c-9f5f-a18969140fa6</FriendlyName>
     </PluginType>
+    <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch.PerformPortalPersonSearchOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="8f5ea058-541f-4bbb-a6b7-ff9508aeb18c" Name="CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch.PerformPortalPersonSearchOnCreate">
+      <FriendlyName>ed0d50e9-0813-47ab-8a9e-e9b015c43c3e</FriendlyName>
+    </PluginType>
     <PluginType AssemblyQualifiedName="CSYW.Unify.SCAN.Plugins.Tables.incident.CreateSubjectChildToReferralOnCreate, CSYW.Unify.SCAN.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=511ef8c61edc2309" PluginTypeId="eaf1a5ea-60ee-4bde-b0f0-3faa25243753" Name="CSYW.Unify.SCAN.Plugins.Tables.incident.CreateSubjectChildToReferralOnCreate">
       <FriendlyName>3faefcc0-4f49-440f-91f6-d4a9794e1c73</FriendlyName>
     </PluginType>
