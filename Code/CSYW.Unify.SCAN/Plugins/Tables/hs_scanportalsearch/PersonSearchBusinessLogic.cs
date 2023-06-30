@@ -93,10 +93,11 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                         string gender = "";
                         if (person.hs_sexref != null)
                         {
-                            Entity genderRef = new Entity("hs_genderreference", person.hs_sexref.Id);
+                            Entity genderRef = svc.Retrieve("hs_genderreference", person.hs_sexref.Id, new ColumnSet(true));
+                           // gender = person.hs_sexref.Id.ToString();
                             if (genderRef.Contains("hs_name"))
                             {
-                                gender = (string)genderRef.Attributes["hs_name"];
+                                gender = genderRef.Attributes["hs_name"].ToString();
                             }
 
                         }
@@ -138,10 +139,16 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             involvedPersonCondition2.Operator = ConditionOperator.Equal;
             involvedPersonCondition2.Values.Add(0);
 
+            //Case field is populated
+            ConditionExpression involvedPersonCondition3 = new ConditionExpression();
+            involvedPersonCondition3.AttributeName = "hs_case";
+            involvedPersonCondition3.Operator = ConditionOperator.NotNull;
+            
             //Adding conditions
             FilterExpression involvedPersonFilter = new FilterExpression();
             involvedPersonFilter.Conditions.Add(involvedPersonCondition1);
             involvedPersonFilter.Conditions.Add(involvedPersonCondition2);
+            involvedPersonFilter.Conditions.Add(involvedPersonCondition3);
 
             tracer.Trace("After adding Involved Person conditions for:" + contactId);
 
@@ -171,16 +178,24 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 caseCondition2.Operator = ConditionOperator.Equal;
                 caseCondition2.Values.Add(717710001);
 
-                //Case is activated
+                //Subject Child record is activated
                 ConditionExpression caseCondition3 = new ConditionExpression();
                 caseCondition3.AttributeName = "statecode";
                 caseCondition3.Operator = ConditionOperator.Equal;
                 caseCondition3.Values.Add(0);
 
+                //Parent Case is populated
+                ConditionExpression caseCondition4 = new ConditionExpression();
+                caseCondition4.AttributeName = "parentcaseid";
+                caseCondition4.Operator = ConditionOperator.NotNull;
+                
+
+
                 FilterExpression caseFilter = new FilterExpression();
                 caseFilter.Conditions.Add(caseCondition1);
                 caseFilter.Conditions.Add(caseCondition2);
                 caseFilter.Conditions.Add(caseCondition3);
+                caseFilter.Conditions.Add(caseCondition4);
 
                 tracer.Trace("After adding SC conditions for Contact ID: " + contactId);
 
