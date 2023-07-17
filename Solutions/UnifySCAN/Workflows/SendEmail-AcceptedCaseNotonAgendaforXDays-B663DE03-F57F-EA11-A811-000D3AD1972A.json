@@ -254,21 +254,6 @@
                   "type": "Compose",
                   "inputs": "@union(variables('Email To'), variables('Email To'))"
                 },
-                "Set_Email_To": {
-                  "runAfter": {
-                    "Remove_duplicates_from_email_list": [
-                      "Succeeded"
-                    ]
-                  },
-                  "metadata": {
-                    "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
-                  },
-                  "type": "SetVariable",
-                  "inputs": {
-                    "name": "Email To",
-                    "value": "@outputs('Remove_duplicates_from_email_list')"
-                  }
-                },
                 "Send_emails": {
                   "foreach": "@variables('Email To')",
                   "actions": {
@@ -321,7 +306,7 @@
                 },
                 "Get_SCAN_Team_name": {
                   "runAfter": {
-                    "Set_Email_To": [
+                    "Check_Shared_Email_Address_list_is_empty": [
                       "Succeeded"
                     ]
                   },
@@ -378,6 +363,84 @@
                       "valStr": "@{outputs('Get_Case_title_')}"
                     }
                   }
+                },
+                "Get_Shared_Email_Address_List": {
+                  "runAfter": {
+                    "Remove_duplicates_from_email_list": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "a0b25631-7de1-4ee1-8a39-d24c18c5a774"
+                  },
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "b3314e11-5401-ee11-8f6d-000d3ae1e00a"
+                    },
+                    "body": {
+                      "text": "@string(outputs('Remove_duplicates_from_email_list'))"
+                    }
+                  }
+                },
+                "Check_Shared_Email_Address_list_is_empty": {
+                  "actions": {
+                    "Shared_Mailbox_List": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "2e834f22-ed4a-4d6c-aa20-ce2d35d39464"
+                      },
+                      "type": "Compose",
+                      "inputs": "@split(replace(replace(replace(outputs('Get_Shared_Email_Address_List')?['Body']?['attendances'],'\"',''),'[',''),']',''),',')"
+                    },
+                    "Set_Shared_Email_To": {
+                      "runAfter": {
+                        "Shared_Mailbox_List": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "e10b3bd6-3cac-467d-9603-8d068313ff69"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "Email To",
+                        "value": "@outputs('Shared_Mailbox_List')"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Get_Shared_Email_Address_List": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {
+                      "Set_Email_To": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
+                        },
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "Email To",
+                          "value": "@outputs('Remove_duplicates_from_email_list')"
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('Get_Shared_Email_Address_List')?['Body'])",
+                        true
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "41e41f85-c402-43e4-86df-fe9fb93352e6"
+                  },
+                  "type": "If"
                 }
               },
               "runAfter": {
