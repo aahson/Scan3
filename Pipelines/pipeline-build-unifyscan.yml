@@ -1,10 +1,28 @@
 # Build solution pipeline for Unify SCAN solution
 
+# Do not change parameters, please contact acanigli@communities.qld.gov.au
+parameters:
+- name: AppErrorLevel
+  displayName: Platform Checker
+  values:
+  - CriticalIssueCount
+  - HighIssueCount
+  - MediumIssueCount
+  - LowIssueCount
+  - InformationalIssueCount
+  default: HighIssueCount
+- name: isChecks
+  displayName: Run Security Checks
+  type: boolean
+  default: true
+
 variables:
   System.Debug: True
   solutionName: 'UnifySCAN'
   solutionPath: 'Solutions'
   dataPath: 'Data'
+  solutionVersion: '1.0.0.$(Build.BuildId)'
+  buildNumber: '$(solutionName)-$(solutionVersion)-$(Build.BuildNumber)'
 
 trigger:
 - none
@@ -19,6 +37,14 @@ stages:
   - job: BuildSolution
     displayName: Build SCAN Solution
     steps:
+
+    - task: PowerShell@2
+      inputs:
+        targetType: 'inline'
+        script: |
+          $buildNumber = "$(buildNumber)"
+          Write-Host "##vso[build.updatebuildnumber]$buildNumber"
+
     - task: MSCRMToolInstaller@12
       displayName: 'INIT: Power DevOps Tool Installer'
 
@@ -106,15 +132,64 @@ stages:
         artifactName: 'artifacts'
         
 # DevSecOps Non Blocking
-# version 1.0.3
+# version 1.0.4
 # Do not edit the stage Platform_Checker_1
 # Contact: acanigli@communities.qld.gov.au
 - stage: Platform_Checker_1
   displayName: Platform Checker
   dependsOn: Build
   jobs:
-  - job: Check
-    displayName: Platform Checker
+  - job: Check_Solution
+    displayName: Checking Dynamics Solution
+    timeoutInMinutes: 10
+    variables:
+      - name: PowerCheckerFolder
+        value: "PowerCheckerLogs"
+
+    steps:
+      - checkout: none
+        persistCredentials: true
+        enabled: true
+        displayName: "git checkout none"
+
+      - download: current
+        artifact: artifacts
+
+      - task: PowerPlatformToolInstaller@2
+        inputs:
+          DefaultVersion: true
+
+      # check solution        
+      - task: PowerPlatformChecker@2
+        displayName: Check Solution ${{ parameters.AppErrorLevel }}
+        inputs:
+          authenticationType: 'PowerPlatformSPN'
+          PowerPlatformSPN: '$(PowerPlatformSPN)'
+          FilesToAnalyze: '$(Pipeline.Workspace)\artifacts\*$(APPNAMESUFFIX).zip'
+          RuleSet: '0ad12346-e108-40b8-a956-9a8f95ea18c9'
+          ErrorLevel: '${{ parameters.AppErrorLevel }}'
+          FailOnPowerAppsCheckerAnalysisError: false
+          ArtifactDestinationName: '${{variables.PowerCheckerFolder}}'
+          SaveResults: false
+        continueOnError: true
+        enabled: true
+
+      - task: PowerShell@2
+        displayName: Show filename PowerAppsChecker
+        inputs:
+          targetType: 'inline'
+          script: |
+            # Show name of SARIF file
+            $name = Get-ChildItem -Path . -Recurse -Filter "*.sarif" | Select-Object Name
+            Write-Host "Solution Checker filename: $($name.name)"
+            Write-Host "APPERRORLEVEL ${{ parameters.AppErrorLevel }}"
+          pwsh: true
+          workingDirectory: '$(Pipeline.Workspace)'
+        enabled: true
+
+  - job: Check_App
+    displayName: Checking Dynamics App
+    timeoutInMinutes: 10
     steps:
       - checkout: none
         persistCredentials: true
@@ -127,33 +202,42 @@ stages:
       - task: PowerPlatformToolInstaller@2
         inputs:
           DefaultVersion: true
-      
-      # check solution        
-      - task: PowerPlatformChecker@2
-        displayName: Check Solution
-        inputs:
-          authenticationType: 'PowerPlatformSPN'
-          PowerPlatformSPN: '$(PowerPlatformSPN)'
-          FilesToAnalyze: '$(Pipeline.Workspace)\**\*.zip'
-          RuleSet: '0ad12346-e108-40b8-a956-9a8f95ea18c9'
-        continueOnError: true
 
       # check app  
       - task: PowerPlatformChecker@2
-        displayName: Check App
+        displayName: Check App ${{ parameters.AppErrorLevel }}
         inputs:
           authenticationType: 'PowerPlatformSPN'
           PowerPlatformSPN: '$(PowerPlatformSPN)'
-          FilesToAnalyze: '$(Pipeline.Workspace)\**\*.zip'
+          FilesToAnalyze: '$(Pipeline.Workspace)\artifacts\*$(APPNAMESUFFIX).zip'
           RuleSet: '083a2ef5-7e0e-4754-9d88-9455142dc08b'
+          ErrorLevel: '${{ parameters.AppErrorLevel }}'
+          FailOnPowerAppsCheckerAnalysisError: false
+          ArtifactDestinationName: '${{variables.PowerCheckerFolder}}'
+          SaveResults: false
         continueOnError: true
+        enabled: true
+
+      - task: PowerShell@2
+        displayName: Show filename PowerAppsChecker
+        inputs:
+          targetType: 'inline'
+          script: |
+            # Show name of SARIF file
+            $name = Get-ChildItem -Path . -Recurse -Filter "*.sarif" | Select-Object Name
+            Write-Host "App Checker filename: $($name.name)"
+            Write-Host "APPERRORLEVEL ${{ parameters.AppErrorLevel }}"
+          pwsh: true
+          workingDirectory: '$(Pipeline.Workspace)'
+        enabled: true
 
 # DevSecOps Non Blocking
-# version 1.0.3
+# version 1.0.4
 # Do not edit the stages Security_Check_1 and Security_Check_2
 # Contact: acanigli@communities.qld.gov.au
 - stage: 'Security_Check_1'
   displayName: 'Check Open Source APIs'
+  condition: and(succeeded(), ${{eq(parameters.isChecks, true) }})
   jobs: 
   - job: 'Mend_Bolt'
     timeoutInMinutes: 20
@@ -168,6 +252,7 @@ stages:
   
 - stage: 'Security_Check_2'
   displayName: 'Check Code Quality'
+  condition: and(succeeded(), ${{eq(parameters.isChecks, true) }})
   jobs: 
   - job: 'SonarQube'
     timeoutInMinutes: 20
