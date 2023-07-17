@@ -34,8 +34,18 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 {
                     if (n.Value.ToString() != "")
                     {
-                        parameters = parameters + "<condition attribute = '" + n.Key + "' operator=" +
-                            " 'eq' value = '" + n.Value.ToString() + "' /> ";
+                        if (n.Key == "firstname" || n.Key == "middlename" || n.Key == "lastname" )
+                        {
+                            parameters = parameters + "<condition attribute = '" + n.Key + "' operator=" +
+                               " 'like' value = '" + n.Value.ToString() + "%' /> ";
+                            
+                        }
+                        else
+                        {
+                            parameters = parameters + "<condition attribute = '" + n.Key + "' operator=" +
+                                 " 'eq' value = '" + n.Value.ToString() + "' /> ";
+
+                        }
                     }
                 }
                 tracer.Trace(parameters);
@@ -43,14 +53,14 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 string middlename = (string)searchQuery["middlename"];
                 string lastname = (string)searchQuery["lastname"];
                 string hs_birthdate = (string)searchQuery["hs_birthdate"];
-                /* string govspi = (string)searchQuery["govspi"];
-                 string agencyrefnumber = (string)searchQuery["agencyrefnumber"];
-                 string address1_line1 = (string)searchQuery["address1_line1"];
-                 string address1_city = (string)searchQuery["address1_city"];
-                 string address1_postalcode = (string)searchQuery["address1_postalcode"];//
-                 string hs_estimatedage = (string)searchQuery["hs_estimatedage"];
-                 string hs_sexref = (string)searchQuery["hs_sexref"];
-                 string hs_otherreferencenumbers = (string)searchQuery["hs_otherreferencenumbers"];*/
+              /*  string govspi = (string)searchQuery["govspi"];
+                string agencyrefnumber = (string)searchQuery["agencyrefnumber"];
+                string address1_line1 = (string)searchQuery["address1_line1"];
+                string address1_city = (string)searchQuery["address1_city"];
+                string address1_postalcode = (string)searchQuery["address1_postalcode"];//
+                string hs_estimatedage = (string)searchQuery["hs_estimatedage"];
+                string hs_sexref = (string)searchQuery["hs_sexref"];*/
+                // string hs_otherreferencenumbers = (string)searchQuery["hs_otherreferencenumbers"];*/
                 string username = (string)searchQuery["username"];
 
                 string fetchXML = @"<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>
