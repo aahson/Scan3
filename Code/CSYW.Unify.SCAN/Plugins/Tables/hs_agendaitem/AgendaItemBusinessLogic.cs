@@ -170,6 +170,12 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_agendaitem
                                 AttributeName = "statuscode",
                                 Operator = ConditionOperator.NotEqual,
                                 Values = { 717710004 }
+                            },
+                            new ConditionExpression
+                            {
+                                AttributeName = "statuscode",
+                                Operator = ConditionOperator.NotEqual,
+                                Values = { 717710001 }
                             }
                         }
                     }
