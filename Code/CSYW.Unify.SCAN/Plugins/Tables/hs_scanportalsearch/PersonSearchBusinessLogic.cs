@@ -12,33 +12,64 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
     {
         private IOrganizationService svc;
         private ITracingService tracer;
+        private string agencyReferenceNumber;
 
         public PersonSearchBusinessLogic(IOrganizationService svc, ITracingService tracer)
         {
             this.svc = svc;
             this.tracer = tracer;
+            this.agencyReferenceNumber = "";
         }
 
         public string FormulatePersonFetchXMLQuery(JsonNode searchQuery)
         {
-            string parameters = "";
+            string personFieldsConditions = "";
+            string personIdentiferCondition = "";
             foreach (var n in searchQuery.AsObject())
             {
                 if (n.Value.ToString() != "")
                 {
                     if (n.Key == "firstname" || n.Key == "middlename" || n.Key == "lastname")
                     {
-                        parameters = parameters + "<condition attribute = '" + n.Key + "' operator=" +
+                        personFieldsConditions = personFieldsConditions + "<condition attribute = '" + n.Key + "' operator=" +
                            " 'like' value = '" + n.Value.ToString() + "%' /> ";
 
                     }
+                    else if(n.Key == "hs_qldgovspi")
+                    {
+                        personIdentiferCondition = " <link-entity name=\"hs_personidentifiers\" " +
+                            "from=\"hs_person\" to=\"contactid\" link-type=\"inner\" alias=\"ab\">\r\n      " +
+                            "<filter type=\"and\">\r\n        " +
+                            "   <condition attribute=\"hs_qldgovspi\" operator=\"eq\" value=\""+ n.Value.ToString() + "\" />\r\n      " +
+                            "</filter>\r\n    </link-entity>";
+
+                    }
+                    else if (n.Key == "hs_agencyreferencenumber")
+                    {
+                        this.agencyReferenceNumber = n.Value.ToString();
+                    }
+                 /*   else if (any address fields not null)
+                    {
+                        "-<link-entity name=\"hs_linkedaddress\" alias=\"aa\" link-type=\"inner\" " +
+                            "to=\"contactid\" from=\"hs_person\">\r\n\r\n\r\n-<filter type=\"and\">
+                            \r\n\r\n<condition attribute=\"hs_primary\" value=\"1\" 
+                            operator=\"eq\"/>\r\n\r\n<condition attribute=\"hs_name\" value=\"sdf\" 
+                        operator=\"eq\"/>\r\n\r\n<condition attribute=\"hs_suburbs\" value=\"asdfadsf\"
+                    operator=\"eq\"/>\r\n\r\n<condition attribute=\"hs_postcode\" value=\"324234\"
+                 operator=\"eq\"/>\r\n\r\n</filter>\r\n\r\n</link-entity>"
+
+                    }*/
                     else
                     {
-                        parameters = parameters + "<condition attribute = '" + n.Key + "' operator=" +
+                        personFieldsConditions = personFieldsConditions + "<condition attribute = '" + n.Key + "' operator=" +
                              " 'eq' value = '" + n.Value.ToString() + "' /> ";
 
                     }
                 }
+            }
+            if(personFieldsConditions!="")
+            {
+                personFieldsConditions = "<filter type = 'and' > " + personFieldsConditions + " </filter> ";
             }
             string fetchXML = @"<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>
                                 <entity name='contact'>
@@ -48,8 +79,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                                 <attribute name='hs_birthdate' />
                                 <attribute name='contactid' />
                                 <attribute name='hs_personid' />
-                                <attribute name='hs_sexref' />    
-                                <filter type='and'>" + parameters + "</filter></entity></fetch>";
+                                <attribute name='hs_sexref' /> "   
+                                 + personFieldsConditions + personIdentiferCondition + "</entity></fetch>";
 
             tracer.Trace(fetchXML);
             return fetchXML;
@@ -64,8 +95,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             {
                 string jsonString = target.Hs_SeArcHsQuery;
                 JsonNode searchQuery = JsonNode.Parse(jsonString);         
-                string govspi = (string)searchQuery["govspi"];
-                string agencyrefnumber = (string)searchQuery["agencyrefnumber"];
+               /* string govspi = (string)searchQuery["govspi"];
+                string agencyrefnumber = (string)searchQuery["agencyrefnumber"];*/
                 /*  string address1_line1 = (string)searchQuery["address1_line1"];
                 string address1_city = (string)searchQuery["address1_city"];
                 string address1_postalcode = (string)searchQuery["address1_postalcode"];//
@@ -73,14 +104,16 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 // string hs_otherreferencenumbers = (string)searchQuery["hs_otherreferencenumbers"];*/
 
                 string personFetchXML = FormulatePersonFetchXMLQuery(searchQuery);
+
                 EntityCollection people = svc.RetrieveMultiple(new FetchExpression(personFetchXML));
-                target.Hs_SearchResults = ConsolidateSearchResults(people,govspi,agencyrefnumber);
+                target.Hs_SearchResults = ConsolidateSearchResults(people);
+
             }
 
 
         }
 
-        public string ConsolidateSearchResults(EntityCollection people,string govSpi, string agencyRef)
+        public string ConsolidateSearchResults(EntityCollection people)
         {
             string jsonResponse = "";
             int i = 0; int countFound = 0;
@@ -92,7 +125,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 {
                     EarlyBoundClasses.Contact person = (EarlyBoundClasses.Contact)people.Entities[i];
                     tracer.Trace("Result consolidation.");
-                    if (ExistsAsSubChildOrInvolvedPerson(person.ContactId.ToString(), govSpi, agencyRef))
+                    if (ExistsAsSubChildOrInvolvedPerson(person.ContactId.ToString()))
                     {
                         if (countFound != 0)
                         {
@@ -133,8 +166,12 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             return jsonResponse;
         }
 
-        public int FoundAsInvolvedPerson(string contactId)
+        public int NumberofTimesAsAnInvolvedPerson(string contactId)
         {
+            if(this.agencyReferenceNumber!="")
+            {
+                return 0;
+            }
             //Involved person record has this person as the hs_person
             ConditionExpression involvedPersonCondition1 = new ConditionExpression();
             involvedPersonCondition1.AttributeName = "hs_person";
@@ -171,7 +208,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
         }
 
-        public int FoundAsSubjectChild(string contactId,string govSpi, string agencyRefNumber)
+        public int NumberOfTimesAsASubjectChild(string contactId)
         {
             //Case has this person as the subjectchild 
             ConditionExpression caseCondition1 = new ConditionExpression();
@@ -198,26 +235,16 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
             FilterExpression caseFilter = new FilterExpression();
 
-            //GoveSpi is in search criteria
-            ConditionExpression caseCondition5;
-            if (govSpi!="")
+          
+            //Agency Reference is in search criteria
+            ConditionExpression caseCondition5; 
+            if (this.agencyReferenceNumber != "")
             {
                 caseCondition5 = new ConditionExpression();
-                caseCondition5.AttributeName = "";
+                caseCondition5.AttributeName = "hs_agencyreferencenumber";
                 caseCondition5.Operator = ConditionOperator.Equal;
-                caseCondition5.Values.Add(govSpi);
+                caseCondition5.Values.Add(this.agencyReferenceNumber);
                 caseFilter.Conditions.Add(caseCondition5);
-
-            }
-            //Agency Reference is in search criteria
-            ConditionExpression caseCondition6; 
-            if (agencyRefNumber != "")
-            {
-                caseCondition6 = new ConditionExpression();
-                caseCondition6.AttributeName = "";
-                caseCondition6.Operator = ConditionOperator.Equal;
-                caseCondition6.Values.Add(agencyRefNumber);
-                caseFilter.Conditions.Add(caseCondition6);
 
             }
 
@@ -239,25 +266,23 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             return caseResults.Entities.Count;
         }
 
-            public bool ExistsAsSubChildOrInvolvedPerson(string contactId,string govSpi,string agencyRefNumber)
+        public bool ExistsAsSubChildOrInvolvedPerson(string contactId)
         {
-           
-
-            //If this person is Involved person, include in result set
-            if (FoundAsInvolvedPerson (contactId)> 0)
+            //If this person has been an Involved person, include in result set
+            if (NumberofTimesAsAnInvolvedPerson (contactId)> 0)
             {
                 return true;
             }
             else
             {
-                //If this person exists as a Subject Child, include in result set
-                if (FoundAsSubjectChild(contactId,govSpi,agencyRefNumber) > 0)
+                //If this person has been a Subject Child, include in result set
+                if (NumberOfTimesAsASubjectChild(contactId) > 0)
                 {
                     return true;
                 }
-                else
+                else //Neither an Involved Person or a Subject Child, exclude from result set
                 {
-                    //Neither an Involved Person or a Subject Child, exclude from result set
+                    
                     return false;
                 }
             }
