@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Query;
 using System;
+using System.Diagnostics.Eventing.Reader;
 using System.Security.Cryptography.X509Certificates;
 using System.Text.Json.Nodes;
 
@@ -25,6 +26,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
         {
             string personFieldsConditions = "";
             string personIdentiferCondition = "";
+            string addressConditions = "";
             foreach (var n in searchQuery.AsObject())
             {
                 if (n.Value.ToString() != "")
@@ -48,17 +50,31 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                     {
                         this.agencyReferenceNumber = n.Value.ToString();
                     }
-                 /*   else if (any address fields not null)
+                    else if (n.Key == "hs_fulladdress")
                     {
-                        "-<link-entity name=\"hs_linkedaddress\" alias=\"aa\" link-type=\"inner\" " +
-                            "to=\"contactid\" from=\"hs_person\">\r\n\r\n\r\n-<filter type=\"and\">
-                            \r\n\r\n<condition attribute=\"hs_primary\" value=\"1\" 
-                            operator=\"eq\"/>\r\n\r\n<condition attribute=\"hs_name\" value=\"sdf\" 
-                        operator=\"eq\"/>\r\n\r\n<condition attribute=\"hs_suburbs\" value=\"asdfadsf\"
-                    operator=\"eq\"/>\r\n\r\n<condition attribute=\"hs_postcode\" value=\"324234\"
-                 operator=\"eq\"/>\r\n\r\n</filter>\r\n\r\n</link-entity>"
+                        addressConditions = addressConditions + "<condition attribute = '" + n.Key + "' operator=" +
+                           " 'like' value = '%" + n.Value.ToString() + "%' /> ";
 
-                    }*/
+
+                    }
+                    else if (n.Key == "hs_suburbs" || n.Key == "hs_postcode")
+                    {
+                        addressConditions = addressConditions + "<condition attribute = '" + n.Key + "' operator=" +
+                           " 'eq' value = '" + n.Value.ToString() + "' /> ";
+
+
+                    }
+                    else if (n.Key == "hs_estimatedageyrs")
+                    {
+                        int estimatedAge = Int32.Parse(n.Value.ToString());
+                        int maxAge = estimatedAge + 3;
+                        int minAge = estimatedAge - 3;
+                        personFieldsConditions = personFieldsConditions + 
+                        "<condition attribute = '" + n.Key + "' operator='lt' value = '" + maxAge.ToString() + "' /> "+
+                        "<condition attribute = '" + n.Key + "' operator='gt' value = '" + minAge.ToString() + "' /> ";
+
+
+                    }
                     else
                     {
                         personFieldsConditions = personFieldsConditions + "<condition attribute = '" + n.Key + "' operator=" +
@@ -71,7 +87,15 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             {
                 personFieldsConditions = "<filter type = 'and' > " + personFieldsConditions + " </filter> ";
             }
-            string fetchXML = @"<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>
+            if(addressConditions!="")
+            {
+                addressConditions = "<link-entity name=\"hs_linkedaddress\" alias=\"aa\" " +
+                    "link-type=\"inner\" to=\"contactid\" from=\"hs_person\" ><filter type=\"and\" >" +
+                    "  <condition attribute=\"hs_primary\" value=\"1\" operator=\"eq\" />" +
+                    addressConditions + " </filter></link-entity>";
+
+            }
+            string fetchXML = @"<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='true'>
                                 <entity name='contact'>
                                 <attribute name='firstname' />
                                 <attribute name='middlename' />
@@ -80,7 +104,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                                 <attribute name='contactid' />
                                 <attribute name='hs_personid' />
                                 <attribute name='hs_sexref' /> "   
-                                 + personFieldsConditions + personIdentiferCondition + "</entity></fetch>";
+                                 + personFieldsConditions + personIdentiferCondition + addressConditions + "</entity></fetch>";
 
             tracer.Trace(fetchXML);
             return fetchXML;
@@ -88,20 +112,14 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
         public void InitializeSearchRecord(EarlyBoundClasses.Hs_ScanPortalSearch target)
         {
-            tracer.Trace("Plugin execution started for portal person search: " + target.Id);
-            tracer.Trace("Person Search ID: " + target.Hs_ScanPortalSearchId.ToString());
-            tracer.Trace("Action ID: " + target.Hs_Action.ToString());
+         //   tracer.Trace("Plugin execution started for portal person search: " + target.Id);
+          //  tracer.Trace("Person Search ID: " + target.Hs_ScanPortalSearchId.ToString());
+          //  tracer.Trace("Action ID: " + target.Hs_Action.ToString());
             if (target.Hs_Action.ToString() == "Search")
             {
                 string jsonString = target.Hs_SeArcHsQuery;
                 JsonNode searchQuery = JsonNode.Parse(jsonString);         
-               /* string govspi = (string)searchQuery["govspi"];
-                string agencyrefnumber = (string)searchQuery["agencyrefnumber"];*/
-                /*  string address1_line1 = (string)searchQuery["address1_line1"];
-                string address1_city = (string)searchQuery["address1_city"];
-                string address1_postalcode = (string)searchQuery["address1_postalcode"];//
-      
-                // string hs_otherreferencenumbers = (string)searchQuery["hs_otherreferencenumbers"];*/
+
 
                 string personFetchXML = FormulatePersonFetchXMLQuery(searchQuery);
 
@@ -124,7 +142,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 while (i < resultCount)
                 {
                     EarlyBoundClasses.Contact person = (EarlyBoundClasses.Contact)people.Entities[i];
-                    tracer.Trace("Result consolidation.");
+                  //  tracer.Trace("Result consolidation.");
                     if (ExistsAsSubChildOrInvolvedPerson(person.ContactId.ToString()))
                     {
                         if (countFound != 0)
@@ -195,14 +213,14 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             involvedPersonFilter.Conditions.Add(involvedPersonCondition2);
             involvedPersonFilter.Conditions.Add(involvedPersonCondition3);
 
-            tracer.Trace("After adding Involved Person conditions for:" + contactId);
+       //     tracer.Trace("After adding Involved Person conditions for:" + contactId);
 
             QueryExpression involvedPersonQuery = new QueryExpression("hs_involvedperson");
             involvedPersonQuery.ColumnSet.AddColumns("hs_involvedpersonid");
             involvedPersonQuery.Criteria.AddFilter(involvedPersonFilter);
 
             EntityCollection involvedPersonResults = svc.RetrieveMultiple(involvedPersonQuery);
-            tracer.Trace("Count of IP records" + involvedPersonResults.Entities.Count);
+       //     tracer.Trace("Count of IP records" + involvedPersonResults.Entities.Count);
 
             return involvedPersonResults.Entities.Count;
 
@@ -254,14 +272,14 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             caseFilter.Conditions.Add(caseCondition3);
             caseFilter.Conditions.Add(caseCondition4);
 
-            tracer.Trace("After adding SC conditions for Contact ID: " + contactId);
+      //      tracer.Trace("After adding SC conditions for Contact ID: " + contactId);
 
             QueryExpression caseQuery = new QueryExpression("incident");
             caseQuery.ColumnSet.AddColumns("contactid");
             caseQuery.Criteria.AddFilter(caseFilter);
 
             EntityCollection caseResults = svc.RetrieveMultiple(caseQuery);
-            tracer.Trace("Count of SC records:" + caseResults.Entities.Count);
+       //     tracer.Trace("Count of SC records:" + caseResults.Entities.Count);
 
             return caseResults.Entities.Count;
         }
