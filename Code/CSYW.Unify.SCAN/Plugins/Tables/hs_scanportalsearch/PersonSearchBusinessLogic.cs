@@ -14,12 +14,16 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
         private IOrganizationService svc;
         private ITracingService tracer;
         private string agencyReferenceNumber;
+        private int count;
+        private int page;
 
         public PersonSearchBusinessLogic(IOrganizationService svc, ITracingService tracer)
         {
             this.svc = svc;
             this.tracer = tracer;
             this.agencyReferenceNumber = "";
+            this.count = 10;
+            
         }
 
         public string FormulatePersonFetchXMLQuery(JsonNode searchQuery)
@@ -49,6 +53,10 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                     else if (n.Key == "hs_agencyreferencenumber")
                     {
                         this.agencyReferenceNumber = n.Value.ToString();
+                    }
+                    else if (n.Key == "hs_pagenumber")
+                    {
+                        this.page = Int32.Parse(n.Value.ToString());
                     }
                     else if (n.Key == "hs_fulladdress")
                     {
@@ -95,15 +103,17 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                     addressConditions + " </filter></link-entity>";
 
             }
-            string fetchXML = @"<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='true'>
-                                <entity name='contact'>
-                                <attribute name='firstname' />
-                                <attribute name='middlename' />
-                                <attribute name='lastname' />
-                                <attribute name='hs_birthdate' />
-                                <attribute name='contactid' />
-                                <attribute name='hs_personid' />
-                                <attribute name='hs_sexref' /> "   
+            //page='"+this.page+ "' count='"+this.count+"'
+            string fetchXML = @"<fetch  version='1.0' output-format='xml-platform' mapping='logical' distinct='true'>" +
+                                "<entity name='contact'>"+
+                                "<attribute name='firstname' />"+
+                                "<attribute name='middlename' />"+
+                                "<attribute name='lastname' />"+
+                                "<attribute name='hs_birthdate' />"+
+                                "<attribute name='contactid' />"+
+                                "<attribute name='hs_personid' />"+
+                                "<attribute name='hs_sexref' /> " +
+                                "<order attribute='firstname' />"
                                  + personFieldsConditions + personIdentiferCondition + addressConditions + "</entity></fetch>";
 
             tracer.Trace(fetchXML);
@@ -112,17 +122,14 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
         public void InitializeSearchRecord(EarlyBoundClasses.Hs_ScanPortalSearch target)
         {
-         //   tracer.Trace("Plugin execution started for portal person search: " + target.Id);
-          //  tracer.Trace("Person Search ID: " + target.Hs_ScanPortalSearchId.ToString());
-          //  tracer.Trace("Action ID: " + target.Hs_Action.ToString());
+            tracer.Trace("Plugin execution started for portal person search: " + target.Id);
+            tracer.Trace("Person Search ID: " + target.Hs_ScanPortalSearchId.ToString());
+            tracer.Trace("Action ID: " + target.Hs_Action.ToString());
             if (target.Hs_Action.ToString() == "Search")
             {
                 string jsonString = target.Hs_SeArcHsQuery;
                 JsonNode searchQuery = JsonNode.Parse(jsonString);         
-
-
                 string personFetchXML = FormulatePersonFetchXMLQuery(searchQuery);
-
                 EntityCollection people = svc.RetrieveMultiple(new FetchExpression(personFetchXML));
                 target.Hs_SearchResults = ConsolidateSearchResults(people);
 
@@ -134,21 +141,22 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
         public string ConsolidateSearchResults(EntityCollection people)
         {
             string jsonResponse = "";
-            int i = 0; int countFound = 0;
+            tracer.Trace("Page number is "+this.page);
+            int i = 0;// - 1 for previous page
+            
+            int countFound = 0;
+            int pageCount = 0;
             int resultCount = people.Entities.Count;
+            
             jsonResponse = "[";
             if (resultCount > 0)
             {
                 while (i < resultCount)
                 {
                     EarlyBoundClasses.Contact person = (EarlyBoundClasses.Contact)people.Entities[i];
-                  //  tracer.Trace("Result consolidation.");
                     if (ExistsAsSubChildOrInvolvedPerson(person.ContactId.ToString()))
                     {
-                        if (countFound != 0)
-                        {
-                            jsonResponse += ",";
-                        }
+                       
                         string gender = "";
                         if (person.hs_sexref != null)
                         {
@@ -161,16 +169,31 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
 
                         }
 
-                        jsonResponse += "{";
-                        jsonResponse += "\"firstname\":" + "\"" + person.FirstName + "\"," +
-                                        "\"middlename\":" + "\"" + person.MiddleName + "\"," +
-                                        "\"lastname\":" + "\"" + person.LastName + "\"," +
-                                        "\"hs_birthdate\":" + "\"" + person.hs_Birthdate + "\"," +
-                                        "\"hs_sexref\":" + "\"" + gender + "\"," +
-                                        "\"contactid\":" + "\"" + person.ContactId + "\"," +
-                                        "\"hs_personid\":" + "\"" + person.hs_PersonID + "\"";
-                        jsonResponse += "}";
                         countFound++;
+
+                        if (countFound >= this.page * this.count)
+                        {
+                            if (pageCount != 0)
+                            {
+                                jsonResponse += ",";
+                            }
+                            tracer.Trace("COUNTFOUND=" + countFound + ". PAGE count is " + pageCount);
+                            jsonResponse += "{";
+                            jsonResponse += "\"firstname\":" + "\"" + person.FirstName + "\"," +
+                                            "\"middlename\":" + "\"" + person.MiddleName + "\"," +
+                                            "\"lastname\":" + "\"" + person.LastName + "\"," +
+                                            "\"hs_birthdate\":" + "\"" + person.hs_Birthdate + "\"," +
+                                            "\"hs_sexref\":" + "\"" + gender + "\"," +
+                                            "\"contactid\":" + "\"" + person.ContactId + "\"," +
+                                            "\"hs_personid\":" + "\"" + person.hs_PersonID + "\"";
+                            jsonResponse += "}";
+                            pageCount++;
+                            if (pageCount == this.count)
+                            {
+                                break;
+                            }
+                        }
+                       
                     }
                     i++;
                 }
@@ -299,8 +322,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                     return true;
                 }
                 else //Neither an Involved Person or a Subject Child, exclude from result set
-                {
-                    
+                {                 
                     return false;
                 }
             }
