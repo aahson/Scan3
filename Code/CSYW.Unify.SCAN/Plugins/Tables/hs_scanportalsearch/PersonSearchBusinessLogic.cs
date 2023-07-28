@@ -100,6 +100,8 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 addressConditions = "<link-entity name=\"hs_linkedaddress\" alias=\"aa\" " +
                     "link-type=\"inner\" to=\"contactid\" from=\"hs_person\" ><filter type=\"and\" >" +
                     "  <condition attribute=\"hs_primary\" value=\"1\" operator=\"eq\" />" +
+                       "<condition attribute=\"hs_isvalid\" operator=\"eq\" value = \"1\" />" +
+
                     addressConditions + " </filter></link-entity>";
 
             }
