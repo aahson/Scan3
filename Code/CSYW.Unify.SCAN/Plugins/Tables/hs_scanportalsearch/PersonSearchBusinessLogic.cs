@@ -38,7 +38,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                     if (n.Key == "firstname" || n.Key == "middlename" || n.Key == "lastname")
                     {
                         personFieldsConditions = personFieldsConditions + "<condition attribute = '" + n.Key + "' operator=" +
-                           " 'like' value = '" + n.Value.ToString() + "%' /> ";
+                           " 'like' value = '%" + n.Value.ToString() + "%' /> ";
 
                     }
                     else if (n.Key == "hs_qldgovspi")
