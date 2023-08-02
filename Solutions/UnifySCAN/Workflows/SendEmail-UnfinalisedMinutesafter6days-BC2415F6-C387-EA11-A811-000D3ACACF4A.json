@@ -191,7 +191,7 @@
         },
         "Get_Agenda_Item's_Coordinators_and_Administrators_in_attendance": {
           "runAfter": {
-            "Declare_Email_To_variable": [
+            "Declare_Mail_Merge_variable": [
               "Succeeded"
             ]
           },
@@ -339,6 +339,62 @@
                 "operationMetadataId": "bc66eb5c-1164-451c-8525-e0ac299e207a"
               },
               "type": "If"
+            },
+            "Get_Agenda_Item_name": {
+              "runAfter": {
+                "Check_Shared_Email_Address_list_is_empty": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6dea8fcb-2409-4202-8c46-ae3f2154b43e"
+              },
+              "type": "Compose",
+              "inputs": "@replace(triggerOutputs()?['body/hs_name'], '\"', '\\\"')"
+            },
+            "Add_Agenda_Item_Record_Url_to_Mail_Merge": {
+              "runAfter": {
+                "Get_Agenda_Item_name": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0670def2-711e-4088-8fb6-e5b258c05207"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": {
+                  "token": "#AgendaItemRecordUrl#",
+                  "type": "RecordUrlCRM",
+                  "id": "hs_agendaitems(@{triggerOutputs()?['body/hs_agendaitemid']})",
+                  "valStr": "@{outputs('Get_Agenda_Item_name')}"
+                }
+              }
+            },
+            "Mail_Merge_for_CRM": {
+              "runAfter": {
+                "Add_Agenda_Item_Record_Url_to_Mail_Merge": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "525c52bb-5f98-4303-b810-4fb36f6472a9"
+              },
+              "type": "Compose",
+              "inputs": "@concat('{ \"tokens\": [', string(join(variables('Mail Merge'), ', ')), '] }')"
+            },
+            "Mail_Merge_for_Portal": {
+              "runAfter": {
+                "Mail_Merge_for_CRM": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7720f027-64ed-43af-8ea3-86504e1bc985"
+              },
+              "type": "Compose",
+              "inputs": "@replace(outputs('Mail_Merge_for_CRM'), '\"RecordUrlCRM\"', '\"RecordUrlPortal\"')"
             }
           },
           "runAfter": {
@@ -385,7 +441,7 @@
             },
             "Send_email": {
               "runAfter": {
-                "ToRecipient": [
+                "MailMerge": [
                   "Succeeded"
                 ]
               },
@@ -405,10 +461,23 @@
                   "item/Sender": "@variables('Email Sender')",
                   "item/ToRecipient": "@outputs('ToRecipient')",
                   "item/Regarding": "@variables('Email Regarding')",
+                  "item/MailMerge": "@outputs('MailMerge')",
                   "item/UseSharedMailbox": true
                 },
                 "authentication": "@parameters('$authentication')"
               }
+            },
+            "MailMerge": {
+              "runAfter": {
+                "ToRecipient": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3048005c-4eb7-48f2-9e94-02f6009ce2d4"
+              },
+              "type": "Compose",
+              "inputs": "@if(startsWith(outputs('ToRecipient'), 'systemusers('), outputs('Mail_Merge_for_CRM'), outputs('Mail_Merge_for_Portal'))"
             }
           },
           "runAfter": {
@@ -472,6 +541,26 @@
             "host": {
               "workflowReferenceName": "2d65d845-2da1-ed11-aad0-000d3ae1b122"
             }
+          }
+        },
+        "Declare_Mail_Merge_variable": {
+          "runAfter": {
+            "Declare_Email_To_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5a0d2c25-e648-45e0-8105-2d9bfc43f6d8"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Mail Merge",
+                "type": "array",
+                "value": []
+              }
+            ]
           }
         }
       },

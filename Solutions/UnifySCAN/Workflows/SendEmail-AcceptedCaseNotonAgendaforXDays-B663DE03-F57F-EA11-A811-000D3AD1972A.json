@@ -267,7 +267,7 @@
                     },
                     "Send_email": {
                       "runAfter": {
-                        "ToRecipient": [
+                        "MailMerge": [
                           "Succeeded"
                         ]
                       },
@@ -287,15 +287,27 @@
                           "item/Sender": "@variables('Email Sender')",
                           "item/ToRecipient": "@outputs('ToRecipient')",
                           "item/Regarding": "@variables('Email Regarding')",
-                          "item/MailMerge": "{ \"tokens\": [ @{join(variables('Mail Merge'), ', ')} ] }",
+                          "item/MailMerge": "@outputs('MailMerge')",
                           "item/UseSharedMailbox": true
                         },
                         "authentication": "@parameters('$authentication')"
                       }
+                    },
+                    "MailMerge": {
+                      "runAfter": {
+                        "ToRecipient": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "ffe66ce2-a705-46ec-8894-8e97d94f0bc8"
+                      },
+                      "type": "Compose",
+                      "inputs": "@if(startsWith(outputs('ToRecipient'), 'systemusers('), outputs('Mail_Merge_for_CRM'), outputs('Mail_Merge_for_Portal'))"
                     }
                   },
                   "runAfter": {
-                    "Add_Case_Title_to_Mail_Merge": [
+                    "Mail_Merge_for_Portal": [
                       "Succeeded"
                     ]
                   },
@@ -359,7 +371,9 @@
                   "inputs": {
                     "name": "Mail Merge",
                     "value": {
-                      "token": "#CaseTitle#",
+                      "token": "#CaseRecordUrl#",
+                      "type": "RecordUrlCRM",
+                      "id": "incidents(@{triggerOutputs()?['body/incidentid']})",
                       "valStr": "@{outputs('Get_Case_title_')}"
                     }
                   }
@@ -441,6 +455,30 @@
                     "operationMetadataId": "41e41f85-c402-43e4-86df-fe9fb93352e6"
                   },
                   "type": "If"
+                },
+                "Mail_Merge_for_CRM": {
+                  "runAfter": {
+                    "Add_Case_Title_to_Mail_Merge": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "810b2d0e-dbc1-4525-8b78-3ab30367d6e7"
+                  },
+                  "type": "Compose",
+                  "inputs": "@concat('{ \"tokens\": [', string(join(variables('Mail Merge'), ', ')), '] }')"
+                },
+                "Mail_Merge_for_Portal": {
+                  "runAfter": {
+                    "Mail_Merge_for_CRM": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "39d260f1-874b-4b61-8e76-b986b9a89bb2"
+                  },
+                  "type": "Compose",
+                  "inputs": "@replace(outputs('Mail_Merge_for_CRM'), '\"RecordUrlCRM\"', '\"RecordUrlPortal\"')"
                 }
               },
               "runAfter": {
