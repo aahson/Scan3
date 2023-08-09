@@ -337,5 +337,43 @@
             var tabObj = formContext.ui.tabs.get(tabName);
             if (!!tabObj) tabObj.setVisible(vis);
         }
+
+        //US37957 - Hide the +New Attendance button from sub-grid based on the entity
+        //This method is being used in the Enable Rule in Ribbon
+        private static hideNewAttendanceButtonForNonAdmins(formContext) {
+
+            var entityName = formContext.data.entity.getEntityName();
+
+            if (!this.isAdminOrCoordinator() && entityName === "hs_agendaitem") {
+                return false;
+            } else if (!this.isAdminOrCoordinator() && entityName === "hs_informationrecord") {
+                return true;
+            } else if (!this.isAdminOrCoordinator() && entityName === "incident") {
+                let caseStatus = formContext.getAttribute("statuscode").getValue();
+                if (caseStatus === 1 || caseStatus === 717710018 || caseStatus === 717710011) {
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+
+        }
+
+        //US37957 - Hide the +New Subject Child button from sub-grid based on the entity
+        //This method is being used in the Enable Rule in Ribbon
+        private static hideAddNewSubjectChildButtonForNonAdmins(formContext) {
+            var entityName = formContext.data.entity.getEntityName();
+            //strangely formContext return incident as PrimaryControl for all the entity. This block will cater for entities other than Incident.
+            if (!this.isAdminOrCoordinator() && formContext.getAttribute("statuscode") === null) {
+                return false;
+            } else if (!this.isAdminOrCoordinator() && entityName === "incident") {
+                let caseStatus = formContext.getAttribute("statuscode").getValue();
+                if (caseStatus === 1 || caseStatus === 717710018 || caseStatus === 717710011) {
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+        }
     }
 }

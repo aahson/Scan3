@@ -39,6 +39,7 @@
     <CommandDefinition Id="hs.incident.AddRelevantPeople.Command">
       <EnableRules>
         <EnableRule Id="hs.incident.RelevantPeople.EnableRule" />
+        <EnableRule Id="hs.incident.EnableRule12.HideSubjectChildButtonFromNonAdmins" />
       </EnableRules>
       <DisplayRules>
         <DisplayRule Id="hs.incident.IncidentIsActive.DisplayRule" />
@@ -207,6 +208,11 @@
       </DisplayRule>
     </DisplayRules>
     <EnableRules>
+      <EnableRule Id="hs.incident.EnableRule12.HideSubjectChildButtonFromNonAdmins">
+        <CustomRule FunctionName="Unify.SCAN.AgendaItem.hideAddNewSubjectChildButtonForNonAdmins" Library="$webresource:hs_scan.js">
+          <CrmParameter Value="PrimaryControl" />
+        </CustomRule>
+      </EnableRule>
       <EnableRule Id="hs.incident.EnableRule3.EnableRule">
         <SelectionCountRule AppliesTo="SelectedEntity" Minimum="1" Maximum="1" Default="true" />
       </EnableRule>

@@ -15,6 +15,9 @@
   <CommandDefinitions>
     <CommandDefinition Id="hs.hs_attendance.AddNewAttendance">
       <EnableRules />
+      <EnableRules>
+        <EnableRule Id="hs.hs_attendance.EnableRule3.HideForNonAdmins" />
+      </EnableRules>
       <DisplayRules>
         <DisplayRule Id="hs.hs_attendance.ShowOnCaseAgendaItemInformationRecord" />
         <DisplayRule Id="hs.hs_attendance.HideIfNoPrivileges" />
@@ -33,6 +36,7 @@
         <EnableRule Id="Mscrm.AppendToPrimary" />
         <EnableRule Id="Mscrm.EntityFormIsEnabled" />
         <EnableRule Id="Mscrm.IsEntityAvailableForUserInMocaOffline" />
+        <EnableRule Id="hs.hs_attendance.EnableRule3.HideForNonAdmins" />
       </EnableRules>
       <DisplayRules>
         <DisplayRule Id="Mscrm.ShowForOneToManyGrids" />
@@ -50,6 +54,67 @@
           <CrmParameter Value="PrimaryEntityTypeName" />
           <CrmParameter Value="FirstPrimaryItemId" />
           <CrmParameter Value="PrimaryControl" />
+          <CrmParameter Value="SelectedControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="Mscrm.EditSelectedRecord">
+      <EnableRules>
+        <EnableRule Id="Mscrm.CheckBulkEditSupportForEntity" />
+        <EnableRule Id="Mscrm.VisualizationPaneNotMaximized" />
+        <EnableRule Id="Mscrm.IsValidForHierarchyView" />
+        <EnableRule Id="Mscrm.ShowOnNonModernAndModernIfAllowed" />
+        <EnableRule Id="hs.hs_attendance.EnableRule11.HideHomeRibbonButtonsForNonAdmins" />
+      </EnableRules>
+      <DisplayRules>
+        <DisplayRule Id="Mscrm.BulkEditPrivilege" />
+        <DisplayRule Id="Mscrm.WriteSelectedEntityPermission" />
+      </DisplayRules>
+      <Actions>
+        <JavaScriptFunction FunctionName="XrmCore.Commands.BulkEdit.bulkEditRecords" Library="$webresource:Main_system_library.js">
+          <CrmParameter Value="SelectedControl" />
+          <CrmParameter Value="SelectedControlSelectedItemReferences" />
+          <CrmParameter Value="SelectedEntityTypeName" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="Mscrm.NewRecordFromForm">
+      <EnableRules>
+        <EnableRule Id="Mscrm.AvailableOnForm" />
+        <EnableRule Id="Mscrm.IsEntityAvailableForUserInMocaOffline" />
+        <EnableRule Id="hs.hs_attendance.EnableRule3.HideForNonAdmins" />
+      </EnableRules>
+      <DisplayRules>
+        <DisplayRule Id="Mscrm.PrimaryIsNotActivity" />
+        <DisplayRule Id="Mscrm.HideInLegacyRibbon" />
+        <DisplayRule Id="Mscrm.CreatePrimaryEntityPermission" />
+        <DisplayRule Id="Mscrm.PrimaryEntityIsNotBPFEntity" />
+      </DisplayRules>
+      <Actions>
+        <JavaScriptFunction FunctionName="XrmCore.Commands.Open.openNewRecord" Library="$webresource:Main_system_library.js">
+          <CrmParameter Value="PrimaryEntityTypeName" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
+    <CommandDefinition Id="Mscrm.NewRecordFromGrid">
+      <EnableRules>
+        <EnableRule Id="Mscrm.IsValidForHierarchyView" />
+        <EnableRule Id="Mscrm.IsValidForHierarchyPageInUC" />
+        <EnableRule Id="Mscrm.IsEntityAvailableForUserInMocaOffline" />
+        <EnableRule Id="Mscrm.PrimaryIsNotActivityHomePageGrid" />
+        <EnableRule Id="hs.hs_attendance.EnableRule11.HideHomeRibbonButtonsForNonAdmins" />
+      </EnableRules>
+      <DisplayRules>
+        <DisplayRule Id="Mscrm.CreateSelectedEntityPermission" />
+        <DisplayRule Id="Mscrm.ShowForNonRelationshipBoundGrids" />
+        <DisplayRule Id="Mscrm.HideNewForChildEntities" />
+        <DisplayRule Id="Mscrm.HideAddressEntities" />
+        <DisplayRule Id="Mscrm.SelectedEntityIsNotBPFEntity" />
+        <DisplayRule Id="Mscrm.IsNotActivityPointer" />
+      </DisplayRules>
+      <Actions>
+        <JavaScriptFunction FunctionName="XrmCore.Commands.Open.openNewRecord" Library="$webresource:Main_system_library.js">
+          <CrmParameter Value="SelectedEntityTypeName" />
           <CrmParameter Value="SelectedControl" />
         </JavaScriptFunction>
       </Actions>
@@ -107,6 +172,14 @@
       </DisplayRule>
     </DisplayRules>
     <EnableRules>
+      <EnableRule Id="hs.hs_attendance.EnableRule11.HideHomeRibbonButtonsForNonAdmins">
+        <CustomRule FunctionName="Unify.SCAN.AgendaItem.isAdminOrCoordinator" Library="$webresource:hs_scan.js" />
+      </EnableRule>
+      <EnableRule Id="hs.hs_attendance.EnableRule3.HideForNonAdmins">
+        <CustomRule FunctionName="Unify.SCAN.AgendaItem.hideNewAttendanceButtonForNonAdmins" Library="$webresource:hs_scan.js">
+          <CrmParameter Value="PrimaryControl" />
+        </CustomRule>
+      </EnableRule>
       <EnableRule Id="Mscrm.AppendToPrimary">
         <RecordPrivilegeRule PrivilegeType="AppendTo" AppliesTo="PrimaryEntity" />
       </EnableRule>
