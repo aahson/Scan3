@@ -1,6 +1,8 @@
-﻿using Microsoft.Xrm.Sdk;
+﻿using CSYW.Unify.SCAN.EarlyBoundClasses;
+using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Query;
 using System;
+using System.Diagnostics.Eventing.Reader;
 using System.Text.Json.Nodes;
 
 
@@ -43,14 +45,6 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 string middlename = (string)searchQuery["middlename"];
                 string lastname = (string)searchQuery["lastname"];
                 string hs_birthdate = (string)searchQuery["hs_birthdate"];
-                /* string govspi = (string)searchQuery["govspi"];
-                 string agencyrefnumber = (string)searchQuery["agencyrefnumber"];
-                 string address1_line1 = (string)searchQuery["address1_line1"];
-                 string address1_city = (string)searchQuery["address1_city"];
-                 string address1_postalcode = (string)searchQuery["address1_postalcode"];//
-                 string hs_estimatedage = (string)searchQuery["hs_estimatedage"];
-                 string hs_sexref = (string)searchQuery["hs_sexref"];
-                 string hs_otherreferencenumbers = (string)searchQuery["hs_otherreferencenumbers"];*/
                 string username = (string)searchQuery["username"];
 
                 string fetchXML = @"<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>
@@ -125,7 +119,69 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             return jsonResponse;
         }
 
-        public bool ExistsAsSubChildOrInvolvedPerson(string contactId)
+        public bool CheckSCANReferralIsAccepted(string referralId)
+        {
+            ConditionExpression referralCondition1 = new ConditionExpression();
+            referralCondition1.AttributeName = "incidentid";
+            referralCondition1.Operator = ConditionOperator.Equal;
+            referralCondition1.Values.Add(referralId);
+
+            //State is not Cancelled
+            ConditionExpression referralCondition2 = new ConditionExpression();
+            referralCondition2.AttributeName = "statecode";
+            referralCondition2.Operator = ConditionOperator.NotEqual;
+            referralCondition2.Values.Add("2");
+
+            //Case type is Scan Referral
+            ConditionExpression referralCondition3 = new ConditionExpression();
+            referralCondition2.AttributeName = "casetypecode";
+            referralCondition2.Operator = ConditionOperator.Equal;
+            referralCondition2.Values.Add("1");
+
+            //Case is not a Family case
+            ConditionExpression referralCondition4 = new ConditionExpression();
+            referralCondition4.AttributeName = "hs_casescope";
+            referralCondition4.Operator = ConditionOperator.Equal;
+            referralCondition4.Values.Add("717710000");
+
+            //Status is either In Progress, Closed or Completed
+            ConditionExpression referralCondition5 = new ConditionExpression();
+            referralCondition5.AttributeName = "statuscode";
+            referralCondition5.Operator = ConditionOperator.In;
+            referralCondition5.Values.Add("1");
+            referralCondition5.Values.Add("717710011");
+            referralCondition5.Values.Add("717710018");
+
+            //Case is type family child case
+            ConditionExpression caseCondition2 = new ConditionExpression();
+            caseCondition2.AttributeName = "hs_casescope";
+            caseCondition2.Operator = ConditionOperator.Equal;
+            caseCondition2.Values.Add(717710000);
+
+
+
+            FilterExpression referralFilter = new FilterExpression();
+            referralFilter.Conditions.Add(referralCondition1);
+            referralFilter.Conditions.Add(referralCondition2);
+            referralFilter.Conditions.Add(referralCondition3);
+
+            QueryExpression referralQuery = new QueryExpression("incident");
+            referralQuery.ColumnSet.AddColumns("incidentid");
+            referralQuery.Criteria.AddFilter(referralFilter);
+
+            EntityCollection referral = svc.RetrieveMultiple(referralQuery);
+            if(referral.Entities.Count>0)
+            {
+                return true;
+            }
+            else
+            { 
+                return false; 
+            }
+
+
+        }
+        public EntityCollection RetrieveInvolvedPersonRecords(string contactId)
         {
             //Involved person record has this person as the hs_person
             ConditionExpression involvedPersonCondition1 = new ConditionExpression();
@@ -143,7 +199,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             ConditionExpression involvedPersonCondition3 = new ConditionExpression();
             involvedPersonCondition3.AttributeName = "hs_case";
             involvedPersonCondition3.Operator = ConditionOperator.NotNull;
-            
+
             //Adding conditions
             FilterExpression involvedPersonFilter = new FilterExpression();
             involvedPersonFilter.Conditions.Add(involvedPersonCondition1);
@@ -153,63 +209,94 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
             tracer.Trace("After adding Involved Person conditions for:" + contactId);
 
             QueryExpression involvedPersonQuery = new QueryExpression("hs_involvedperson");
-            involvedPersonQuery.ColumnSet.AddColumns("hs_involvedpersonid");
+            involvedPersonQuery.ColumnSet.AddColumns("hs_involvedpersonid", "hs_case");
             involvedPersonQuery.Criteria.AddFilter(involvedPersonFilter);
 
-            EntityCollection involvedPersonResults = svc.RetrieveMultiple(involvedPersonQuery);
+            return svc.RetrieveMultiple(involvedPersonQuery);
+
+        }
+
+        public EntityCollection RetrieveSubjectChildRecords(string contactId)
+        {
+            //Case has this person as the subjectchild 
+            ConditionExpression caseCondition1 = new ConditionExpression();
+            caseCondition1.AttributeName = "hs_subjectchild";
+            caseCondition1.Operator = ConditionOperator.Equal;
+            caseCondition1.Values.Add(contactId);
+
+            //Case is type subject child case
+            ConditionExpression caseCondition2 = new ConditionExpression();
+            caseCondition2.AttributeName = "hs_casescope";
+            caseCondition2.Operator = ConditionOperator.Equal;
+            caseCondition2.Values.Add(717710001);
+
+            //Subject Child record is activated
+            ConditionExpression caseCondition3 = new ConditionExpression();
+            caseCondition3.AttributeName = "statecode";
+            caseCondition3.Operator = ConditionOperator.Equal;
+            caseCondition3.Values.Add(0);
+
+            //Parent Case is populated
+            ConditionExpression caseCondition4 = new ConditionExpression();
+            caseCondition4.AttributeName = "parentcaseid";
+            caseCondition4.Operator = ConditionOperator.NotNull;
+
+            FilterExpression caseFilter = new FilterExpression();
+            caseFilter.Conditions.Add(caseCondition1);
+            caseFilter.Conditions.Add(caseCondition2);
+            caseFilter.Conditions.Add(caseCondition3);
+            caseFilter.Conditions.Add(caseCondition4);
+
+            tracer.Trace("After adding SC conditions for Contact ID: " + contactId);
+
+            QueryExpression caseQuery = new QueryExpression("incident");
+            caseQuery.ColumnSet.AddColumns("contactid", "parentcaseid");
+            caseQuery.Criteria.AddFilter(caseFilter);
+
+            return svc.RetrieveMultiple(caseQuery);
+
+
+        }
+        public bool ExistsAsSubChildOrInvolvedPerson(string contactId)
+        {
+            
+            EntityCollection involvedPersonResults = RetrieveInvolvedPersonRecords(contactId);
             tracer.Trace("Count of IP records" + involvedPersonResults.Entities.Count);
 
-            //If this person is Involved person, include in result set
             if (involvedPersonResults.Entities.Count > 0)
             {
-                return true;
+                int itr = 0;
+                //Check if any Involved Person record for this person is linked to an Accepted case, include if yes
+                while (itr<involvedPersonResults.Entities.Count)
+                {
+                    
+                    if (this.CheckSCANReferralIsAccepted(involvedPersonResults.Entities[itr].Attributes["hs_case"].ToString()) == true)
+                        return true; 
+                    
+                    itr++;
+
+                }
+               
             }
             else
             {
-                //Case has this person as the subjectchild 
-                ConditionExpression caseCondition1 = new ConditionExpression();
-                caseCondition1.AttributeName = "hs_subjectchild";
-                caseCondition1.Operator = ConditionOperator.Equal;
-                caseCondition1.Values.Add(contactId);
+               
 
-                //Case is type subject child case
-                ConditionExpression caseCondition2 = new ConditionExpression();
-                caseCondition2.AttributeName = "hs_casescope";
-                caseCondition2.Operator = ConditionOperator.Equal;
-                caseCondition2.Values.Add(717710001);
+                EntityCollection subjectChildResults = RetrieveSubjectChildRecords(contactId);
+                tracer.Trace("Count of SC records:" + subjectChildResults.Entities.Count);
 
-                //Subject Child record is activated
-                ConditionExpression caseCondition3 = new ConditionExpression();
-                caseCondition3.AttributeName = "statecode";
-                caseCondition3.Operator = ConditionOperator.Equal;
-                caseCondition3.Values.Add(0);
-
-                //Parent Case is populated
-                ConditionExpression caseCondition4 = new ConditionExpression();
-                caseCondition4.AttributeName = "parentcaseid";
-                caseCondition4.Operator = ConditionOperator.NotNull;
-                
-
-
-                FilterExpression caseFilter = new FilterExpression();
-                caseFilter.Conditions.Add(caseCondition1);
-                caseFilter.Conditions.Add(caseCondition2);
-                caseFilter.Conditions.Add(caseCondition3);
-                caseFilter.Conditions.Add(caseCondition4);
-
-                tracer.Trace("After adding SC conditions for Contact ID: " + contactId);
-
-                QueryExpression caseQuery = new QueryExpression("incident");
-                caseQuery.ColumnSet.AddColumns("contactid");
-                caseQuery.Criteria.AddFilter(caseFilter);
-
-                EntityCollection caseResults = svc.RetrieveMultiple(caseQuery);
-                tracer.Trace("Count of SC records:" + caseResults.Entities.Count);
-
-                //If this person exists as a Subject Child, include in result set
-                if (caseResults.Entities.Count > 0)
+                //If Subject Child for this person are linked to an Accepted Case, include in result set
+                if (subjectChildResults.Entities.Count > 0)
                 {
-                    return true;
+                    int itr = 0;
+                    while (itr < subjectChildResults.Entities.Count)
+                    {
+                        if (this.CheckSCANReferralIsAccepted(subjectChildResults.Entities[itr].Attributes["parentcaseid"].ToString()) == true)
+                            return true;
+
+                        itr++;
+
+                    }
                 }
                 else
                 {
@@ -218,7 +305,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 }
             }
 
-
+            return false;
         }
 
 
