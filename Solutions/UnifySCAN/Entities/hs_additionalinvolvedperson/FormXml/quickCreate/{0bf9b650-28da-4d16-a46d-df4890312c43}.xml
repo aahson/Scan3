@@ -73,7 +73,7 @@
                     <row>
                       <cell id="{5a275647-4d75-6626-9dd1-472ba250641d}" showlabel="true" locklevel="0">
                         <labels>
-                          <label description="Aboriginal and/or Torres Strait Islander Identify" languagecode="1033" />
+                          <label description="Aboriginal and/or Torres Strait Islander Identity" languagecode="1033" />
                         </labels>
                         <control id="hs_aboriginalandortorresstraitislanderidenti" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="hs_aboriginalandortorresstraitislanderidenti" disabled="false" />
                       </cell>

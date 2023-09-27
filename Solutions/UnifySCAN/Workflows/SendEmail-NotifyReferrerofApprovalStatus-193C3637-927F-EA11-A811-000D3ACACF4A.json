@@ -419,7 +419,7 @@
                   "item/Sender": "@variables('Email Sender')",
                   "item/ToRecipient": "@outputs('ToRecipient')",
                   "item/Regarding": "@variables('Email Regarding')",
-                  "item/MailMerge": "@if(equals(variables('Email Template ID'),variables('Returned Email Template ID')),outputs('MailMerge'),'')",
+                  "item/MailMerge": "@outputs('MailMerge')",
                   "item/UseSharedMailbox": true
                 },
                 "authentication": "@parameters('$authentication')"

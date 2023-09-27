@@ -46,11 +46,6 @@
         <Titles>
           <Title LCID="1033" Title="SCAN Team Cases" />
         </Titles>
-        <SubArea Id="NewSubArea_dd66b0f6" ResourceId="SitemapDesigner.NewSubArea" Icon="/_imgs/imagestrips/transparent_spacer.gif" Url="/main.aspx?pagetype=entityrecord&amp;etn=incident&amp;formid=7f468b03-a96e-ea11-a811-000d3acacf4a" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
-          <Titles>
-            <Title LCID="1033" Title="New Referral" />
-          </Titles>
-        </SubArea>
         <SubArea Id="New_SubArea" Icon="/_imgs/imagestrips/transparent_spacer.gif" IntroducedVersion="7.0.0.0" Entity="incident" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="NewSubArea_9411c5d4" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="hs_informationrecord" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
       </Group>
