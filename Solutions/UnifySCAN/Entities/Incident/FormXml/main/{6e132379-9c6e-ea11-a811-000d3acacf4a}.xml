@@ -20,7 +20,9 @@
                       <cell id="{9ca3948c-db61-485c-9c03-a438cbdf9874}" showlabel="true" locklevel="0" labelid="{4a97b33f-8c8f-490d-8b01-5bcfadcd7d12}" ordinalvalue="10004" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{325e9840-176a-bdb9-9312-26e345bca6c6}" showlabel="true" locklevel="0" visible="true" labelid="{de118265-5f52-478f-8cda-2250ab55ff41}" ordinalvalue="10006" solutionaction="Modified" />
+                      <cell id="{325e9840-176a-bdb9-9312-26e345bca6c6}" showlabel="true" locklevel="0" visible="true" labelid="{de118265-5f52-478f-8cda-2250ab55ff41}" ordinalvalue="10008" solutionaction="Modified">
+                        <control id="hs_casescope" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="hs_casescope" disabled="false" uniqueid="{e6d76600-2842-db11-d7db-e816d5ab9c28}" solutionaction="Modified" />
+                      </cell>
                     </row>
                     <row>
                       <cell id="{0aab6296-3594-4bab-a3dc-87692baaf35b}" showlabel="true" locklevel="0" labelid="{aa949991-e654-451c-a480-d506faea3f25}" ordinalvalue="10012" solutionaction="Modified">
@@ -72,6 +74,14 @@
                     </row>
                     <row>
                       <cell id="{910d54d8-57de-41a7-b924-b2c12877ea8b}" locklevel="0" ordinalvalue="10015" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{ea44c744-d17a-40ef-ade6-6691e1b614d7}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10006" solutionaction="Added">
+                        <labels>
+                          <label description="Case Type" languagecode="1033" />
+                        </labels>
+                        <control id="hs_casetyperef" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_casetyperef" disabled="false" />
+                      </cell>
                     </row>
                     <row>
                       <cell id="{e3c17018-f79c-46a6-8510-3c7a96c553a2}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20011" solutionaction="Added">
@@ -154,27 +164,22 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{994728c1-04a6-22c2-3bbc-2116b51a3329}" showlabel="true" colspan="1" auto="false" rowspan="7" ordinalvalue="10000">
+                      <cell locklevel="0" id="{7e3df6b7-a8ee-4757-bf52-8adf2de6fd79}" rowspan="4" colspan="1" auto="false" ordinalvalue="10000">
                         <labels>
                           <label description="Involved Persons" languagecode="1033" />
                         </labels>
-                        <control id="Subgrid_1" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{ce325e99-3765-5d8a-30d8-51d2d54ce284}">
+                        <control indicationOfSubgrid="true" id="Subgrid_1" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
                           <parameters>
-                            <ViewId>{9C78F12A-A5EF-E911-A812-000D3A793530}</ViewId>
-                            <IsUserView>false</IsUserView>
-                            <RelationshipName>hs_incident_hs_involvedperson_Case</RelationshipName>
-                            <TargetEntityType>hs_involvedperson</TargetEntityType>
+                            <RecordsPerPage>4</RecordsPerPage>
                             <AutoExpand>Fixed</AutoExpand>
                             <EnableQuickFind>false</EnableQuickFind>
-                            <EnableViewPicker>false</EnableViewPicker>
-                            <ViewIds>{9C78F12A-A5EF-E911-A812-000D3A793530},{1A79C269-96F8-4C4B-A334-9D6541D5FEA5}</ViewIds>
-                            <EnableJumpBar>false</EnableJumpBar>
-                            <ChartGridMode>Grid</ChartGridMode>
-                            <VisualizationId />
-                            <IsUserChart>false</IsUserChart>
-                            <EnableChartPicker>false</EnableChartPicker>
-                            <RecordsPerPage>20</RecordsPerPage>
-                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <EnableViewPicker>true</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <TargetEntityType>hs_involvedperson</TargetEntityType>
+                            <ViewId>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C}</ViewId>
+                            <ViewIds>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C},{70B43E8F-AFBC-ED11-83FF-000D3A6AD3E8},{1A79C269-96F8-4C4B-A334-9D6541D5FEA5}</ViewIds>
+                            <RelationshipName>hs_hs_involvedperson_incident_hs_relatedcase</RelationshipName>
                           </parameters>
                         </control>
                       </cell>
