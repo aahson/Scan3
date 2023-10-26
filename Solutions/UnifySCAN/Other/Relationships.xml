@@ -24,6 +24,7 @@
   <EntityRelationship Name="hs_hs_outcome_linkedtoagendaitemid_hs_agenda" />
   <EntityRelationship Name="hs_hs_recommendation_hs_recommendationdetail_Recommendation" />
   <EntityRelationship Name="hs_hs_scanportalsearch_hs_scanportalsearch_parentsearch" />
+  <EntityRelationship Name="hs_incident_casetyperef_hs_casetype" />
   <EntityRelationship Name="hs_incident_hs_attendance_linkedtoincidentid" />
   <EntityRelationship Name="hs_incident_hs_involvedperson_linkedtoincidentid" />
   <EntityRelationship Name="hs_incident_hs_recommendationdetail_Case" />
