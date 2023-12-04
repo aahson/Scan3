@@ -41,6 +41,9 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.incident
 
             var targetEntity = target.ToEntity<Incident>();
 
+            // Check whether the child case is already linked with the parent case
+            if (targetEntity.hs_SubjectChild != null) return;
+
             // will not create shell identity if cannot derive contact to drawn Person Details from
             if (string.IsNullOrWhiteSpace(targetEntity.hs_PersonID)) return;
             
