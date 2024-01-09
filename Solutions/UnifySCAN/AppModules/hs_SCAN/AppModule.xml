@@ -94,26 +94,8 @@
     <AppModuleComponent type="60" id="{f8e22326-ab56-ea11-a811-000d3a795150}" />
     <AppModuleComponent type="1" schemaName="hs_outcometype" />
     <AppModuleComponent type="1" schemaName="contact" />
-    <AppModuleComponent type="60" id="{c7df708c-69b7-413a-a922-5cbf544f983f}" />
     <AppModuleComponent type="26" id="{00000000-0000-0000-00aa-000010001004}" />
-    <AppModuleComponent type="26" id="{b2505369-bb6d-ea11-a811-000d3acacf4a}" />
-    <AppModuleComponent type="26" id="{d2ca88b5-1064-ea11-a811-000d3ad1972a}" />
-    <AppModuleComponent type="26" id="{23f4c0bc-c271-ea11-a811-000d3ad1972a}" />
-    <AppModuleComponent type="26" id="{37ef54c9-06c0-ea11-a812-000d3ad1972a}" />
-    <AppModuleComponent type="60" id="{2cd72cf5-b32b-4f1b-9b60-e6d5955dda58}" />
-    <AppModuleComponent type="60" id="{e86f10e0-6f66-4207-9105-cd418dadd9fc}" />
     <AppModuleComponent type="60" id="{70aae102-5e69-ed11-81ac-000d3a6ad3e8}" />
-    <AppModuleComponent type="60" id="{38f0c1ab-9765-4b15-a085-e29edd851a62}" />
-    <AppModuleComponent type="60" id="{b7bcc692-4957-4f1e-a669-0166e99e1782}" />
-    <AppModuleComponent type="60" id="{a308d59a-40b4-4aac-9529-c034fa921416}" />
-    <AppModuleComponent type="60" id="{88918088-4e0d-43d6-a1f4-1d2d2c6f183d}" />
-    <AppModuleComponent type="60" id="{e761a693-85e1-41be-b9b4-75e786e0d28d}" />
-    <AppModuleComponent type="60" id="{3ec3728a-2dd2-476c-90a2-9d5310df230b}" />
-    <AppModuleComponent type="60" id="{bc239766-bd49-4110-9c80-6cb4716797b9}" />
-    <AppModuleComponent type="60" id="{af71df70-b694-46fc-b020-edd1a01bc80d}" />
-    <AppModuleComponent type="60" id="{29fea484-4ca5-476a-87c4-6f14a515cb3e}" />
-    <AppModuleComponent type="60" id="{78dd6c45-3fb2-45df-8f2e-f3213efd80f4}" />
-    <AppModuleComponent type="60" id="{17b0552f-a728-40bf-bbe8-4422efb00cde}" />
     <AppModuleComponent type="1" schemaName="hs_persongroup" />
     <AppModuleComponent type="60" id="{8b8f6573-cd4c-408f-8fd3-52b3c3de145d}" />
     <AppModuleComponent type="26" id="{07b66d16-7f2d-4f43-95fd-8e2ca41b4043}" />
@@ -124,6 +106,7 @@
     <AppModuleComponent type="60" id="{e2fa0723-5c57-ea11-a811-000d3a795150}" />
     <AppModuleComponent type="60" id="{fe874a27-459e-485f-a2b9-e2676ac862e5}" />
     <AppModuleComponent type="1" schemaName="hs_recommendationdetail" />
+    <AppModuleComponent type="60" id="{a906b213-65fd-40e8-9cb8-899ca6e5cced}" />
     <AppModuleComponent type="60" id="{fca4bed7-438a-43ee-9d09-89e415bb3e80}" />
     <AppModuleComponent type="60" id="{bf2ac746-dcf3-4ddd-98e7-e44e2df29496}" />
     <AppModuleComponent type="60" id="{cb2b837d-0cfc-ec11-82e6-0022481800c1}" />
@@ -145,11 +128,25 @@
     <AppModuleComponent type="60" id="{472bbca4-7424-ed11-9db1-002248145c7c}" />
     <AppModuleComponent type="1" schemaName="hs_portalteammembership" />
     <AppModuleComponent type="1" schemaName="systemuser" />
+    <AppModuleComponent type="26" id="{cfcf7c5c-886b-ed11-81ac-000d3a6a9fe3}" />
+    <AppModuleComponent type="26" id="{0c54099e-886b-ed11-81ac-000d3a6a9fe3}" />
+    <AppModuleComponent type="26" id="{fefd4578-8c6b-ed11-81ac-000d3a6a9fe3}" />
+    <AppModuleComponent type="26" id="{c60da0a6-01f9-ed11-8f6e-000d3a6a9fe3}" />
+    <AppModuleComponent type="26" id="{ebf41aa9-096a-ed11-81ac-000d3a6ad3e8}" />
+    <AppModuleComponent type="26" id="{1a886299-7e6f-ed11-81ac-000d3a6ad3e8}" />
+    <AppModuleComponent type="26" id="{8496f341-806f-ed11-81ac-000d3a6ad3e8}" />
+    <AppModuleComponent type="26" id="{1024db42-836f-ed11-81ac-000d3a6ad3e8}" />
+    <AppModuleComponent type="26" id="{051cd65d-876f-ed11-81ac-000d3a6ad3e8}" />
+    <AppModuleComponent type="26" id="{cdb0e31e-f380-ed11-81ad-000d3a6ad3e8}" />
+    <AppModuleComponent type="26" id="{14a42ca8-f480-ed11-81ad-000d3a6ad3e8}" />
+    <AppModuleComponent type="26" id="{923e036a-64de-ed11-a7c7-000d3a6ad3e8}" />
+    <AppModuleComponent type="26" id="{d50e134b-b080-eb11-a812-000d3a6b0aa5}" />
     <AppModuleComponent type="26" id="{abcbaac6-fd5a-eb11-a812-000d3acb11f2}" />
     <AppModuleComponent type="60" id="{c2cd9e55-d4b4-4b55-9951-16ead79643e5}" />
     <AppModuleComponent type="1" schemaName="msdyn_workorder" />
     <AppModuleComponent type="1" schemaName="msdyn_bpf_d3d97bac8c294105840e99e37a9d1c39" />
     <AppModuleComponent type="60" id="{689bc12a-6536-ea11-a813-000d3a795fc7}" />
+    <AppModuleComponent type="26" id="{ef26335d-6f4e-e611-80be-0024e8469fb9}" />
   </AppModuleComponents>
   <AppModuleRoleMaps>
     <Role id="{564dcd6b-575f-ea11-a811-000d3acacf4a}" />
