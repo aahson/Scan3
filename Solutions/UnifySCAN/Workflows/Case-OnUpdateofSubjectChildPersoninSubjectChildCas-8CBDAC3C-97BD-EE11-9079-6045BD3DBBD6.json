@@ -1,0 +1,553 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_Subject_Child_Person_is_updated": {
+          "metadata": {
+            "operationMetadataId": "64ce4915-7276-4844-b6bd-bf7c0896e322"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_subjectchild"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "StreetAddress": {
+          "runAfter": {
+            "Involved_Person_ID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b20d547a-b592-4945-a685-5d79bb6ba517"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "streetaddress",
+                "type": "string",
+                "value": "@{null}"
+              }
+            ]
+          }
+        },
+        "SuburbTown": {
+          "runAfter": {
+            "StreetAddress": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "29e31464-7610-43c2-ba88-d655e9bdaf15"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "suburbtown",
+                "type": "string",
+                "value": "@{null}"
+              }
+            ]
+          }
+        },
+        "PostCode": {
+          "runAfter": {
+            "SuburbTown": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7eb46dad-9ad7-425c-9d84-1fccd0757ca7"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "postcode",
+                "type": "string",
+                "value": "@{null}"
+              }
+            ]
+          }
+        },
+        "Involved_Person_ID": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "d55c5507-d029-4df6-9bc6-bb00412d0b28"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Involved Person ID",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Get_a_Person_details": {
+          "runAfter": {
+            "PostCode": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a48be987-d088-4e11-86c1-3e23096faa12"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "recordId": "@triggerOutputs()?['body/_hs_subjectchild_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Check_Primary_Address1": {
+          "actions": {
+            "Get_a_Primary_Address1": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "086aa5fd-3da2-47eb-8b01-a023ef56f26e"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_linkedaddresses",
+                  "recordId": "@outputs('Get_a_Person_details')?['body/_hs_primarylinkedaddress_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "StreetAddress1": {
+              "runAfter": {
+                "Get_a_Primary_Address1": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "d4026765-c519-4d9b-a986-bb05f25ac48f"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "streetaddress",
+                "value": "@outputs('Get_a_Primary_Address1')?['body/hs_street']"
+              }
+            },
+            "Suburb1": {
+              "runAfter": {
+                "StreetAddress1": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "2e2388e3-e2af-41eb-8ca0-783476ccde9e"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "suburbtown",
+                "value": "@outputs('Get_a_Primary_Address1')?['body/hs_suburbs']"
+              }
+            },
+            "PostCode1": {
+              "runAfter": {
+                "Suburb1": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8b1a6590-c31f-4df5-9dbb-6983e46c2630"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "postcode",
+                "value": "@outputs('Get_a_Primary_Address1')?['body/hs_postcode']"
+              }
+            }
+          },
+          "runAfter": {
+            "Get_a_Person_details": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Check_Primary_Address2": {
+                "actions": {
+                  "Get_a_Primary_Address2": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "18bf5c6e-9cbd-4fe7-8102-916a81ad8be6"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "hs_linkedaddresses",
+                        "recordId": "@outputs('Get_a_Person_details')?['body/_hs_primarylinkedaddress2_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "StreetAddress2": {
+                    "runAfter": {
+                      "Get_a_Primary_Address2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "200e9d0f-2a94-4832-bb01-5d256042a5e5"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "streetaddress",
+                      "value": "@outputs('Get_a_Primary_Address2')?['body/hs_street']"
+                    }
+                  },
+                  "Suburb2": {
+                    "runAfter": {
+                      "StreetAddress2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "f0461857-bd8c-4375-a188-b90e7f1236a6"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "suburbtown",
+                      "value": "@outputs('Get_a_Primary_Address2')?['body/hs_suburbs']"
+                    }
+                  },
+                  "PostCode2": {
+                    "runAfter": {
+                      "Suburb2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "37e359bb-fcb7-4f3e-b4a1-dd34650f33b2"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "postcode",
+                      "value": "@outputs('Get_a_Primary_Address2')?['body/hs_postcode']"
+                    }
+                  }
+                },
+                "runAfter": {},
+                "expression": {
+                  "not": {
+                    "equals": [
+                      "@outputs('Get_a_Person_details')?['body/_hs_primarylinkedaddress2_value']",
+                      "@null"
+                    ]
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "9ba3ea77-9a69-4ae8-adcd-b24bd9e06ba4"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@outputs('Get_a_Person_details')?['body/_hs_primarylinkedaddress_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "9563feed-ed2c-458b-82b6-a7f73120bbb4"
+          },
+          "type": "If"
+        },
+        "Check_Link_to_Involved_Person_": {
+          "actions": {
+            "Get_an_old_Linked_Involved_Person": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "afabcc51-531c-4f1d-b458-aa761f58af35"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_involvedpersons",
+                  "recordId": "@triggerOutputs()?['body/_hs_involvedperson_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Update_an_old_Involved_Person": {
+              "runAfter": {
+                "Get_an_old_Linked_Involved_Person": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "765035b9-9ba8-4958-add6-cf9ff422c8ea"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_involvedpersons",
+                  "recordId": "@triggerOutputs()?['body/_hs_involvedperson_value']",
+                  "item/hs_islinkedtosubjectchild": false,
+                  "item/statecode": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_a_new_Involved_Person_for_the_Associated_Person": {
+              "runAfter": {
+                "Update_an_old_Involved_Person": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ef5d1113-3892-416d-80c1-c92890bd3823"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_involvedpersons",
+                  "item/hs_InvolvementRole@odata.bind": "@if(empty(outputs('Get_an_old_Linked_Involved_Person')?['body/_hs_involvementrole_value']),null,concat('hs_involvementroles(', outputs('Get_an_old_Linked_Involved_Person')?['body/_hs_involvementrole_value'], ')'))",
+                  "item/hs_comments": "@outputs('Get_an_old_Linked_Involved_Person')?['body/hs_comments']",
+                  "item/hs_enddate": "@outputs('Get_an_old_Linked_Involved_Person')?['body/hs_enddate']",
+                  "item/hs_startdate": "@outputs('Get_an_old_Linked_Involved_Person')?['body/hs_startdate']",
+                  "item/hs_islinkedtosubjectchild": true,
+                  "item/hs_relatedparty_contact@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_subjectchild_value']),null,concat('contacts(', triggerOutputs()?['body/_hs_subjectchild_value'], ')'))",
+                  "item/hs_relatedcase_Incident_incident@odata.bind": "@if(empty(outputs('Get_an_old_Linked_Involved_Person')?['body/_hs_relatedcase_value']),null,concat('incidents(', outputs('Get_an_old_Linked_Involved_Person')?['body/_hs_relatedcase_value'], ')'))",
+                  "item/hs_relevantpartytype": 717710000,
+                  "item/statuscode": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "InvolvedPseron_ID": {
+              "runAfter": {
+                "Create_a_new_Involved_Person_for_the_Associated_Person": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "e1b076ee-0d96-4100-a303-61287d70a38a"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Involved Person ID",
+                "value": "@outputs('Create_a_new_Involved_Person_for_the_Associated_Person')?['body/_hs_relationshipid_value']"
+              }
+            }
+          },
+          "runAfter": {
+            "Check_Primary_Address1": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Retrieve_Subject_Child_Role": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "78698728-fd3d-4ee6-a1bd-4ef7478d3bc3"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "ListRecords",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "hs_involvementroles",
+                    "$select": "hs_name,hs_involvementroleid",
+                    "$filter": "hs_name eq 'Subject Child/Young Person'"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Check_Subject_Child_Role": {
+                "actions": {
+                  "Create_a_new_Involved_Person": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "0c7e9752-bfc3-4b3e-b9d5-38b5f0b1320e"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "CreateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "hs_involvedpersons",
+                        "item/hs_InvolvementRole@odata.bind": "hs_involvementroles(@{first(outputs('Retrieve_Subject_Child_Role')?['body/value'])?['hs_involvementroleid']})",
+                        "item/hs_islinkedtosubjectchild": true,
+                        "item/hs_relatedparty_contact@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_subjectchild_value']), null, concat('contacts(', triggerOutputs()?['body/_hs_subjectchild_value'], ')'))",
+                        "item/hs_relatedcase_Incident_incident@odata.bind": "@if(empty(triggerOutputs()?['body/_parentcaseid_value']), null, concat('incidents(', triggerOutputs()?['body/_parentcaseid_value'], ')'))"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Involved_PersonID": {
+                    "runAfter": {
+                      "Create_a_new_Involved_Person": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "8fd47803-007d-4a10-bd12-025f21a13c7b"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "Involved Person ID",
+                      "value": "@outputs('Create_a_new_Involved_Person')?['body/_hs_relationshipid_value']"
+                    }
+                  }
+                },
+                "runAfter": {
+                  "Retrieve_Subject_Child_Role": [
+                    "Succeeded"
+                  ]
+                },
+                "expression": {
+                  "not": {
+                    "equals": [
+                      "@first(outputs('Retrieve_Subject_Child_Role')?['body/value'])?['hs_involvementroleid']",
+                      "@null"
+                    ]
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "bf8880ef-76af-43fc-9cec-c27e5a12c16f"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_involvedperson_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "d0f0395e-a705-45e4-979f-3fc930386499"
+          },
+          "type": "If"
+        },
+        "Update_a_Subject_Child_Case": {
+          "runAfter": {
+            "Check_Link_to_Involved_Person_": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4efb3a63-30f5-4ff0-828b-6f4427619661"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "incidents",
+              "recordId": "@triggerOutputs()?['body/incidentid']",
+              "item/hs_estimatedage": "@outputs('Get_a_Person_details')?['body/hs_estimatedage']",
+              "item/hs_DateofBirthConfidence@odata.bind": "@if(empty(outputs('Get_a_Person_details')?['body/_hs_birthdateconfidence_value']), null, concat('hs_dateofbirthconfidences(', outputs('Get_a_Person_details')?['body/_hs_birthdateconfidence_value'], ')'))",
+              "item/hs_IndigenousStatus@odata.bind": "@if(empty(outputs('Get_a_Person_details')?['body/_hs_indigenousstatus_value']), null, concat('hs_indigenousstatusreferences(', outputs('Get_a_Person_details')?['body/_hs_indigenousstatus_value'], ')'))",
+              "item/hs_involvedperson@odata.bind": "@if(empty(variables('Involved Person ID')), null, concat('hs_involvedpersons(', variables('Involved Person ID'), ')'))",
+              "item/hs_postcodetext": "@variables('postcode')",
+              "item/hs_PrimaryLanguage@odata.bind": "@if(empty(outputs('Get_a_Person_details')?['body/_hs_primarylanguage_value']), null, concat('hs_languagereferences(', outputs('Get_a_Person_details')?['body/_hs_primarylanguage_value'], ')'))",
+              "item/hs_SchoolorChildCareCentre@odata.bind": "@if(empty(outputs('Get_a_Person_details')?['body/_hs_currenteducationcentre_value']), null, concat('accounts(', outputs('Get_a_Person_details')?['body/_hs_currenteducationcentre_value'], ')'))",
+              "item/hs_GenderReference@odata.bind": "@if(empty(outputs('Get_a_Person_details')?['body/_hs_sexref_value']), null, concat('hs_genderreferences(', outputs('Get_a_Person_details')?['body/_hs_sexref_value'], ')'))",
+              "item/hs_streetaddress": "@variables('streetaddress')",
+              "item/hs_childfirstname": "@outputs('Get_a_Person_details')?['body/firstname']",
+              "item/hs_subjectfullname": "@concat(outputs('Get_a_Person_details')?['body/firstname'], outputs('Get_a_Person_details')?['body/lastname'])",
+              "item/hs_childsurname": "@outputs('Get_a_Person_details')?['body/lastname']",
+              "item/hs_suburbtown": "@variables('suburbtown')"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

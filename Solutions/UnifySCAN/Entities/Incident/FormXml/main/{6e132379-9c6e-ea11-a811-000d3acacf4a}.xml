@@ -140,6 +140,12 @@
                     </row>
                     <row>
                       <cell showlabel="false" locklevel="0" id="{29cea10b-2412-4f21-b860-fb5e66723d86}" ordinalvalue="10020" solutionaction="Modified" />
+                      <cell id="{f14d6e92-7f9d-4bf2-89ba-79f864cb1cc2}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10020" solutionaction="Added">
+                        <labels>
+                          <label description="Involved Person" languagecode="1033" />
+                        </labels>
+                        <control id="hs_involvedperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_involvedperson" disabled="false" />
+                      </cell>
                     </row>
                   </rows>
                 </section>
@@ -158,7 +164,40 @@
                     </row>
                   </rows>
                 </section>
-                <section name="Involved_People" id="5ded5f21-de15-4412-9f7f-003d27648b25" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{6268ab26-5020-4575-8e6c-9fd25c167375}" ordinalvalue="3" solutionaction="Added">
+                <section name="Subject_Person" id="68196f2d-d1f5-4ca0-b1a4-705ab308df9e" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="2" solutionaction="Added">
+                  <labels>
+                    <label description="SUBJECT PERSON" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{861f1e90-c399-4f31-9df8-70819d4febd0}" rowspan="4" colspan="1" auto="false" showlabel="false" ordinalvalue="10000">
+                        <labels>
+                          <label description="New SG control 1706161388627" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="subjectperson_subgrid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>20</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <TargetEntityType>contact</TargetEntityType>
+                            <ViewId>{00000000-0000-0000-00AA-000010001004}</ViewId>
+                            <ViewIds>{00000000-0000-0000-00AA-000010001004}</ViewIds>
+                            <RelationshipName>hs_incident_contact_subjectperson</RelationshipName>
+                            <VisualizationId>{E365462F-1DB9-46A8-928D-BEAB1A7A2375}</VisualizationId>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="Involved_People" id="5ded5f21-de15-4412-9f7f-003d27648b25" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{6268ab26-5020-4575-8e6c-9fd25c167375}" ordinalvalue="4" solutionaction="Added">
                   <labels>
                     <label description="INVOLVED PERSONS" languagecode="1033" />
                   </labels>
@@ -580,6 +619,7 @@
       </controlDescriptions>
       <formLibraries>
         <Library name="hs_scan.js" libraryUniqueId="{eeba9add-7780-124d-845c-11bb4871beae}" solutionaction="Added" />
+        <Library name="hs_/js/common/common.js" libraryUniqueId="{a4cb5d83-9683-eee0-3a03-741ea05e307b}" solutionaction="Added" />
       </formLibraries>
       <events>
         <event name="onload" application="true" active="true">
@@ -589,6 +629,7 @@
             <Handler functionName="Unify.SCAN.Case.TabAndSectionVisibility" libraryName="hs_scan.js" handlerUniqueId="{cd72bae6-cd89-4910-9278-d9dc27fd0de6}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Added" />
             <Handler functionName="Unify.SCAN.Case.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{89b93421-4b37-4be4-8894-39148eaae11f}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="4" solutionaction="Added" />
             <Handler functionName="Unify.SCAN.Incident.BPF.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{2a2cb86e-ea37-1985-a716-7ec417469b45}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="5" solutionaction="Added" />
+            <Handler functionName="loadUnifyWebResources" libraryName="hs_/js/common/common.js" handlerUniqueId="{0adbb0d4-5e68-3dc0-12d0-7e7d1567b33d}" enabled="true" parameters="&quot;hs_/js/common/xrmDataService.js&quot;" passExecutionContext="true" ordinalvalue="6" solutionaction="Added" />
           </Handlers>
         </event>
         <event name="onchange" application="false" active="false" attribute="header_statuscode" solutionaction="Removed" />
