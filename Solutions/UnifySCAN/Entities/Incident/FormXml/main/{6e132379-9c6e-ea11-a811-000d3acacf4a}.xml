@@ -197,40 +197,6 @@
                     <row />
                   </rows>
                 </section>
-                <section name="Involved_People" id="5ded5f21-de15-4412-9f7f-003d27648b25" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{6268ab26-5020-4575-8e6c-9fd25c167375}" ordinalvalue="4" solutionaction="Added">
-                  <labels>
-                    <label description="INVOLVED PERSONS" languagecode="1033" />
-                  </labels>
-                  <rows>
-                    <row>
-                      <cell locklevel="0" id="{7e3df6b7-a8ee-4757-bf52-8adf2de6fd79}" rowspan="4" colspan="1" auto="false" ordinalvalue="10000">
-                        <labels>
-                          <label description="Involved Persons" languagecode="1033" />
-                        </labels>
-                        <control indicationOfSubgrid="true" id="Subgrid_1" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
-                          <parameters>
-                            <RecordsPerPage>4</RecordsPerPage>
-                            <AutoExpand>Fixed</AutoExpand>
-                            <EnableQuickFind>false</EnableQuickFind>
-                            <EnableViewPicker>true</EnableViewPicker>
-                            <EnableChartPicker>true</EnableChartPicker>
-                            <ChartGridMode>All</ChartGridMode>
-                            <TargetEntityType>hs_involvedperson</TargetEntityType>
-                            <ViewId>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C}</ViewId>
-                            <ViewIds>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C},{70B43E8F-AFBC-ED11-83FF-000D3A6AD3E8},{1A79C269-96F8-4C4B-A334-9D6541D5FEA5}</ViewIds>
-                            <RelationshipName>hs_hs_involvedperson_incident_hs_relatedcase</RelationshipName>
-                          </parameters>
-                        </control>
-                      </cell>
-                    </row>
-                    <row />
-                    <row />
-                    <row />
-                    <row />
-                    <row />
-                    <row />
-                  </rows>
-                </section>
                 <section name="Case_Stakeholders" id="0475ae7c-20da-46ba-92ca-3c2ffee64f57" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{1dbe04bf-658a-425c-bf43-3d12f0fce627}" ordinalvalue="4" solutionaction="Added">
                   <labels>
                     <label description="INVITED STAKEHOLDERS" languagecode="1033" />
@@ -271,6 +237,49 @@
                         </control>
                       </cell>
                     </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="Involved_People" id="5ded5f21-de15-4412-9f7f-003d27648b25" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{6268ab26-5020-4575-8e6c-9fd25c167375}" ordinalvalue="5" solutionaction="Added">
+                  <labels>
+                    <label description="INVOLVED PERSONS" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{a5e79247-a96a-4d06-b0bf-117658758a8a}" ordinalvalue="10000">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{7e3df6b7-a8ee-4757-bf52-8adf2de6fd79}" rowspan="4" colspan="1" auto="false" ordinalvalue="10001">
+                        <labels>
+                          <label description="Involved Persons" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_1" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>true</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <TargetEntityType>hs_involvedperson</TargetEntityType>
+                            <ViewId>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C}</ViewId>
+                            <ViewIds>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C},{70B43E8F-AFBC-ED11-83FF-000D3A6AD3E8},{1A79C269-96F8-4C4B-A334-9D6541D5FEA5}</ViewIds>
+                            <RelationshipName>hs_hs_involvedperson_incident_hs_relatedcase</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
                   </rows>
                 </section>
                 <section name="Case_Items" id="7a5485c0-5bff-470c-a3f0-612ebf0360cc" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ace36d0f-7642-4b3a-8fdd-7761ea4f2931}" ordinalvalue="5" solutionaction="Added">
