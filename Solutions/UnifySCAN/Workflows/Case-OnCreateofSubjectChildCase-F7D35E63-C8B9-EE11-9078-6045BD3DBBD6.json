@@ -67,202 +67,9 @@
                 "authentication": "@parameters('$authentication')"
               }
             },
-            "Get_a_Person_details": {
-              "runAfter": {
-                "Get_a_Parent_Case_details": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "d9900efb-a005-4e6e-8f31-990c886776c3"
-              },
-              "type": "OpenApiConnection",
-              "inputs": {
-                "host": {
-                  "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "GetItem",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                },
-                "parameters": {
-                  "entityName": "contacts",
-                  "recordId": "@triggerOutputs()?['body/_hs_relatedparty_value']"
-                },
-                "authentication": "@parameters('$authentication')"
-              }
-            },
-            "Check_Primary_Address1": {
-              "actions": {
-                "Get_a_Primary_Address1": {
-                  "runAfter": {},
-                  "metadata": {
-                    "operationMetadataId": "086aa5fd-3da2-47eb-8b01-a023ef56f26e"
-                  },
-                  "type": "OpenApiConnection",
-                  "inputs": {
-                    "host": {
-                      "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "GetItem",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                    },
-                    "parameters": {
-                      "entityName": "hs_linkedaddresses",
-                      "recordId": "@outputs('Get_a_Person_details')?['body/_hs_primarylinkedaddress_value']"
-                    },
-                    "authentication": "@parameters('$authentication')"
-                  }
-                },
-                "StreetAddress1": {
-                  "runAfter": {
-                    "Get_a_Primary_Address1": [
-                      "Succeeded"
-                    ]
-                  },
-                  "metadata": {
-                    "operationMetadataId": "d4026765-c519-4d9b-a986-bb05f25ac48f"
-                  },
-                  "type": "SetVariable",
-                  "inputs": {
-                    "name": "streetaddress",
-                    "value": "@outputs('Get_a_Primary_Address1')?['body/hs_street']"
-                  }
-                },
-                "Suburb1": {
-                  "runAfter": {
-                    "StreetAddress1": [
-                      "Succeeded"
-                    ]
-                  },
-                  "metadata": {
-                    "operationMetadataId": "2e2388e3-e2af-41eb-8ca0-783476ccde9e"
-                  },
-                  "type": "SetVariable",
-                  "inputs": {
-                    "name": "suburbtown",
-                    "value": "@outputs('Get_a_Primary_Address1')?['body/hs_suburbs']"
-                  }
-                },
-                "PostCode1": {
-                  "runAfter": {
-                    "Suburb1": [
-                      "Succeeded"
-                    ]
-                  },
-                  "metadata": {
-                    "operationMetadataId": "8b1a6590-c31f-4df5-9dbb-6983e46c2630"
-                  },
-                  "type": "SetVariable",
-                  "inputs": {
-                    "name": "postcode",
-                    "value": "@outputs('Get_a_Primary_Address1')?['body/hs_postcode']"
-                  }
-                }
-              },
-              "runAfter": {
-                "Get_a_Person_details": [
-                  "Succeeded"
-                ]
-              },
-              "else": {
-                "actions": {
-                  "Check_Primary_Address2": {
-                    "actions": {
-                      "Get_a_Primary_Address2": {
-                        "runAfter": {},
-                        "metadata": {
-                          "operationMetadataId": "18bf5c6e-9cbd-4fe7-8102-916a81ad8be6"
-                        },
-                        "type": "OpenApiConnection",
-                        "inputs": {
-                          "host": {
-                            "connectionName": "shared_commondataserviceforapps",
-                            "operationId": "GetItem",
-                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                          },
-                          "parameters": {
-                            "entityName": "hs_linkedaddresses",
-                            "recordId": "@outputs('Get_a_Person_details')?['body/_hs_primarylinkedaddress2_value']"
-                          },
-                          "authentication": "@parameters('$authentication')"
-                        }
-                      },
-                      "StreetAddress2": {
-                        "runAfter": {
-                          "Get_a_Primary_Address2": [
-                            "Succeeded"
-                          ]
-                        },
-                        "metadata": {
-                          "operationMetadataId": "200e9d0f-2a94-4832-bb01-5d256042a5e5"
-                        },
-                        "type": "SetVariable",
-                        "inputs": {
-                          "name": "streetaddress",
-                          "value": "@outputs('Get_a_Primary_Address2')?['body/hs_street']"
-                        }
-                      },
-                      "Suburb2": {
-                        "runAfter": {
-                          "StreetAddress2": [
-                            "Succeeded"
-                          ]
-                        },
-                        "metadata": {
-                          "operationMetadataId": "f0461857-bd8c-4375-a188-b90e7f1236a6"
-                        },
-                        "type": "SetVariable",
-                        "inputs": {
-                          "name": "suburbtown",
-                          "value": "@outputs('Get_a_Primary_Address2')?['body/hs_suburbs']"
-                        }
-                      },
-                      "PostCode2": {
-                        "runAfter": {
-                          "Suburb2": [
-                            "Succeeded"
-                          ]
-                        },
-                        "metadata": {
-                          "operationMetadataId": "37e359bb-fcb7-4f3e-b4a1-dd34650f33b2"
-                        },
-                        "type": "SetVariable",
-                        "inputs": {
-                          "name": "postcode",
-                          "value": "@outputs('Get_a_Primary_Address2')?['body/hs_postcode']"
-                        }
-                      }
-                    },
-                    "runAfter": {},
-                    "expression": {
-                      "not": {
-                        "equals": [
-                          "@outputs('Get_a_Person_details')?['body/_hs_primarylinkedaddress2_value']",
-                          "@null"
-                        ]
-                      }
-                    },
-                    "metadata": {
-                      "operationMetadataId": "9ba3ea77-9a69-4ae8-adcd-b24bd9e06ba4"
-                    },
-                    "type": "If"
-                  }
-                }
-              },
-              "expression": {
-                "not": {
-                  "equals": [
-                    "@outputs('Get_a_Person_details')?['body/_hs_primarylinkedaddress_value']",
-                    "@null"
-                  ]
-                }
-              },
-              "metadata": {
-                "operationMetadataId": "9563feed-ed2c-458b-82b6-a7f73120bbb4"
-              },
-              "type": "If"
-            },
             "Create_Subject_Child_Case": {
               "runAfter": {
-                "Check_Primary_Address1": [
+                "Run_a_Child_Flow": [
                   "Succeeded"
                 ]
               },
@@ -284,27 +91,26 @@
                   "item/title": "@concat(outputs('Get_a_Parent_Case_details')?['body/firstname'],outputs('Get_a_Parent_Case_details')?['body/lastname'],'- Subject Child -',outputs('Get_a_Parent_Case_details')?['body/ticketnumber'])",
                   "item/customerid_account@odata.bind": "@if(empty(outputs('Get_a_Parent_Case_details')?['body/_hs_referringagency_value']),null,concat('accounts(', outputs('Get_a_Parent_Case_details')?['body/_hs_referringagency_value'], ')'))",
                   "item/parentcaseid@odata.bind": "@if(empty(outputs('Get_a_Parent_Case_details')?['body/incidentid']),'',concat('incidents(', outputs('Get_a_Parent_Case_details')?['body/incidentid'], ')'))",
-                  "item/hs_estimatedage": "@outputs('Get_a_Person_details')?['body/hs_estimatedage']",
+                  "item/hs_estimatedage": "@body('Run_a_Child_Flow')?['age']",
                   "item/hs_casescope": 717710001,
-                  "item/hs_birthdate": "@outputs('Get_a_Person_details')?['body/hs_birthdate']",
-                  "item/hs_DateofBirthConfidence@odata.bind": "@if(empty(outputs('Get_a_Person_details')?['body/_hs_birthdateconfidence_value']),null,concat('hs_dateofbirthconfidences(', outputs('Get_a_Person_details')?['body/_hs_birthdateconfidence_value'], ')'))",
-                  "item/hs_Ethnicity@odata.bind": "@if(empty(outputs('Get_a_Person_details')?['body/_hs_ethnicity_value']),null,concat('hs_ethnicityreferences(', outputs('Get_a_Person_details')?['body/_hs_ethnicity_value'], ')'))",
+                  "item/hs_birthdate": "@body('Run_a_Child_Flow')?['dateofbirth']",
+                  "item/hs_DateofBirthConfidence@odata.bind": "@body('Run_a_Child_Flow')?['dateofbirthconfidence']",
+                  "item/hs_ethnicitytext": "@body('Run_a_Child_Flow')?['ethnicity']",
                   "item/hs_ExistingReferral@odata.bind": "@if(empty(outputs('Get_a_Parent_Case_details')?['body/incidentid']),null,concat('incidents(', outputs('Get_a_Parent_Case_details')?['body/incidentid'], ')'))",
-                  "item/hs_IndigenousStatus@odata.bind": "@if(empty(outputs('Get_a_Person_details')?['body/_hs_indigenousstatus_value']),null,concat('hs_indigenousstatusreferences(', outputs('Get_a_Person_details')?['body/_hs_indigenousstatus_value'], ')'))",
+                  "item/hs_IndigenousStatus@odata.bind": "@body('Run_a_Child_Flow')?['indigenousstatus']",
                   "item/hs_involvedperson@odata.bind": "@if(empty(triggerOutputs()?['body/hs_involvedpersonid']),null,concat('hs_involvedpersons(', triggerOutputs()?['body/hs_involvedpersonid'], ')'))",
-                  "item/hs_personid": "@outputs('Get_a_Person_details')?['body/hs_personid']",
-                  "item/hs_postcodetext": "@variables('postcode')",
-                  "item/hs_PrimaryLanguage@odata.bind": "@if(empty(outputs('Get_a_Person_details')?['body/_hs_primarylanguage_value']),null,concat('hs_languagereferences(', outputs('Get_a_Person_details')?['body/_hs_primarylanguage_value'], ')'))",
+                  "item/hs_personid": "@body('Run_a_Child_Flow')?['personid']",
+                  "item/hs_postcodetext": "@body('Run_a_Child_Flow')?['postcode']",
+                  "item/hs_PrimaryLanguage@odata.bind": "@body('Run_a_Child_Flow')?['primarylanguage']",
                   "item/routecase": false,
-                  "item/hs_SchoolorChildCareCentre@odata.bind": "@if(empty(outputs('Get_a_Person_details')?['body/_hs_currenteducationcentre_value']),null,concat('accounts(', outputs('Get_a_Person_details')?['body/_hs_currenteducationcentre_value'], ')'))",
-                  "item/hs_GenderReference@odata.bind": "@if(empty(outputs('Get_a_Person_details')?['body/_hs_sexref_value']),null,concat('hs_genderreferences(', outputs('Get_a_Person_details')?['body/_hs_sexref_value'], ')'))",
-                  "item/hs_streetaddress": "@variables('streetaddress')",
+                  "item/hs_GenderReference@odata.bind": "@body('Run_a_Child_Flow')?['sex']",
+                  "item/hs_streetaddress": "@body('Run_a_Child_Flow')?['streetaddress']",
                   "item/hs_subjectchildexists": false,
-                  "item/hs_childfirstname": "@outputs('Get_a_Person_details')?['body/firstname']",
-                  "item/hs_subjectfullname": "@concat(outputs('Get_a_Person_details')?['body/firstname'],outputs('Get_a_Person_details')?['body/lastname'])",
-                  "item/hs_SubjectChild@odata.bind": "@if(empty(outputs('Get_a_Person_details')?['body/contactid']),'',concat('contacts(', outputs('Get_a_Person_details')?['body/contactid'], ')'))",
-                  "item/hs_childsurname": "@outputs('Get_a_Person_details')?['body/lastname']",
-                  "item/hs_suburbtown": "@variables('suburbtown')"
+                  "item/hs_childfirstname": "@body('Run_a_Child_Flow')?['firstname']",
+                  "item/hs_subjectfullname": "@body('Run_a_Child_Flow')?['subjectchildfullname']",
+                  "item/hs_SubjectChild@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_relatedparty_value']),'',concat('contacts(', triggerOutputs()?['body/_hs_relatedparty_value'], ')'))",
+                  "item/hs_childsurname": "@body('Run_a_Child_Flow')?['lastname']",
+                  "item/hs_suburbtown": "@body('Run_a_Child_Flow')?['suburb']"
                 },
                 "authentication": "@parameters('$authentication')"
               }
@@ -332,10 +138,29 @@
                 },
                 "authentication": "@parameters('$authentication')"
               }
+            },
+            "Run_a_Child_Flow": {
+              "runAfter": {
+                "Get_a_Parent_Case_details": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "5f2793d1-8c50-4c3f-ac79-5b7b39be343a"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "aac84c0c-0dcb-ee11-9079-6045bd3dbbd6"
+                },
+                "body": {
+                  "text": "@triggerOutputs()?['body/_hs_relatedparty_value']"
+                }
+              }
             }
           },
           "runAfter": {
-            "PostCode": [
+            "Get_Involved_Person_Role_Name": [
               "Succeeded"
             ]
           },
@@ -391,66 +216,6 @@
               "recordId": "@triggerOutputs()?['body/_hs_involvementrole_value']"
             },
             "authentication": "@parameters('$authentication')"
-          }
-        },
-        "StreetAddress": {
-          "runAfter": {
-            "Get_Involved_Person_Role_Name": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "5f3ee473-f1bd-4712-ab25-e430d875727a"
-          },
-          "type": "InitializeVariable",
-          "inputs": {
-            "variables": [
-              {
-                "name": "streetaddress",
-                "type": "string",
-                "value": "@{null}"
-              }
-            ]
-          }
-        },
-        "SuburbTown": {
-          "runAfter": {
-            "StreetAddress": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "c3444d26-f305-423b-84c8-a8d57231c2c0"
-          },
-          "type": "InitializeVariable",
-          "inputs": {
-            "variables": [
-              {
-                "name": "suburbtown",
-                "type": "string",
-                "value": "@{null}"
-              }
-            ]
-          }
-        },
-        "PostCode": {
-          "runAfter": {
-            "SuburbTown": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "5446d047-251a-4c96-8240-434746a91400"
-          },
-          "type": "InitializeVariable",
-          "inputs": {
-            "variables": [
-              {
-                "name": "postcode",
-                "type": "string",
-                "value": "@{null}"
-              }
-            ]
           }
         }
       },

@@ -141,6 +141,22 @@
                     <row>
                       <cell showlabel="false" locklevel="0" id="{29cea10b-2412-4f21-b860-fb5e66723d86}" ordinalvalue="10020" solutionaction="Modified" />
                       <cell id="{f14d6e92-7f9d-4bf2-89ba-79f864cb1cc2}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10020" solutionaction="Added">
+                    <row>
+                      <cell id="{8903f923-31fc-48e1-ba44-88c5f7906ce7}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003" solutionaction="Added">
+                        <labels>
+                          <label description="Subject Child Full Name" languagecode="1033" />
+                        </labels>
+                        <control id="hs_subjectfullname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_subjectfullname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{341abb53-5bcc-40c6-a899-bfc9847885e1}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10019" solutionaction="Added">
+                        <labels>
+                          <label description="Ethnicity" languagecode="1033" />
+                        </labels>
+                        <control id="hs_ethnicitytext" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_ethnicitytext" disabled="false" />
+                      </cell>
+                    </row>
                         <labels>
                           <label description="Involved Person" languagecode="1033" />
                         </labels>
@@ -622,6 +638,62 @@
               <sampleProperty>hs_attachmentsgrid</sampleProperty>
               <incidentid type="SingleLine.Text">incidentid</incidentid>
               <msinternal.isvisibleinmocaonly static="true">true</msinternal.isvisibleinmocaonly>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{7babbbc6-9f34-4aa6-a7b7-a8f60f3afe68}" solutionaction="Added">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
+            <parameters />
+          </customControl>
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="1">
+            <parameters />
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{00000000-0000-0000-00aa-000010001004}</ViewId>
+                <TargetEntityType>contact</TargetEntityType>
+                <IsUserView>false</IsUserView>
+                <EnableViewPicker>false</EnableViewPicker>
+                <RelationshipName>hs_incident_contact_subjectperson</RelationshipName>
+                <FilteredViewIds>{00000000-0000-0000-00AA-000010001004}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy type="Enum" static="true">yes</EnableGroupBy>
+              <EnableEditing type="Enum" static="true">yes</EnableEditing>
+              <ReflowBehavior type="Enum" static="true">GridOnly</ReflowBehavior>
+              <ListLayoutDirection type="Enum" static="true">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse type="Enum" static="true">false</EnableSubGridAutoCollapse>
+              <EnableFiltering type="Enum" static="true">yes</EnableFiltering>
+              <HideNestedGridColumnHeader type="Enum" static="true">no</HideNestedGridColumnHeader>
+              <EnableJumpBar type="Enum" static="true">no</EnableJumpBar>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{386fc587-c9a8-4b36-8107-10da2f82e214}" solutionaction="Added">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="1">
+            <parameters />
+          </customControl>
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
+            <parameters />
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{0b6db335-5ded-4156-a5ea-dacf87b3d65c}</ViewId>
+                <TargetEntityType>hs_involvedperson</TargetEntityType>
+                <IsUserView>false</IsUserView>
+                <EnableViewPicker>false</EnableViewPicker>
+                <RelationshipName>hs_hs_involvedperson_incident_hs_relatedcase</RelationshipName>
+                <FilteredViewIds>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C},{70B43E8F-AFBC-ED11-83FF-000D3A6AD3E8},{1A79C269-96F8-4C4B-A334-9D6541D5FEA5}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy type="Enum" static="true">yes</EnableGroupBy>
+              <EnableEditing type="Enum" static="true">yes</EnableEditing>
+              <ReflowBehavior type="Enum" static="true">GridOnly</ReflowBehavior>
+              <ListLayoutDirection type="Enum" static="true">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse type="Enum" static="true">false</EnableSubGridAutoCollapse>
+              <EnableFiltering type="Enum" static="true">yes</EnableFiltering>
+              <HideNestedGridColumnHeader type="Enum" static="true">no</HideNestedGridColumnHeader>
+              <EnableJumpBar type="Enum" static="true">no</EnableJumpBar>
             </parameters>
           </customControl>
         </controlDescription>
