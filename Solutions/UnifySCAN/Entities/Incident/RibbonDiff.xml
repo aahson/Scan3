@@ -25,7 +25,6 @@
     </CustomAction>
     <HideCustomAction HideActionId="hs.Mscrm.SubGrid.incident.AddExistingAssoc.Hide" Location="Mscrm.SubGrid.incident.AddExistingAssoc" />
     <HideCustomAction HideActionId="hs.Mscrm.SubGrid.incident.AddExistingStandard.Hide" Location="Mscrm.SubGrid.incident.AddExistingStandard" />
-    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.incident.AddNewStandard.Hide" Location="Mscrm.SubGrid.incident.AddNewStandard" />
     <CustomAction Id="hs.Mscrm.SubGrid.incident.NewRecord.CustomAction" Location="Mscrm.SubGrid.incident.MainTab.Management.Controls._children" Sequence="10">
       <CommandUIDefinition>
         <Button Command="Mscrm.NewRecordFromGrid" Id="Mscrm.SubGrid.incident.NewRecord" Image32by32="/_imgs/ribbon/newrecord32.png" Image16by16="/_imgs/ribbon/New_16.png" LabelText="$Resources(EntityDisplayName):Ribbon.SubGrid.MainTab.New" Sequence="10" TemplateAlias="o1" ToolTipTitle="$Resources(EntityDisplayName):Ribbon.SubGrid.MainTab.New" ToolTipDescription="$Resources(EntityDisplayName):Ribbon.Tooltip.New" ModernImage="New" />
@@ -43,6 +42,7 @@
       </EnableRules>
       <DisplayRules>
         <DisplayRule Id="hs.incident.IncidentIsActive.DisplayRule" />
+        <DisplayRule Id="hs.incident.DisplayRuleforSubjectChild.DisplayRule" />
       </DisplayRules>
       <Actions>
         <JavaScriptFunction FunctionName="Unify.SCAN.Incident.RibbonCommand.AddRelevantPeople" Library="$webresource:hs_scan.js">
@@ -69,7 +69,9 @@
       <EnableRules>
         <EnableRule Id="hs.incident.InvolvedPerson.EnableRule" />
       </EnableRules>
-      <DisplayRules />
+      <DisplayRules>
+        <DisplayRule Id="hs.incident.DisplayRuleforInvolvedPerson.DisplayRule" />
+      </DisplayRules>
       <Actions>
         <JavaScriptFunction FunctionName="Unify.SCAN.Incident.RibbonCommand.AddRelevantPeople" Library="$webresource:hs_scan.js">
           <CrmParameter Value="PrimaryControl" />
@@ -151,11 +153,17 @@
   <RuleDefinitions>
     <TabDisplayRules />
     <DisplayRules>
+      <DisplayRule Id="hs.incident.DisplayRuleforInvolvedPerson.DisplayRule">
+        <ValueRule Value="" InvertResult="true" />
+      </DisplayRule>
+      <DisplayRule Id="hs.incident.DisplayRuleforSubjectChild.DisplayRule">
+        <ValueRule Value="" InvertResult="true" />
+      </DisplayRule>
       <DisplayRule Id="hs.incident.IncidentIsActive.DisplayRule">
         <FormStateRule State="Existing" Default="true" />
       </DisplayRule>
       <DisplayRule Id="hs.incident.NewCase.DisplayRule">
-        <ValueRule Value="" Default="false" />
+        <ValueRule Value="" InvertResult="true" />
       </DisplayRule>
       <DisplayRule Id="Mscrm.AddExisting">
         <OrRule>
