@@ -25,12 +25,12 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{0aab6296-3594-4bab-a3dc-87692baaf35b}" showlabel="true" locklevel="0" labelid="{aa949991-e654-451c-a480-d506faea3f25}" ordinalvalue="10012" solutionaction="Modified">
+                      <cell id="{0aab6296-3594-4bab-a3dc-87692baaf35b}" showlabel="true" locklevel="0" labelid="{aa949991-e654-451c-a480-d506faea3f25}" ordinalvalue="10014" solutionaction="Modified">
                         <control id="header_statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="true" uniqueid="{a53d8243-d435-b251-1792-29e0066e50d6}" solutionaction="Modified" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{09f1d37e-21ae-4219-8839-104da389ad94}" showlabel="true" locklevel="0" labelid="{ccb8fe89-e125-4e35-afa2-d3bc4773657f}" ordinalvalue="10014" solutionaction="Modified">
+                      <cell id="{09f1d37e-21ae-4219-8839-104da389ad94}" showlabel="true" locklevel="0" labelid="{ccb8fe89-e125-4e35-afa2-d3bc4773657f}" ordinalvalue="10016" solutionaction="Modified">
                         <control id="hs_statusdetails" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_statusdetails" disabled="true" uniqueid="{28a9e33e-03de-5548-663e-d6e81a5d3456}" solutionaction="Modified">
                           <parameters solutionaction="Added">
                             <AutoResolve>true</AutoResolve>
@@ -44,13 +44,13 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{7d0cf70c-1c17-41d3-baf4-171364e5286b}" showlabel="true" locklevel="0" labelid="{37395063-294a-4621-86c6-378e9bd384b3}" colspan="1" rowspan="1" ordinalvalue="10008" solutionaction="Modified" />
+                      <cell id="{7d0cf70c-1c17-41d3-baf4-171364e5286b}" showlabel="true" locklevel="0" labelid="{37395063-294a-4621-86c6-378e9bd384b3}" colspan="1" rowspan="1" ordinalvalue="10010" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{dd47fa81-ea87-46c1-abbe-e81276bfe79c}" showlabel="true" locklevel="0" ordinalvalue="10016" solutionaction="Modified" />
+                      <cell id="{dd47fa81-ea87-46c1-abbe-e81276bfe79c}" showlabel="true" locklevel="0" ordinalvalue="10018" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{8d9f4a1e-a8ed-45a0-a026-c468b69fb510}" showlabel="true" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10010" solutionaction="Modified" />
+                      <cell id="{8d9f4a1e-a8ed-45a0-a026-c468b69fb510}" showlabel="true" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10012" solutionaction="Modified" />
                     </row>
                     <row>
                       <cell id="{2dc26b94-9e02-4301-9515-15b85ffc9add}" showlabel="true" locklevel="0" labelid="{137c0bf5-3899-4f3b-8c26-7280cd3f3622}" ordinalvalue="20001" solutionaction="Modified">
@@ -106,7 +106,14 @@
                       </cell>
                     </row>
                     <row>
-                      <cell locklevel="0" id="{9375121c-5f14-47b3-8099-23621b60dc29}" ordinalvalue="20017" solutionaction="Added">
+                      <cell locklevel="0" id="{9375121c-5f14-47b3-8099-23621b60dc29}" showlabel="false" ordinalvalue="20017" solutionaction="Added">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{cc89eb01-a512-448f-b11a-ddfe9aa302a3}" showlabel="false" ordinalvalue="20019" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -114,7 +121,7 @@
                     </row>
                   </rows>
                 </section>
-                <section name="Subject_Children" id="4337d8b3-95e9-4887-8d3e-83676e6ab51b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{bd935345-d04c-4881-9dab-b772e5479d78}" ordinalvalue="2" solutionaction="Modified">
+                <section name="Subject_Children" id="4337d8b3-95e9-4887-8d3e-83676e6ab51b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{bd935345-d04c-4881-9dab-b772e5479d78}" ordinalvalue="3" solutionaction="Modified">
                   <rows>
                     <row>
                       <cell id="{11180d27-f760-4fe4-bd0c-c78df053a049}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10000" solutionaction="Modified" />
@@ -130,17 +137,68 @@
                     </row>
                   </rows>
                 </section>
-                <section name="Subject_Details" id="1f807be1-6ccf-4d64-9a47-76144257f527" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="6" solutionaction="Modified">
+                <section name="Subject_Details" id="1f807be1-6ccf-4d64-9a47-76144257f527" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="7" solutionaction="Modified">
                   <rows>
                     <row>
                       <cell id="{dd425884-8c74-4c68-9a16-2ecc5be55238}" showlabel="true" locklevel="1" ordinalvalue="10000" solutionaction="Modified" />
                     </row>
                     <row>
+                      <cell id="{d5d1371f-94dc-46ef-8476-e1ecca85271c}" showlabel="true" locklevel="0" ordinalvalue="10004" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{82dfaf49-2ee8-4a17-93d8-af486fa6fe8a}" showlabel="true" locklevel="0" ordinalvalue="10005" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{d2a24827-157e-4520-859d-80fc6c5f6d43}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10006" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{85bc2458-ffa1-42a7-bc0d-9c1960e2e49a}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{99d27ebb-8109-c24a-64a1-76a69d3b6831}" showlabel="true" locklevel="0" ordinalvalue="10008" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{138036b6-ee7c-4d26-9826-5861d3570b5f}" showlabel="true" locklevel="0" ordinalvalue="10009" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{9fc9a451-f665-4425-a2a1-20bc9331c640}" showlabel="true" locklevel="0" ordinalvalue="10010" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{8befb1d1-ae14-45c1-84b0-a842867194cf}" showlabel="true" locklevel="0" ordinalvalue="10011" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{7075e5f0-83ed-42f2-9960-8a535aad67cd}" showlabel="true" locklevel="0" ordinalvalue="10012" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{2465b878-c3aa-487e-a835-6cfbaab15f86}" showlabel="true" locklevel="0" ordinalvalue="10013" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{9b8cdb77-0b51-2189-20b8-dac242147b5a}" showlabel="true" locklevel="0" ordinalvalue="10014" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{da8a799d-469c-49e7-af1d-d0b6619206f0}" showlabel="true" locklevel="0" ordinalvalue="10015" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{3145a38e-fcc6-4720-be52-38bffe0ad1cd}" showlabel="true" locklevel="0" ordinalvalue="10016" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{193449f7-cee7-45bf-8b64-cd3bb9b52290}" showlabel="true" locklevel="0" ordinalvalue="10017" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{c66e4b95-0ba1-4c25-aa26-aaf71433d27e}" showlabel="true" locklevel="0" ordinalvalue="10018" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{4b08a729-67b3-447c-a2d3-77c6460d13c1}" showlabel="true" locklevel="0" ordinalvalue="10018" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{37042c57-0545-473f-a5e6-16439ef2329e}" showlabel="true" locklevel="0" ordinalvalue="10020" solutionaction="Modified" />
+                    </row>
+                    <row>
                       <cell id="{ac88c9d5-ed10-4df4-8d48-c4af1741b344}" showlabel="true" locklevel="0" ordinalvalue="10020" solutionaction="Removed" />
                     </row>
                     <row>
-                      <cell showlabel="false" locklevel="0" id="{29cea10b-2412-4f21-b860-fb5e66723d86}" ordinalvalue="10020" solutionaction="Modified" />
-                      <cell id="{f14d6e92-7f9d-4bf2-89ba-79f864cb1cc2}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10020" solutionaction="Added">
+                      <cell showlabel="false" locklevel="0" id="{29cea10b-2412-4f21-b860-fb5e66723d86}" ordinalvalue="10022" solutionaction="Modified" />
+                    </row>
                     <row>
                       <cell id="{8903f923-31fc-48e1-ba44-88c5f7906ce7}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003" solutionaction="Added">
                         <labels>
@@ -157,6 +215,8 @@
                         <control id="hs_ethnicitytext" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_ethnicitytext" disabled="false" />
                       </cell>
                     </row>
+                    <row>
+                      <cell id="{f14d6e92-7f9d-4bf2-89ba-79f864cb1cc2}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10021" solutionaction="Added">
                         <labels>
                           <label description="Involved Person" languagecode="1033" />
                         </labels>
@@ -185,13 +245,19 @@
                     <label description="SUBJECT PERSON" languagecode="1033" />
                   </labels>
                   <rows>
-                    <row />
                     <row>
-                      <cell locklevel="0" id="{861f1e90-c399-4f31-9df8-70819d4febd0}" rowspan="4" colspan="1" auto="false" showlabel="false" ordinalvalue="10000">
+                      <cell id="{4dd4fbac-e916-4386-bd82-297355a236c7}" showlabel="false" ordinalvalue="10000">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{861f1e90-c399-4f31-9df8-70819d4febd0}" rowspan="4" colspan="1" auto="false" showlabel="false" ordinalvalue="10001">
                         <labels>
                           <label description="New SG control 1706161388627" languagecode="1033" />
                         </labels>
-                        <control indicationOfSubgrid="true" id="subjectperson_subgrid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                        <control indicationOfSubgrid="true" id="subjectperson_subgrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{7babbbc6-9f34-4aa6-a7b7-a8f60f3afe68}">
                           <parameters>
                             <RecordsPerPage>20</RecordsPerPage>
                             <AutoExpand>Fixed</AutoExpand>
@@ -219,23 +285,23 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{a5e79247-a96a-4d06-b0bf-117658758a8a}" ordinalvalue="10000">
+                      <cell id="{a5e79247-a96a-4d06-b0bf-117658758a8a}" showlabel="false" ordinalvalue="10000">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
                       </cell>
                     </row>
                     <row>
-                      <cell locklevel="0" id="{7e3df6b7-a8ee-4757-bf52-8adf2de6fd79}" rowspan="4" colspan="1" auto="false" ordinalvalue="10001">
+                      <cell locklevel="0" id="{7e3df6b7-a8ee-4757-bf52-8adf2de6fd79}" rowspan="4" colspan="1" auto="false" showlabel="false" ordinalvalue="10001">
                         <labels>
                           <label description="Involved Persons" languagecode="1033" />
                         </labels>
-                        <control indicationOfSubgrid="true" id="Subgrid_1" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                        <control indicationOfSubgrid="true" id="Subgrid_1" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{386fc587-c9a8-4b36-8107-10da2f82e214}">
                           <parameters>
-                            <RecordsPerPage>4</RecordsPerPage>
+                            <RecordsPerPage>20</RecordsPerPage>
                             <AutoExpand>Fixed</AutoExpand>
                             <EnableQuickFind>false</EnableQuickFind>
-                            <EnableViewPicker>true</EnableViewPicker>
+                            <EnableViewPicker>false</EnableViewPicker>
                             <EnableChartPicker>true</EnableChartPicker>
                             <ChartGridMode>All</ChartGridMode>
                             <TargetEntityType>hs_involvedperson</TargetEntityType>
@@ -298,7 +364,7 @@
                     <row />
                   </rows>
                 </section>
-                <section name="Case_Items" id="7a5485c0-5bff-470c-a3f0-612ebf0360cc" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ace36d0f-7642-4b3a-8fdd-7761ea4f2931}" ordinalvalue="5" solutionaction="Added">
+                <section name="Case_Items" id="7a5485c0-5bff-470c-a3f0-612ebf0360cc" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ace36d0f-7642-4b3a-8fdd-7761ea4f2931}" ordinalvalue="6" solutionaction="Added">
                   <labels>
                     <label description="AGENDA ITEMS" languagecode="1033" />
                   </labels>
@@ -336,7 +402,7 @@
                     <row />
                   </rows>
                 </section>
-                <section name="Attachments" id="b4731fb2-d1ee-4aa4-b050-3a4d6935b386" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{1f6dec01-14d8-4b8e-bf76-b0b0dea509e0}" ordinalvalue="7" solutionaction="Added">
+                <section name="Attachments" id="b4731fb2-d1ee-4aa4-b050-3a4d6935b386" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{1f6dec01-14d8-4b8e-bf76-b0b0dea509e0}" ordinalvalue="8" solutionaction="Added">
                   <labels>
                     <label description="Attachments" languagecode="1033" />
                   </labels>
@@ -564,7 +630,7 @@
                 <section name="tab_8_section_2" showlabel="false" showbar="false" locklevel="0" id="{02ee4497-88ad-0943-edb0-d08b60903ebb}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" labelid="{d88c7d83-3736-4656-b0c4-543cfaf0922a}" ordinalvalue="0">
                   <rows>
                     <row>
-                      <cell id="{6f4b018e-2e01-4938-95e9-d2794408a52e}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
+                      <cell id="{150b6ce3-a5aa-45b8-8ed1-43701d42602e}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -597,7 +663,7 @@
                         <labels>
                           <label description="AttachmentsGrid" languagecode="1033" />
                         </labels>
-                        <control id="hs_attachmentsgrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="hs_attachmentsgrid" disabled="false" uniqueid="{3b61a64e-a7a7-8996-127b-51d027b39025}" />
+                        <control id="hs_attachmentsgrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="hs_attachmentsgrid" disabled="false" uniqueid="{3B61A64E-A7A7-8996-127B-51D027B39025}" />
                       </cell>
                     </row>
                   </rows>
@@ -613,7 +679,7 @@
         </NavBar>
       </Navigation>
       <controlDescriptions>
-        <controlDescription forControl="{3b61a64e-a7a7-8996-127b-51d027b39025}" solutionaction="Added">
+        <controlDescription forControl="{3B61A64E-A7A7-8996-127B-51D027B39025}" solutionaction="Added">
           <customControl id="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}">
             <parameters>
               <datafieldname>hs_attachmentsgrid</datafieldname>
