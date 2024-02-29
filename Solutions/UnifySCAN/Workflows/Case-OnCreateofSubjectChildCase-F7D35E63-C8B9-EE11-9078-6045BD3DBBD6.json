@@ -134,7 +134,8 @@
                 "parameters": {
                   "entityName": "hs_involvedpersons",
                   "recordId": "@triggerOutputs()?['body/hs_involvedpersonid']",
-                  "item/hs_islinkedtosubjectchild": true
+                  "item/hs_islinkedtosubjectchild": true,
+                  "item/hs_regarding_Incident_incident@odata.bind": "@if(empty(outputs('Create_Subject_Child_Case')?['body/incidentid']),null,concat('incidents(', outputs('Create_Subject_Child_Case')?['body/incidentid'], ')'))"
                 },
                 "authentication": "@parameters('$authentication')"
               }

@@ -85,6 +85,7 @@
                 "parameters": {
                   "entityName": "incidents",
                   "recordId": "@items('Iterate_each_Subject_Child_Record')?['incidentid']",
+                  "item/parentcaseid@odata.bind": "@null",
                   "item/statuscode": 6,
                   "item/statecode": 2
                 },
