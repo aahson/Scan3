@@ -1,0 +1,332 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps_1": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_record_is_created,_updated_or_deleted": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hs_agendaitem",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_starttime",
+              "subscriptionRequest/name": "7b6321c4-4c40-eb11-a813-000d3a6a3e59"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_records": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "hs_attendances",
+              "fetchXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<fetch distinct=\"false\" mapping=\"logical\" output-format=\"xml-platform\" version=\"1.0\">\n   <entity name=\"hs_attendance\">\n      <attribute name=\"hs_attendanceid\" />\n      <attribute name=\"hs_name\" />\n      <attribute name=\"hs_agendaitem\" />\n<attribute name=\"hs_scheduledstart\"/>\n<attribute name=\"hs_attendinguser\"/>\n<attribute name=\"hs_person\"/>\n<attribute name=\"hs_scheduledend\"/>\n      <order descending=\"false\" attribute=\"hs_name\" />\n      <filter type=\"and\">\n         <condition attribute=\"statecode\" value=\"0\" operator=\"eq\" />\n         <condition attribute=\"hs_recordtype\" value=\"717710001\" operator=\"ne\" />\n<condition attribute=\"hs_agendaitem\" value='@{triggerOutputs()?['body/hs_agendaitemid']}' operator=\"eq\" uitype=\"hs_agendaitem\" />\n\n        \n      </filter>\n   </entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "description": "Check if there is any Attendance records for the agenda which are not absent"
+        },
+        "Condition": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('List_records')?['body/value']",
+              "actions": {
+                "Condition_2": {
+                  "actions": {
+                    "List_records_2": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "hs_attendances",
+                          "fetchXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<fetch distinct=\"false\" mapping=\"logical\" output-format=\"xml-platform\" version=\"1.0\">\n   <entity name=\"hs_attendance\">\n      <attribute name=\"hs_attendanceid\" />\n      <attribute name=\"hs_name\" />\n      <attribute name=\"createdon\" />\n<attribute name=\"hs_scheduledstart\"/>\n<attribute name=\"hs_scheduledend\"/>\n<attribute name=\"hs_internaluserproxy\" />\n      <order descending=\"false\" attribute=\"hs_name\" />\n      <filter type=\"and\">\n         <condition attribute=\"statecode\" value=\"0\" operator=\"eq\" />\n         <condition attribute=\"hs_recordtype\" value=\"717710001\" operator=\"eq\" />\n<condition attribute=\"hs_attendinguser\" value='@{items('Apply_to_each')?['_hs_attendinguser_value']}' operator=\"eq\" uitype=\"systemuser\" />\n         \n      </filter>\n   </entity>\n</fetch>"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      },
+                      "description": "Fetch all records which are absent in the same date of agenda start date "
+                    },
+                    "Apply_to_each_2": {
+                      "foreach": "@outputs('List_records_2')?['body/value']",
+                      "actions": {
+                        "Condition_3": {
+                          "actions": {
+                            "Update_Attendance_absence_data": {
+                              "runAfter": {},
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "UpdateRecord"
+                                },
+                                "parameters": {
+                                  "entityName": "hs_attendances",
+                                  "recordId": "@items('Apply_to_each')?['hs_attendanceid']",
+                                  "item/hs_statusdetail": 717710005,
+                                  "item/hs_recordtype": 717710001,
+                                  "item/hs_scheduledend": "@items('Apply_to_each_2')?['hs_scheduledend']",
+                                  "item/hs_scheduledstart": "@items('Apply_to_each_2')?['hs_scheduledstart']"
+                                },
+                                "authentication": "@parameters('$authentication')"
+                              }
+                            },
+                            "Condition_5": {
+                              "actions": {
+                                "Update_attendance_Proxy_user": {
+                                  "runAfter": {},
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                      "connectionName": "shared_commondataserviceforapps_1",
+                                      "operationId": "UpdateRecord"
+                                    },
+                                    "parameters": {
+                                      "entityName": "hs_attendances",
+                                      "recordId": "@outputs('Update_Attendance_absence_data')?['body/hs_attendanceid']",
+                                      "item/hs_InternalUserProxy@odata.bind": "/systemusers(@{items('Apply_to_each_2')?['_hs_internaluserproxy_value']})"
+                                    },
+                                    "authentication": "@parameters('$authentication')"
+                                  }
+                                }
+                              },
+                              "runAfter": {
+                                "Update_Attendance_absence_data": [
+                                  "Succeeded"
+                                ]
+                              },
+                              "expression": {
+                                "not": {
+                                  "equals": [
+                                    "@items('Apply_to_each_2')?['_hs_internaluserproxy_value']",
+                                    "@null"
+                                  ]
+                                }
+                              },
+                              "type": "If"
+                            }
+                          },
+                          "runAfter": {},
+                          "expression": {
+                            "and": [
+                              {
+                                "greaterOrEquals": [
+                                  "@ticks(triggerOutputs()?['body/hs_starttime'])",
+                                  "@ticks(items('Apply_to_each_2')?['hs_scheduledstart'])"
+                                ]
+                              },
+                              {
+                                "less": [
+                                  "@ticks(triggerOutputs()?['body/hs_starttime'])",
+                                  "@ticks(items('Apply_to_each_2')?['hs_scheduledend'])"
+                                ]
+                              }
+                            ]
+                          },
+                          "type": "If"
+                        }
+                      },
+                      "runAfter": {
+                        "List_records_2": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Foreach"
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "List_records_3": {
+                        "runAfter": {},
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "ListRecords"
+                          },
+                          "parameters": {
+                            "entityName": "hs_attendances",
+                            "fetchXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<fetch distinct=\"false\" mapping=\"logical\" output-format=\"xml-platform\" version=\"1.0\">\n   <entity name=\"hs_attendance\">\n      <attribute name=\"hs_attendanceid\" />\n      <attribute name=\"hs_name\" />\n      <attribute name=\"createdon\" />\n<attribute name=\"hs_scheduledstart\"/>\n<attribute name=\"hs_scheduledend\"/>\n<attribute name=\"hs_proxiedby\" />\n      <order descending=\"false\" attribute=\"hs_name\" />\n      <filter type=\"and\">\n         <condition attribute=\"statecode\" value=\"0\" operator=\"eq\" />\n         <condition attribute=\"hs_recordtype\" value=\"717710001\" operator=\"eq\" />\n<condition attribute=\"hs_person\" value='@{items('Apply_to_each')?['_hs_person_value']} ' operator=\"eq\" uitype=\"contact\" />\n                  \n      </filter>\n   </entity>\n</fetch>"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "Apply_to_each_3": {
+                        "foreach": "@outputs('List_records_3')?['body/value']",
+                        "actions": {
+                          "Condition_4": {
+                            "actions": {
+                              "Update_attendance_absence_record_Person": {
+                                "runAfter": {},
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                    "connectionName": "shared_commondataserviceforapps",
+                                    "operationId": "UpdateRecord"
+                                  },
+                                  "parameters": {
+                                    "entityName": "hs_attendances",
+                                    "recordId": "@items('Apply_to_each')?['hs_attendanceid']",
+                                    "item/hs_statusdetail": 717710005,
+                                    "item/hs_recordtype": 717710001,
+                                    "item/hs_scheduledend": "@items('Apply_to_each_3')?['hs_scheduledend']",
+                                    "item/hs_scheduledstart": "@items('Apply_to_each_3')?['hs_scheduledstart']"
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              },
+                              "Condition_6": {
+                                "actions": {
+                                  "Update_a_record": {
+                                    "runAfter": {},
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                        "connectionName": "shared_commondataserviceforapps_1",
+                                        "operationId": "UpdateRecord"
+                                      },
+                                      "parameters": {
+                                        "entityName": "hs_attendances",
+                                        "recordId": "@outputs('Update_attendance_absence_record_Person')?['body/hs_attendanceid']",
+                                        "item/hs_ProxiedBy@odata.bind": "/contacts(@{items('Apply_to_each_3')?['_hs_proxiedby_value']})"
+                                      },
+                                      "authentication": "@parameters('$authentication')"
+                                    }
+                                  }
+                                },
+                                "runAfter": {
+                                  "Update_attendance_absence_record_Person": [
+                                    "Succeeded"
+                                  ]
+                                },
+                                "expression": {
+                                  "not": {
+                                    "equals": [
+                                      "@items('Apply_to_each_3')?['_hs_proxiedby_value']",
+                                      "@null"
+                                    ]
+                                  }
+                                },
+                                "type": "If"
+                              }
+                            },
+                            "runAfter": {},
+                            "expression": {
+                              "and": [
+                                {
+                                  "greaterOrEquals": [
+                                    "@ticks(triggerOutputs()?['body/hs_starttime'])",
+                                    "@ticks(items('Apply_to_each_3')?['hs_scheduledstart'])"
+                                  ]
+                                },
+                                {
+                                  "less": [
+                                    "@ticks(triggerOutputs()?['body/hs_starttime'])",
+                                    "@ticks(items('Apply_to_each_3')?['hs_scheduledend'])"
+                                  ]
+                                }
+                              ]
+                            },
+                            "type": "If"
+                          }
+                        },
+                        "runAfter": {
+                          "List_records_3": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "Foreach"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@items('Apply_to_each')?['_hs_attendinguser_value']",
+                        "@null"
+                      ]
+                    }
+                  },
+                  "type": "If",
+                  "description": "if the absence record contains DCSYW user value - User record"
+                }
+              },
+              "runAfter": {},
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_records": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@length(body('List_records')?['value'])",
+              0
+            ]
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

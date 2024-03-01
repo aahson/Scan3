@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{9fbf743a-e160-ea11-a811-000d3ad1972a}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_agendaitemid">
+          <cell name="hs_linenumber" width="27" />
+          <cell name="hs_starttime" width="123" />
+          <cell name="hs_duration" width="76" />
+          <cell name="hs_name" width="300" />
+          <cell name="hs_managingcssc" width="269" />
+          <cell name="hs_aboriginalandortorresstraitislanderidentity" width="100" />
+          <cell name="hs_referringagency" width="137" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="hs_agendaitem">
+          <attribute name="hs_name" />
+          <attribute name="hs_agendaitemid" />
+          <attribute name="hs_linenumber" />
+          <attribute name="hs_starttime" />
+          <attribute name="hs_duration" />
+          <attribute name="hs_referringagency" />
+          <order attribute="hs_linenumber" descending="false" />
+          <attribute name="hs_managingcssc" />
+          <attribute name="hs_aboriginalandortorresstraitislanderidentity" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.7</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Meeting Session Agenda Item View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,556 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps_2": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Scheduled_to_run_6:00am_every_day": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "E. Australia Standard Time",
+            "schedule": {
+              "hours": [
+                "6"
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "879b7178-5204-4c89-87e1-51a04e18f5fb"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "Get_Agenda_Items_7dys_prior_agenda_with_DCSYW_non-facilitating_attendances": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "88981638-f715-4fe7-a4bb-19775e562581"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_agendaitems",
+              "fetchXml": "<fetch>\n  <entity name=\"hs_agendaitem\">\n    <attribute name='hs_agendaitemid' />\n    <attribute name='hs_name' />\n    <attribute name='hs_case' />\n    <attribute name='hs_starttime' />\n    <attribute name='hs_team' />\n    <attribute name='createdon' />\n    <link-entity name='team' to='hs_team' from='teamid' alias='tm' link-type='inner'>\n      <attribute name='name' />\n      <attribute name='queueid' />\n    </link-entity>\n    <link-entity name=\"hs_attendance\" to=\"hs_agendaitemid\" from=\"hs_agendaitem\" alias=\"atd\" link-type=\"exists\">\n      <filter>\n        <condition attribute=\"hs_agendaitem\" operator=\"not-null\" />\n        <condition attribute='hs_attendinguser' operator='not-null' />        \n        <condition attribute=\"hs_attendancerole\" operator=\"not-null\" />\n        <condition attribute=\"hs_attendancerole\" operator=\"ne\" value=\"717710000\" />\n        <condition attribute=\"hs_attendancerole\" operator=\"ne\" value=\"717710001\" />\n        <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n      </filter>\n    </link-entity>\n    <filter>\n      <condition attribute='hs_agendatype' operator='not-null' />\n      <condition attribute='hs_agendatype' operator='ne' value='717710006' />\n      <condition attribute='hs_agendatype' operator='ne' value='717710005' />\n      <condition attribute=\"hs_starttime\" operator=\"ge\" value=\"@{addDays(utcNow(), 7)}\" />\n      <condition attribute=\"hs_starttime\" operator=\"le\" value=\"@{addDays(utcNow(), 8)}\" />\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n    </filter>\n    <order attribute=\"hs_starttime\" />\n  </entity>\n</fetch>"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "description": "Find Agenda Item records with an Agenda Start Date = now + 7 days AND Agenda Type is not Session Break or Business Meeting AND has an internal Attendance which is not a Coordinator or Administrator "
+        },
+        "Set_Email_Template_ID_variable": {
+          "runAfter": {
+            "Get_Agenda_Items_7dys_prior_agenda_with_DCSYW_non-facilitating_attendances": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "08a06c04-7232-464b-8ff8-92e9a8130156"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Template ID",
+                "type": "string",
+                "value": "cebf5640-a713-ed11-b83d-002248151f1f"
+              }
+            ]
+          },
+          "description": "Email template name is \"SCAN Send Email - Notify DCSYW Non-Facilitating Users 7 Days Prior to Agenda\""
+        },
+        "Declare_Email_Regarding_variable": {
+          "runAfter": {
+            "Set_Email_Template_ID_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1746f825-2411-4641-b641-2c2c155b9ffb"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Regarding",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Declare_Email_Sender_variable": {
+          "runAfter": {
+            "Declare_Email_Regarding_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5eb4fc9b-6641-4910-9738-a047bf362d1a"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email Sender",
+                "type": "string",
+                "value": "queues()"
+              }
+            ]
+          }
+        },
+        "Declare_Email_To_variable": {
+          "runAfter": {
+            "Declare_Email_Sender_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fab22f80-5bf8-4183-9d5c-bb97f2e96074"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Email To",
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "Declare_Mail_Merge_variable": {
+          "runAfter": {
+            "Declare_Email_To_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2d4b2eae-aea8-4a3c-b263-4b9b23e705d4"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Mail Merge",
+                "type": "array",
+                "value": []
+              }
+            ]
+          }
+        },
+        "Send_email_to_attendences_in_each_Agenda_Item": {
+          "foreach": "@outputs('Get_Agenda_Items_7dys_prior_agenda_with_DCSYW_non-facilitating_attendances')?['body/value']",
+          "actions": {
+            "Clear_Email_To_variable": {
+              "runAfter": {
+                "Set_Email_Regarding_variable": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "d0782a9d-a14f-4e36-88b3-d543510fe29d"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Email To",
+                "value": []
+              }
+            },
+            "Set_Email_Sender": {
+              "runAfter": {
+                "Clear_Email_To_variable": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3937a0bf-3b91-4616-9aff-02904fe67cca"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Email Sender",
+                "value": "queues(@{items('Send_email_to_attendences_in_each_Agenda_Item')?['tm.queueid']})"
+              }
+            },
+            "Get_Agenda_Item's_DCSYW_non-facilitating_attendances": {
+              "runAfter": {
+                "Clear_Mail_Merge_variable": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "26c7bf23-2726-454c-aa61-429c9d00eb2b"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_attendances",
+                  "$select": "hs_attendanceid, hs_name, _hs_agendaitem_value, _hs_team_value, _hs_agency_value, _hs_attendinguser_value, _hs_person_value, hs_attendancerole",
+                  "$filter": "_hs_agendaitem_value eq @{items('Send_email_to_attendences_in_each_Agenda_Item')?['hs_agendaitemid']} and\n_hs_attendinguser_value ne null and\nhs_attendancerole ne null and\nhs_attendancerole ne 717710000 and\nhs_attendancerole ne 717710001 and\nstatecode eq 0"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "description": "There is similar logic embedded in the cloud flow's first query. hs_attendancerole: 717710000 = Coordinator, 717710001 = Administrator."
+            },
+            "Get_email_list_from_attendences": {
+              "foreach": "@outputs('Get_Agenda_Item''s_DCSYW_non-facilitating_attendances')?['body/value']",
+              "actions": {
+                "Attendence": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "c44b1e62-f2bf-430a-b291-e46770093426"
+                  },
+                  "type": "Compose",
+                  "inputs": "@items('Get_email_list_from_attendences')"
+                },
+                "Add_Attending_DCSYW_User_to_email_list": {
+                  "actions": {
+                    "Add_user_to_email_list": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "915fe05f-fd41-44f9-a525-a2a0748974f8"
+                      },
+                      "type": "AppendToArrayVariable",
+                      "inputs": {
+                        "name": "Email To",
+                        "value": "systemusers(@{outputs('Attending_DCSYW_User_ID')})"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Attending_DCSYW_User_ID": [
+                      "Succeeded"
+                    ]
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('Attending_DCSYW_User_ID'))",
+                        "@true"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "81c6c69d-0d67-4662-b480-bc574b027d02"
+                  },
+                  "type": "If"
+                },
+                "Attending_DCSYW_User_ID": {
+                  "runAfter": {
+                    "Attendence": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "a2584142-c035-4825-8105-5e3c8eb2357b"
+                  },
+                  "type": "Compose",
+                  "inputs": "@outputs('Attendence')?['_hs_attendinguser_value']"
+                }
+              },
+              "runAfter": {
+                "Get_Agenda_Item's_DCSYW_non-facilitating_attendances": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "922f304d-f112-4294-91e8-bdd9f2e6d076"
+              },
+              "type": "Foreach"
+            },
+            "Get_email_fields": {
+              "actions": {
+                "Remove_duplicates_from_email_list": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "f341f493-5457-4aa6-97e6-1227c6cc2ca7"
+                  },
+                  "type": "Compose",
+                  "inputs": "@union(variables('Email To'), variables('Email To'))"
+                },
+                "Mail_Merge_for_CRM": {
+                  "runAfter": {
+                    "Add_Case_Record_Url_to_Mail_Merge": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "0837650d-1cc5-4221-8b2d-21baf312245b"
+                  },
+                  "type": "Compose",
+                  "inputs": "@concat('{ \"tokens\": [', string(join(variables('Mail Merge'), ', ')), '] }')"
+                },
+                "Add_Case_Record_Url_to_Mail_Merge": {
+                  "runAfter": {
+                    "Get_Case_Title": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "9c207456-5829-4f5d-91f0-ecd1bc7b5d84"
+                  },
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "Mail Merge",
+                    "value": {
+                      "token": "#CaseRecordUrl#",
+                      "type": "RecordUrlCRM",
+                      "id": "incidents(@{items('Send_email_to_attendences_in_each_Agenda_Item')?['_hs_case_value']})",
+                      "valStr": "@{outputs('Get_Case_Title')}"
+                    }
+                  }
+                },
+                "Get_Case_Title": {
+                  "runAfter": {
+                    "Check_Shared_Email_Address_list_is_empty": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "92534fc6-df82-4b11-8c26-92c70d6d810e"
+                  },
+                  "type": "Compose",
+                  "inputs": "@replace(outputs('Agenda_Item')?['_hs_case_value@OData.Community.Display.V1.FormattedValue'], '\"', '\\\"')"
+                },
+                "Get_Shared_Email_Address_List": {
+                  "runAfter": {
+                    "Remove_duplicates_from_email_list": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "a0b25631-7de1-4ee1-8a39-d24c18c5a774"
+                  },
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "b3314e11-5401-ee11-8f6d-000d3ae1e00a"
+                    },
+                    "body": {
+                      "text": "@string(outputs('Remove_duplicates_from_email_list'))"
+                    }
+                  }
+                },
+                "Check_Shared_Email_Address_list_is_empty": {
+                  "actions": {
+                    "Shared_Mailbox_List": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "e17d1e5a-8814-425e-b041-d048014cc2f4"
+                      },
+                      "type": "Compose",
+                      "inputs": "@split(replace(replace(replace(outputs('Get_Shared_Email_Address_List')?['Body']?['attendances'],'\"',''),'[',''),']',''),',')"
+                    },
+                    "Set_Shared_Email_To": {
+                      "runAfter": {
+                        "Shared_Mailbox_List": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "e10b3bd6-3cac-467d-9603-8d068313ff69"
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "Email To",
+                        "value": "@outputs('Shared_Mailbox_List')"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Get_Shared_Email_Address_List": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {
+                      "Set_Email_To": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
+                        },
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "Email To",
+                          "value": "@outputs('Remove_duplicates_from_email_list')"
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('Get_Shared_Email_Address_List')?['Body'])",
+                        true
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "91ceef2f-57e1-47d0-980b-f6aa86549131"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "Get_email_list_from_attendences": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "greater": [
+                  "@length(variables('Email To'))",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f6cdc693-2db1-45e9-859e-0a1b5a860d1d"
+              },
+              "type": "If"
+            },
+            "Send_emails": {
+              "foreach": "@variables('Email To')",
+              "actions": {
+                "ToRecipient": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "513762a3-88ea-4b87-bb37-50e749836e44"
+                  },
+                  "type": "Compose",
+                  "inputs": "@items('Send_emails')",
+                  "description": "Get the recipient to add to the email To field"
+                },
+                "Send_email": {
+                  "runAfter": {
+                    "ToRecipient": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "796ce388-1969-4d21-b6b7-568be451de40"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_2",
+                      "operationId": "PerformUnboundAction",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "actionName": "hs_SendTemplatedEmail",
+                      "item/TemplateId": "@variables('Email Template ID')",
+                      "item/Sender": "@variables('Email Sender')",
+                      "item/ToRecipient": "@outputs('ToRecipient')",
+                      "item/Regarding": "@variables('Email Regarding')",
+                      "item/MailMerge": "@outputs('Mail_Merge_for_CRM')",
+                      "item/UseSharedMailbox": true
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_email_fields": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9bf14a84-18c7-4f5c-be43-13db99b9ce07"
+              },
+              "type": "Foreach"
+            },
+            "Agenda_Item": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "0d0c6616-251a-4c81-b800-d304938849a0"
+              },
+              "type": "Compose",
+              "inputs": "@items('Send_email_to_attendences_in_each_Agenda_Item')"
+            },
+            "Set_Email_Regarding_variable": {
+              "runAfter": {
+                "Agenda_Item": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "c549a31f-1440-4187-80c3-5a88ff05bd4f"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Email Regarding",
+                "value": "hs_agendaitems(@{items('Send_email_to_attendences_in_each_Agenda_Item')?['hs_agendaitemid']})"
+              }
+            },
+            "Clear_Mail_Merge_variable": {
+              "runAfter": {
+                "Set_Email_Sender": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6f4496d9-1fda-41b8-920e-5b70791c03a5"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": []
+              }
+            }
+          },
+          "runAfter": {
+            "Declare_Mail_Merge_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "88b8282e-aece-4aa0-9053-202186755db5"
+          },
+          "type": "Foreach"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

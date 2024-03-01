@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{e3adf771-2eb5-40c6-a030-8d589ccf7ac2}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_keyissuesid">
+          <cell name="hs_no" width="44" />
+          <cell name="hs_name" width="174" />
+          <cell name="hs_pointsofdiscussions" width="300" />
+          <cell name="hs_summaryofdiscussions" width="300" />
+          <cell name="hs_lead" width="129" />
+          <cell name="hs_timeframetext" width="143" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hs_keyissues">
+          <attribute name="hs_keyissuesid" />
+          <attribute name="hs_name" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="hs_no" />
+          <attribute name="hs_lead" />
+          <order attribute="hs_no" descending="false" />
+          <attribute name="hs_pointsofdiscussions" />
+          <attribute name="hs_timeframetext" />
+          <attribute name="hs_summaryofdiscussions" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.18</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Key Issues" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

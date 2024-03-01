@@ -1,0 +1,254 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataservice": {
+        "runtimeSource": "invoker",
+        "connection": {},
+        "api": {
+          "name": "shared_commondataservice"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "CurrentLineNumber_Value": {
+                  "type": "integer",
+                  "description": "Enter initial value",
+                  "x-ms-powerflows-param-ispartial": false
+                }
+              },
+              "required": [
+                "CurrentLineNumber_Value"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Current_Line_Number": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Current Line Number",
+                "type": "integer",
+                "value": "@triggerBody()['CurrentLineNumber_Value']"
+              }
+            ]
+          }
+        },
+        "Future_Line_Number": {
+          "runAfter": {
+            "Current_Line_Number": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Future Line Number",
+                "type": "integer",
+                "value": "@sub(variables('Current Line Number'),1)"
+              }
+            ]
+          }
+        },
+        "Future_Line_Greater_Than_0": {
+          "actions": {
+            "Get_Agenda_Item": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataservice",
+                  "operationId": "GetItem_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                },
+                "parameters": {
+                  "dataset": "orgd064a82a.crm6",
+                  "table": "hs_agendaitems",
+                  "id": "@triggerBody()['Getrecord_Itemidentifier']"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "List_records": {
+              "runAfter": {
+                "Get_Agenda_Item": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataservice",
+                  "operationId": "GetItems_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                },
+                "parameters": {
+                  "dataset": "orgd064a82a.crm6",
+                  "table": "hs_agendaitems",
+                  "$filter": "_hs_meetingsession_value eq @{outputs('Get_Agenda_Item')?['body/_hs_meetingsession_value']} and hs_linenumber eq @{variables('Future Line Number')}",
+                  "$top": 1
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Apply_to_each": {
+              "foreach": "@outputs('List_records')?['body/value']",
+              "actions": {
+                "Update_Current_Record": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataservice",
+                      "operationId": "PatchItem_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                    },
+                    "parameters": {
+                      "dataset": "orgd064a82a.crm6",
+                      "table": "hs_agendaitems",
+                      "id": "@outputs('Get_Agenda_Item')?['body/hs_agendaitemid']",
+                      "item/hs_linenumber": "@variables('Future Line Number')",
+                      "item/hs_starttime": "@items('Apply_to_each')?['hs_starttime']",
+                      "item/_ownerid_type": ""
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                },
+                "Update_Shifted_Record": {
+                  "runAfter": {
+                    "Update_Current_Record": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataservice",
+                      "operationId": "PatchItem_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                    },
+                    "parameters": {
+                      "dataset": "orgd064a82a.crm6",
+                      "table": "hs_agendaitems",
+                      "id": "@items('Apply_to_each')?['hs_agendaitemid']",
+                      "item/hs_linenumber": "@variables('Current Line Number')",
+                      "item/hs_starttime": "@addMinutes(outputs('Update_Current_Record')?['body/hs_starttime'],outputs('Update_Current_Record')?['body/hs_duration'],'yyyy/MM/dd hh:mm tt')",
+                      "item/_ownerid_type": ""
+                    },
+                    "authentication": {
+                      "type": "Raw",
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "List_records": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach"
+            },
+            "Success": {
+              "runAfter": {
+                "Apply_to_each": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "success": "Yes"
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "title": "Success",
+                      "x-ms-dynamically-added": true,
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Future_Line_Number": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Fail": {
+                "runAfter": {},
+                "type": "Response",
+                "kind": "PowerApp",
+                "inputs": {
+                  "statusCode": 200,
+                  "body": {
+                    "success": "No"
+                  },
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "title": "Success",
+                        "x-ms-dynamically-added": true,
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "greater": [
+              "@variables('Future Line Number')",
+              0
+            ]
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

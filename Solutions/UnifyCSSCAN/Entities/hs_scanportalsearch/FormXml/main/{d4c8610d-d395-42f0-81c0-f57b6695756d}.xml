@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{d4c8610d-d395-42f0-81c0-f57b6695756d}</formid>
+    <IntroducedVersion>0.0.0.1</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{62a93f36-c16b-4184-9b4e-c8d74283d4f2}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{b72384f2-322d-4a26-8bdb-2b43ff44504d}" name="{b72384f2-322d-4a26-8bdb-2b43ff44504d}" columns="11" locklevel="0" labelwidth="130" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9a6c9b3c-7391-4175-9674-2698e2688e79}">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="hs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_name" />
+                      </cell>
+                      <cell id="{64609437-8a3c-7b0d-97cc-5c215227983e}" showlabel="true" locklevel="1">
+                        <labels>
+                          <label description="Search Query" languagecode="1033" />
+                        </labels>
+                        <control id="hs_searchsquery" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_searchsquery" disabled="false" uniqueid="{bb9a61c3-d186-6983-7528-b2692ad291ae}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{49984cc3-2c89-625a-841d-c6168a6ae1e1}" showlabel="true" locklevel="1">
+                        <labels>
+                          <label description="Action" languagecode="1033" />
+                        </labels>
+                        <control id="hs_action" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="hs_action" disabled="false" uniqueid="{dcaa713a-1197-898e-8667-c2b5a9bb3d40}" />
+                      </cell>
+                      <cell id="{a22504d4-e31d-9e9d-1c5e-4eb9d90cd2b4}" showlabel="true" locklevel="1">
+                        <labels>
+                          <label description="Search Results" languagecode="1033" />
+                        </labels>
+                        <control id="hs_searchresults" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_searchresults" disabled="false" uniqueid="{b4a50d9e-1988-9d6e-d715-3de0a002eab1}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d162109a-b0a2-35a3-e589-a6b36c60edb7}" showlabel="true" locklevel="1">
+                        <labels>
+                          <label description="User" languagecode="1033" />
+                        </labels>
+                        <control id="hs_user" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_user" disabled="false" uniqueid="{e845bc49-0aad-b502-6d82-6b17793909e9}" />
+                      </cell>
+                      <cell id="{d468b2e6-843c-ab7b-453d-14b4bdb12565}" showlabel="true" locklevel="1">
+                        <labels>
+                          <label description="Person ID" languagecode="1033" />
+                        </labels>
+                        <control id="hs_personid" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_personid" disabled="false" uniqueid="{794c054c-3283-d150-38b3-e073abe25e6d}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <Navigation>
+        <NavBar></NavBar>
+        <NavBarAreas>
+          <NavBarArea Id="Info">
+            <Titles>
+              <Title LCID="1033" Text="Common" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Sales">
+            <Titles>
+              <Title LCID="1033" Text="Sales" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Service">
+            <Titles>
+              <Title LCID="1033" Text="Service" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Marketing">
+            <Titles>
+              <Title LCID="1033" Text="Marketing" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="ProcessCenter">
+            <Titles>
+              <Title LCID="1033" Text="Process Sessions" />
+            </Titles>
+          </NavBarArea>
+        </NavBarAreas>
+      </Navigation>
+      <controlDescriptions />
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

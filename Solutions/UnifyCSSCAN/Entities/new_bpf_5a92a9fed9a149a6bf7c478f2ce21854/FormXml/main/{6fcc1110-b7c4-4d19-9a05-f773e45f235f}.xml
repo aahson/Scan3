@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{6fcc1110-b7c4-4d19-9a05-f773e45f235f}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{468a75b9-c851-4f03-bed1-63943e805341}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{48cd1d6f-0153-4835-9322-e4623ffd7ccd}" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{1408557d-9e34-b7f0-ac43-baf70c0968e7}" name="StageStep3_section1" labelid="{d28225f3-2780-401f-9afc-036983c43c4b}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{86bf0577-81a0-4d11-aca1-79911e174b25}" showlabel="true" visible="true" labelid="{ba66d9cb-aef5-45e0-8fa5-82597402ebbc}" ordinalvalue="10000">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_approvingcorememberrepresentative" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="hs_approvingcorememberrepresentative" disabled="false" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a8cb20f5-4fd8-47ef-a725-7668bd8041a5}" showlabel="true" visible="true" labelid="{a4c1f86d-13fb-4aa2-a274-8396139bd096}" ordinalvalue="10001">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_submitforapproval" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="hs_submitforapproval" disabled="false" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{168b6e9d-c361-49d5-8aed-7e3cbb007ce7}" showlabel="true" visible="true" labelid="{c9726804-c63d-4aaf-88ac-be36cdb28f71}" ordinalvalue="10002">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_cancelreferral" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="hs_cancelreferral" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3424ffdc-f131-4aac-bb5c-76f3b349b3a9}" showlabel="true" visible="true" labelid="{d6a0be7d-1663-45e1-ae1a-2f654a0ff059}" ordinalvalue="10003">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_cancelledreferralrationale" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="hs_cancelledreferralrationale" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{f309cf45-5868-4d60-b149-729fb64becb5}" name="StageStep13" locklevel="0" expanded="true" visible="false" labelid="{e96b9a7d-cada-49af-803e-7a90bd6b2ed2}" ordinalvalue="1">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{b5185248-c84b-521f-d206-22df9f79bd3b}" name="StageStep13_section1" labelid="{1a03e404-a05d-4ae6-a97a-21db610aac3b}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{fc5da061-639e-455a-8156-a80b5121d240}" showlabel="true" visible="true" labelid="{3f5b24db-3d4d-4bf5-a1cb-d6f159d39461}" ordinalvalue="10000">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_returntosubmitter" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="hs_returntosubmitter" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e3517acb-bdb2-496f-8aed-761c62811f80}" showlabel="true" visible="true" labelid="{189b6810-af9a-4cb9-a5c0-31460486065c}" ordinalvalue="10001">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_approvalcomments" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="hs_approvalcomments" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4bfb1960-aa3d-41a2-96ed-8363e3fa2023}" showlabel="true" visible="true" labelid="{fec7607c-066a-449a-a27e-a55a2c60d236}" ordinalvalue="10002">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_approve" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="hs_approve" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="true" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{edae0ced-a187-47a6-b2a0-e9f6fe94a803}" showlabel="true" visible="true" labelid="{038ee063-8913-4e06-8e9e-d4bbf327c2df}" ordinalvalue="10003" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{6ce01639-4d0f-423f-89a8-4aa48e8c5e9f}" showlabel="true" visible="true" labelid="{5212efa1-54df-4f36-a406-509e5643038a}" ordinalvalue="10003" solutionaction="Added">
+                        <labels>
+                          <label description="Cancel Referral" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_cancelreferral" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="hs_cancelreferral" disabled="false" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5ebf2e10-58cf-4d32-939c-93c4dcf6fc38}" showlabel="true" visible="true" labelid="{a268e066-e4cb-426e-8cc1-5c7a516fcdf0}" ordinalvalue="10004" solutionaction="Added">
+                        <labels>
+                          <label description="Cancelled Referral Rationale" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_cancelledreferralrationale" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="hs_cancelledreferralrationale" disabled="false" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{6b96e299-081c-43d6-bb76-cde7de1e9514}" name="StageStep23" locklevel="0" expanded="true" visible="false" labelid="{eeaaf270-745b-4b43-a109-387a4faa5f2d}" ordinalvalue="2">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{de65923c-4dc0-b93b-18a8-6bf3053194d4}" name="StageStep23_section1" labelid="{b0077249-a007-4fcf-83ed-20a9b4280542}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{f67ce9c6-8783-48d5-a9ce-09c0010deb4f}" showlabel="true" visible="true" labelid="{ce88b787-284e-478c-b6d1-43ab66824f1a}" ordinalvalue="10000">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_caseacceptance" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="hs_caseacceptance" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="true" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2e7f12d7-02d6-4d63-8348-5b7efb744e2c}" showlabel="true" visible="true" labelid="{8fa3c57a-abaf-45a3-9fa2-d55270b1a6c4}" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="Referral Rejection Reason" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_caseacceptancedetails" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="hs_caseacceptancedetails" disabled="false" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{eaf39122-550a-44fe-b5df-b9431d1352f1}" name="StageStep29" locklevel="0" expanded="true" visible="false" labelid="{b4d76f3c-f154-420c-ace5-a9ff3006195e}" ordinalvalue="3" solutionaction="Modified">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{06241772-7e71-1945-c95b-a71d859c3aad}" name="StageStep29_section1" labelid="{60791906-5c17-47b0-a493-278be04e3238}" ordinalvalue="0" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{86b850e5-50b0-4c10-81dd-1f2363d36586}" showlabel="true" visible="true" labelid="{9219f1f5-cea9-422c-b89a-df75bda3439c}" ordinalvalue="10000" solutionaction="Modified">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:statuscode" classid="{5d68b988-0661-4db2-bc3e-17598ad3be6c}" datafieldname="statuscode" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" disabled="true" uniqueid="{5423e269-beec-d0da-9588-4717c256d769}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ff142c9b-2706-48bc-b684-c4f179598395}" showlabel="true" visible="true" labelid="{92fba84c-9ebb-45b6-b187-33578aa736d7}" ordinalvalue="10001">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_statusdetails" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="hs_statusdetails" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{8908a6fe-c08c-4333-b1be-48593ac35bef}" name="StageStep35" locklevel="0" expanded="true" visible="false" labelid="{cdd6cb75-d5d4-421f-bfce-9a669f357c67}" ordinalvalue="4" solutionaction="Modified">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{30571dd1-958b-353d-a505-87a809745318}" name="StageStep35_section1" labelid="{803970b5-a911-448e-b437-c9e228c64026}" ordinalvalue="0" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{d8345759-3c78-4a9f-a768-9c81aa0e1e6a}" showlabel="true" visible="true" labelid="{08599a91-9b0e-4f7e-a5e9-311342356faf}" ordinalvalue="10000" solutionaction="Modified">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:statuscode" classid="{5d68b988-0661-4db2-bc3e-17598ad3be6c}" datafieldname="statuscode" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" disabled="true" uniqueid="{ba5ebc1a-3b5d-992e-9dd9-345c0a3a85e9}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4e1e84da-6aa6-4a50-80a7-344ef1f84795}" showlabel="true" visible="true" labelid="{b9ab3d98-ee6b-4a2f-bfd7-31c38a1055de}" ordinalvalue="10001">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_statusdetails" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="hs_statusdetails" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{59b86f86-7c80-4797-b89e-07ff6780ac92}" name="StageStep41" locklevel="0" expanded="true" visible="false" labelid="{b20714f6-e877-468b-9551-ec5626ede89b}" ordinalvalue="5" solutionaction="Modified">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{f8ff7033-4e8c-547d-7682-0d98b8389f42}" name="StageStep41_section1" labelid="{fa4fc586-404c-4d6f-b0b4-9fbb52b5777c}" ordinalvalue="0" solutionaction="Modified">
+                  <rows>
+                    <row>
+                      <cell id="{a622496a-9709-424c-8de5-b38bacf996f6}" showlabel="true" visible="true" labelid="{57283ea3-4512-4343-9252-c240f3c0ff90}" ordinalvalue="10000" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{43965772-8cfb-4826-b75c-b84a931cb2ed}" showlabel="true" visible="true" labelid="{d48eaa8f-888a-4735-873a-0521e725ab91}" ordinalvalue="10000" solutionaction="Modified">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_existingreferral" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="hs_existingreferral" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{2d48af67-7ffc-4b48-bfe4-92ec4fdae89c}" name="StageStep45" locklevel="0" expanded="true" visible="false" labelid="{1ee5b5af-355e-4fed-92b9-4323b82aef5f}" ordinalvalue="6">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showbar="false" columns="1" id="{f79b5899-88be-e748-5cdb-075e453b76b0}" name="StageStep45_section1" labelid="{756c658c-35dc-4cdc-9be0-99d91eff208d}" ordinalvalue="0">
+                  <labels>
+                    <label description="" languagecode="1033" solutionaction="Modified" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e7ec2e89-7408-47b4-84aa-83bef3cf1ae8}" showlabel="true" visible="true" labelid="{60f9db14-fba8-4100-986f-212c333d300f}" ordinalvalue="10000">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_completecase" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="hs_completecase" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="true" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fb0f35e3-1a8b-4869-b653-7207766735f5}" showlabel="true" visible="true" labelid="{14ab7849-097c-4dfa-bc3a-17e8b2b21f40}" ordinalvalue="10001">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_outstandingrecommendation" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="hs_outstandingrecommendation" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8a5e2f72-615c-4f68-9bc3-2e306875c9bb}" showlabel="true" visible="true" labelid="{d7193c81-b945-4ce7-8581-1d20744a72b1}" ordinalvalue="10002">
+                        <control id="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854:hs_closecase" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="hs_closecase" relationship="bpf_incident_new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" isrequired="true" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <Navigation solutionaction="Removed" />
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

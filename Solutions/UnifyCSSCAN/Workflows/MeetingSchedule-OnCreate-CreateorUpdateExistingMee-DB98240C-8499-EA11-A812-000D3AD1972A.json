@@ -1,0 +1,895 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_Team_Meeting_Schedule_is_Created": {
+          "metadata": {
+            "operationMetadataId": "917348c8-5492-4378-ae45-8a12148c44b4"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "hs_teammeetingplan",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filterexpression": "statuscode eq 1 and hs_autocreatemeetings eq true",
+              "subscriptionRequest/name": "db98240c-8499-ea11-a812-000d3ad1972a"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Set_Meeting_Start_DateTime": {
+          "runAfter": {
+            "Set_Current_Meeting_Schedule_on_Team": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d18b6af1-5f22-4aaf-8be3-ac3afce41287"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "NextDate",
+                "type": "string",
+                "value": "@triggerOutputs()?['body/hs_startdatetime']"
+              }
+            ]
+          }
+        },
+        "LocationID": {
+          "runAfter": {
+            "RecurrenceNumber": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bf7001ef-ee0c-474f-a665-1572b27d41ce"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "LocationID",
+                "type": "boolean",
+                "value": "@false"
+              }
+            ]
+          }
+        },
+        "RecurrenceNumber": {
+          "runAfter": {
+            "Switch_on_Frequency": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1b489be9-9292-493c-8dd6-9a73d355ae92"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "RecurrenceNumber",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "Switch_on_Frequency": {
+          "runAfter": {
+            "Initialise_Frequency_Unit": [
+              "Succeeded"
+            ]
+          },
+          "cases": {
+            "Weekly": {
+              "case": 717710000,
+              "actions": {
+                "Set_Frequency_Weekly": {
+                  "runAfter": {},
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Frequency",
+                    "value": 1
+                  }
+                },
+                "Set_Frequency_Unit_Weekly": {
+                  "runAfter": {
+                    "Set_Frequency_Weekly": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Frequency Unit",
+                    "value": "Week"
+                  }
+                }
+              }
+            },
+            "Fortnightly": {
+              "case": 717710001,
+              "actions": {
+                "Set_Frequency_Fortnightly": {
+                  "runAfter": {},
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Frequency",
+                    "value": 2
+                  }
+                },
+                "Set_Frequency_Unit_Fortnightly": {
+                  "runAfter": {
+                    "Set_Frequency_Fortnightly": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Frequency Unit",
+                    "value": "Week"
+                  }
+                }
+              }
+            },
+            "3_Weekly": {
+              "case": 717710002,
+              "actions": {
+                "Set_Frequency_3_Weekly": {
+                  "runAfter": {},
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Frequency",
+                    "value": 3
+                  }
+                },
+                "Set_Frequency_Unit_3_Weekly": {
+                  "runAfter": {
+                    "Set_Frequency_3_Weekly": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Frequency Unit",
+                    "value": "Week"
+                  }
+                }
+              }
+            },
+            "4_Weekly": {
+              "case": 717710003,
+              "actions": {
+                "Set_Frequency_4_Weekly": {
+                  "runAfter": {},
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Frequency",
+                    "value": 4
+                  }
+                },
+                "Set_Frequency_Unit_4_Weekly": {
+                  "runAfter": {
+                    "Set_Frequency_4_Weekly": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Frequency Unit",
+                    "value": "Week"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "actions": {}
+          },
+          "expression": "@triggerOutputs()?['body/hs_frequency']",
+          "metadata": {
+            "operationMetadataId": "ffce204b-47b0-4291-bb62-e8d4313f8d32"
+          },
+          "type": "Switch"
+        },
+        "Do_until": {
+          "actions": {
+            "Add_1_to_Recurrence_2": {
+              "runAfter": {
+                "Create_new_Meeting_Session": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f5093b09-6d72-469f-b6a5-b3d377229c0c"
+              },
+              "type": "IncrementVariable",
+              "inputs": {
+                "name": "RecurrenceNumber",
+                "value": "@if(variables('LocationBexists'),1,0)"
+              }
+            },
+            "Set_Alternating_Location_ID_2": {
+              "runAfter": {
+                "Add_1_to_Recurrence_2": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "2a2087fa-a2fb-4acb-b276-14b9dacdfea3"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "LocationID",
+                "value": "@bool(mod(variables('RecurrenceNumber'), 2))"
+              }
+            },
+            "Set_Next_Date_to_Date+Frequency_2": {
+              "runAfter": {
+                "Set_Alternating_Location_ID_2": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "282a757a-5a06-4b09-bd13-f81272ee6aff"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "NextDate",
+                "value": "@{addToTime(outputs('Create_new_Meeting_Session')?['body/hs_startdatetime'], variables('Frequency'), variables('Frequency Unit'))}"
+              }
+            },
+            "Set_Next_End_Date_to_Date+Frequency_2": {
+              "runAfter": {
+                "Set_Next_Date_to_Date+Frequency_2": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "82369439-d3d9-4a8e-830b-ffd8dc98b604"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "DayEndDateTime",
+                "value": "@{addToTime(outputs('Create_new_Meeting_Session')?['body/hs_enddatetime'], variables('Frequency'), variables('Frequency Unit'))}"
+              }
+            },
+            "Create_new_Meeting_Session": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "f482c2a3-23d2-4753-8717-2dcc3d20372f"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "hs_meetingsessions",
+                  "item/hs_enddatetime": "@addMinutes(variables('NextDate'),variables('SessionDuration'))",
+                  "item/hs_LocationAddress@odata.bind": "/hs_addresses/@{if(variables('LocationID'),triggerOutputs()?['body/_hs_locationb_value'],triggerOutputs()?['body/_hs_locationa_value'])}",
+                  "item/hs_meetingsessiontype": 717710000,
+                  "item/ownerid@odata.bind": "/teams/@{triggerOutputs()?['body/_hs_scanteam_value']}",
+                  "item/hs_RelatedMeetingSchedule@odata.bind": "/hs_teammeetingplans/@{triggerOutputs()?['body/hs_teammeetingplanid']}",
+                  "item/hs_startdatetime": "@variables('NextDate')",
+                  "item/hs_Team@odata.bind": "/teams/@{triggerOutputs()?['body/_hs_scanteam_value']}"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "If_Previous_Schedule_Exists": [
+              "Succeeded"
+            ]
+          },
+          "expression": "@greater(variables('NextDate'), variables('ScheduleEnd'))",
+          "limit": {
+            "count": 60,
+            "timeout": "PT1H"
+          },
+          "metadata": {
+            "operationMetadataId": "2a165e99-1dc3-4846-a85d-919b1e3fd57b"
+          },
+          "type": "Until"
+        },
+        "Set_End_Date": {
+          "runAfter": {
+            "Switch_on_Schedule_Until": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "eb6534af-8fcc-477b-a63d-12e727dc1d51"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ScheduleEnd",
+                "type": "string",
+                "value": "@{addToTime(variables('NextDate'),variables('EndInterval'),'Month')}"
+              }
+            ]
+          }
+        },
+        "Set_End_Interval": {
+          "runAfter": {
+            "Set_Duration": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "84a25833-9e99-44ca-a46e-a1eec488d1dd"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "EndInterval",
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "Set_Meeting_End_DateTime": {
+          "runAfter": {
+            "Set_Meeting_Start_DateTime": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "51053c88-1cc0-4cae-a47a-0357ff6b4573"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "DayEndDateTime",
+                "type": "string",
+                "value": "@triggerOutputs()?['body/hs_enddatetime']"
+              }
+            ]
+          }
+        },
+        "Switch_on_Schedule_Until": {
+          "runAfter": {
+            "Set_End_Interval": [
+              "Succeeded"
+            ]
+          },
+          "cases": {
+            "1_Month": {
+              "case": 717710000,
+              "actions": {
+                "Set_End_Interval_TASK01": {
+                  "runAfter": {},
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "EndInterval",
+                    "value": 1
+                  }
+                }
+              }
+            },
+            "2_Months": {
+              "case": 717710001,
+              "actions": {
+                "Set_End_Interval_TASK02": {
+                  "runAfter": {},
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "EndInterval",
+                    "value": 2
+                  }
+                }
+              }
+            },
+            "3_Months": {
+              "case": 717710002,
+              "actions": {
+                "Set_End_Interval_TASK03": {
+                  "runAfter": {},
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "EndInterval",
+                    "value": 3
+                  }
+                }
+              }
+            },
+            "6_Months": {
+              "case": 717710003,
+              "actions": {
+                "Set_End_Interval_TASK04": {
+                  "runAfter": {},
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "EndInterval",
+                    "value": 6
+                  }
+                }
+              }
+            },
+            "12_Months": {
+              "case": 717710004,
+              "actions": {
+                "Set_End_Interval_TASK05": {
+                  "runAfter": {},
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "EndInterval",
+                    "value": 12
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "actions": {}
+          },
+          "expression": "@triggerOutputs()?['body/hs_scheduleuntil']",
+          "metadata": {
+            "operationMetadataId": "342c1957-b73b-4245-93f4-55f806fa9ec2"
+          },
+          "type": "Switch"
+        },
+        "If_Previous_Schedule_Exists": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('Get_Meeting_Sessions_for_Old_Meeting_Schedule_after_Start_Date_of_New_Schedule')?['body/value']",
+              "actions": {
+                "Add_1_to_Recurrence": {
+                  "runAfter": {
+                    "Update_Meeting_Session": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "1b256428-9b6d-497c-9401-fd45b59916eb"
+                  },
+                  "type": "IncrementVariable",
+                  "inputs": {
+                    "name": "RecurrenceNumber",
+                    "value": "@if(variables('LocationBexists'),1,0)"
+                  }
+                },
+                "Set_Alternating_Location_ID": {
+                  "runAfter": {
+                    "Add_1_to_Recurrence": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "fba5bf95-798e-436b-a444-ea5c3bad8be7"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "LocationID",
+                    "value": "@bool(mod(variables('RecurrenceNumber'),2))"
+                  }
+                },
+                "Set_Next_Date_to_Date+Frequency": {
+                  "runAfter": {
+                    "Set_Alternating_Location_ID": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "81774ba2-547f-4ac8-b8a0-f3167ed70a9d"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "NextDate",
+                    "value": "@{addToTime(outputs('Update_Meeting_Session')?['body/hs_startdatetime'],variables('Frequency'),variables('Frequency Unit'))}"
+                  }
+                },
+                "Set_Next_End_Date_to_Date+Frequency": {
+                  "runAfter": {
+                    "Set_Next_Date_to_Date+Frequency": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "98ffe2b2-b571-44fd-99e9-5d5aeb8826e4"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "DayEndDateTime",
+                    "value": "@{addToTime(outputs('Update_Meeting_Session')?['body/hs_startdatetime'], variables('Frequency'), variables('Frequency Unit'))}"
+                  }
+                },
+                "Update_Meeting_Session": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "b8f03ecf-f8f6-4d26-99f7-05f190e8f4db"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "hs_meetingsessions",
+                      "recordId": "@items('Apply_to_each')?['hs_meetingsessionid']",
+                      "item/hs_enddatetime": "@addMinutes(variables('NextDate'),variables('SessionDuration'))",
+                      "item/hs_LocationAddress@odata.bind": "/hs_addresses/@{if(variables('LocationID'),triggerOutputs()?['body/_hs_locationb_value'],triggerOutputs()?['body/_hs_locationa_value'])}",
+                      "item/hs_RelatedMeetingSchedule@odata.bind": "/hs_teammeetingplans/@{triggerOutputs()?['body/hs_teammeetingplanid']}",
+                      "item/hs_startdatetime": "@variables('NextDate')"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Meeting_Sessions_for_Old_Meeting_Schedule_after_Start_Date_of_New_Schedule": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9123400c-245b-4b21-988e-6b2acedcd1ec"
+              },
+              "type": "Foreach"
+            },
+            "Get_Meeting_Sessions_for_Old_Meeting_Schedule_after_Start_Date_of_New_Schedule": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "091a36a4-b88d-4eba-bb38-bd1b2795bd34"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "hs_meetingsessions",
+                  "$filter": "_hs_relatedmeetingschedule_value eq @{triggerOutputs()?['body/_hs_oldmeetingschedule_value']}  and hs_startdatetime ge @{triggerOutputs()?['body/hs_startdatetime']}",
+                  "$orderby": "hs_startdatetime asc"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Check_Location_B_field_contains_data": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_oldmeetingschedule_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "8e80d153-0821-4c1e-b24f-9e80c17c37ba"
+          },
+          "type": "If"
+        },
+        "Set_Duration": {
+          "runAfter": {
+            "Set_Meeting_End_DateTime": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "36fbc155-22e3-41d8-ac69-68ca64ee27d0"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "SessionDuration",
+                "type": "integer",
+                "value": "@triggerOutputs()?['body/hs_duration']"
+              }
+            ]
+          }
+        },
+        "Location_B_Exists": {
+          "runAfter": {
+            "LocationID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "08c3dc76-b616-430c-8b80-b617b47e7b28"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "LocationBexists",
+                "type": "boolean",
+                "value": "@true"
+              }
+            ]
+          }
+        },
+        "Check_Location_B_field_contains_data": {
+          "actions": {
+            "Set_LocationBExists_to_True": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "ac436d45-58fb-4783-b059-0932df65dc95"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "LocationBexists",
+                "value": "@true"
+              }
+            }
+          },
+          "runAfter": {
+            "Location_B_Exists": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Set_LocationBExists_to_False": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "3a633d7c-4c01-4a12-93ba-678266b4a5ea"
+                },
+                "type": "SetVariable",
+                "inputs": {
+                  "name": "LocationBexists",
+                  "value": "@false"
+                }
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_locationb_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "376676ae-b0f9-469b-b48c-9cf5994d3a2c"
+          },
+          "type": "If",
+          "description": "This is obsolete as in the step above default value is set to true"
+        },
+        "Check_Old_Meeting_Schedule_contains_data": {
+          "actions": {
+            "Update_Next_Meeting_Schedule_field_on_Old_Meeting_Schedule": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "c89721d6-7fae-47fc-8f8f-0507319cbef7"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord"
+                },
+                "parameters": {
+                  "entityName": "hs_teammeetingplans",
+                  "recordId": "@triggerOutputs()?['body/_hs_oldmeetingschedule_value']",
+                  "item/hs_NewMeetingSchedule@odata.bind": "/hs_teammeetingplans/@{triggerOutputs()?['body/hs_teammeetingplanid']}"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Check_Current_Meeting_Schedule_contains_data": {
+                "actions": {
+                  "Update_New_and_Old_Meeting_Schedules": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "75ff8bca-a80a-40b3-9930-7e937193bf9a"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateRecord"
+                      },
+                      "parameters": {
+                        "entityName": "hs_teammeetingplans",
+                        "recordId": "@outputs('Get_Current_Meeting_Schedule_from_Team')?['body/_hs_currentmeetingschedule_value']",
+                        "item/hs_NewMeetingSchedule@odata.bind": "/hs_teammeetingplans/@{triggerOutputs()?['body/hs_teammeetingplanid']}",
+                        "item/hs_OldMeetingSchedule@odata.bind": "/hs_teammeetingplans/@{outputs('Get_Current_Meeting_Schedule_from_Team')?['body/_hs_currentmeetingschedule_value']}"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    },
+                    "description": "Set New Meeting Schedule to record in context and old meeting schedule to itself"
+                  }
+                },
+                "runAfter": {
+                  "Get_Current_Meeting_Schedule_from_Team": [
+                    "Succeeded"
+                  ]
+                },
+                "expression": {
+                  "not": {
+                    "equals": [
+                      "@outputs('Get_Current_Meeting_Schedule_from_Team')?['body/_hs_currentmeetingschedule_value']",
+                      "@null"
+                    ]
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "f1605ca9-fdac-4c24-81a4-9105fc29044c"
+                },
+                "type": "If"
+              },
+              "Get_Current_Meeting_Schedule_from_Team": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "f2f92ddb-084a-4b30-9165-f2817c4c7733"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "GetItem"
+                  },
+                  "parameters": {
+                    "entityName": "teams",
+                    "recordId": "@triggerOutputs()?['body/_hs_scanteam_value']",
+                    "$select": "hs_CurrentMeetingSchedule"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_oldmeetingschedule_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "241c2740-566b-46c6-8884-fb6a9a8dbef8"
+          },
+          "type": "If",
+          "description": "If old meeting schedule contains data then update Next Meeting Schedule field, otherwise get Current Meeting Schedule from Team"
+        },
+        "Set_Current_Meeting_Schedule_on_Team": {
+          "runAfter": {
+            "Check_Old_Meeting_Schedule_contains_data": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "18788f8d-ff72-403b-a558-8ed8117e63f2"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateRecord"
+            },
+            "parameters": {
+              "entityName": "teams",
+              "recordId": "@triggerOutputs()?['body/_hs_scanteam_value']",
+              "item/hs_CurrentMeetingSchedule@odata.bind": "/hs_teammeetingplans/@{triggerOutputs()?['body/hs_teammeetingplanid']}"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Set_Autocreation_to_Complete": {
+          "runAfter": {
+            "Do_until": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f89939f1-4dcb-4e11-953d-6fb701375852"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateRecord"
+            },
+            "parameters": {
+              "entityName": "hs_teammeetingplans",
+              "recordId": "@triggerOutputs()?['body/hs_teammeetingplanid']",
+              "item/hs_autocreationstatus": true
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Initialise_Frequency": {
+          "runAfter": {
+            "Set_End_Date": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "da777d0e-979c-4ece-b530-7f24d2932519"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Frequency",
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "Initialise_Frequency_Unit": {
+          "runAfter": {
+            "Initialise_Frequency": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "df9cbe4e-0274-438b-adba-7c12dae3bc78"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Frequency Unit",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

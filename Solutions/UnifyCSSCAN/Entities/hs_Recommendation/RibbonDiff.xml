@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RibbonDiffXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CustomActions>
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendation.Activate.Hide" Location="Mscrm.SubGrid.hs_recommendation.Activate" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendation.AddExistingAssoc.Hide" Location="Mscrm.SubGrid.hs_recommendation.AddExistingAssoc" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendation.AddExistingStandard.Hide" Location="Mscrm.SubGrid.hs_recommendation.AddExistingStandard" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendation.AddNewStandard.Hide" Location="Mscrm.SubGrid.hs_recommendation.AddNewStandard" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendation.Assign.Hide" Location="Mscrm.SubGrid.hs_recommendation.Assign" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendation.Deactivate.Hide" Location="Mscrm.SubGrid.hs_recommendation.Deactivate" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendation.Delete.Hide" Location="Mscrm.SubGrid.hs_recommendation.Delete" />
+    <HideCustomAction HideActionId="hs.Mscrm.SubGrid.hs_recommendation.Edit.Hide" Location="Mscrm.SubGrid.hs_recommendation.Edit" />
+  </CustomActions>
+  <Templates>
+    <RibbonTemplates Id="Mscrm.Templates"></RibbonTemplates>
+  </Templates>
+  <CommandDefinitions />
+  <RuleDefinitions>
+    <TabDisplayRules />
+    <DisplayRules />
+    <EnableRules />
+  </RuleDefinitions>
+  <LocLabels />
+</RibbonDiffXml>

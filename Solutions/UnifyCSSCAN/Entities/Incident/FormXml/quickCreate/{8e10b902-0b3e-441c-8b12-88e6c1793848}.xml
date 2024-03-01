@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8e10b902-0b3e-441c-8b12-88e6c1793848}</formid>
+    <IntroducedVersion>6.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form maxWidth="1900">
+      <tabs>
+        <tab id="{4f4a616e-1065-492f-a7fa-f391e7351957}" name="tab_1" showlabel="false" IsUserDefined="0" ordinalvalue="0">
+          <columns>
+            <column width="33%" id="1">
+              <sections>
+                <section id="{f65d6ded-e8d2-45f7-9033-bc2884b9fc23}" name="tab_1_column_2_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" locklevel="0" labelwidth="115" celllabelposition="Left" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{0508b716-c8f5-450a-9122-1afcfbbfb6fb}" showlabel="true" locklevel="0" ordinalvalue="10013" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{72c2f3b2-3966-4803-834a-83d80e937a20}" showlabel="true" locklevel="0" ordinalvalue="10013" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{233da2cc-ec4d-435d-88cf-75eea3331f82}" showlabel="true" locklevel="0" ordinalvalue="10014" solutionaction="Modified" />
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Subject Child Quick Create" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Default quick create form for Case" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
