@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ImportExportXml version="9.2.22063.184" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <SolutionManifest>
-    <UniqueName>UnifySCAN</UniqueName>
+    <UniqueName>UnifyCSSCAN</UniqueName>
     <LocalizedNames>
-      <LocalizedName description="Unify SCAN" languagecode="1033" />
+      <LocalizedName description="Unify CS SCAN" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
-      <Description description="Solution containing SCAN product components." languagecode="1033" />
+      <Description description="Solution containing SCAN Stage2 product components." languagecode="1033" />
     </Descriptions>
-    <Version>1.0.0.6</Version>
+    <Version>1.0.0.0</Version>
     <Managed>2</Managed>
     <Publisher>
       <UniqueName>humanservices</UniqueName>
@@ -319,10 +319,6 @@
       <RootComponent type="300" schemaName="hs_welcomepage_0ada3" behavior="0" />
     </RootComponents>
     <MissingDependencies>
-      <MissingDependency>
-        <Required type="62" schemaName="hs_SCAN" solution="HumanServices (1.2.0.1)" />
-        <Dependent type="62" schemaName="hs_SCAN" />
-      </MissingDependency>
     </MissingDependencies>
   </SolutionManifest>
 </ImportExportXml>
