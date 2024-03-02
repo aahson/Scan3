@@ -117,7 +117,7 @@ stages:
     - task: ArchiveFiles@2
       displayName: 'Create SCAN specific reference data package'
       inputs:
-       rootFolderOrFile: '$(dataPath)/SCAN-ReferenceData' 
+       rootFolderOrFile: '$(dataPath)/ReferenceData' 
        includeRootFolder: false
        archiveType: 'zip'
        archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-ReferenceData.zip' 

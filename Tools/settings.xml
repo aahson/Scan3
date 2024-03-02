@@ -4,7 +4,8 @@
 		connectionString=		"AuthType=OAuth;Url=https://unify-dev13.crm6.dynamics.com;ClientId=2ad88395-b77d-4561-9441-d0e40824f9bc;ReplyUrl=app://5d3e90d6-aa8e-48a8-8f2c-58b45cc67315"
 	/>
 	<solution
-		solutionName=			"UnifyCSSCAN"	
+		solutionName=			"UnifyCSSCAN"
+		dataDir =				"..\Data"		
 		solutionExtractPath =	"..\Solutions\UnifyCSSCAN\"
 		mappingFile=			"..\Solutions\mapping.xml"
 		tempFolderForSolutionExtracts="temp"
