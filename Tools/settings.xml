@@ -6,13 +6,13 @@
 	<solution
 		solutionName=			"UnifyCSSCAN"	
 		solutionExtractPath =	"..\Solutions\UnifyCSSCAN\"
-		mappingFile=			"..\Solutions\UnifyCSSCAN_Config\mapping.xml"
+		mappingFile=			"..\Solutions\mapping.xml"
 		tempFolderForSolutionExtracts="temp"
 	/>
 	<workflowSettings>
 		<workFlowDeactivationRule	 		pattern="DEPRECATED"/>
 		<cloudFlowSettings>
-			<connectionOwner			domainname="gpatiban@communities.qld.gov.au"/>
+			<connectionOwner			domainname="svcUnifyDev02Deploy@communities.qld.gov.au"/>
 			<connectionReferences>
 				<connectionReference 	ForConnectionType="shared_commondataserviceforapps"		ConnectionReferenceName="hs_sharedcommondataserviceforapps_53ef3" />
 				<connectionReference 	ForConnectionType="shared_commondataservice" 			ConnectionReferenceName="hs_sharedcommondataservice_5a5a0" />
@@ -47,8 +47,8 @@
 			</pluginsToDisable>
 			<pluginsToEnable>
 				<pluginSteps> <!-- Can specify as name or guid -->
-					<!-- <guid>98049b3d-cf9a-ee11-be37-6045bd3dbb6f</guid> -->
-					<!-- "CSYW.Unify.CSC.Plugins.PostCreateApplication: Create of hs_cscourtmattersiblinggroup".-->
+					<guid>29315f53-fef2-ec11-bb3d-002248180176</guid>
+					<!-- "CSYW.Unify.SCAN.Plugins.Tables.incident.CreateSubjectChildToReferralOnCreate: Create of incident".-->
 				</pluginSteps>
 			</pluginsToEnable>
 		</statusUpdate>
