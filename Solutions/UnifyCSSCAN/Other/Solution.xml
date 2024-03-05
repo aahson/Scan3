@@ -84,17 +84,25 @@
       <RootComponent type="1" schemaName="contact" behavior="2" />
       <RootComponent type="1" schemaName="hs_actionitems" behavior="0" />
       <RootComponent type="1" schemaName="hs_additionalinvolvedperson" behavior="1" />
+      <RootComponent type="1" schemaName="hs_addressedconditiontype" behavior="1" />
       <RootComponent type="1" schemaName="hs_agencyresponse" behavior="1" />
 	  <RootComponent type="1" schemaName="hs_keyissues" behavior="1" />
       <RootComponent type="1" schemaName="hs_agendaitem" behavior="1" />
+      <RootComponent type="1" schemaName="hs_attachment" behavior="1" />
+      <RootComponent type="1" schemaName="hs_attachmenttype" behavior="1" />
       <RootComponent type="1" schemaName="hs_attendance" behavior="1" />
+      <RootComponent type="1" schemaName="hs_casestatusdetails" behavior="1" />
       <RootComponent type="1" schemaName="hs_conditionsaddressed" behavior="1" />
+      <RootComponent type="1" schemaName="hs_indigenousstatusreference" behavior="1" />
       <RootComponent type="1" schemaName="hs_informationrecord" behavior="1" />
       <RootComponent type="1" schemaName="hs_involvedperson" behavior="1" />
+      <RootComponent type="1" schemaName="hs_language" behavior="1" />
       <RootComponent type="1" schemaName="hs_meetingsession" behavior="1" />
       <RootComponent type="1" schemaName="hs_outcome" behavior="1" />
       <RootComponent type="1" schemaName="hs_portalteammembership" behavior="1" />
+      <RootComponent type="1" schemaName="hs_outcometype" behavior="1" />
       <RootComponent type="1" schemaName="hs_personcategory" behavior="1" />
+      <RootComponent type="1" schemaName="hs_portaluser" behavior="1" />
       <RootComponent type="1" schemaName="hs_recommendation" behavior="1" />
       <RootComponent type="1" schemaName="hs_recommendationdetail" behavior="0" />
       <RootComponent type="1" schemaName="hs_scanportalsearch" behavior="1" />
