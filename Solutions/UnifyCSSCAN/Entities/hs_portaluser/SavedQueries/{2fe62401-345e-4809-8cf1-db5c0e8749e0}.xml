@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery unmodified="1">
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{2fe62401-345e-4809-8cf1-db5c0e8749e0}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_portaluserid">
+          <cell name="hs_name" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hs_portaluser">
+          <attribute name="hs_portaluserid" />
+          <attribute name="hs_name" />
+          <attribute name="createdon" />
+          <order attribute="hs_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.18</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Portal Users" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

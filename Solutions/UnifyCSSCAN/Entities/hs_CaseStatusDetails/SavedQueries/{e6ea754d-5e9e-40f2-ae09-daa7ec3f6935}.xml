@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery unmodified="1">
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{e6ea754d-5e9e-40f2-ae09-daa7ec3f6935}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_statusdetail" select="1" icon="1" preview="1">
+        <row name="result" id="hs_casestatusdetailsid">
+          <cell name="hs_statusdetail" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>1</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hs_casestatusdetails">
+          <attribute name="hs_casestatusdetailsid" />
+          <attribute name="hs_statusdetail" />
+          <attribute name="createdon" />
+          <order attribute="hs_statusdetail" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.11</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Case Status Details Advanced Find View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

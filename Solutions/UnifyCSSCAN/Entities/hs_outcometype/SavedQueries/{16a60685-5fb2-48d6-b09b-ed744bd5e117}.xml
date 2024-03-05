@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery unmodified="1">
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{16a60685-5fb2-48d6-b09b-ed744bd5e117}</savedqueryid>
+    <layoutxml>
+      <grid name="hs_outcometypes" jump="hs_name" select="1" icon="1" preview="0">
+        <row name="hs_outcometype" id="hs_outcometypeid">
+          <cell name="hs_name" width="300" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>64</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hs_outcometype">
+          <attribute name="hs_outcometypeid" />
+          <attribute name="hs_name" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="hs_name" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.0.2</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Outcome Type Lookup View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
