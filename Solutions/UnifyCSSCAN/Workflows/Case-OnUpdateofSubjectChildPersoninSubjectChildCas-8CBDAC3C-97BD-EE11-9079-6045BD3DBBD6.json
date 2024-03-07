@@ -158,7 +158,7 @@
             }
           },
           "runAfter": {
-            "Compose": [
+            "Run_a_Child_Flow": [
               "Succeeded"
             ]
           },
@@ -279,19 +279,7 @@
             }
           }
         },
-        "Compose": {
-          "runAfter": {
-            "Run_a_Child_Flow": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "bdf46be3-4e68-4d83-ae89-9fb59fdc7244"
-          },
-          "type": "Compose",
-          "inputs": "@body('Run_a_Child_Flow')?['indigenousstatus']"
-        },
-        "Update_a_row": {
+        "Update_a_Subject_Child": {
           "runAfter": {
             "Check_Link_to_Involved_Person_": [
               "Succeeded"
@@ -319,6 +307,7 @@
               "item/hs_personid": "@body('Run_a_Child_Flow')?['personid']",
               "item/hs_postcodetext": "@body('Run_a_Child_Flow')?['postcode']",
               "item/hs_PrimaryLanguage@odata.bind": "@body('Run_a_Child_Flow')?['primarylanguage']",
+              "item/hs_schoolorchildcarecentretext": "@body('Run_a_Child_Flow')?['educationandtraining']",
               "item/hs_GenderReference@odata.bind": "@body('Run_a_Child_Flow')?['sex']",
               "item/hs_streetaddress": "@body('Run_a_Child_Flow')?['streetaddress']",
               "item/hs_childfirstname": "@body('Run_a_Child_Flow')?['firstname']",

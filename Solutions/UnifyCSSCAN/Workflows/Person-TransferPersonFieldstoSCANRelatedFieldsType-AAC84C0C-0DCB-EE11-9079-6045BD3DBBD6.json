@@ -484,7 +484,7 @@
         },
         "Response": {
           "runAfter": {
-            "Check_Primary_Language": [
+            "Check_Education_and_Training": [
               "Succeeded"
             ]
           },
@@ -610,6 +610,106 @@
           },
           "metadata": {
             "operationMetadataId": "6650136c-a46a-4e4a-8090-31b5a091702b"
+          },
+          "type": "If"
+        },
+        "Retrieve_Education_and_Training": {
+          "runAfter": {
+            "Check_Primary_Language": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "20ca22e9-440a-43ed-b698-88367a099e2d"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_educationhistories",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_educationhistory\">\n    <attribute name=\"hs_educationhistoryid\" />\n    <attribute name=\"hs_name\" />\n    <attribute name=\"hs_organisation\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_who\" operator=\"eq\" uitype=\"contact\" value=\"@{triggerBody()['text']}\" />\n    </filter>\n  </entity>\n</fetch>"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Check_Education_and_Training": {
+          "actions": {
+            "Select_Organization_Name": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "4e8a423e-8558-4f4b-b534-46148ecde7b9"
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@outputs('Retrieve_Education_and_Training')?['body/value']",
+                "select": "@item()?['_hs_organisation_value@OData.Community.Display.V1.FormattedValue']"
+              }
+            },
+            "Exclude_Null_item_from_Array": {
+              "runAfter": {
+                "Select_Organization_Name": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8a2549cf-21cb-4811-bee3-87d5a2084519"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@body('Select_Organization_Name')",
+                "where": "@not(equals(item(), null))"
+              }
+            },
+            "Adding_Organization_Property": {
+              "runAfter": {
+                "Exclude_Null_item_from_Array": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f1fe504a-c81b-43bd-b014-304705a53342"
+              },
+              "type": "Compose",
+              "inputs": "@addProperty(variables('PersonDetails'), 'educationandtraining', join(body('Exclude_Null_item_from_Array'),','))"
+            },
+            "Set_variable": {
+              "runAfter": {
+                "Adding_Organization_Property": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "72c0df9b-a5af-4fd4-bd0c-9b9db65c2db0"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "PersonDetails",
+                "value": "@outputs('Adding_Organization_Property')"
+              }
+            }
+          },
+          "runAfter": {
+            "Retrieve_Education_and_Training": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@outputs('Retrieve_Education_and_Training')?['body/value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "e1b0e36c-eee2-4e2e-af5f-879894de3b9b"
           },
           "type": "If"
         }

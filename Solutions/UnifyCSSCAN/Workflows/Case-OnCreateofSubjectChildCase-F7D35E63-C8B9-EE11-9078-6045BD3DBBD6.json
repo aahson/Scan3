@@ -103,6 +103,7 @@
                   "item/hs_postcodetext": "@body('Run_a_Child_Flow')?['postcode']",
                   "item/hs_PrimaryLanguage@odata.bind": "@body('Run_a_Child_Flow')?['primarylanguage']",
                   "item/routecase": false,
+                  "item/hs_schoolorchildcarecentretext": "@body('Run_a_Child_Flow')?['educationandtraining']",
                   "item/hs_GenderReference@odata.bind": "@body('Run_a_Child_Flow')?['sex']",
                   "item/hs_streetaddress": "@body('Run_a_Child_Flow')?['streetaddress']",
                   "item/hs_subjectchildexists": false,

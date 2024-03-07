@@ -208,6 +208,14 @@
                       </cell>
                     </row>
                     <row>
+                      <cell id="{210e528b-413d-466c-904c-34640c64132a}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10015" solutionaction="Added">
+                        <labels>
+                          <label description="School or Child Care Centre" languagecode="1033" />
+                        </labels>
+                        <control id="hs_schoolorchildcarecentretext" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_schoolorchildcarecentretext" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
                       <cell id="{341abb53-5bcc-40c6-a899-bfc9847885e1}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10019" solutionaction="Added">
                         <labels>
                           <label description="Ethnicity" languagecode="1033" />
