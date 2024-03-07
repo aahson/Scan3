@@ -49,18 +49,7 @@
                     </row>
                     <row>
                       <cell id="{8befb1d1-ae14-45c1-84b0-a842867194cf}" showlabel="true" locklevel="0" labelid="{de7a5348-67c3-48fa-9ea1-0198c26001c1}" ordinalvalue="10007" solutionaction="Modified" />
-                      <cell id="{e7c38652-7a0d-47e6-b694-d8fa1dc296c3}" showlabel="true" locklevel="0" colspan="2" ordinalvalue="10010" solutionaction="Modified">
-                        <control id="hs_ethnicity" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_ethnicity" disabled="false" uniqueid="{33665d11-cbe4-2ea1-5a78-519be0d08b68}" solutionaction="Modified">
-                          <parameters solutionaction="Added">
-                            <AutoResolve>true</AutoResolve>
-                            <DisableMru>false</DisableMru>
-                            <DisableQuickFind>false</DisableQuickFind>
-                            <DisableViewPicker>false</DisableViewPicker>
-                            <DefaultViewId>{4B4C2A52-51E9-4432-8CE8-6958B41FEA40}</DefaultViewId>
-                            <AllowFilterOff>false</AllowFilterOff>
-                          </parameters>
-                        </control>
-                      </cell>
+                      <cell id="{e7c38652-7a0d-47e6-b694-d8fa1dc296c3}" showlabel="true" locklevel="0" ordinalvalue="20009" solutionaction="Removed" />
                     </row>
                     <row>
                       <cell id="{7075e5f0-83ed-42f2-9960-8a535aad67cd}" showlabel="true" locklevel="0" labelid="{fb2798db-40bc-4bfa-86f1-9dfb6a970258}" ordinalvalue="20008" solutionaction="Modified" />
@@ -82,19 +71,8 @@
                       <cell id="{0af9cbc7-9b23-43e1-9254-5873c83cc9b8}" showlabel="true" locklevel="0" ordinalvalue="20013" solutionaction="Removed" />
                     </row>
                     <row>
-                      <cell id="{ede6ad27-d852-0023-6150-8d552e002e1d}" showlabel="true" locklevel="0" ordinalvalue="10015" solutionaction="Modified" />
-                      <cell id="{b13a304a-15fa-4319-bc13-b2b3b37aeb06}" showlabel="true" locklevel="0" colspan="2" ordinalvalue="10012" solutionaction="Modified">
-                        <control id="hs_schoolorchildcarecentre" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_schoolorchildcarecentre" disabled="false" uniqueid="{3cc8d341-4899-c774-0054-0a847b050834}" solutionaction="Modified">
-                          <parameters solutionaction="Added">
-                            <AutoResolve>true</AutoResolve>
-                            <DisableMru>false</DisableMru>
-                            <DisableQuickFind>false</DisableQuickFind>
-                            <DisableViewPicker>false</DisableViewPicker>
-                            <DefaultViewId>{A9AF0AB8-861D-4CFA-92A5-C6281FED7FAB}</DefaultViewId>
-                            <AllowFilterOff>false</AllowFilterOff>
-                          </parameters>
-                        </control>
-                      </cell>
+                      <cell id="{ede6ad27-d852-0023-6150-8d552e002e1d}" showlabel="true" locklevel="0" ordinalvalue="10013" solutionaction="Modified" />
+                      <cell id="{b13a304a-15fa-4319-bc13-b2b3b37aeb06}" showlabel="true" locklevel="0" ordinalvalue="20015" solutionaction="Removed" />
                     </row>
                     <row>
                       <cell id="{dfac7201-4447-43d7-b172-4a35c9793800}" showlabel="true" locklevel="0" colspan="2" ordinalvalue="10017" solutionaction="Modified">
