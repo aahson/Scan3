@@ -197,36 +197,37 @@
                         <labels>
                           <label description="Stakeholder Prompt Text" languagecode="1033" />
                         </labels>
-                        <control id="hs_stakeholderprompttext" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_stakeholderprompttext" disabled="true" />
+                        <control id="hs_stakeholderprompttext" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_stakeholderprompttext" disabled="true" uniqueid="{bb299e42-3e76-482a-0802-427e69208ea1}" />
                       </cell>
                     </row>
                     <row />
                     <row>
-                      <cell showlabel="false" locklevel="0" id="{786d8f0e-cb85-4e39-a832-bbd396c6660e}" rowspan="6" colspan="1" labelid="{3e693387-444f-4e12-b7f8-7d67bb5d8fd0}" auto="false" ordinalvalue="10001">
+                      <cell locklevel="0" id="{ef116c45-f402-452f-8ede-fe6de59e2f56}" rowspan="22" colspan="1" auto="false" showlabel="false" ordinalvalue="10001">
                         <labels>
                           <label description="New SG control 1579520645264" languagecode="1033" />
                         </labels>
-                        <control id="subgrid_invited_stakeholders" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{24674b8a-5459-8340-e006-36980306b180}">
+                        <control indicationOfSubgrid="true" id="subgrid_invited_stakeholders" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{e65e3252-0eb0-1c51-0be3-9e9b34c65087}">
                           <parameters>
+                            <RecordsPerPage>20</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
                             <TargetEntityType>hs_attendance</TargetEntityType>
                             <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
-                            <ViewIds>{91DCFF41-DA31-485D-9BB8-8A2F081AF339},{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewIds>
-                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds>{2724D887-3E73-EA11-A811-000D3AD1972A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</ViewIds>
                             <RelationshipName>hs_Case_Stakeholders</RelationshipName>
-                            <RecordsPerPage>20</RecordsPerPage>
                             <HeaderColorCode>#F3F3F3</HeaderColorCode>
                             <IsUserView>false</IsUserView>
-                            <EnableQuickFind>false</EnableQuickFind>
                             <EnableJumpBar>false</EnableJumpBar>
-                            <AutoExpand>Fixed</AutoExpand>
-                            <ChartGridMode>Grid</ChartGridMode>
                             <VisualizationId />
                             <IsUserChart>false</IsUserChart>
-                            <EnableChartPicker>false</EnableChartPicker>
                           </parameters>
                         </control>
                       </cell>
                     </row>
+                    <row />
                   </rows>
                 </section>
                 <section name="Case_Items" id="7a5485c0-5bff-470c-a3f0-612ebf0360cc" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ace36d0f-7642-4b3a-8fdd-7761ea4f2931}" ordinalvalue="5" solutionaction="Added">
@@ -569,6 +570,85 @@
               <sampleProperty>hs_attachmentsgrid</sampleProperty>
               <incidentid type="SingleLine.Text">incidentid</incidentid>
               <msinternal.isvisibleinmocaonly static="true">true</msinternal.isvisibleinmocaonly>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{e65e3252-0eb0-1c51-0be3-9e9b34c65087}" solutionaction="Added">
+          <customControl id="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" formFactor="0">
+            <parameters>
+              <RecordsPerPage>20</RecordsPerPage>
+              <AutoExpand>Fixed</AutoExpand>
+              <EnableQuickFind>false</EnableQuickFind>
+              <EnableViewPicker>false</EnableViewPicker>
+              <EnableChartPicker>false</EnableChartPicker>
+              <ChartGridMode>Grid</ChartGridMode>
+              <TargetEntityType>hs_attendance</TargetEntityType>
+              <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
+              <ViewIds>{2724D887-3E73-EA11-A811-000D3AD1972A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</ViewIds>
+              <RelationshipName>hs_Case_Stakeholders</RelationshipName>
+              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+              <IsUserView>false</IsUserView>
+              <EnableJumpBar>false</EnableJumpBar>
+              <VisualizationId />
+              <IsUserChart>false</IsUserChart>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.Grid.PCFGridControl">
+            <parameters>
+              <data-set name="Items">
+                <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_Case_Stakeholders</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{2724D887-3E73-EA11-A811-000D3AD1972A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</FilteredViewIds>
+              </data-set>
+              <ColumnResizing static="true" type="Enum">Enable</ColumnResizing>
+              <ColumnMoving static="true" type="Enum">Disable</ColumnMoving>
+              <ColumnPinning static="true" type="Enum">Disable</ColumnPinning>
+              <RowStyle static="true" type="Enum">Flat</RowStyle>
+              <RowSelection static="true" type="Enum">Multiple</RowSelection>
+              <SelectionColumn static="true" type="Enum">Enable</SelectionColumn>
+              <JumpBar static="true" type="Enum">Disable</JumpBar>
+              <Footer static="true" type="Enum">Enable</Footer>
+              <ReflowBehavior static="true" type="Enum">Reflow</ReflowBehavior>
+              <EnableFiltering static="true" type="Enum">Enable</EnableFiltering>
+              <EnableRangeSelection static="true" type="Enum">yes</EnableRangeSelection>
+              <NavigationTypesAllowed static="true" type="Enum">all</NavigationTypesAllowed>
+              <RowHeight static="true" type="Whole.None">42</RowHeight>
+              <RowHeightMobile static="true" type="Whole.None">72</RowHeightMobile>
+              <HeaderHeight static="true" type="Whole.None">42</HeaderHeight>
+              <GridInnerLeftPadding static="true" type="Whole.None">32</GridInnerLeftPadding>
+              <GridInnerRightPadding static="true" type="Whole.None">32</GridInnerRightPadding>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.PCFGridControl">
+            <parameters>
+              <data-set name="Items">
+                <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_Case_Stakeholders</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{2724D887-3E73-EA11-A811-000D3AD1972A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</FilteredViewIds>
+              </data-set>
+              <ColumnResizing static="true" type="Enum">Enable</ColumnResizing>
+              <ColumnMoving static="true" type="Enum">Disable</ColumnMoving>
+              <ColumnPinning static="true" type="Enum">Disable</ColumnPinning>
+              <RowStyle static="true" type="Enum">Flat</RowStyle>
+              <RowSelection static="true" type="Enum">Multiple</RowSelection>
+              <SelectionColumn static="true" type="Enum">Enable</SelectionColumn>
+              <JumpBar static="true" type="Enum">Disable</JumpBar>
+              <Footer static="true" type="Enum">Enable</Footer>
+              <ReflowBehavior static="true" type="Enum">Reflow</ReflowBehavior>
+              <EnableFiltering static="true" type="Enum">Enable</EnableFiltering>
+              <EnableRangeSelection static="true" type="Enum">yes</EnableRangeSelection>
+              <NavigationTypesAllowed static="true" type="Enum">all</NavigationTypesAllowed>
+              <RowHeight static="true" type="Whole.None">42</RowHeight>
+              <RowHeightMobile static="true" type="Whole.None">72</RowHeightMobile>
+              <HeaderHeight static="true" type="Whole.None">42</HeaderHeight>
+              <GridInnerLeftPadding static="true" type="Whole.None">32</GridInnerLeftPadding>
+              <GridInnerRightPadding static="true" type="Whole.None">32</GridInnerRightPadding>
             </parameters>
           </customControl>
         </controlDescription>
