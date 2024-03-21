@@ -380,9 +380,7 @@ namespace Unify.SCAN.Incident {
             let approveControl = formContext.getControl("hs_approve");
             debugger;
             // #55806 SCAN - CSO should not be able to approve a referral (INC200514857)
-            if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Administrator") ||
-                Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Coordinator") ||
-                Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Team Leader")) {
+            if (Unify.SCAN.Common.Helpers.isUserBelongsToSCANTeam()) {
 
                 if (headerControl !== null) {
                     headerControl.setDisabled(false);
@@ -406,7 +404,7 @@ namespace Unify.SCAN.Incident {
             let headerControl = formContext.getControl("header_process_hs_caseacceptance");
             let acceptanceControl = formContext.getControl("hs_caseacceptance");
             // 55808 SCAN - STL should not be able to Acceptance a referral (INC200514857)
-            if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Administrator") || Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Coordinator")) {
+            if (Unify.SCAN.Common.Helpers.isUserBelongsToSCANTeam()) {
                 if (headerControl !== null) {
                     headerControl.setDisabled(false);
                 }

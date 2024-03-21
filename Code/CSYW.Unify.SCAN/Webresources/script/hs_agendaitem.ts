@@ -303,7 +303,7 @@
             // If we have an existing CRMID and if the Agenda Item Type is Session Break, do not allow it to be changed
             // unless this person has an Administrator or a SCAN Coordinator role. They are allowed to change the agenda item type.
             const CRMID = formContext.data.entity.getId();
-            if (!!CRMID && !this.isAdminOrCoordinator()) {
+            if (!!CRMID && !this.isUserBelongsToSCANTeam()) {
                 var agendaTypeControl = formContext.getControl("hs_agendatype");
                 if (!!agendaTypeControl && agendaTypeControl.getAttribute() !== null) {
                     agendaTypeControl.setDisabled(true);
@@ -344,11 +344,11 @@
 
             var entityName = formContext.data.entity.getEntityName();
 
-            if (!this.isAdminOrCoordinator() && entityName === "hs_agendaitem") {
+            if (!this.isUserBelongsToSCANTeam() && entityName === "hs_agendaitem") {
                 return false;
-            } else if (!this.isAdminOrCoordinator() && entityName === "hs_informationrecord") {
+            } else if (!this.isUserBelongsToSCANTeam() && entityName === "hs_informationrecord") {
                 return true;
-            } else if (!this.isAdminOrCoordinator() && entityName === "incident") {
+            } else if (!this.isUserBelongsToSCANTeam() && entityName === "incident") {
                 let caseStatus = formContext.getAttribute("statuscode").getValue();
                 if (caseStatus === 1 || caseStatus === 717710018 || caseStatus === 717710011) {
                     return false;
@@ -364,9 +364,9 @@
         private static hideAddNewSubjectChildButtonForNonAdmins(formContext) {
             var entityName = formContext.data.entity.getEntityName();
             //strangely formContext return incident as PrimaryControl for all the entity. This block will cater for entities other than Incident.
-            if (!this.isAdminOrCoordinator() && formContext.getAttribute("statuscode") === null) {
+            if (!this.isUserBelongsToSCANTeam() && formContext.getAttribute("statuscode") === null) {
                 return false;
-            } else if (!this.isAdminOrCoordinator() && entityName === "incident") {
+            } else if (!this.isUserBelongsToSCANTeam() && entityName === "incident") {
                 let caseStatus = formContext.getAttribute("statuscode").getValue();
                 if (caseStatus === 1 || caseStatus === 717710018 || caseStatus === 717710011) {
                     return false;
@@ -374,6 +374,45 @@
                     return true;
                 }
             }
+        }
+
+        //US 131868, 132653, 132655 - Check the Team Type value of the Team record for the logged in user
+        //Only users belongs to the Teams where "Team Type = SCAN Team" will consider as Admin/Coordicator
+        private static isUserBelongsToSCANTeam() {
+
+            var currentUserId = Xrm.Utility.getGlobalContext().userSettings.userId;
+            currentUserId = currentUserId.replace("{", "").replace("}", "");
+            var isScanTeam = false;
+
+            var req = new XMLHttpRequest();
+            req.open("GET", Xrm.Utility.getGlobalContext().getClientUrl() + "/api/data/v9.2/systemusers(" + currentUserId + ")?$expand=teammembership_association($select=name,_hs_teamtype_value)", false);
+            req.setRequestHeader("OData-MaxVersion", "4.0");
+            req.setRequestHeader("OData-Version", "4.0");
+            req.setRequestHeader("Accept", "application/json");
+            req.setRequestHeader("Content-Type", "application/json; charset=utf-8");
+            req.setRequestHeader("Prefer", "odata.include-annotations=\"*\"");
+            req.onreadystatechange = function () {
+                if (this.readyState === 4) {
+                    req.onreadystatechange = null;
+                    if (this.status === 200) {
+                        var results = JSON.parse(this.response);
+                        for (var i = 0; i < results.teammembership_association.length; i++) {
+                            var teamName = results.teammembership_association[i]["name"];
+                            var teamType = results.teammembership_association[i]["_hs_teamtype_value@OData.Community.Display.V1.FormattedValue"];
+
+                            if (teamType == "SCAN Team") {
+                                isScanTeam = true;
+
+                            }
+
+                        }
+                        return isScanTeam;
+                    }
+                }
+
+            };
+            req.send();
+            return isScanTeam;
         }
     }
 }
