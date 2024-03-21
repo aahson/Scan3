@@ -168,14 +168,53 @@
           },
           "else": {
             "actions": {
-              "Terminate": {
+              "Run_a_Child_Flow_2": {
                 "runAfter": {},
                 "metadata": {
-                  "operationMetadataId": "d5649dea-8c11-4d81-8d44-0a774e90ac6a"
+                  "operationMetadataId": "25da5f3e-83ed-40a4-98c0-44049ffe8297"
                 },
-                "type": "Terminate",
+                "type": "Workflow",
                 "inputs": {
-                  "runStatus": "Cancelled"
+                  "host": {
+                    "workflowReferenceName": "aac84c0c-0dcb-ee11-9079-6045bd3dbbd6"
+                  },
+                  "body": {
+                    "text": "@triggerOutputs()?['body/_hs_relatedparty_value']"
+                  }
+                }
+              },
+              "Create_an_Relevant_Party": {
+                "runAfter": {
+                  "Run_a_Child_Flow_2": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "73ffd8bf-1acc-4c3b-90f1-e94961924720"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "CreateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "hs_scan_involvedpersons",
+                    "item/hs_InvolvementRole@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_involvementrole_value']),null,concat('hs_involvementroles(', triggerOutputs()?['body/_hs_involvementrole_value'], ')'))",
+                    "item/hs_address": "@body('Run_a_Child_Flow_2')?['streetaddress']",
+                    "item/hs_Case@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_relatedcase_value']),null,concat('incidents(', triggerOutputs()?['body/_hs_relatedcase_value'], ')'))",
+                    "item/hs_dateofbirth": "@body('Run_a_Child_Flow_2')?['dateofbirth']",
+                    "item/hs_ethnicitytext": "@body('Run_a_Child_Flow_2')?['ethnicity']",
+                    "item/hs_IndigenousStatus@odata.bind": "@body('Run_a_Child_Flow_2')?['indigenousstatus']",
+                    "item/hs_name": "@body('Run_a_Child_Flow_2')?['subjectchildfullname']",
+                    "item/hs_Person@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_relatedparty_value']),null,concat('contacts(', triggerOutputs()?['body/_hs_relatedparty_value'], ')'))",
+                    "item/hs_postcode": "@body('Run_a_Child_Flow_2')?['postcode']",
+                    "item/hs_PrimaryLanguage@odata.bind": "@body('Run_a_Child_Flow_2')?['primarylanguage']",
+                    "item/hs_Sex@odata.bind": "@body('Run_a_Child_Flow_2')?['sex']",
+                    "item/hs_suburb": "@body('Run_a_Child_Flow_2')?['suburb']"
+                  },
+                  "authentication": "@parameters('$authentication')"
                 }
               }
             }

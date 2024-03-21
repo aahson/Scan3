@@ -41,6 +41,43 @@
                     </row>
                   </rows>
                 </section>
+                <section name="Subject_Children" id="4337d8b3-95e9-4887-8d3e-83676e6ab51b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{09b4c4e7-daf4-4aeb-ae61-d5a58e2814b3}" ordinalvalue="3">
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{34bed83e-44af-49d9-8ae5-66106b148eb8}" rowspan="6" colspan="1" auto="false" labelid="{d5f3c2f8-b7ee-41f5-8c3b-ff8e76fc138f}" ordinalvalue="10000">
+                        <control id="Subgrid_2" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{767809AB-50C9-4E52-D8BA-B38B426A2433}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="general_section_9" id="5ded5f21-de15-4412-9f7f-003d27648b25" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{dde0535c-cfc2-43fe-9e41-06529d3f1d64}" ordinalvalue="5">
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{b68381fb-2726-4781-88c8-863d8f512c50}" rowspan="6" colspan="1" auto="false" labelid="{5192d2b9-f3ad-40d8-975f-dc6e7cdacb5f}" ordinalvalue="10000" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{2834966e-95a5-4224-a12e-576bc0f52893}" rowspan="4" colspan="1" auto="false" showlabel="false" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="New SG control 1710889809928" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_1" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <TargetEntityType>hs_scan_involvedperson</TargetEntityType>
+                            <ViewId>{AAD1EBA9-7778-46CC-A4DB-A9564B9FD669}</ViewId>
+                            <ViewIds>{AAD1EBA9-7778-46CC-A4DB-A9564B9FD669}</ViewIds>
+                            <RelationshipName>hs_scan_involvedperson_Case_incident</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>
@@ -96,6 +133,35 @@
       <Navigation>
         <NavBar />
       </Navigation>
+      <controlDescriptions>
+        <controlDescription forControl="{767809AB-50C9-4E52-D8BA-B38B426A2433}" solutionaction="Modified">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
+            <parameters />
+          </customControl>
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="1">
+            <parameters />
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{19261B65-743B-EA11-A812-000D3A795FC7}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>incident_parent_incident</RelationshipName>
+                <TargetEntityType>incident</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{00000000-0000-0000-00AA-000010001028},{19261B65-743B-EA11-A812-000D3A795FC7}</FilteredViewIds>
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{baaa64de-6717-9cd2-bbe3-d35ac4abb3c3}" solutionaction="Removed" />
+      </controlDescriptions>
       <events>
         <event name="onchange" application="false" active="false" attribute="header_statuscode" solutionaction="Removed" />
       </events>

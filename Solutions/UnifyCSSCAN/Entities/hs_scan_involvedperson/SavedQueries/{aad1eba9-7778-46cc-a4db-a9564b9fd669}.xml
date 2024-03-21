@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{aad1eba9-7778-46cc-a4db-a9564b9fd669}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_scan_involvedpersonid">
+          <cell name="hs_person" width="126" />
+          <cell name="hs_name" width="129" />
+          <cell name="hs_dateofbirth" width="114" />
+          <cell name="hs_sex" width="100" />
+          <cell name="hs_address" width="100" />
+          <cell name="hs_suburb" width="100" />
+          <cell name="hs_postcode" width="100" />
+          <cell name="hs_involvementrole" width="139" />
+          <cell name="hs_indigenousstatus" width="140" />
+          <cell name="hs_ethnicitytext" width="100" />
+          <cell name="hs_primarylanguage" width="144" />
+          <cell name="hs_allegedpersonresponsible" width="198" />
+          <cell name="hs_clientreferenceno" width="159" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hs_scan_involvedperson">
+          <attribute name="hs_scan_involvedpersonid" />
+          <attribute name="hs_name" />
+          <order attribute="hs_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="hs_person" />
+          <attribute name="hs_dateofbirth" />
+          <attribute name="hs_sex" />
+          <attribute name="hs_address" />
+          <attribute name="hs_suburb" />
+          <attribute name="hs_postcode" />
+          <attribute name="hs_involvementrole" />
+          <attribute name="hs_indigenousstatus" />
+          <attribute name="hs_ethnicitytext" />
+          <attribute name="hs_primarylanguage" />
+          <attribute name="hs_clientreferenceno" />
+          <attribute name="hs_allegedpersonresponsible" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Involved Persons" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -137,7 +137,7 @@
                     </row>
                   </rows>
                 </section>
-                <section name="Subject_Details" id="1f807be1-6ccf-4d64-9a47-76144257f527" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="7" solutionaction="Modified">
+                <section name="Subject_Details" id="1f807be1-6ccf-4d64-9a47-76144257f527" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="8" solutionaction="Modified">
                   <rows>
                     <row>
                       <cell id="{dd425884-8c74-4c68-9a16-2ecc5be55238}" showlabel="true" locklevel="1" ordinalvalue="10000" solutionaction="Modified" />
@@ -176,7 +176,7 @@
                       <cell id="{9b8cdb77-0b51-2189-20b8-dac242147b5a}" showlabel="true" locklevel="0" ordinalvalue="10014" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{da8a799d-469c-49e7-af1d-d0b6619206f0}" showlabel="true" locklevel="0" ordinalvalue="10015" solutionaction="Modified" />
+                      <cell id="{da8a799d-469c-49e7-af1d-d0b6619206f0}" showlabel="true" locklevel="0" ordinalvalue="10014" solutionaction="Removed" />
                     </row>
                     <row>
                       <cell id="{3145a38e-fcc6-4720-be52-38bffe0ad1cd}" showlabel="true" locklevel="0" ordinalvalue="10016" solutionaction="Modified" />
@@ -261,11 +261,11 @@
                       </cell>
                     </row>
                     <row>
-                      <cell locklevel="0" id="{861f1e90-c399-4f31-9df8-70819d4febd0}" rowspan="4" colspan="1" auto="false" showlabel="false" ordinalvalue="10001">
+                      <cell locklevel="0" id="{861f1e90-c399-4f31-9df8-70819d4febd0}" rowspan="4" colspan="1" auto="false" showlabel="false" ordinalvalue="10000">
                         <labels>
                           <label description="New SG control 1706161388627" languagecode="1033" />
                         </labels>
-                        <control indicationOfSubgrid="true" id="subjectperson_subgrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{7babbbc6-9f34-4aa6-a7b7-a8f60f3afe68}">
+                        <control indicationOfSubgrid="true" id="subjectperson_subgrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{7BABBBC6-9F34-4AA6-A7B7-A8F60F3AFE68}">
                           <parameters>
                             <RecordsPerPage>20</RecordsPerPage>
                             <AutoExpand>Fixed</AutoExpand>
@@ -300,7 +300,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell locklevel="0" id="{7e3df6b7-a8ee-4757-bf52-8adf2de6fd79}" rowspan="4" colspan="1" auto="false" showlabel="false" ordinalvalue="10001">
+                      <cell locklevel="0" id="{7e3df6b7-a8ee-4757-bf52-8adf2de6fd79}" rowspan="4" colspan="1" auto="false" showlabel="false" ordinalvalue="10000">
                         <labels>
                           <label description="Involved Persons" languagecode="1033" />
                         </labels>
@@ -325,7 +325,41 @@
                     <row />
                   </rows>
                 </section>
-                <section name="Case_Stakeholders" id="0475ae7c-20da-46ba-92ca-3c2ffee64f57" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{1dbe04bf-658a-425c-bf43-3d12f0fce627}" ordinalvalue="5" solutionaction="Added">
+                <section name="general_section_11" id="2ac706e6-2bef-4ba8-8eca-f22324c38e89" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="5" solutionaction="Added">
+                  <labels>
+                    <label description="INVOLVED PERSONS SUBMITTED FROM PORTAL" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell locklevel="0" id="{35deb198-1dc8-491d-8e86-7ece7831ed54}" rowspan="22" colspan="1" auto="false" showlabel="false" ordinalvalue="10000">
+                        <labels>
+                          <label description="SCAN Involved Person" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_10" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{a4394ecc-4add-404a-603a-e51ce683a7ab}">
+                          <parameters>
+                            <RecordsPerPage>20</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <TargetEntityType>hs_scan_involvedperson</TargetEntityType>
+                            <ViewId>{AAD1EBA9-7778-46CC-A4DB-A9564B9FD669}</ViewId>
+                            <ViewIds />
+                            <RelationshipName>hs_scan_involvedperson_Case_incident</RelationshipName>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row></row>
+                  </rows>
+                </section>
+                <section name="Case_Stakeholders" id="0475ae7c-20da-46ba-92ca-3c2ffee64f57" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{1dbe04bf-658a-425c-bf43-3d12f0fce627}" ordinalvalue="6" solutionaction="Added">
                   <labels>
                     <label description="INVITED STAKEHOLDERS" languagecode="1033" />
                   </labels>
@@ -372,7 +406,7 @@
                     <row />
                   </rows>
                 </section>
-                <section name="Case_Items" id="7a5485c0-5bff-470c-a3f0-612ebf0360cc" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ace36d0f-7642-4b3a-8fdd-7761ea4f2931}" ordinalvalue="6" solutionaction="Added">
+                <section name="Case_Items" id="7a5485c0-5bff-470c-a3f0-612ebf0360cc" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ace36d0f-7642-4b3a-8fdd-7761ea4f2931}" ordinalvalue="7" solutionaction="Added">
                   <labels>
                     <label description="AGENDA ITEMS" languagecode="1033" />
                   </labels>
@@ -410,7 +444,7 @@
                     <row />
                   </rows>
                 </section>
-                <section name="Attachments" id="b4731fb2-d1ee-4aa4-b050-3a4d6935b386" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{1f6dec01-14d8-4b8e-bf76-b0b0dea509e0}" ordinalvalue="8" solutionaction="Added">
+                <section name="Attachments" id="b4731fb2-d1ee-4aa4-b050-3a4d6935b386" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{1f6dec01-14d8-4b8e-bf76-b0b0dea509e0}" ordinalvalue="9" solutionaction="Added">
                   <labels>
                     <label description="Attachments" languagecode="1033" />
                   </labels>
@@ -638,7 +672,7 @@
                 <section name="tab_8_section_2" showlabel="false" showbar="false" locklevel="0" id="{02ee4497-88ad-0943-edb0-d08b60903ebb}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" labelid="{d88c7d83-3736-4656-b0c4-543cfaf0922a}" ordinalvalue="0">
                   <rows>
                     <row>
-                      <cell id="{150b6ce3-a5aa-45b8-8ed1-43701d42602e}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
+                      <cell id="{c17f57b3-73ab-432c-9e53-6c7844676d78}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -768,6 +802,35 @@
               <EnableFiltering type="Enum" static="true">yes</EnableFiltering>
               <HideNestedGridColumnHeader type="Enum" static="true">no</HideNestedGridColumnHeader>
               <EnableJumpBar type="Enum" static="true">no</EnableJumpBar>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{a4394ecc-4add-404a-603a-e51ce683a7ab}" solutionaction="Added">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
+            <parameters />
+          </customControl>
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="1">
+            <parameters />
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{AAD1EBA9-7778-46CC-A4DB-A9564B9FD669}</ViewId>
+                <columnsDefaultView />
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_scan_involvedperson_Case_incident</RelationshipName>
+                <TargetEntityType>hs_scan_involvedperson</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds />
+              </data-set>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
             </parameters>
           </customControl>
         </controlDescription>

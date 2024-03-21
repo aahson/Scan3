@@ -1,0 +1,218 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{97faf852-159e-471b-893d-f8f4d4985989}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" solutionaction="Modified">
+      <tabs>
+        <tab verticallayout="true" id="{36f88e76-0ab6-48d4-b72a-cc7b440f6c7b}" IsUserDefined="1" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{0eccc89b-04e5-49f6-8590-7666f34fb158}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{b1c84778-3828-4693-922d-7229c5999828}" ordinalvalue="10001" solutionaction="Modified">
+                        <labels>
+                          <label description="Full Name" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9609c4be-4d0c-4021-94cc-959f8ed9fe87}" ordinalvalue="10001" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{5329e687-6cf0-4171-a1d2-25efc54e1591}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="Person" languagecode="1033" />
+                        </labels>
+                        <control id="hs_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_person" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b4a44357-4ba6-4db2-8af6-6bd867f03513}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Date of Birth" languagecode="1033" />
+                        </labels>
+                        <control id="hs_dateofbirth" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hs_dateofbirth" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b9e0080a-74df-4f81-9416-51cb277256b2}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003" solutionaction="Added">
+                        <labels>
+                          <label description="Sex" languagecode="1033" />
+                        </labels>
+                        <control id="hs_sex" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_sex" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7f033c6d-f288-40f0-8127-774fe895a21c}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10004" solutionaction="Added">
+                        <labels>
+                          <label description="Same address as subject child" languagecode="1033" />
+                        </labels>
+                        <control id="hs_sameaddressassubjectchild" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="hs_sameaddressassubjectchild" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{87413859-400b-47ab-a09d-3661ac04579e}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10005" solutionaction="Added">
+                        <labels>
+                          <label description="Address" languagecode="1033" />
+                        </labels>
+                        <control id="hs_address" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_address" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{351286a6-3728-4d6a-b595-1f955c7313cc}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10006" solutionaction="Added">
+                        <labels>
+                          <label description="Suburb" languagecode="1033" />
+                        </labels>
+                        <control id="hs_suburb" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_suburb" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c86f1b3e-ef20-46c3-bcac-141de678700c}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10007" solutionaction="Added">
+                        <labels>
+                          <label description="Post Code" languagecode="1033" />
+                        </labels>
+                        <control id="hs_postcode" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_postcode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{022ce707-01d8-47a0-bf8c-e2dc42536598}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10008" solutionaction="Added">
+                        <labels>
+                          <label description="Involvement Role" languagecode="1033" />
+                        </labels>
+                        <control id="hs_involvementrole" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_involvementrole" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b8bcbd7d-c39a-4291-b8fb-9ea657f35561}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10009" solutionaction="Added">
+                        <labels>
+                          <label description="Ethnicity" languagecode="1033" />
+                        </labels>
+                        <control id="hs_ethnicitytext" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_ethnicitytext" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{24268008-f904-490d-95f9-4769e096dc9f}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10010" solutionaction="Added">
+                        <labels>
+                          <label description="Indigenous Status" languagecode="1033" />
+                        </labels>
+                        <control id="hs_indigenousstatus" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_indigenousstatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a3c2ea54-fdc3-4b30-99bf-a7ddbe91faf4}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10011" solutionaction="Added">
+                        <labels>
+                          <label description="Primary Language" languagecode="1033" />
+                        </labels>
+                        <control id="hs_primarylanguage" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_primarylanguage" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{366b7684-585e-4311-826b-87cd32bdfcea}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10012" solutionaction="Added">
+                        <labels>
+                          <label description="Client Reference No." languagecode="1033" />
+                        </labels>
+                        <control id="hs_clientreferenceno" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_clientreferenceno" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1f5d4c3b-5705-4199-9061-5677c7de9292}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10013" solutionaction="Added">
+                        <labels>
+                          <label description="Case" languagecode="1033" />
+                        </labels>
+                        <control id="hs_case" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_case" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d984d1d2-6e65-4bef-86d0-19e3cccd37f6}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10014" solutionaction="Added">
+                        <labels>
+                          <label description="Start Date" languagecode="1033" />
+                        </labels>
+                        <control id="hs_startdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hs_startdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00d4d73f-0a06-4ab1-81c3-65adaf0652cf}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10015" solutionaction="Added">
+                        <labels>
+                          <label description="End Date" languagecode="1033" />
+                        </labels>
+                        <control id="hs_enddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="hs_enddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{13a02321-2531-43e6-be1a-edb3de617032}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left" solutionaction="Added">
+        <rows>
+          <row>
+            <cell id="{e593f38d-82f1-4893-873e-53491b933871}" showlabel="false" ordinalvalue="10000">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{2d7a7a8d-fbcc-4ced-b578-2c52e64a228a}" showlabel="false" ordinalvalue="20001">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{ba529491-f52c-4e78-b34b-0fdb9f940559}" showlabel="false" ordinalvalue="30002">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{bc9fce2b-c825-4d66-9fba-d2c7fac10765}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="40003">
+              <labels>
+                <label description="Status Reason" languagecode="1033" />
+              </labels>
+              <control id="header_statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
+            </cell>
+            <cell id="{9609c4be-4d0c-4021-94cc-959f8ed9fe87}" colspan="1" rowspan="1" ordinalvalue="50004">
+              <labels>
+                <label description="Owner" languagecode="1033" />
+              </labels>
+              <control id="header_ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{06905ade-567c-4508-95c0-01b3852f107a}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left" solutionaction="Added">
+        <rows>
+          <row>
+            <cell id="{fdf10834-d7c1-4c5c-8573-77ebd1745ac2}" showlabel="false" ordinalvalue="10000">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{02aeb4e3-420d-4a87-b2b4-e339c52bf1b9}" showlabel="false" ordinalvalue="20001">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{7ac6c6c7-a9ea-48a6-8cdc-ae5322dd7573}" showlabel="false" ordinalvalue="30002">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true" solutionaction="Added">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Involved Person Form" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
