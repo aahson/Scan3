@@ -5,9 +5,11 @@
     <IntroducedVersion>0.0.1.12</IntroducedVersion>
     <IsHierarchical>0</IsHierarchical>
     <ReferencingEntityName>Incident</ReferencingEntityName>
+    <ReferencingEntityName>hs_scan_involvedperson</ReferencingEntityName>
     <ReferencedEntityName>hs_IndigenousStatusReference</ReferencedEntityName>
     <CascadeAssign>NoCascade</CascadeAssign>
     <CascadeDelete>RemoveLink</CascadeDelete>
+    <CascadeArchive>RemoveLink</CascadeArchive>
     <CascadeReparent>NoCascade</CascadeReparent>
     <CascadeShare>NoCascade</CascadeShare>
     <CascadeUnshare>NoCascade</CascadeUnshare>
@@ -28,6 +30,7 @@
         <RelationshipRoleType>1</RelationshipRoleType>
       </EntityRelationshipRole>
       <EntityRelationshipRole>
+        <NavigationPropertyName>hs_scan_involvedperson_IndigenousStatus_hs_i</NavigationPropertyName>
         <RelationshipRoleType>0</RelationshipRoleType>
       </EntityRelationshipRole>
     </EntityRelationshipRoles>
