@@ -105,6 +105,7 @@
 	  <RootComponent type="1" schemaName="hs_portaluser" behavior="1" />
       <RootComponent type="1" schemaName="hs_recommendation" behavior="1" />
       <RootComponent type="1" schemaName="hs_recommendationdetail" behavior="0" />
+      <RootComponent type="1" schemaName="hs_scan_involvedperson" behavior="1" />
       <RootComponent type="1" schemaName="hs_scanportalsearch" behavior="1" />
       <RootComponent type="1" schemaName="hs_subjectchildcase" behavior="2" />
       <RootComponent type="1" schemaName="hs_teammeetingplan" behavior="1" />
