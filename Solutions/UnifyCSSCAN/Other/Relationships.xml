@@ -39,6 +39,7 @@
   <EntityRelationship Name="hs_InformationRecord_Case_Incident" />
   <EntityRelationship Name="hs_InformationRecord_Team_Team" />
   <EntityRelationship Name="hs_scanportalsearch_ProcessSession" />
+  <EntityRelationship Name="hs_involvedperson_hs_sexreference" />
   <EntityRelationship Name="hs_scan_involvedperson_Case_incident" />
   <EntityRelationship Name="hs_scan_involvedperson_IndigenousStatus_hs_i" />
   <EntityRelationship Name="hs_scan_involvedperson_InvolvementRole_hs_in" />
