@@ -14,16 +14,43 @@
                 <section showlabel="false" showbar="false" IsUserDefined="0" id="{6bae8a30-3e7f-4357-ab23-80d1d0f88861}" name="{6bae8a30-3e7f-4357-ab23-80d1d0f88861}" columns="1" locklevel="0" labelwidth="130" celllabelalignment="Left" celllabelposition="Left" labelid="{6c16c52e-13d0-4686-96f3-31dd2c31ae31}" ordinalvalue="0">
                   <rows>
                     <row>
-                      <cell id="{d70ddd2c-0a00-441a-b523-d8ea638dcb1e}" showlabel="true" locklevel="0" ordinalvalue="10004" solutionaction="Modified" />
+                      <cell id="{de5c7832-f36a-44f7-8147-1b75c4f95823}" showlabel="true" locklevel="0" labelid="{5851b08e-5876-4c1c-a1f3-b1276f5013cb}" ordinalvalue="10002" solutionaction="Modified">
+                        <control id="hs_stakeholderfullname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_stakeholderfullname" disabled="true" solutionaction="Modified" />
+                      </cell>
                     </row>
                     <row>
-                      <cell id="{b157d303-c98f-41aa-8445-fa5d6b667d77}" showlabel="true" locklevel="0" ordinalvalue="10005" solutionaction="Modified" />
+                      <cell id="{8c380c3a-af24-4488-bd80-972ad0f47246}" showlabel="true" locklevel="0" ordinalvalue="10003" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{ec4d6b5d-da61-436f-b01f-88e797b70a36}" showlabel="true" locklevel="0" labelid="{2d487d75-ee5d-48e3-bca8-cfffd81ce48b}" ordinalvalue="10006" solutionaction="Modified" />
+                      <cell id="{8289875c-28ac-46a3-b8b0-0bee0806db1a}" showlabel="true" locklevel="0" ordinalvalue="10004" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{b6163b4e-1297-ac70-67b9-51730b9771e2}" showlabel="true" locklevel="0" ordinalvalue="10003" solutionaction="Added">
+                      <cell id="{d70ddd2c-0a00-441a-b523-d8ea638dcb1e}" showlabel="true" locklevel="0" ordinalvalue="10006" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{b157d303-c98f-41aa-8445-fa5d6b667d77}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{ec4d6b5d-da61-436f-b01f-88e797b70a36}" showlabel="true" locklevel="0" labelid="{2d487d75-ee5d-48e3-bca8-cfffd81ce48b}" ordinalvalue="10008" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{bfff76c8-dd75-48ac-ab9e-6eb63fe8153c}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10000" solutionaction="Added">
+                        <labels>
+                          <label description="First Name" languagecode="1033" />
+                        </labels>
+                        <control id="hs_firstname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_firstname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0dda040f-d480-4462-9501-ed07bfc93b3f}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="Last Name" languagecode="1033" />
+                        </labels>
+                        <control id="hs_lastname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_lastname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b6163b4e-1297-ac70-67b9-51730b9771e2}" showlabel="true" locklevel="0" ordinalvalue="10005" solutionaction="Added">
                         <labels>
                           <label description="Position" languagecode="1033" />
                         </labels>
