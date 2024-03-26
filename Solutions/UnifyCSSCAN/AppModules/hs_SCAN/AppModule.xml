@@ -154,6 +154,10 @@
     <Role id="{69e714e7-5c5f-ea11-a811-000d3acacf4a}" />
     <Role id="{b8a54985-5d5f-ea11-a811-000d3acacf4a}" />
     <Role id="{b7758d11-595f-ea11-a811-000d3acacf4a}" />
+    <Role id="{52f4f7d0-f4cc-ed11-a7c7-002248973412}" />
+    <Role id="{9d40a5db-367b-ed11-81ad-000d3a6ad3e8}" />
+    <Role id="{c94dd970-e108-ee11-8f6d-000d3a79856c}" />
+    <Role id="{2653c745-e108-ee11-8f6d-000d3a79856c}" />
     <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
     <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
   </AppModuleRoleMaps>
