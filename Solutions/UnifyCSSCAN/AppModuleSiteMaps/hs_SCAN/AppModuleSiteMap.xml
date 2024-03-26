@@ -47,20 +47,28 @@
           <Title LCID="1033" Title="SCAN Team Cases" />
         </Titles>
         <SubArea Id="New_SubArea" Icon="/_imgs/imagestrips/transparent_spacer.gif" IntroducedVersion="7.0.0.0" Entity="incident" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
-        <SubArea Id="NewSubArea_9411c5d4" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="hs_informationrecord" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="NewSubArea_9411c5d4" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="hs_informationrecord" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Privilege Entity="hs_informationrecord" Privilege="Create" />
+        </SubArea>
       </Group>
       <Group Id="NewGroup_0a5bac0a" ResourceId="SitemapDesigner.NewGroup" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
         <Titles>
           <Title LCID="1033" Title="SCAN Team Meetings" />
         </Titles>
-        <SubArea Id="NewSubArea_e3eb59df" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="hs_teammeetingplan" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
-        <SubArea Id="NewSubArea_131c5044" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="hs_meetingsession" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="NewSubArea_e3eb59df" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="hs_teammeetingplan" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Privilege Entity="hs_teammeetingplan" Privilege="Create" />
+        </SubArea>
+        <SubArea Id="NewSubArea_131c5044" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="hs_meetingsession" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Privilege Entity="hs_meetingsession" Privilege="Create" />
+        </SubArea>
         <SubArea Id="NewSubArea_ce75711f" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="hs_agendaitem" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
           <Titles>
             <Title LCID="1033" Title="Agenda Items" />
           </Titles>
         </SubArea>
-        <SubArea Id="NewSubArea_2dc5e795" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="hs_attendance" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="NewSubArea_2dc5e795" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="hs_attendance" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Privilege Entity="hs_attendance" Privilege="Create" />
+        </SubArea>
       </Group>
     </Area>
   </SiteMap>
