@@ -202,6 +202,9 @@
         <DisplayConditions FallbackForm="true">
           <Role Id="{564DCD6B-575F-EA11-A811-000D3ACACF4A}" />
           <Role Id="{69E714E7-5C5F-EA11-A811-000D3ACACF4A}" />
+          <Role Id="{52F4F7D0-F4CC-ED11-A7C7-002248973412}" />
+          <Role Id="{9D40A5DB-367B-ED11-81AD-000D3A6AD3E8}" />
+          <Role Id="{C94DD970-E108-EE11-8F6D-000D3A79856C}" />
           <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
         </DisplayConditions>
       </form>

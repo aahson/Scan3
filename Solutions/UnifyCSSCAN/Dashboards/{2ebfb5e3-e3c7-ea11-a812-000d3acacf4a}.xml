@@ -153,6 +153,8 @@
         <controlDescriptions />
         <DisplayConditions FallbackForm="true">
           <Role Id="{BC07D140-F1B6-EA11-A812-000D3ACACF4A}" />
+          <Role Id="{52F4F7D0-F4CC-ED11-A7C7-002248973412}" />
+          <Role Id="{2653C745-E108-EE11-8F6D-000D3A79856C}" />
           <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
         </DisplayConditions>
       </form>
