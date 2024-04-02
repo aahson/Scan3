@@ -8,19 +8,18 @@
     <layoutxml>
       <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
         <row name="result" id="hs_scan_involvedpersonid">
-          <cell name="hs_person" width="126" />
           <cell name="hs_name" width="129" />
+          <cell name="hs_person" width="100" />
+          <cell name="hs_involvementrole" width="139" />
+          <cell name="a_9bfc8f95d688479984357921bc9aae21.hs_personid" width="148" />
           <cell name="hs_dateofbirth" width="114" />
           <cell name="hs_sex" width="100" />
           <cell name="hs_address" width="100" />
           <cell name="hs_suburb" width="100" />
           <cell name="hs_postcode" width="100" />
-          <cell name="hs_involvementrole" width="139" />
           <cell name="hs_indigenousstatus" width="140" />
           <cell name="hs_ethnicitytext" width="100" />
           <cell name="hs_primarylanguage" width="144" />
-          <cell name="hs_allegedpersonresponsible" width="198" />
-          <cell name="hs_clientreferenceno" width="159" />
         </row>
       </grid>
     </layoutxml>
@@ -34,7 +33,6 @@
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
-          <attribute name="hs_person" />
           <attribute name="hs_dateofbirth" />
           <attribute name="hs_sex" />
           <attribute name="hs_address" />
@@ -44,8 +42,10 @@
           <attribute name="hs_indigenousstatus" />
           <attribute name="hs_ethnicitytext" />
           <attribute name="hs_primarylanguage" />
-          <attribute name="hs_clientreferenceno" />
-          <attribute name="hs_allegedpersonresponsible" />
+          <attribute name="hs_person" />
+          <link-entity alias="a_9bfc8f95d688479984357921bc9aae21" name="contact" to="hs_person" from="contactid" link-type="outer" visible="false">
+            <attribute name="hs_personid" />
+          </link-entity>
         </entity>
       </fetch>
     </fetchxml>

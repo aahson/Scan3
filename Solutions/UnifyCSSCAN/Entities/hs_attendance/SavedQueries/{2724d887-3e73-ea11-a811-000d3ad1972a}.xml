@@ -9,12 +9,13 @@
       <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
         <row name="result" id="hs_attendanceid">
           <cell name="hs_stakeholderfullname" width="195" />
-          <cell name="hs_person" width="100" />
+          <cell name="hs_person" width="195" />
           <cell name="hs_agency" width="199" />
           <cell name="hs_organisationother" width="180" />
           <cell name="hs_emailaddress" width="100" />
-          <cell name="hs_contactphone" width="100" />
+          <cell name="hs_agendaitem" width="113" />
           <cell name="hs_attendancerole" width="170" />
+          <cell name="hs_contactphone" width="100" />
           <cell name="hs_position" width="100" />
         </row>
       </grid>
@@ -35,6 +36,7 @@
           <attribute name="hs_contactphone" />
           <attribute name="hs_organisationother" />
           <attribute name="hs_position" />
+          <attribute name="hs_agendaitem" />
         </entity>
       </fetch>
     </fetchxml>
