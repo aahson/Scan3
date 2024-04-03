@@ -254,13 +254,6 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{4dd4fbac-e916-4386-bd82-297355a236c7}" showlabel="false" ordinalvalue="10000">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
-                      </cell>
-                    </row>
-                    <row>
                       <cell locklevel="0" id="{861f1e90-c399-4f31-9df8-70819d4febd0}" rowspan="4" colspan="1" auto="false" showlabel="false" ordinalvalue="10000">
                         <labels>
                           <label description="New SG control 1706161388627" languagecode="1033" />
@@ -278,6 +271,10 @@
                             <ViewIds>{00000000-0000-0000-00AA-000010001004}</ViewIds>
                             <RelationshipName>hs_incident_contact_subjectperson</RelationshipName>
                             <VisualizationId>{E365462F-1DB9-46A8-928D-BEAB1A7A2375}</VisualizationId>
+                            <HeaderColorCode />
+                            <IsUserView>false</IsUserView>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <IsUserChart>false</IsUserChart>
                           </parameters>
                         </control>
                       </cell>
@@ -293,18 +290,11 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{a5e79247-a96a-4d06-b0bf-117658758a8a}" showlabel="false" ordinalvalue="10000">
+                      <cell locklevel="0" id="{7e3df6b7-a8ee-4757-bf52-8adf2de6fd79}" rowspan="22" colspan="1" auto="false" showlabel="false" ordinalvalue="10000">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="New SG control 1579139547690" languagecode="1033" />
                         </labels>
-                      </cell>
-                    </row>
-                    <row>
-                      <cell locklevel="0" id="{7e3df6b7-a8ee-4757-bf52-8adf2de6fd79}" rowspan="4" colspan="1" auto="false" showlabel="false" ordinalvalue="10000">
-                        <labels>
-                          <label description="Involved Persons" languagecode="1033" />
-                        </labels>
-                        <control indicationOfSubgrid="true" id="Subgrid_1" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{386fc587-c9a8-4b36-8107-10da2f82e214}">
+                        <control indicationOfSubgrid="true" id="Subgrid_1" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{386FC587-C9A8-4B36-8107-10DA2F82E214}">
                           <parameters>
                             <RecordsPerPage>20</RecordsPerPage>
                             <AutoExpand>Fixed</AutoExpand>
@@ -316,12 +306,15 @@
                             <ViewId>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C}</ViewId>
                             <ViewIds>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C},{70B43E8F-AFBC-ED11-83FF-000D3A6AD3E8},{1A79C269-96F8-4C4B-A334-9D6541D5FEA5}</ViewIds>
                             <RelationshipName>hs_hs_involvedperson_incident_hs_relatedcase</RelationshipName>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
                           </parameters>
                         </control>
                       </cell>
                     </row>
-                    <row />
-                    <row />
                     <row />
                   </rows>
                 </section>
@@ -345,7 +338,7 @@
                             <ChartGridMode>All</ChartGridMode>
                             <TargetEntityType>hs_scan_involvedperson</TargetEntityType>
                             <ViewId>{AAD1EBA9-7778-46CC-A4DB-A9564B9FD669}</ViewId>
-                            <ViewIds />
+                            <ViewIds>{AAD1EBA9-7778-46CC-A4DB-A9564B9FD669}</ViewIds>
                             <RelationshipName>hs_scan_involvedperson_Case_incident</RelationshipName>
                             <HeaderColorCode>#F3F3F3</HeaderColorCode>
                             <IsUserView>false</IsUserView>
@@ -356,7 +349,7 @@
                         </control>
                       </cell>
                     </row>
-                    <row></row>
+                    <row />
                   </rows>
                 </section>
                 <section name="Case_Stakeholders" id="0475ae7c-20da-46ba-92ca-3c2ffee64f57" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{1dbe04bf-658a-425c-bf43-3d12f0fce627}" ordinalvalue="6" solutionaction="Added">
@@ -374,11 +367,11 @@
                     </row>
                     <row />
                     <row>
-                      <cell showlabel="false" locklevel="0" id="{786d8f0e-cb85-4e39-a832-bbd396c6660e}" rowspan="6" colspan="1" labelid="{3e693387-444f-4e12-b7f8-7d67bb5d8fd0}" auto="false" ordinalvalue="10001">
+                      <cell showlabel="false" locklevel="0" id="{786d8f0e-cb85-4e39-a832-bbd396c6660e}" rowspan="22" colspan="1" labelid="{3e693387-444f-4e12-b7f8-7d67bb5d8fd0}" auto="false" ordinalvalue="10001">
                         <labels>
                           <label description="New SG control 1579520645264" languagecode="1033" />
                         </labels>
-                        <control id="subgrid_invited_stakeholders" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{24674b8a-5459-8340-e006-36980306b180}">
+                        <control id="subgrid_invited_stakeholders" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{24674b8a-5459-8340-e006-36980306b180}">
                           <parameters>
                             <TargetEntityType>hs_attendance</TargetEntityType>
                             <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
@@ -399,10 +392,6 @@
                         </control>
                       </cell>
                     </row>
-                    <row />
-                    <row />
-                    <row />
-                    <row />
                     <row />
                   </rows>
                 </section>
@@ -749,7 +738,7 @@
             </parameters>
           </customControl>
         </controlDescription>
-        <controlDescription forControl="{7babbbc6-9f34-4aa6-a7b7-a8f60f3afe68}" solutionaction="Added">
+        <controlDescription forControl="{7BABBBC6-9F34-4AA6-A7B7-A8F60F3AFE68}" solutionaction="Added">
           <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
             <parameters />
           </customControl>
@@ -777,31 +766,111 @@
             </parameters>
           </customControl>
         </controlDescription>
-        <controlDescription forControl="{386fc587-c9a8-4b36-8107-10da2f82e214}" solutionaction="Added">
-          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="1">
+        <controlDescription forControl="{24674b8a-5459-8340-e006-36980306b180}" solutionaction="Added">
+          <customControl id="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" formFactor="0">
+            <parameters>
+              <TargetEntityType>hs_attendance</TargetEntityType>
+              <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
+              <ViewIds>{91DCFF41-DA31-485D-9BB8-8A2F081AF339},{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewIds>
+              <EnableViewPicker>false</EnableViewPicker>
+              <RelationshipName>hs_Case_Stakeholders</RelationshipName>
+              <RecordsPerPage>20</RecordsPerPage>
+              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+              <IsUserView>false</IsUserView>
+              <EnableQuickFind>false</EnableQuickFind>
+              <EnableJumpBar>false</EnableJumpBar>
+              <AutoExpand>Fixed</AutoExpand>
+              <ChartGridMode>Grid</ChartGridMode>
+              <VisualizationId />
+              <IsUserChart>false</IsUserChart>
+              <EnableChartPicker>false</EnableChartPicker>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.Grid.PCFGridControl">
+            <parameters>
+              <data-set name="Items">
+                <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_Case_Stakeholders</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{91DCFF41-DA31-485D-9BB8-8A2F081AF339},{2724D887-3E73-EA11-A811-000D3AD1972A}</FilteredViewIds>
+              </data-set>
+              <ColumnResizing static="true" type="Enum">Enable</ColumnResizing>
+              <ColumnMoving static="true" type="Enum">Disable</ColumnMoving>
+              <ColumnPinning static="true" type="Enum">Disable</ColumnPinning>
+              <RowStyle static="true" type="Enum">Flat</RowStyle>
+              <RowSelection static="true" type="Enum">Multiple</RowSelection>
+              <SelectionColumn static="true" type="Enum">Enable</SelectionColumn>
+              <JumpBar static="true" type="Enum">Disable</JumpBar>
+              <Footer static="true" type="Enum">Enable</Footer>
+              <ReflowBehavior static="true" type="Enum">Reflow</ReflowBehavior>
+              <EnableFiltering static="true" type="Enum">Enable</EnableFiltering>
+              <EnableRangeSelection static="true" type="Enum">yes</EnableRangeSelection>
+              <NavigationTypesAllowed static="true" type="Enum">all</NavigationTypesAllowed>
+              <RowHeight static="true" type="Whole.None">42</RowHeight>
+              <RowHeightMobile static="true" type="Whole.None">72</RowHeightMobile>
+              <HeaderHeight static="true" type="Whole.None">42</HeaderHeight>
+              <GridInnerLeftPadding static="true" type="Whole.None">32</GridInnerLeftPadding>
+              <GridInnerRightPadding static="true" type="Whole.None">32</GridInnerRightPadding>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.PCFGridControl">
+            <parameters>
+              <data-set name="Items">
+                <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_Case_Stakeholders</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{91DCFF41-DA31-485D-9BB8-8A2F081AF339},{2724D887-3E73-EA11-A811-000D3AD1972A}</FilteredViewIds>
+              </data-set>
+              <ColumnResizing static="true" type="Enum">Enable</ColumnResizing>
+              <ColumnMoving static="true" type="Enum">Disable</ColumnMoving>
+              <ColumnPinning static="true" type="Enum">Disable</ColumnPinning>
+              <RowStyle static="true" type="Enum">Flat</RowStyle>
+              <RowSelection static="true" type="Enum">Multiple</RowSelection>
+              <SelectionColumn static="true" type="Enum">Enable</SelectionColumn>
+              <JumpBar static="true" type="Enum">Disable</JumpBar>
+              <Footer static="true" type="Enum">Enable</Footer>
+              <ReflowBehavior static="true" type="Enum">Reflow</ReflowBehavior>
+              <EnableFiltering static="true" type="Enum">Enable</EnableFiltering>
+              <EnableRangeSelection static="true" type="Enum">yes</EnableRangeSelection>
+              <NavigationTypesAllowed static="true" type="Enum">all</NavigationTypesAllowed>
+              <RowHeight static="true" type="Whole.None">42</RowHeight>
+              <RowHeightMobile static="true" type="Whole.None">72</RowHeightMobile>
+              <HeaderHeight static="true" type="Whole.None">42</HeaderHeight>
+              <GridInnerLeftPadding static="true" type="Whole.None">32</GridInnerLeftPadding>
+              <GridInnerRightPadding static="true" type="Whole.None">32</GridInnerRightPadding>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{386FC587-C9A8-4B36-8107-10DA2F82E214}" solutionaction="Added">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
             <parameters />
           </customControl>
-          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="1">
             <parameters />
           </customControl>
           <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
             <parameters>
               <data-set name="Grid">
-                <ViewId>{0b6db335-5ded-4156-a5ea-dacf87b3d65c}</ViewId>
-                <TargetEntityType>hs_involvedperson</TargetEntityType>
+                <ViewId>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C}</ViewId>
+                <columnsDefaultView />
                 <IsUserView>false</IsUserView>
-                <EnableViewPicker>false</EnableViewPicker>
                 <RelationshipName>hs_hs_involvedperson_incident_hs_relatedcase</RelationshipName>
+                <TargetEntityType>hs_involvedperson</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
                 <FilteredViewIds>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C},{70B43E8F-AFBC-ED11-83FF-000D3A6AD3E8},{1A79C269-96F8-4C4B-A334-9D6541D5FEA5}</FilteredViewIds>
               </data-set>
-              <EnableGroupBy type="Enum" static="true">yes</EnableGroupBy>
-              <EnableEditing type="Enum" static="true">yes</EnableEditing>
-              <ReflowBehavior type="Enum" static="true">GridOnly</ReflowBehavior>
-              <ListLayoutDirection type="Enum" static="true">Vertical</ListLayoutDirection>
-              <EnableSubGridAutoCollapse type="Enum" static="true">false</EnableSubGridAutoCollapse>
-              <EnableFiltering type="Enum" static="true">yes</EnableFiltering>
-              <HideNestedGridColumnHeader type="Enum" static="true">no</HideNestedGridColumnHeader>
-              <EnableJumpBar type="Enum" static="true">no</EnableJumpBar>
+              <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
+              <EnableEditing static="true" type="Enum">yes</EnableEditing>
+              <ReflowBehavior static="true" type="Enum">GridOnly</ReflowBehavior>
+              <ListLayoutDirection static="true" type="Enum">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse static="true" type="Enum">false</EnableSubGridAutoCollapse>
+              <EnableFiltering static="true" type="Enum">yes</EnableFiltering>
+              <HideNestedGridColumnHeader static="true" type="Enum">no</HideNestedGridColumnHeader>
+              <EnableJumpBar static="true" type="Enum">yes</EnableJumpBar>
             </parameters>
           </customControl>
         </controlDescription>
@@ -821,7 +890,7 @@
                 <RelationshipName>hs_scan_involvedperson_Case_incident</RelationshipName>
                 <TargetEntityType>hs_scan_involvedperson</TargetEntityType>
                 <EnableViewPicker>false</EnableViewPicker>
-                <FilteredViewIds />
+                <FilteredViewIds>{AAD1EBA9-7778-46CC-A4DB-A9564B9FD669}</FilteredViewIds>
               </data-set>
               <EnableGroupBy static="true" type="Enum">yes</EnableGroupBy>
               <EnableEditing static="true" type="Enum">yes</EnableEditing>
