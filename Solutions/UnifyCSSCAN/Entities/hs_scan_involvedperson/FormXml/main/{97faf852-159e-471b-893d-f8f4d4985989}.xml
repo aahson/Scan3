@@ -5,7 +5,7 @@
     <IntroducedVersion>1.0</IntroducedVersion>
     <FormPresentation>1</FormPresentation>
     <FormActivationState>1</FormActivationState>
-    <form headerdensity="HighWithControls" solutionaction="Modified">
+    <form headerdensity="HighWithControls" shownavigationbar="true" showImage="false" maxWidth="1920" solutionaction="Modified">
       <tabs>
         <tab verticallayout="true" id="{36f88e76-0ab6-48d4-b72a-cc7b440f6c7b}" IsUserDefined="1" ordinalvalue="0">
           <columns>
@@ -204,6 +204,46 @@
           </row>
         </rows>
       </footer>
+      <Navigation solutionaction="Added">
+        <NavBar></NavBar>
+        <NavBarAreas>
+          <NavBarArea Id="Info">
+            <Titles>
+              <Title LCID="1033" Text="Common" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Sales">
+            <Titles>
+              <Title LCID="1033" Text="Sales" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Service">
+            <Titles>
+              <Title LCID="1033" Text="Service" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Marketing">
+            <Titles>
+              <Title LCID="1033" Text="Marketing" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="ProcessCenter">
+            <Titles>
+              <Title LCID="1033" Text="Process Sessions" />
+            </Titles>
+          </NavBarArea>
+        </NavBarAreas>
+      </Navigation>
+      <formLibraries solutionaction="Added">
+        <Library name="hs_scan.js" libraryUniqueId="{684b8296-b5a5-41b9-313c-4b394565c02e}" />
+      </formLibraries>
+      <events solutionaction="Added">
+        <event name="onchange" application="false" active="false" attribute="hs_person">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.Case.checkDuplicateInvolvedPerson" libraryName="hs_scan.js" handlerUniqueId="{2ebac0e8-aac5-45bc-d520-d45dad370d17}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
       <DisplayConditions Order="0" FallbackForm="true" solutionaction="Added">
         <Everyone />
       </DisplayConditions>
