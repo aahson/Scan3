@@ -241,7 +241,7 @@ namespace Unify.SCAN {
             let results = null;
 
             if (caseid != null) {
-                results = await Xrm.WebApi.retrieveMultipleRecords("hs_scan_involvedperson", "?$select=_hs_case_value,hs_iscreatedfromportal,_hs_person_value&$filter=(_hs_case_value eq '" + caseid + "'and _hs_person_value eq null)");
+                results = await Xrm.WebApi.retrieveMultipleRecords("hs_scan_involvedperson", "?$select=_hs_case_value,_hs_person_value&$filter=(_hs_case_value eq '" + caseid + "'and _hs_person_value eq null)");
                 if (results != null && results.entities.length > 0) {
                     return results.entities.length;
                 }
