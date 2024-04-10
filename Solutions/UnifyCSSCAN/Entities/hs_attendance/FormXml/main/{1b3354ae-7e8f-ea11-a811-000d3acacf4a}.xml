@@ -14,9 +14,7 @@
                 <section showlabel="false" showbar="false" IsUserDefined="0" id="{6bae8a30-3e7f-4357-ab23-80d1d0f88861}" name="{6bae8a30-3e7f-4357-ab23-80d1d0f88861}" columns="1" locklevel="0" labelwidth="130" celllabelalignment="Left" celllabelposition="Left" labelid="{6c16c52e-13d0-4686-96f3-31dd2c31ae31}" ordinalvalue="0">
                   <rows>
                     <row>
-                      <cell id="{de5c7832-f36a-44f7-8147-1b75c4f95823}" showlabel="true" locklevel="0" labelid="{5851b08e-5876-4c1c-a1f3-b1276f5013cb}" ordinalvalue="10002" solutionaction="Modified">
-                        <control id="hs_stakeholderfullname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_stakeholderfullname" disabled="true" solutionaction="Modified" />
-                      </cell>
+                      <cell id="{de5c7832-f36a-44f7-8147-1b75c4f95823}" showlabel="true" locklevel="0" labelid="{5851b08e-5876-4c1c-a1f3-b1276f5013cb}" ordinalvalue="10002" solutionaction="Modified" />
                     </row>
                     <row>
                       <cell id="{8c380c3a-af24-4488-bd80-972ad0f47246}" showlabel="true" locklevel="0" ordinalvalue="10003" solutionaction="Modified" />
