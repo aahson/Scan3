@@ -199,6 +199,9 @@
                       <cell id="{ac88c9d5-ed10-4df4-8d48-c4af1741b344}" showlabel="true" locklevel="0" ordinalvalue="10020" solutionaction="Removed" />
                     </row>
                     <row>
+                      <cell showlabel="false" locklevel="0" id="{29cea10b-2412-4f21-b860-fb5e66723d86}" ordinalvalue="10022" solutionaction="Modified" />
+                    </row>
+                    <row>
                       <cell id="{8903f923-31fc-48e1-ba44-88c5f7906ce7}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10003" solutionaction="Added">
                         <labels>
                           <label description="Subject Child Full Name" languagecode="1033" />
@@ -220,6 +223,14 @@
                           <label description="Ethnicity" languagecode="1033" />
                         </labels>
                         <control id="hs_ethnicitytext" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="hs_ethnicitytext" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7809971a-c102-49ed-a042-3b6093d5699d}" locklevel="0" colspan="1" rowspan="1" visible="false" ordinalvalue="10021" solutionaction="Added">
+                        <labels>
+                          <label description="Involved Person" languagecode="1033" />
+                        </labels>
+                        <control id="hs_involvedperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_involvedperson" disabled="false" />
                       </cell>
                     </row>
                   </rows>

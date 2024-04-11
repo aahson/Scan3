@@ -1,23 +1,13 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataservice_1": {
+      "shared_commondataservice": {
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
         },
         "api": {
           "name": "shared_commondataservice"
-        }
-      },
-      "shared_commondataserviceforapps_1": {
-        "impersonation": {},
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
-        },
-        "api": {
-          "name": "shared_commondataserviceforapps"
         }
       },
       "shared_commondataserviceforapps": {
@@ -52,9 +42,9 @@
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
               "connectionName": "shared_commondataserviceforapps",
-              "operationId": "SubscribeWebhookTrigger"
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
             "parameters": {
               "subscriptionRequest/message": 3,
@@ -81,9 +71,9 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
-                      "connectionName": "shared_commondataservice_1",
-                      "operationId": "PatchItem_V2"
+                      "connectionName": "shared_commondataservice",
+                      "operationId": "PatchItem_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                     },
                     "parameters": {
                       "dataset": "default.cds",
@@ -107,9 +97,9 @@
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
-                        "connectionName": "shared_commondataservice_1",
-                        "operationId": "GetItem_V2"
+                        "connectionName": "shared_commondataservice",
+                        "operationId": "GetItem_V2",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                       },
                       "parameters": {
                         "dataset": "default.cds",
@@ -129,9 +119,9 @@
                         "type": "OpenApiConnection",
                         "inputs": {
                           "host": {
-                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
-                            "connectionName": "shared_commondataservice_1",
-                            "operationId": "GetItem_V2"
+                            "connectionName": "shared_commondataservice",
+                            "operationId": "GetItem_V2",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                           },
                           "parameters": {
                             "dataset": "default.cds",
@@ -153,9 +143,9 @@
                         "type": "OpenApiConnection",
                         "inputs": {
                           "host": {
-                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-                            "connectionName": "shared_commondataserviceforapps_1",
-                            "operationId": "ListRecords"
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "ListRecords",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                           },
                           "parameters": {
                             "entityName": "hs_teammeetingplans",
@@ -176,9 +166,9 @@
                             "type": "OpenApiConnection",
                             "inputs": {
                               "host": {
-                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
-                                "connectionName": "shared_commondataservice_1",
-                                "operationId": "PatchItem_V2"
+                                "connectionName": "shared_commondataservice",
+                                "operationId": "PatchItem_V2",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                               },
                               "parameters": {
                                 "dataset": "default.cds",
@@ -203,9 +193,9 @@
                             "type": "OpenApiConnection",
                             "inputs": {
                               "host": {
-                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
-                                "connectionName": "shared_commondataservice_1",
-                                "operationId": "PatchItem_V2"
+                                "connectionName": "shared_commondataservice",
+                                "operationId": "PatchItem_V2",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                               },
                               "parameters": {
                                 "dataset": "default.cds",
@@ -273,9 +263,9 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
-                  "connectionName": "shared_commondataservice_1",
-                  "operationId": "PatchItem_V2"
+                  "connectionName": "shared_commondataservice",
+                  "operationId": "PatchItem_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                 },
                 "parameters": {
                   "dataset": "default.cds",
@@ -298,9 +288,9 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
-                  "connectionName": "shared_commondataservice_1",
-                  "operationId": "PatchItem_V2"
+                  "connectionName": "shared_commondataservice",
+                  "operationId": "PatchItem_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                 },
                 "parameters": {
                   "dataset": "default.cds",
@@ -580,9 +570,9 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
-                  "connectionName": "shared_commondataservice_1",
-                  "operationId": "PostItem_V2"
+                  "connectionName": "shared_commondataservice",
+                  "operationId": "PostItem_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                 },
                 "parameters": {
                   "dataset": "default.cds",
@@ -826,9 +816,9 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
-                  "connectionName": "shared_commondataservice_1",
-                  "operationId": "GetItems_V2"
+                  "connectionName": "shared_commondataservice",
+                  "operationId": "GetItems_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                 },
                 "parameters": {
                   "dataset": "default.cds",
@@ -850,9 +840,9 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice",
-                      "connectionName": "shared_commondataservice_1",
-                      "operationId": "PatchItem_V2"
+                      "connectionName": "shared_commondataservice",
+                      "operationId": "PatchItem_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                     },
                     "parameters": {
                       "dataset": "default.cds",
@@ -1056,9 +1046,9 @@
           "type": "OpenApiConnection",
           "inputs": {
             "host": {
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-              "connectionName": "shared_commondataserviceforapps_1",
-              "operationId": "UpdateRecord"
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
             "parameters": {
               "entityName": "hs_teammeetingplans",

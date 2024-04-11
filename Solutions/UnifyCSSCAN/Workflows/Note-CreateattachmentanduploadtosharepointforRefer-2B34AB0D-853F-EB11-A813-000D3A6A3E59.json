@@ -1,22 +1,13 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataservice_1": {
+      "shared_commondataservice": {
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
         },
         "api": {
           "name": "shared_commondataservice"
-        }
-      },
-      "shared_commondataserviceforapps_2": {
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
-        },
-        "api": {
-          "name": "shared_commondataserviceforapps"
         }
       },
       "shared_onedriveforbusiness": {
@@ -26,15 +17,6 @@
         },
         "api": {
           "name": "shared_onedriveforbusiness"
-        }
-      },
-      "shared_sharepointonline_1": {
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "hs_sharedsharepointonline_ff935"
-        },
-        "api": {
-          "name": "shared_sharepointonline"
         }
       },
       "shared_sharepointonline": {
@@ -161,7 +143,7 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "connectionName": "shared_commondataservice_1",
+                      "connectionName": "shared_commondataservice",
                       "operationId": "PostItem_V2",
                       "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                     },
@@ -198,7 +180,7 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "connectionName": "shared_commondataservice_1",
+                      "connectionName": "shared_commondataservice",
                       "operationId": "PostItem_V2",
                       "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                     },
@@ -235,7 +217,7 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "connectionName": "shared_commondataservice_1",
+                      "connectionName": "shared_commondataservice",
                       "operationId": "PostItem_V2",
                       "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                     },
@@ -287,7 +269,7 @@
           "type": "OpenApiConnection",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataserviceforapps_2",
+              "connectionName": "shared_commondataserviceforapps",
               "operationId": "ListRecords",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
@@ -432,7 +414,7 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_sharepointonline_1",
+                  "connectionName": "shared_sharepointonline",
                   "operationId": "CreateFile",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
                 },

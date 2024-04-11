@@ -10,22 +10,13 @@
           "name": "shared_commondataserviceforapps"
         }
       },
-      "shared_commondataservice_1": {
+      "shared_commondataservice": {
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
         },
         "api": {
           "name": "shared_commondataservice"
-        }
-      },
-      "shared_commondataserviceforapps_1": {
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
-        },
-        "api": {
-          "name": "shared_commondataserviceforapps"
         }
       }
     },
@@ -47,7 +38,7 @@
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataservice_1",
+              "connectionName": "shared_commondataservice",
               "operationId": "SubscribeOnNewItems",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
             },
@@ -91,7 +82,7 @@
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
-                        "connectionName": "shared_commondataserviceforapps_1",
+                        "connectionName": "shared_commondataserviceforapps",
                         "operationId": "UpdateRecord",
                         "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                       },

@@ -1,7 +1,7 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataservice_1": {
+      "shared_commondataservice": {
         "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
@@ -29,7 +29,7 @@
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataservice_1",
+              "connectionName": "shared_commondataservice",
               "operationId": "SubscribeOnUpdatedItems",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
             },
@@ -53,7 +53,7 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataservice_1",
+                  "connectionName": "shared_commondataservice",
                   "operationId": "PostItem_V2",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                 },
