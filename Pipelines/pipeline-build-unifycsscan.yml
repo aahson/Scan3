@@ -1,304 +1,182 @@
 # Build solution pipeline for Unify SCAN solution
 
-# Do not change parameters, please contact acanigli@communities.qld.gov.au
+# Do not change parameters
 parameters:
-- name: AppErrorLevel
-  displayName: Platform Checker
-  values:
-  - CriticalIssueCount
-  - HighIssueCount
-  - MediumIssueCount
-  - LowIssueCount
-  - InformationalIssueCount
-  default: HighIssueCount
-- name: isChecks
-  displayName: Run Security Checks
-  type: boolean
-  default: true
+  - name: runSecurityQualityGateChecks
+    displayName: Run Security Checks
+    type: boolean
+    default: true
+  - name: breakBuildIfAnyWarningsOrErrors
+    displayName: Fail build if any quality gate stage has warnings or errors
+    type: boolean
+    default: false
+  - name: DevopsToolRefName
+    displayName: Refname for repo unify-devops-tools
+    type: string
+    default: 'QualityGateTemplates-v2'
+
 
 variables:
-  # System.Debug: True
-  # solutionName: 'UnifyCSSCAN'
-  # solutionPath: 'Solutions'
-  # dataPath: 'Data'
-  # solutionVersion: '1.0.0.$(Build.BuildId)'
-  # buildNumber: '$(solutionName)-$(solutionVersion)-$(Build.BuildNumber)'
-  
   solutionName: 'UnifyCSSCAN'
   solutionPath: 'Solutions'
   dataPath: 'Data'
   pipelinesPath: 'Pipelines'
+  configFilesPath: 'Pipelines'
   packagesDir: '$(System.DefaultWorkingDirectory)/$(pipelinesPath)/packages'
-  coreToolsPath: '$(packagesDir)/Microsoft.CrmSdk.CoreTools.9.1.0.159/content/bin/coretools'    
-  settingsXmlFile:  'Tools/settings.xml'
+  coreToolsPath: '$(packagesDir)/Microsoft.CrmSdk.CoreTools.$(Microsoft.CrmSdk.CoreTools)/content/bin/coretools'
+  settingsXmlFile: 'Tools/settings.xml'
   solutionVersion: '1.0.0.$(Build.BuildId)'
-  buildNumber: '$(solutionName)-$(solutionVersion)-$(Build.BuildNumber)'  
+  buildNumber: '$(solutionName)-$(solutionVersion)-$(Build.BuildNumber)'
+  mappingFilePath: 'Mapping/$(solutionName)_mapping.xml'
 
+resources:
+  repositories:
+    - repository: unify-devops-tools
+      type: git
+      name: unify/unify-devops-tools
+      ref: ${{ parameters['DevopsToolRefName'] }}
 trigger:
   branches:
     include:
-    - Stage2/Refactoring  
+      - Stage2/Refactoring
 
 pool:
   vmImage: 'windows-2019'
 
 stages:
-- stage: Build
-  displayName: Build SCAN Stage2 Solution 
-  jobs:
-  - job: BuildSolution
+  - stage: Build
     displayName: Build SCAN Stage2 Solution
-    steps:
-    - task: PowerShell@2
-      inputs:
-        targetType: 'inline'
-        script: |
-          $buildNumber = "$(buildNumber)"
-          Write-Host "##vso[build.updatebuildnumber]$buildNumber"
+    jobs:
+      - job: BuildSolution
+        displayName: Build SCAN Stage2 Solution
+        steps:
+          - checkout: self
+            path: s
+          - task: PowerShell@2
+            inputs:
+              targetType: 'inline'
+              script: |
+                $buildNumber = "$(buildNumber)"
+                Write-Host "##vso[build.updatebuildnumber]$buildNumber"
 
-    - task: MSCRMToolInstaller@12
-      displayName: 'INIT: Power DevOps Tool Installer'
+          - task: MSCRMToolInstaller@12
+            displayName: 'INIT: Power DevOps Tool Installer'
 
-    - task: MSCRMSetVersion@12
-      displayName: 'BUILD: Set solution version'
-      inputs:
-        target: 'xml'
-        unpackedFilesFolder: '$(solutionPath)/$(solutionName)'
-        versionNumber: '$(solutionVersion)'
+          - task: MSCRMSetVersion@12
+            displayName: 'BUILD: Set solution version'
+            inputs:
+              target: 'xml'
+              unpackedFilesFolder: '$(solutionPath)/$(solutionName)'
+              versionNumber: '$(solutionVersion)'
 
-    - task: NuGetToolInstaller@1
-      displayName: 'NUGET: Install NuGet'
+          - task: NuGetToolInstaller@1
+            displayName: 'NUGET: Install NuGet'
+
+          - task: NuGetCommand@2
+            displayName: 'NUGET: NuGet restore CSYW.Unify.SCAN'
+            inputs:
+              command: restore
+              restoreSolution: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'
+
+          - task: MSBuild@1
+            displayName: 'BUILD: plugins, test libraries, cmdlets'
+            inputs:
+              solution: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'
+              clean: true
+              createLogFile: true
+              logFileVerbosity: diagnostic
+              configuration: release
+
+          - task: VSTest@2
+            displayName: 'TEST: run plugins tests'
+            inputs:
+              searchFolder: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/Plugins.Tests'
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'PUBLISH: Test results'
+            inputs:
+              PathtoPublish: '$(Agent.TempDirectory)\TestResults'
+              ArtifactName: TestResults
+            condition: succeededOrFailed()
+
+          - task: replacetokens@5
+            displayName: 'Replaces the token in packages.config file'
+            inputs:
+              rootDirectory: '$(System.DefaultWorkingDirectory)/$(pipelinesPath)'
+              targetFiles: 'packages.config'
+              encoding: 'auto'
+              tokenPattern: 'default'
+              writeBOM: true
+              actionOnMissing: 'fail'
+              keepToken: false
+              actionOnNoFiles: 'fail'
+              enableTransforms: false
+              enableRecursion: false
+              useLegacyPattern: false
+              enableTelemetry: true
+
+          - task: NuGetCommand@2
+            displayName: 'NUGET: get pipeline dependencies'
+            inputs:
+              command: restore
+              restoreSolution: '$(configFilesPath)/packages.config'
+              restoreDirectory: '$(packagesDir)'
+
+          - template: Pipelines/BuildSolution/build-solution-template-package-solution.yml@unify-devops-tools
+            parameters:
+              solutionName: $(solutionName)
+              coreToolsPath: $(coreToolsPath)
+              mappingFilePath: $(mappingFilePath)
+
+
+          - task: ArchiveFiles@2
+            displayName: 'Create SCAN specific reference data package'
+            inputs:
+              rootFolderOrFile: '$(dataPath)/ReferenceData'
+              includeRootFolder: false
+              archiveType: 'zip'
+              archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-ReferenceData.zip'
+              replaceExistingArchive: true
+
+          - task: CopyFiles@2
+            displayName: 'COPY: DocumentTemplates to ArtifactStagingDirectory'
+            inputs:
+              SourceFolder: '$(Build.SourcesDirectory)\Data\Document Templates\'
+              TargetFolder: '$(Build.ArtifactStagingDirectory)\Document Templates\'
+
+          - task: CopyFiles@2
+            displayName: 'COPY: optionset-value-removals.xml to ArtifactStagingDirectory'
+            inputs:
+              SourceFolder: '$(Build.SourcesDirectory)\Data\'
+              Contents: 'optionset-value-removals.xml'
+              TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+          - task: CopyFiles@2
+            displayName: 'COPY: deployment scripts to ArtifactStagingDirectory'
+            inputs:
+              SourceFolder: '$(System.DefaultWorkingDirectory)/$(pipelinesPath)/Scripts'
+              TargetFolder: '$(Build.ArtifactStagingDirectory)/DeploymentScripts'
+
+          - task: PowerShell@2
+            displayName: 'COPY: settings xml file to ArtifactStagingDirectory'
+            inputs:
+              targetType: inline
+              script: Copy-Item -Path "$(System.DefaultWorkingDirectory)/$(settingsXmlFile)" -Destination "$(Build.ArtifactStagingDirectory)/DeploymentScripts/settings.xml"
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish Solution Files'
+            inputs:
+              pathToPublish: '$(Build.ArtifactStagingDirectory)'
+              artifactName: 'artifacts'
+
+
+  - template: Pipelines/QualityGate/qualitygate-template-consolidated-1.yml@unify-devops-tools
+    parameters:
+      precursorStage: Build
+      solutionName: $(solutionName)
+      packagesDir: $(packagesDir)
+      coreToolsPath: $(coreToolsPath)
+      runSecurityQualityGateChecks: ${{parameters.runSecurityQualityGateChecks}}
+      breakBuildIfAnyWarningsOrErrors: ${{parameters.breakBuildIfAnyWarningsOrErrors}}
+    
       
-    - task: NuGetCommand@2
-      displayName: 'NUGET: NuGet restore CSYW.Unify.SCAN'
-      inputs:
-        command: restore
-        restoreSolution: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'      
-
-    - task: MSBuild@1
-      displayName: 'BUILD: plugins, test libraries, cmdlets'
-      inputs:
-        solution: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/CSYW.Unify.SCAN.sln'
-        clean: true
-        createLogFile: true
-        logFileVerbosity: diagnostic
-        configuration: release
-
-    - task: VSTest@2
-      displayName: 'TEST: run plugins tests'
-      inputs:
-        searchFolder: '$(System.DefaultWorkingDirectory)/Code/CSYW.Unify.SCAN/Plugins.Tests'
-
-    - task: PublishBuildArtifacts@1
-      displayName: 'PUBLISH: Test results'
-      inputs:
-        PathtoPublish: '$(Agent.TempDirectory)\TestResults'
-        ArtifactName: TestResults
-      condition: succeededOrFailed()
-
-    - task: NuGetCommand@2
-      displayName: 'NUGET: get pipeline dependencies'
-      inputs:
-        command: restore
-        restoreSolution: '$(System.DefaultWorkingDirectory)/Pipelines/packages.config'   
-        restoreDirectory: 'packages'
-
-    - task: PowerShell@2
-      displayName: 'PACKAGE SOLUTION: managed and unmanged'
-      inputs:
-        targetType: 'filePath'
-        filePath: '$(System.DefaultWorkingDirectory)/Pipelines/PackSolution.ps1' 
-        arguments: > # Use this to avoid newline characters in multiline string
-          -solutionName $(solutionName)
-          -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)
-          -DefaultWorkingDirectory $(System.DefaultWorkingDirectory)
-          -coreToolsPath $(coreToolsPath)
-
-    - task: ArchiveFiles@2
-      displayName: 'Create SCAN specific reference data package'
-      inputs:
-       rootFolderOrFile: '$(dataPath)/ReferenceData' 
-       includeRootFolder: false
-       archiveType: 'zip'
-       archiveFile: '$(Build.ArtifactStagingDirectory)/SCAN-ReferenceData.zip' 
-       replaceExistingArchive: true
-
-    - task: CopyFiles@2
-      displayName: 'COPY: DocumentTemplates to ArtifactStagingDirectory'
-      inputs:
-        SourceFolder: '$(Build.SourcesDirectory)\Data\Document Templates\'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)\Document Templates\'
-        
-    - task: CopyFiles@2
-      displayName: 'COPY: optionset-value-removals.xml to ArtifactStagingDirectory'
-      inputs:
-        SourceFolder: '$(Build.SourcesDirectory)\Data\'
-        Contents: 'optionset-value-removals.xml'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)'
-        
-    - task: CopyFiles@2
-      displayName: 'COPY: deployment scripts to ArtifactStagingDirectory'
-      inputs:
-       SourceFolder: '$(System.DefaultWorkingDirectory)/$(pipelinesPath)/Scripts'
-       TargetFolder: '$(Build.ArtifactStagingDirectory)/DeploymentScripts'
-
-    - task: PowerShell@2
-      displayName:  'COPY: settings xml file to ArtifactStagingDirectory'
-      inputs:
-        targetType: inline
-        script: Copy-Item -Path "$(System.DefaultWorkingDirectory)/$(settingsXmlFile)" -Destination "$(Build.ArtifactStagingDirectory)/DeploymentScripts/settings.xml"        
-
-    - task: PublishBuildArtifacts@1
-      displayName: 'Publish Solution Files'
-      inputs:
-        pathToPublish: '$(Build.ArtifactStagingDirectory)'
-        artifactName: 'artifacts'
-        
-#===========================Commented Below        
-# # DevSecOps Non Blocking
-# # version 1.0.4
-# # Do not edit the stage Platform_Checker_1
-# # Contact: acanigli@communities.qld.gov.au
-# - stage: Platform_Checker_1
-  # displayName: Platform Checker
-  # dependsOn: Build
-  # jobs:
-  # - job: Check_Solution
-    # displayName: Checking Dynamics Solution
-    # timeoutInMinutes: 10
-    # variables:
-      # - name: PowerCheckerFolder
-        # value: "PowerCheckerLogs"
-
-    # steps:
-      # - checkout: none
-        # persistCredentials: true
-        # enabled: true
-        # displayName: "git checkout none"
-
-      # - download: current
-        # artifact: artifacts
-
-      # - task: PowerPlatformToolInstaller@2
-        # inputs:
-          # DefaultVersion: true
-
-      # # check solution        
-      # - task: PowerPlatformChecker@2
-        # displayName: Check Solution ${{ parameters.AppErrorLevel }}
-        # inputs:
-          # authenticationType: 'PowerPlatformSPN'
-          # PowerPlatformSPN: '$(PowerPlatformSPN)'
-          # FilesToAnalyze: '$(Pipeline.Workspace)\artifacts\*$(APPNAMESUFFIX).zip'
-          # RuleSet: '0ad12346-e108-40b8-a956-9a8f95ea18c9'
-          # ErrorLevel: '${{ parameters.AppErrorLevel }}'
-          # FailOnPowerAppsCheckerAnalysisError: false
-          # ArtifactDestinationName: '${{variables.PowerCheckerFolder}}'
-          # SaveResults: false
-        # continueOnError: true
-        # enabled: true
-
-      # - task: PowerShell@2
-        # displayName: Show filename PowerAppsChecker
-        # inputs:
-          # targetType: 'inline'
-          # script: |
-            # # Show name of SARIF file
-            # $name = Get-ChildItem -Path . -Recurse -Filter "*.sarif" | Select-Object Name
-            # Write-Host "Solution Checker filename: $($name.name)"
-            # Write-Host "APPERRORLEVEL ${{ parameters.AppErrorLevel }}"
-          # pwsh: true
-          # workingDirectory: '$(Pipeline.Workspace)'
-        # enabled: true
-
-  # - job: Check_App
-    # displayName: Checking Dynamics App
-    # timeoutInMinutes: 10
-    # steps:
-      # - checkout: none
-        # persistCredentials: true
-        # enabled: true
-        # displayName: "git checkout none"
-        
-      # - download: current
-        # artifact: artifacts
-
-      # - task: PowerPlatformToolInstaller@2
-        # inputs:
-          # DefaultVersion: true
-
-      # # check app  
-      # - task: PowerPlatformChecker@2
-        # displayName: Check App ${{ parameters.AppErrorLevel }}
-        # inputs:
-          # authenticationType: 'PowerPlatformSPN'
-          # PowerPlatformSPN: '$(PowerPlatformSPN)'
-          # FilesToAnalyze: '$(Pipeline.Workspace)\artifacts\*$(APPNAMESUFFIX).zip'
-          # RuleSet: '083a2ef5-7e0e-4754-9d88-9455142dc08b'
-          # ErrorLevel: '${{ parameters.AppErrorLevel }}'
-          # FailOnPowerAppsCheckerAnalysisError: false
-          # ArtifactDestinationName: '${{variables.PowerCheckerFolder}}'
-          # SaveResults: false
-        # continueOnError: true
-        # enabled: true
-
-      # - task: PowerShell@2
-        # displayName: Show filename PowerAppsChecker
-        # inputs:
-          # targetType: 'inline'
-          # script: |
-            # # Show name of SARIF file
-            # $name = Get-ChildItem -Path . -Recurse -Filter "*.sarif" | Select-Object Name
-            # Write-Host "App Checker filename: $($name.name)"
-            # Write-Host "APPERRORLEVEL ${{ parameters.AppErrorLevel }}"
-          # pwsh: true
-          # workingDirectory: '$(Pipeline.Workspace)'
-        # enabled: true
-
-# # DevSecOps Non Blocking
-# # version 1.0.4
-# # Do not edit the stages Security_Check_1 and Security_Check_2
-# # Contact: acanigli@communities.qld.gov.au
-# - stage: 'Security_Check_1'
-  # displayName: 'Check Open Source APIs'
-  # condition: and(succeeded(), ${{eq(parameters.isChecks, true) }})
-  # jobs: 
-  # - job: 'Mend_Bolt'
-    # timeoutInMinutes: 20
-    # steps:
-    # - task: WhiteSource@21
-      # inputs:
-        # cwd: '$(System.DefaultWorkingDirectory)'
-        # projectName: 'Unify'
-      # enabled: true
-      # continueOnError: true
-  # dependsOn: []
-  
-# - stage: 'Security_Check_2'
-  # displayName: 'Check Code Quality'
-  # condition: and(succeeded(), ${{eq(parameters.isChecks, true) }})
-  # jobs: 
-  # - job: 'SonarQube'
-    # timeoutInMinutes: 20
-    # pool:
-      # name: SonarQube - self hosted
-
-    # steps:
-    # - task: SonarQubePrepare@4
-      # inputs:
-        # SonarQube: '$(SonarQubeName)'
-        # scannerMode: 'CLI'
-        # configMode: 'manual'
-        # cliProjectKey: '$(SonarQubeKey)'
-        # projectName: '$(SonarQubeProject)'
-        # cliSources: '.'
-      # enabled: true
-
-    # - task: SonarQubeAnalyze@4
-      # enabled: true
-
-    # - task: SonarQubePublish@4
-      # inputs:
-        # pollingTimeoutSec: '300'
-      # enabled: true
-      # continueOnError: true

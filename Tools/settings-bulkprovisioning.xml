@@ -6,7 +6,7 @@
 	<solution
 		solutionName=			"UnifyUserProvisioningR2"	
 		solutionExtractPath =	"..\Solutions\UnifyUserProvisioningR2\"
-		mappingFile=			"..\Solutions\mapping.xml"
+		mappingFile=			"..\Solutions\Mapping\UnifyUserProvisioningR2_mapping.xml"
 		tempFolderForSolutionExtracts="temp"
 	/>
 	<workflowSettings>

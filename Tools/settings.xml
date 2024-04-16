@@ -7,7 +7,7 @@
 		solutionName=			"UnifyCSSCAN"
 		dataDir =				"..\Data"		
 		solutionExtractPath =	"..\Solutions\UnifyCSSCAN\"
-		mappingFile=			"..\Solutions\mapping.xml"
+		mappingFile=			"..\Solutions\Mapping\UnifyCSSCAN_mapping.xml"
 		tempFolderForSolutionExtracts="temp"
 	/>
 	<workflowSettings>
