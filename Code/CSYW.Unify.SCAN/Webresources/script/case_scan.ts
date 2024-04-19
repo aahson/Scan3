@@ -229,7 +229,7 @@ namespace Unify.SCAN {
                 let subjectchildcount = await this.IsSubjectChildGridEmpty(executionContext);
                 let involvedpersoncount = await this.IsSCANInvolvedPersonGridEmpty(executionContext);
                 if (subjectchildcount > 0 || involvedpersoncount > 0) {
-                    alert("Subject Child or Involved Person incomplete record found");
+                    this.displayMessage("There is an unverified Subject Child or Involved Person. Ensure no active unverified records remain on the Subject children referred on portal or Involved persons referred on portal grids.");
                     formContext.getAttribute("hs_caseacceptance").setValue(null);
                     return;
                 }
@@ -269,7 +269,7 @@ namespace Unify.SCAN {
             const formContext = executionContext.getFormContext();
             let count = await this.IsDuplicateInvolvedPerson(executionContext);
             if (count > 0) {
-                alert("This Subject Child Person is already exists.");
+                this.displayMessage("This Involved Person is already exists.");
                 formContext.getAttribute("hs_person").setValue(null);
             }
         }
@@ -297,7 +297,7 @@ namespace Unify.SCAN {
             const formContext = executionContext.getFormContext();
             let count = await this.IsDuplicateSubjectChild(executionContext);
             if (count > 0) {
-                alert("This Subject Child Person is already exists.");
+                this.displayMessage("This Subject Child Person is already exists.");
                 formContext.getAttribute("hs_subjectchild").setValue(null);
             }
         }
@@ -363,6 +363,23 @@ namespace Unify.SCAN {
                 }
             });
             return response;
+        }
+
+        private static displayMessage(errorMessage) {
+            var alertStrings = {
+                confirmButtonLabel: "Ok",
+                text: errorMessage,
+                title: "Warning"
+            };
+            var alertOptions = { height: 120, width: 260 };
+            Xrm.Navigation.openAlertDialog(alertStrings, alertOptions).then(
+                function (success) {
+                    console.log("Warning presented to user.");
+                },
+                function (error) {
+                    console.log(error.message);
+                }
+            );
         }
 
     }

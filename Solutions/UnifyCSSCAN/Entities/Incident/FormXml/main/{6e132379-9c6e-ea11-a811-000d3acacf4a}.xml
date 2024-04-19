@@ -121,7 +121,10 @@
                     </row>
                   </rows>
                 </section>
-                <section name="Subject_Children" id="4337d8b3-95e9-4887-8d3e-83676e6ab51b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{bd935345-d04c-4881-9dab-b772e5479d78}" ordinalvalue="3" solutionaction="Modified">
+                <section name="Subject_Children" id="4337d8b3-95e9-4887-8d3e-83676e6ab51b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{bd935345-d04c-4881-9dab-b772e5479d78}" ordinalvalue="2" solutionaction="Modified">
+                  <labels>
+                    <label description="SUBJECT CHILDREN REFERRED ON PORTAL" languagecode="1033" solutionaction="Modified" />
+                  </labels>
                   <rows>
                     <row>
                       <cell id="{11180d27-f760-4fe4-bd0c-c78df053a049}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10000" solutionaction="Modified" />
@@ -250,9 +253,9 @@
                     </row>
                   </rows>
                 </section>
-                <section name="Subject_Person" id="68196f2d-d1f5-4ca0-b1a4-705ab308df9e" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="2" solutionaction="Added">
+                <section name="Subject_Person" id="68196f2d-d1f5-4ca0-b1a4-705ab308df9e" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="3" solutionaction="Added">
                   <labels>
-                    <label description="SUBJECT PERSON" languagecode="1033" />
+                    <label description="SUBJECT PERSONS" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
@@ -286,7 +289,41 @@
                     <row />
                   </rows>
                 </section>
-                <section name="Involved_People" id="5ded5f21-de15-4412-9f7f-003d27648b25" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{6268ab26-5020-4575-8e6c-9fd25c167375}" ordinalvalue="4" solutionaction="Added">
+                <section name="SCAN_Involved_Person" id="2ac706e6-2bef-4ba8-8eca-f22324c38e89" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="4" solutionaction="Added">
+                  <labels>
+                    <label description="INVOLVED PERSONS REFERRED ON PORTAL" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell locklevel="0" id="{35deb198-1dc8-491d-8e86-7ece7831ed54}" rowspan="22" colspan="1" auto="false" showlabel="false" ordinalvalue="10000">
+                        <labels>
+                          <label description="SCAN Involved Person" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_10" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{a4394ecc-4add-404a-603a-e51ce683a7ab}">
+                          <parameters>
+                            <RecordsPerPage>20</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <TargetEntityType>hs_scan_involvedperson</TargetEntityType>
+                            <ViewId>{AAD1EBA9-7778-46CC-A4DB-A9564B9FD669}</ViewId>
+                            <ViewIds>{AAD1EBA9-7778-46CC-A4DB-A9564B9FD669}</ViewIds>
+                            <RelationshipName>hs_scan_involvedperson_Case_incident</RelationshipName>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                  </rows>
+                </section>
+                <section name="Involved_People" id="5ded5f21-de15-4412-9f7f-003d27648b25" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{6268ab26-5020-4575-8e6c-9fd25c167375}" ordinalvalue="5" solutionaction="Added">
                   <labels>
                     <label description="INVOLVED PERSONS" languagecode="1033" />
                   </labels>
@@ -308,40 +345,6 @@
                             <ViewId>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C}</ViewId>
                             <ViewIds>{0B6DB335-5DED-4156-A5EA-DACF87B3D65C},{70B43E8F-AFBC-ED11-83FF-000D3A6AD3E8},{1A79C269-96F8-4C4B-A334-9D6541D5FEA5}</ViewIds>
                             <RelationshipName>hs_hs_involvedperson_incident_hs_relatedcase</RelationshipName>
-                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
-                            <IsUserView>false</IsUserView>
-                            <EnableJumpBar>false</EnableJumpBar>
-                            <VisualizationId />
-                            <IsUserChart>false</IsUserChart>
-                          </parameters>
-                        </control>
-                      </cell>
-                    </row>
-                    <row />
-                  </rows>
-                </section>
-                <section name="SCAN_Involved_Person" id="2ac706e6-2bef-4ba8-8eca-f22324c38e89" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="5" solutionaction="Added">
-                  <labels>
-                    <label description="INVOLVED PERSONS SUBMITTED FROM PORTAL" languagecode="1033" />
-                  </labels>
-                  <rows>
-                    <row>
-                      <cell locklevel="0" id="{35deb198-1dc8-491d-8e86-7ece7831ed54}" rowspan="22" colspan="1" auto="false" showlabel="false" ordinalvalue="10000">
-                        <labels>
-                          <label description="SCAN Involved Person" languagecode="1033" />
-                        </labels>
-                        <control indicationOfSubgrid="true" id="Subgrid_10" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{a4394ecc-4add-404a-603a-e51ce683a7ab}">
-                          <parameters>
-                            <RecordsPerPage>20</RecordsPerPage>
-                            <AutoExpand>Fixed</AutoExpand>
-                            <EnableQuickFind>false</EnableQuickFind>
-                            <EnableViewPicker>false</EnableViewPicker>
-                            <EnableChartPicker>true</EnableChartPicker>
-                            <ChartGridMode>All</ChartGridMode>
-                            <TargetEntityType>hs_scan_involvedperson</TargetEntityType>
-                            <ViewId>{AAD1EBA9-7778-46CC-A4DB-A9564B9FD669}</ViewId>
-                            <ViewIds>{AAD1EBA9-7778-46CC-A4DB-A9564B9FD669}</ViewIds>
-                            <RelationshipName>hs_scan_involvedperson_Case_incident</RelationshipName>
                             <HeaderColorCode>#F3F3F3</HeaderColorCode>
                             <IsUserView>false</IsUserView>
                             <EnableJumpBar>false</EnableJumpBar>
