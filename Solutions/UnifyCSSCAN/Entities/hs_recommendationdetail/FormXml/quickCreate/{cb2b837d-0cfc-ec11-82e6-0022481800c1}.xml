@@ -73,7 +73,7 @@
                     <row>
                       <cell id="{c427069a-1715-6a7c-5c8e-eb1e61be7046}" showlabel="true" locklevel="0">
                         <labels>
-                          <label description="DCSYW Reponsible" languagecode="1033" />
+                          <label description="DCSYW Responsible" languagecode="1033" />
                         </labels>
                         <control id="hs_dcsywresponsible" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="hs_dcsywresponsible" disabled="false" />
                       </cell>
