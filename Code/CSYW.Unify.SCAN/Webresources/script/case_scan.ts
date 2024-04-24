@@ -240,7 +240,7 @@ namespace Unify.SCAN {
             let caseid = formContext.data.entity.getId().replace("{", "").replace("}", "");
             let results = null;
 
-            if (caseid != null) {
+            if (caseid != null && caseid.trim().length != 0) {
                 results = await Xrm.WebApi.retrieveMultipleRecords("hs_scan_involvedperson", "?$select=_hs_case_value,_hs_person_value&$filter=(_hs_case_value eq '" + caseid + "'and _hs_person_value eq null)");
                 if (results != null && results.entities.length > 0) {
                     return results.entities.length;
@@ -255,7 +255,7 @@ namespace Unify.SCAN {
             let caseid = formContext.data.entity.getId().replace("{", "").replace("}", "");
             let results = null;
 
-            if (caseid != null) {
+            if (caseid != null && caseid.trim().length !=0) {
                 results = await Xrm.WebApi.retrieveMultipleRecords("incident", "?$select=title,incidentid&$filter=_hs_subjectchild_value eq null and _parentcaseid_value eq '" + caseid + "' and hs_casescope eq 717710001");
                 if (results != null && results.entities.length > 0) {
                     return results.entities.length;
