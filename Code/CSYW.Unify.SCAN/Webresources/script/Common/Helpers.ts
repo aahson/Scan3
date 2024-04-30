@@ -82,9 +82,9 @@
                 req.onreadystatechange = null;
                 if (this.status === 200) {
                     var results = JSON.parse(this.response);
-                    var teamResults = results.teammembership_association.length;
+                    var teamResults = results.teammembership_association;
                     for (var tm of teamResults) {
-                        var teamType = tm.teammembership_association["_hs_teamtype_value@OData.Community.Display.V1.FormattedValue"];
+                        var teamType = tm["_hs_teamtype_value@OData.Community.Display.V1.FormattedValue"];
 
                         if (teamType == "SCAN Team" || teamType == "Approval Team") {
                             isCoorOrSTL = true;
