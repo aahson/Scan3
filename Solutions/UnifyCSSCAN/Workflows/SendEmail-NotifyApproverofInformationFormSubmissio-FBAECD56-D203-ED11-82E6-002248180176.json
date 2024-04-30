@@ -456,6 +456,47 @@
                 },
                 "authentication": "@parameters('$authentication')"
               }
+            },
+            "Check_EmailId_is_empty": {
+              "actions": {
+                "Update_the_AssignedTo_field_to_NULL": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "9e1bc575-699e-4158-bacc-296c26b58645"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_2",
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "emails",
+                      "recordId": "@body('Send_Email')?['EmailId']",
+                      "item/hs_assignedto_Email@odata.bind": "@null"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Send_Email": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(body('Send_Email'))",
+                    true
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "cf11acaa-c610-44d3-baf0-af8cb3789ea6"
+              },
+              "type": "If"
             }
           },
           "runAfter": {

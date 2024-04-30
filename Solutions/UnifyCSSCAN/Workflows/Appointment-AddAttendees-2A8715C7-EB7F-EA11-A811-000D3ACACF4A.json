@@ -909,6 +909,47 @@
                 "authentication": "@parameters('$authentication')"
               },
               "description": "Excludes DCSWY users who are Coordinators or Administrators. hs_attendancerole: 717710000 = Coordinator, 717710001 = Administrator."
+            },
+            "Check_EmailId_is_empty": {
+              "actions": {
+                "Update_a_row": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "51a71e05-4927-4ebc-aa16-b93ed2fa717c"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "emails",
+                      "recordId": "@body('Send_emails')?['EmailId']",
+                      "item/hs_assignedto_Email@odata.bind": "@null"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Send_emails": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(body('Send_emails'))",
+                    true
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "00ee5383-fb63-429f-b171-634610ce2464"
+              },
+              "type": "If"
             }
           },
           "runAfter": {

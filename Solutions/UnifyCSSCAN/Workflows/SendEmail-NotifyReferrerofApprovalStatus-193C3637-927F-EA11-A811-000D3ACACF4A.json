@@ -437,6 +437,47 @@
               "type": "Compose",
               "inputs": "@if(startsWith(outputs('ToRecipient'), 'systemusers('), outputs('Mail_Merge_for_CRM'), outputs('Mail_Merge_for_Portal'))",
               "description": "If the To Recipient is user then use the Mail Merge for CRM else use the Mail Merge for Portal"
+            },
+            "Check_EmailId_is_empty": {
+              "actions": {
+                "Update_the_AssignedTo_field_to_NULL": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "f6536a85-2fc3-4cf0-82ae-a425bb6e1076"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_2",
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "emails",
+                      "recordId": "@body('Send_email')?['EmailId']",
+                      "item/hs_assignedto_Email@odata.bind": "@null"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Send_email": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(body('Send_email'))",
+                    true
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "dcce25c8-0174-4bbf-9513-a18bf3100830"
+              },
+              "type": "If"
             }
           },
           "runAfter": {

@@ -625,6 +625,46 @@
                 "name": "Mail Merge",
                 "value": []
               }
+            },
+            "Check_EmailId_is_empty": {
+              "actions": {
+                "Update_the_AssignedTo_field_to_NULL": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "a9a6a80f-3443-4120-b95a-e92015103b68"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "emails",
+                      "recordId": "@body('Send_emails')?['EmailId']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Send_emails": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(body('Send_emails'))",
+                    true
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "773791f9-962e-4483-aae4-cec71f1dbdf3"
+              },
+              "type": "If"
             }
           },
           "runAfter": {

@@ -717,6 +717,47 @@
               },
               "type": "Compose",
               "inputs": "@If(startsWith(outputs('ToRecipient'),'systemusers('),outputs('Mail_Merge_for_CRM'),outputs('Mail_Merge_for_Portal'))"
+            },
+            "Check_EmailId_is_empty": {
+              "actions": {
+                "Update_the_AssignedTo_field_to_NULL": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "c04942ee-092d-4db7-8c17-e27b48ed128b"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_2",
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "emails",
+                      "recordId": "@body('Send_email')?['EmailId']",
+                      "item/hs_assignedto_Email@odata.bind": "@null"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Send_email": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(body('Send_email'))",
+                    true
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "f22eb251-7fa8-4a56-b303-d376504f3d16"
+              },
+              "type": "If"
             }
           },
           "runAfter": {

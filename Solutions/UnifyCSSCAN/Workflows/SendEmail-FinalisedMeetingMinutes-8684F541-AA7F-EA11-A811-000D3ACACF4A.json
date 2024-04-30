@@ -623,6 +623,47 @@
               "type": "Compose",
               "inputs": "@if(startsWith(outputs('ToRecipient'), 'systemusers('), outputs('Mail_Merge_for_CRM'), outputs('Mail_Merge_for_Portal'))",
               "description": "If the To Recipient is user then use the Mail Merge for CRM else use the Mail Merge for Portal"
+            },
+            "Check_EmailId_is_empty": {
+              "actions": {
+                "Update_a_rowUpdate_the_AssignedTo_field_to_NULL": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "9a3a1d58-60f9-40c8-8606-a4c178e0f3fd"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "emails",
+                      "recordId": "@body('Send_email')?['EmailId']",
+                      "item/hs_assignedto_Email@odata.bind": "@null"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Send_email": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(body('Send_email'))",
+                    true
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "9728b9c1-730a-4d83-85d7-cbc39f97e634"
+              },
+              "type": "If"
             }
           },
           "runAfter": {

@@ -167,7 +167,7 @@
         "Apply_to_each_-_Attendee": {
           "foreach": "@outputs('Get_Attendees_-_Coordinators_and_Administrators')?['body/value']",
           "actions": {
-            "Perform_an_unbound_action_-_Send_Email": {
+            "Send_Email": {
               "runAfter": {},
               "metadata": {
                 "operationMetadataId": "78932b52-0389-48aa-8c18-867633e47bdf"
@@ -190,6 +190,47 @@
                 },
                 "authentication": "@parameters('$authentication')"
               }
+            },
+            "Check_EmailId_is_empty": {
+              "actions": {
+                "Update_the_AssignedTo_field_to_NULL": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "4f7c7e52-af39-4acf-9383-48234187e583"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_2",
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "emails",
+                      "recordId": "@body('Send_Email')?['EmailId']",
+                      "item/hs_assignedto_Email@odata.bind": "@null"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Send_Email": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(body('Send_Email'))",
+                    true
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "0667cb3a-e547-4dba-97ae-e2ce111dcf97"
+              },
+              "type": "If"
             }
           },
           "runAfter": {
