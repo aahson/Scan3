@@ -85,14 +85,14 @@
                     </row>
                   </rows>
                 </section>
-                <section name="tab_3_section_5" id="a8f1d97c-a577-4363-803a-1d9ff4a5fd95" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="2" solutionaction="Modified">
+                <section name="tab_3_section_5" id="a8f1d97c-a577-4363-803a-1d9ff4a5fd95" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" height="auto" ordinalvalue="2" solutionaction="Modified">
                   <rows>
                     <row>
                       <cell id="{6ecd36ff-f0f7-4361-a70b-f319aa85981c}" showlabel="false" locklevel="0" labelid="{384c2ebc-b3f9-45d1-b1f7-ecf6cb04fe5f}" rowspan="20" auto="true" ordinalvalue="10000" solutionaction="Modified" />
                     </row>
                   </rows>
                 </section>
-                <section name="tab_3_section_3_2" id="d70399b3-d230-4d32-9ae6-8b0ec53fc867" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="3" solutionaction="Modified">
+                <section name="tab_3_section_3_2" id="d70399b3-d230-4d32-9ae6-8b0ec53fc867" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" height="auto" ordinalvalue="3" solutionaction="Modified">
                   <rows>
                     <row>
                       <cell id="{3343b41c-31cd-4078-98fa-d8f8e4a6559b}" showlabel="false" locklevel="0" rowspan="4" auto="true" ordinalvalue="10000" solutionaction="Modified" />
@@ -133,7 +133,7 @@
                     </row>
                   </rows>
                 </section>
-                <section name="null_section_6" id="5197bc92-0447-4949-8b92-a1cc5e0851f3" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5429cebe-e834-4959-b2de-84315d5aded2}" ordinalvalue="1" solutionaction="Added">
+                <section name="null_section_6" id="5197bc92-0447-4949-8b92-a1cc5e0851f3" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{5429cebe-e834-4959-b2de-84315d5aded2}" height="auto" ordinalvalue="1" solutionaction="Added">
                   <labels>
                     <label description="Requested Invited Stakeholders" languagecode="1033" />
                   </labels>
@@ -143,11 +143,11 @@
                         <labels>
                           <label description="Stakeholder Prompt Text" languagecode="1033" />
                         </labels>
-                        <control id="hs_stakeholderprompttext" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_stakeholderprompttext" disabled="true" />
+                        <control id="hs_stakeholderprompttext" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_stakeholderprompttext" disabled="true" uniqueid="{15c5d309-2846-67ed-58d7-3ac6d6d76282}" />
                       </cell>
                     </row>
                     <row />
-                    <row />
+                    <row height="auto" />
                     <row>
                       <cell id="{9ba7536f-dc0b-4fa0-b05a-68049f3454f7}" locklevel="0" colspan="1" rowspan="1" visible="false" ordinalvalue="10001">
                         <labels>
@@ -165,21 +165,36 @@
                       </cell>
                     </row>
                     <row>
-                      <cell showlabel="false" locklevel="0" id="{7d39caee-0e32-4f7f-af1f-6fc76da1d8f5}" rowspan="1" colspan="1" ordinalvalue="10003">
+                      <cell showlabel="false" locklevel="0" id="{7d39caee-0e32-4f7f-af1f-6fc76da1d8f5}" rowspan="6" colspan="1" auto="false" ordinalvalue="10003">
                         <labels>
                           <label description="New SG control 1590725043379" languagecode="1033" />
                         </labels>
-                        <control id="subgrid_contributing_stakeholders" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                        <control id="subgrid_contributing_stakeholders" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{e7987bd2-9559-c2b1-1697-e11a1dc504a1}">
                           <parameters>
                             <TargetEntityType>hs_attendance</TargetEntityType>
                             <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
-                            <ViewIds>{1EABE5F5-C071-EA11-A811-000D3AD1972A},{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewIds>
+                            <ViewIds>{2724D887-3E73-EA11-A811-000D3AD1972A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</ViewIds>
                             <EnableViewPicker>false</EnableViewPicker>
                             <RelationshipName>hs_attendance_InformationForm_hs_Informat</RelationshipName>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                            <IsUserView>false</IsUserView>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <ChartGridMode>All</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>true</EnableChartPicker>
                           </parameters>
                         </control>
                       </cell>
                     </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
                   </rows>
                 </section>
                 <section name="tab_3_section_7" showlabel="true" showbar="false" locklevel="0" id="{18ab8097-75b2-20c4-c8ae-cb8393172c7d}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" height="auto" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="5" solutionaction="Added">
@@ -291,17 +306,17 @@
       <footer id="{f55960ae-0fe3-4320-af12-1c122242766d}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
         <rows>
           <row>
-            <cell id="{ffc3d436-5e47-4d15-868c-647294d43e5a}" showlabel="false" ordinalvalue="10000" solutionaction="Added">
+            <cell id="{165e8682-0553-46ab-aecf-3b13b71762d0}" ordinalvalue="10000" solutionaction="Added">
               <labels>
                 <label description="" languagecode="1033" />
               </labels>
             </cell>
-            <cell id="{10df2297-58ed-4f6e-9061-9d4c0ea514d2}" showlabel="false" ordinalvalue="20001" solutionaction="Added">
+            <cell id="{3f8092a4-376e-49e2-9807-c2bd3b94a44a}" ordinalvalue="20001" solutionaction="Added">
               <labels>
                 <label description="" languagecode="1033" />
               </labels>
             </cell>
-            <cell id="{cc6292d1-55fc-4d8e-bf15-7493b1c2292b}" showlabel="false" ordinalvalue="30002" solutionaction="Added">
+            <cell id="{08a225a3-7c7f-4cbe-9c81-88c2184cce30}" ordinalvalue="30002" solutionaction="Added">
               <labels>
                 <label description="" languagecode="1033" />
               </labels>
@@ -312,6 +327,71 @@
       <Navigation>
         <NavBar />
       </Navigation>
+      <controlDescriptions>
+        <controlDescription forControl="{e7987bd2-9559-c2b1-1697-e11a1dc504a1}" solutionaction="Added">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" formFactor="0">
+            <parameters />
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.Grid.PCFGridControl">
+            <parameters>
+              <data-set name="Items">
+                <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_attendance_InformationForm_hs_Informat</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{2724D887-3E73-EA11-A811-000D3AD1972A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</FilteredViewIds>
+              </data-set>
+              <ColumnResizing static="true" type="Enum">Enable</ColumnResizing>
+              <ColumnMoving static="true" type="Enum">Disable</ColumnMoving>
+              <ColumnPinning static="true" type="Enum">Disable</ColumnPinning>
+              <RowStyle static="true" type="Enum">Flat</RowStyle>
+              <RowSelection static="true" type="Enum">Multiple</RowSelection>
+              <SelectionColumn static="true" type="Enum">Enable</SelectionColumn>
+              <JumpBar static="true" type="Enum">Disable</JumpBar>
+              <Footer static="true" type="Enum">Enable</Footer>
+              <ReflowBehavior static="true" type="Enum">Reflow</ReflowBehavior>
+              <EnableFiltering static="true" type="Enum">Enable</EnableFiltering>
+              <EnableRangeSelection static="true" type="Enum">yes</EnableRangeSelection>
+              <NavigationTypesAllowed static="true" type="Enum">all</NavigationTypesAllowed>
+              <RowHeight static="true" type="Whole.None">42</RowHeight>
+              <RowHeightMobile static="true" type="Whole.None">72</RowHeightMobile>
+              <HeaderHeight static="true" type="Whole.None">42</HeaderHeight>
+              <GridInnerLeftPadding static="true" type="Whole.None">32</GridInnerLeftPadding>
+              <GridInnerRightPadding static="true" type="Whole.None">32</GridInnerRightPadding>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.PCFGridControl">
+            <parameters>
+              <data-set name="Items">
+                <ViewId>{2724D887-3E73-EA11-A811-000D3AD1972A}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>hs_attendance_InformationForm_hs_Informat</RelationshipName>
+                <TargetEntityType>hs_attendance</TargetEntityType>
+                <EnableViewPicker>false</EnableViewPicker>
+                <FilteredViewIds>{2724D887-3E73-EA11-A811-000D3AD1972A},{1EABE5F5-C071-EA11-A811-000D3AD1972A}</FilteredViewIds>
+              </data-set>
+              <ColumnResizing static="true" type="Enum">Enable</ColumnResizing>
+              <ColumnMoving static="true" type="Enum">Disable</ColumnMoving>
+              <ColumnPinning static="true" type="Enum">Disable</ColumnPinning>
+              <RowStyle static="true" type="Enum">Flat</RowStyle>
+              <RowSelection static="true" type="Enum">Multiple</RowSelection>
+              <SelectionColumn static="true" type="Enum">Enable</SelectionColumn>
+              <JumpBar static="true" type="Enum">Disable</JumpBar>
+              <Footer static="true" type="Enum">Enable</Footer>
+              <ReflowBehavior static="true" type="Enum">Reflow</ReflowBehavior>
+              <EnableFiltering static="true" type="Enum">Enable</EnableFiltering>
+              <EnableRangeSelection static="true" type="Enum">yes</EnableRangeSelection>
+              <NavigationTypesAllowed static="true" type="Enum">all</NavigationTypesAllowed>
+              <RowHeight static="true" type="Whole.None">42</RowHeight>
+              <RowHeightMobile static="true" type="Whole.None">72</RowHeightMobile>
+              <HeaderHeight static="true" type="Whole.None">42</HeaderHeight>
+              <GridInnerLeftPadding static="true" type="Whole.None">32</GridInnerLeftPadding>
+              <GridInnerRightPadding static="true" type="Whole.None">32</GridInnerRightPadding>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
       <formLibraries>
         <Library name="hs_InformationRecordValidations" libraryUniqueId="{1668e152-99c1-763a-1220-899e648c9990}" solutionaction="Removed" />
         <Library name="hs_scan.js" libraryUniqueId="{b051804c-e736-3558-dd86-215912b77b3c}" solutionaction="Added" />
