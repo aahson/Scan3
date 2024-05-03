@@ -508,10 +508,12 @@
                 ]
               },
               "expression": {
-                "equals": [
-                  "@empty(body('Send_email'))",
-                  true
-                ]
+                "not": {
+                  "equals": [
+                    "@empty(body('Send_email'))",
+                    true
+                  ]
+                }
               },
               "metadata": {
                 "operationMetadataId": "ef3b87ca-5c65-45bf-9fd3-818ccf271687"

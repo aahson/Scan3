@@ -642,7 +642,8 @@
                     },
                     "parameters": {
                       "entityName": "emails",
-                      "recordId": "@body('Send_emails')?['EmailId']"
+                      "recordId": "@body('Send_emails')?['EmailId']",
+                      "item/hs_assignedto_Email@odata.bind": "@null"
                     },
                     "authentication": "@parameters('$authentication')"
                   }
