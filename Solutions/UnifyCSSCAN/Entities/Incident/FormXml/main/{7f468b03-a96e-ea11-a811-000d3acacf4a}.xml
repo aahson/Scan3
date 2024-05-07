@@ -63,10 +63,16 @@
                       <cell id="{383aedda-e97d-4f93-bc4c-ecbcf8db7bfd}" locklevel="0" ordinalvalue="20011" solutionaction="Modified" />
                     </row>
                     <row>
-                      <cell id="{9728da49-0599-071c-6643-424c4b39eaed}" showlabel="false" ordinalvalue="20013" solutionaction="Added">
+                      <cell id="{1e6af421-3855-4878-9460-2fc349e9aea0}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="20006" solutionaction="Added">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Child Safety Service Centre" languagecode="1033" />
                         </labels>
+                        <control id="hs_childsafetyservicecentre" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_childsafetyservicecentre" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{2B2BAD74-8D07-EF11-9F89-000D3ACBD4FD}</DefaultViewId>
+                            <AvailableViewIds>{2B2BAD74-8D07-EF11-9F89-000D3ACBD4FD}</AvailableViewIds>
+                          </parameters>
+                        </control>
                       </cell>
                     </row>
                     <row>

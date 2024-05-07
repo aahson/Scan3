@@ -39,6 +39,19 @@
                         <control id="hs_onbehalfof" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_onbehalfof" disabled="false" />
                       </cell>
                     </row>
+                    <row>
+                      <cell id="{e5fdea1b-a99e-4a86-8d8c-bd67a2952a4b}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10012" solutionaction="Added">
+                        <labels>
+                          <label description="Child Safety Service Centre" languagecode="1033" />
+                        </labels>
+                        <control id="hs_childsafetyservicecentre" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_childsafetyservicecentre" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{2B2BAD74-8D07-EF11-9F89-000D3ACBD4FD}</DefaultViewId>
+                            <AvailableViewIds>{2B2BAD74-8D07-EF11-9F89-000D3ACBD4FD}</AvailableViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
                   </rows>
                 </section>
                 <section name="Subject_Children" id="4337d8b3-95e9-4887-8d3e-83676e6ab51b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{09b4c4e7-daf4-4aeb-ae61-d5a58e2814b3}" ordinalvalue="3">

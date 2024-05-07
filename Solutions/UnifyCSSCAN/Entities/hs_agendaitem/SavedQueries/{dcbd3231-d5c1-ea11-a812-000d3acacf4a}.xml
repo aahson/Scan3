@@ -14,7 +14,7 @@
           <cell name="hs_starttime" width="100" />
           <cell name="hs_duration" width="100" />
           <cell name="a_25c5070698964bcf926e87f4dd09eed9.title" width="186" />
-          <cell name="hs_managingcssc" width="100" />
+          <cell name="hs_cssc" width="137" />
           <cell name="hs_agendatype" width="157" />
         </row>
       </grid>
@@ -29,7 +29,6 @@
           <attribute name="hs_team" />
           <attribute name="hs_starttime" />
           <attribute name="hs_duration" />
-          <attribute name="hs_managingcssc" />
           <order attribute="hs_starttime" descending="true" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
@@ -45,6 +44,7 @@
             </filter>
           </link-entity>
           <attribute name="hs_agendaitemid" />
+          <attribute name="hs_cssc" />
         </entity>
       </fetch>
     </fetchxml>

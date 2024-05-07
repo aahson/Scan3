@@ -42,6 +42,9 @@
                 <section name="CaseInformationSection" id="fe17f59a-0c64-4c12-b3c6-8121b5aaa35f" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{c0328436-1010-4618-ba90-1f38fe610a07}" ordinalvalue="1">
                   <rows>
                     <row>
+                      <cell id="{66418fe1-84dc-46f9-a0cb-375b70aa5076}" showlabel="true" locklevel="0" ordinalvalue="10001" solutionaction="Removed" />
+                    </row>
+                    <row>
                       <cell id="{76ac28a7-62df-417a-b9ea-85b69bf66d41}" showlabel="true" locklevel="0" labelid="{ea897df9-ce53-4914-be48-68489310899e}" ordinalvalue="10004" solutionaction="Removed" />
                     </row>
                     <row>
@@ -52,6 +55,19 @@
                     </row>
                     <row>
                       <cell id="{6a3982d2-921b-4762-a7d7-6a1bb8f70e3b}" showlabel="true" locklevel="0" labelid="{a052f0b7-51bd-4dda-a4d8-ff559ef2c5cc}" ordinalvalue="10007" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{aece5f66-92d6-49d4-a664-c0b39935211b}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10001" solutionaction="Added">
+                        <labels>
+                          <label description="Child Safety Service Centre" languagecode="1033" />
+                        </labels>
+                        <control id="hs_cssc" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_cssc" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{2B2BAD74-8D07-EF11-9F89-000D3ACBD4FD}</DefaultViewId>
+                            <AvailableViewIds>{2B2BAD74-8D07-EF11-9F89-000D3ACBD4FD}</AvailableViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
                     </row>
                   </rows>
                 </section>

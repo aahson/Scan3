@@ -229,9 +229,11 @@
                         </mxswa:SetEntityProperty.TargetType>
                       </mxswa:SetEntityProperty>
                       <mxswa:GetEntityProperty Attribute="hs_familyname" Entity="[InputEntities(&quot;related_hs_case#incident&quot;)]" EntityName="incident" Value="[CreateStep3_10]">
+                      <mxswa:GetEntityProperty Attribute="hs_childsafetyservicecentre" Entity="[InputEntities(&quot;related_hs_case#incident&quot;)]" EntityName="incident" Value="[CreateStep3_10]">
                         <mxswa:GetEntityProperty.TargetType>
                           <InArgument x:TypeArguments="s:Type">
                             <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:String" />
+                            <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="mxs:EntityReference" />
                           </InArgument>
                         </mxswa:GetEntityProperty.TargetType>
                       </mxswa:GetEntityProperty>
@@ -246,6 +248,13 @@
                         </mxswa:ActivityReference.Arguments>
                       </mxswa:ActivityReference>
                       <mxswa:SetEntityProperty Attribute="hs_familyname" Entity="[CreatedEntities(&quot;CreateStep3_localParameter#Temp&quot;)]" EntityName="hs_agendaitem" Value="[CreateStep3_9]">
+                      <mxswa:SetEntityProperty Attribute="hs_cssc" Entity="[CreatedEntities(&quot;CreateStep3_localParameter#Temp&quot;)]" EntityName="hs_agendaitem" Value="[CreateStep3_9]">
+                        <mxswa:SetEntityProperty.TargetType>
+                          <InArgument x:TypeArguments="s:Type">
+                            <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="mxs:EntityReference" />
+                          </InArgument>
+                        </mxswa:SetEntityProperty.TargetType>
+                      </mxswa:SetEntityProperty>
                         <mxswa:SetEntityProperty.TargetType>
                           <InArgument x:TypeArguments="s:Type">
                             <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:String" />

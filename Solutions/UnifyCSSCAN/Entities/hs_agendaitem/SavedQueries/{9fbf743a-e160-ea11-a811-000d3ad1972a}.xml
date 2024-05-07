@@ -12,7 +12,7 @@
           <cell name="hs_starttime" width="123" />
           <cell name="hs_duration" width="76" />
           <cell name="hs_name" width="300" />
-          <cell name="hs_managingcssc" width="269" />
+          <cell name="hs_cssc" width="170" />
           <cell name="hs_aboriginalandortorresstraitislanderidentity" width="100" />
           <cell name="hs_referringagency" width="137" />
         </row>
@@ -29,8 +29,8 @@
           <attribute name="hs_duration" />
           <attribute name="hs_referringagency" />
           <order attribute="hs_linenumber" descending="false" />
-          <attribute name="hs_managingcssc" />
           <attribute name="hs_aboriginalandortorresstraitislanderidentity" />
+          <attribute name="hs_cssc" />
         </entity>
       </fetch>
     </fetchxml>

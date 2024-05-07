@@ -14,6 +14,9 @@
                 <section name="Referral_Details" id="07ab84e9-6664-48c5-965c-c999a1d3afcc" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{a816f37b-1897-4a11-9b32-eec857dcf727}" ordinalvalue="0">
                   <rows>
                     <row>
+                      <cell id="{b7b7d729-26aa-4d60-ab7f-70affb99f706}" showlabel="true" locklevel="0" labelid="{ee1df2cf-569e-46f3-809c-feffc36c35eb}" ordinalvalue="10010" solutionaction="Removed" />
+                    </row>
+                    <row>
                       <cell id="{2dc26b94-9e02-4301-9515-15b85ffc9add}" showlabel="true" locklevel="0" labelid="{a4b2989e-5948-476e-abdf-762399d4e1c5}" ordinalvalue="10012" solutionaction="Modified" />
                     </row>
                     <row>
@@ -24,6 +27,19 @@
                     </row>
                     <row>
                       <cell id="{c8124c2c-b5b5-4a0c-b330-521416170c75}" showlabel="true" locklevel="0" labelid="{60422949-d702-41de-80ed-082c5a1bde22}" ordinalvalue="10015" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{1b4a3188-eef3-49eb-8eec-017e0a08fc86}" locklevel="0" colspan="1" rowspan="1" ordinalvalue="10010" solutionaction="Added">
+                        <labels>
+                          <label description="Child Safety Service Centre" languagecode="1033" />
+                        </labels>
+                        <control id="hs_childsafetyservicecentre" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_childsafetyservicecentre" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{2B2BAD74-8D07-EF11-9F89-000D3ACBD4FD}</DefaultViewId>
+                            <AvailableViewIds>{2B2BAD74-8D07-EF11-9F89-000D3ACBD4FD}</AvailableViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
                     </row>
                     <row>
                       <cell id="{2e0581c4-037c-a886-099b-1e8b3cdbe0b6}" showlabel="true" locklevel="0" ordinalvalue="10011" solutionaction="Added">
