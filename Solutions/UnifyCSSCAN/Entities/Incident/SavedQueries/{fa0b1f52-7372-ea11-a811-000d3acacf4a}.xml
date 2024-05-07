@@ -10,7 +10,7 @@
         <row name="result" id="incidentid">
           <cell name="title" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
           <cell name="hs_team" width="100" />
-          <cell name="hs_managingcssc" width="100" />
+          <cell name="hs_childsafetyservicecentre" width="141" />
           <cell name="hs_referringagency" width="100" />
           <cell name="statuscode" width="150" />
           <cell name="hs_statusdetails" width="100" />
@@ -31,7 +31,6 @@
           <attribute name="hs_referringagency" />
           <attribute name="hs_emergencyscanteammeetingrequested" />
           <attribute name="hs_team" />
-          <attribute name="hs_managingcssc" />
           <order attribute="createdon" descending="false" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
@@ -49,6 +48,7 @@
           </link-entity>
           <attribute name="hs_statusdetails" />
           <attribute name="incidentid" />
+          <attribute name="hs_childsafetyservicecentre" />
         </entity>
       </fetch>
     </fetchxml>

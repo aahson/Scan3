@@ -157,15 +157,14 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{66418fe1-84dc-46f9-a0cb-375b70aa5076}" showlabel="true" locklevel="0" labelid="{00fe4d09-5a42-4636-bf3f-f68d1128ec23}">
+                      <cell id="{b444357e-0b81-4f73-990a-e667b470761d}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
                           <label description="Child Safety Service Centre" languagecode="1033" />
                         </labels>
-                        <control id="hs_managingcssc" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_managingcssc" disabled="false">
+                        <control id="hs_cssc" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_cssc" disabled="false">
                           <parameters>
-                            <DefaultViewId>{C64C0CA6-B76D-EA11-A811-000D3ACACF4A}</DefaultViewId>
-                            <AvailableViewIds>{023E8FD1-8872-46AC-82B6-76F9EECECC20},{DEA89BA4-EED0-41FE-ADFC-35AA73456462},{C64C0CA6-B76D-EA11-A811-000D3ACACF4A},{00000000-0000-0000-00AA-000010001026},{C1592911-B96D-EA11-A811-000D3ACACF4A},{0F771D8C-B76D-EA11-A811-000D3ACACF4A},{1811613A-143D-40FD-8D7B-7356EC7C9DF5},{93725C35-B96D-EA11-A811-000D3ACACF4A},{00000000-0000-0000-00AA-000010001024},{A596FF84-88FD-4EEA-84F6-335B357E176A},{00000000-0000-0000-00AA-000010001027},{57E39843-404C-48E5-B1D9-1889098FB65C}</AvailableViewIds>
-                            <DisableViewPicker>true</DisableViewPicker>
+                            <DefaultViewId>{2B2BAD74-8D07-EF11-9F89-000D3ACBD4FD}</DefaultViewId>
+                            <AvailableViewIds>{2B2BAD74-8D07-EF11-9F89-000D3ACBD4FD}</AvailableViewIds>
                           </parameters>
                         </control>
                       </cell>

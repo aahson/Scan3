@@ -92,6 +92,7 @@
 	  <RootComponent type="1" schemaName="hs_attachmenttype" behavior="1" />
       <RootComponent type="1" schemaName="hs_attendance" behavior="1" />
 	  <RootComponent type="1" schemaName="hs_casestatusdetails" behavior="1" />
+      <RootComponent type="1" schemaName="hs_centre" behavior="1" />
       <RootComponent type="1" schemaName="hs_conditionsaddressed" behavior="1" />
 	  <RootComponent type="1" schemaName="hs_indigenousstatusreference" behavior="1" />
       <RootComponent type="1" schemaName="hs_informationrecord" behavior="1" />
@@ -181,6 +182,7 @@
       <RootComponent type="29" id="{64964066-2844-eb11-a812-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{64bd555f-c712-4ba7-9718-d53b51c3a2f2}" behavior="0" />
       <RootComponent type="29" id="{6639d202-eedc-45c5-866d-4955222c5b73}" behavior="0" />
+      <RootComponent type="29" id="{68c82ed5-4d37-4e77-96e4-0bfb7f2bf501}" behavior="0" />
       <RootComponent type="29" id="{69d726b0-039c-ea11-a812-000d3ad1972a}" behavior="0" />
       <RootComponent type="29" id="{6ceb070b-7472-eb11-a812-000d3acba19b}" behavior="0" />
       <RootComponent type="29" id="{70875c97-2c8d-eb11-b1ac-000d3a6b2dbd}" behavior="0" />
@@ -220,6 +222,7 @@
       <RootComponent type="29" id="{a7ac8caf-ba69-eb11-a812-000d3acb6bce}" behavior="0" />
       <RootComponent type="29" id="{aac84c0c-0dcb-ee11-9079-6045bd3dbbd6}" behavior="0" />
       <RootComponent type="29" id="{ac0a5448-da77-4723-85d1-cda8e7f3dc7d}" behavior="0" />
+      <RootComponent type="29" id="{ade9b66c-f2dd-46cb-8c02-08619ad0ae43}" behavior="0" />
       <RootComponent type="29" id="{b02de838-9f14-eb11-a813-000d3a6a3e59}" behavior="0" />
       <RootComponent type="29" id="{b14641a2-ef53-eb11-a812-000d3a6b5014}" behavior="0" />
       <RootComponent type="29" id="{b1d11593-9322-eb11-a813-000d3a6a3e59}" behavior="0" />
