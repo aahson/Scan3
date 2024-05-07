@@ -2,6 +2,7 @@
 <Role id="{cb73ed77-3d05-ef11-9f89-002248e23ba2}" name="SCAN Specific User" isinherited="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <IsCustomizable>1</IsCustomizable>
   <RolePrivileges>
+    <RolePrivilege name="prvAssignIncident" level="Global" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
     <RolePrivilege name="prvCreateSharePointDocumentLocation" level="Global" />
     <RolePrivilege name="prvReadPluginAssembly" level="Global" />
