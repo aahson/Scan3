@@ -92,6 +92,7 @@
 	  <RootComponent type="1" schemaName="hs_attachmenttype" behavior="1" />
       <RootComponent type="1" schemaName="hs_attendance" behavior="1" />
 	  <RootComponent type="1" schemaName="hs_casestatusdetails" behavior="1" />
+      <RootComponent type="1" schemaName="hs_centre" behavior="1" />
       <RootComponent type="1" schemaName="hs_conditionsaddressed" behavior="1" />
 	  <RootComponent type="1" schemaName="hs_indigenousstatusreference" behavior="1" />
       <RootComponent type="1" schemaName="hs_informationrecord" behavior="1" />
