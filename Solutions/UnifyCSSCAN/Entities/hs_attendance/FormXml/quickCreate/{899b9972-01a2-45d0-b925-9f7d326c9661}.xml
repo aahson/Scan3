@@ -19,6 +19,16 @@
                       </cell>
                     </row>
                     <row>
+                      <cell id="{3a4a95d3-ec6e-11d4-703e-07bea1291517}" showlabel="true" locklevel="0" ordinalvalue="10001">
+                        <control id="hs_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_person" disabled="false" uniqueid="{910e749b-7db9-7899-3517-13c2ad03eab9}">
+                          <parameters>
+                            <DefaultViewId solutionaction="Modified">{8496F341-806F-ED11-81AC-000D3A6AD3E8}</DefaultViewId>
+                            <AvailableViewIds solutionaction="Modified">{8496F341-806F-ED11-81AC-000D3A6AD3E8}</AvailableViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
                       <cell id="{9f72509e-82d1-4a79-bfe8-ea189c5c19f9}" showlabel="true" locklevel="0" ordinalvalue="10002">
                         <control id="hs_attendinguser" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_attendinguser" disabled="false" uniqueid="{6eab5387-4de5-6b9c-0897-7d125a6ca915}" solutionaction="Modified" />
                       </cell>
