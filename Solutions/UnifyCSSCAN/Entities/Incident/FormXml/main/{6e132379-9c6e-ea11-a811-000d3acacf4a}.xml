@@ -962,6 +962,8 @@
           <Handlers>
             <Handler functionName="SectionVisibility" libraryName="hs_Case.SectionVisibility" handlerUniqueId="{5b1908e9-e769-3276-994b-48e1a44b2d5b}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Removed" />
             <Handler functionName="Unify.SCAN.Case.TabAndSectionVisibility" libraryName="hs_scan.js" handlerUniqueId="{926bcdf7-1e07-41fe-bafa-1b98da57cc00}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Added" />
+            <Handler functionName="Unify.SCAN.Case.ShowHideSCANInvolvedPersonSection" libraryName="hs_scan.js" handlerUniqueId="{5d12392a-e2d3-7933-561d-abc95adb20e4}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="1" solutionaction="Added" />
+            <Handler functionName="Unify.SCAN.Case.ShowHideSubjectChildSection" libraryName="hs_scan.js" handlerUniqueId="{de061ead-76c8-c0d4-65ae-dadb46a8e1c7}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="2" solutionaction="Added" />
           </Handlers>
         </event>
         <event name="onchange" application="false" active="false" attribute="hs_subjectchild" solutionaction="Added">
