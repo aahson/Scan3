@@ -2,12 +2,16 @@
 <Role id="{cb73ed77-3d05-ef11-9f89-002248e23ba2}" name="SCAN Specific User" isinherited="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <IsCustomizable>1</IsCustomizable>
   <RolePrivileges>
+    <RolePrivilege name="prvAppendhs_FormSubmissionPromptReferences" level="Global" />
     <RolePrivilege name="prvAppendIncident" level="Global" />
+    <RolePrivilege name="prvAppendTohs_FormSubmissionPromptReferences" level="Global" />
     <RolePrivilege name="prvAppendToIncident" level="Global" />
+    <RolePrivilege name="prvAssignhs_FormSubmissionPromptReferences" level="Global" />
     <RolePrivilege name="prvAssignIncident" level="Global" />
     <RolePrivilege name="prvCreateIncident" level="Global" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
     <RolePrivilege name="prvCreateSharePointDocumentLocation" level="Global" />
+    <RolePrivilege name="prvReadhs_FormSubmissionPromptReferences" level="Global" />
     <RolePrivilege name="prvReadIncident" level="Global" />
     <RolePrivilege name="prvReadPluginAssembly" level="Global" />
     <RolePrivilege name="prvReadPluginType" level="Global" />
