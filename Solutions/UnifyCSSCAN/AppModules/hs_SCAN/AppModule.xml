@@ -112,8 +112,6 @@
     <AppModuleComponent type="60" id="{cb2b837d-0cfc-ec11-82e6-0022481800c1}" />
     <AppModuleComponent type="1" schemaName="hs_involvedperson" />
     <AppModuleComponent type="60" id="{1a2d1e9d-67c7-42d9-abdf-bcffb337cddf}" />
-    <AppModuleComponent type="60" id="{9ce3923d-641f-47bb-846b-d0cd07b5094f}" />
-    <AppModuleComponent type="60" id="{7a5809c8-83dc-462b-bf6f-95b4159e8406}" />
     <AppModuleComponent type="1" schemaName="new_bpf_5a92a9fed9a149a6bf7c478f2ce21854" />
     <AppModuleComponent type="1" schemaName="hs_sharedmailboxlink" />
     <AppModuleComponent type="60" id="{c11e72ec-f25a-4b92-8418-8503d126e015}" />
@@ -148,6 +146,8 @@
     <AppModuleComponent type="1" schemaName="msdyn_bpf_d3d97bac8c294105840e99e37a9d1c39" />
     <AppModuleComponent type="60" id="{689bc12a-6536-ea11-a813-000d3a795fc7}" />
     <AppModuleComponent type="26" id="{ef26335d-6f4e-e611-80be-0024e8469fb9}" />
+    <AppModuleComponent type="60" id="{24d8c4df-7fb6-ed11-b597-000d3a6ad3e8}" solutionaction="Added" />
+    <AppModuleComponent type="60" id="{5a5f071c-6ae6-ee11-904c-000d3ae12b9d}" solutionaction="Added" />
   </AppModuleComponents>
   <AppModuleRoleMaps>
     <Role id="{564dcd6b-575f-ea11-a811-000d3acacf4a}" />

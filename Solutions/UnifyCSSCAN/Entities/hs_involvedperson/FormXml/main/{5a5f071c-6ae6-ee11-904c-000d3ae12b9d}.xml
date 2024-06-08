@@ -605,7 +605,7 @@
       <events>
         <event name="onload" application="false" active="false">
           <Handlers>
-            <Handler functionName="loadUnifyWebResources" libraryName="hs_/js/common/common.js" handlerUniqueId="{c2b60fb2-0d44-443d-a1a1-8cba763c406c}" enabled="true" parameters="&quot;hs_/js/common/xrmDataService.js,hs_/js/involvedperson/involvedpersonConst.js,hs_/js/involvedperson/involvedpersonFormRri.js,hs_/js/involvedperson/involvedpersonFormCa.js,hs_/js/involvedperson/involvedpersonForm.js&quot;,&quot;Unify.CA.InvolvedPersonCa.onLoad,Unify.Common.InvolvedPerson.onLoad&quot;" passExecutionContext="true" />
+            <Handler functionName="loadUnifyWebResources" libraryName="hs_/js/common/common.js" handlerUniqueId="{c2b60fb2-0d44-443d-a1a1-8cba763c406c}" enabled="true" parameters="&quot;hs_/js/common/xrmDataService.js,hs_/js/involvedperson/involvedpersonConst.js,hs_/js/involvedperson/involvedpersonForm.js&quot;,&quot;Unify.Common.InvolvedPerson.onLoad&quot;" passExecutionContext="true" />
           </Handlers>
         </event>
       </events>
