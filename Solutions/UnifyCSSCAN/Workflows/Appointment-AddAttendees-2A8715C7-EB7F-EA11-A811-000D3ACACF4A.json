@@ -990,15 +990,16 @@
                   "dataset": "default.cds",
                   "table": "appointments",
                   "item/scheduledstart": "@triggerOutputs()?['body/hs_starttime']",
-                  "item/hs_purpose": 717710000,
                   "item/subject": "@triggerOutputs()?['body/hs_name']",
+                  "item/_hs_appointmenttype_value": "@first(outputs('Retrieve_SCAN_Meeting_Reference_Data')?['body/value'])?['hs_referencedataid']",
+                  "item/_regardingobjectid_value": "@variables('Agenda Item ID')",
+                  "item/_regardingobjectid_type": "hs_agendaitems",
                   "item/isalldayevent": false,
+                  "item/hs_purpose": 717710000,
                   "item/isdraft": false,
                   "item/location": "@outputs('Get_Meeting_Session')?['body/hs_locationaddress/hs_name']",
                   "item/scheduledend": "@addminutes(triggerOutputs()?['body/hs_starttime'],triggerOutputs()?['body/hs_duration'])",
                   "item/_ownerid_type": "",
-                  "item/_regardingobjectid_value": "@variables('Agenda Item ID')",
-                  "item/_regardingobjectid_type": "hs_agendaitems",
                   "item/isbilled": false,
                   "item/ismapiprivate": false,
                   "item/isworkflowcreated": false,
@@ -1045,14 +1046,24 @@
             }
           },
           "runAfter": {
-            "Declare_Appointment_ID_variable": [
+            "Retrieve_SCAN_Meeting_Reference_Data": [
               "Succeeded"
             ]
           },
           "expression": {
-            "equals": [
-              "@true",
-              "@true"
+            "and": [
+              {
+                "equals": [
+                  "@true",
+                  "@true"
+                ]
+              },
+              {
+                "greater": [
+                  "@length(outputs('Retrieve_SCAN_Meeting_Reference_Data')?['body/value'])",
+                  0
+                ]
+              }
             ]
           },
           "metadata": {
@@ -1081,6 +1092,29 @@
               "$select": "hs_attendanceid, hs_name, _hs_agendaitem_value, _hs_team_value, _hs_agency_value, _hs_attendinguser_value, _hs_person_value, hs_attendancerole",
               "$filter": "_hs_agendaitem_value eq @{variables('Agenda Item ID')} and\nstatecode eq 0 and\n(\n _hs_person_value ne null or\n _hs_attendinguser_value ne null \n)",
               "$expand": "hs_Person($select=fullname,hs_optoutinformation)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Retrieve_SCAN_Meeting_Reference_Data": {
+          "runAfter": {
+            "Declare_Appointment_ID_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d45c2c7b-63e3-4d1b-ae90-7c5debe330fc"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_referencedatas",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_referencedata\">\n    <attribute name=\"hs_name\" />\n    <attribute name=\"hs_referencedataid\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_name\" operator=\"like\" value=\"%SCAN Meeting%\" />\n    </filter>\n  </entity>\n</fetch>"
             },
             "authentication": "@parameters('$authentication')"
           }
