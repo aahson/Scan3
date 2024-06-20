@@ -1,10 +1,10 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataservice": {
+      "shared_commondataservice_2": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_306ce"
         },
         "api": {
           "name": "shared_commondataservice"
@@ -32,7 +32,7 @@
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataservice",
+              "connectionName": "shared_commondataservice_2",
               "operationId": "SubscribeOnUpdatedItems",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
             },
@@ -58,7 +58,7 @@
           "type": "OpenApiConnection",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataservice",
+              "connectionName": "shared_commondataservice_2",
               "operationId": "PatchItem_V2",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
             },
@@ -82,7 +82,7 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataservice",
+                  "connectionName": "shared_commondataservice_2",
                   "operationId": "PatchItem_V2",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                 },
@@ -91,9 +91,9 @@
                   "table": "appointments",
                   "id": "@triggerOutputs()?['body/_hs_meeting_value']",
                   "item/scheduledstart": "@triggerOutputs()?['body/hs_starttime']",
+                  "item/_regardingobjectid_type": "",
                   "item/scheduledend": "@addMinutes(triggerOutputs()?['body/hs_starttime'],triggerOutputs()?['body/hs_duration'])",
-                  "item/_ownerid_type": "",
-                  "item/_regardingobjectid_type": ""
+                  "item/_ownerid_type": ""
                 },
                 "authentication": "@parameters('$authentication')"
               }
@@ -134,7 +134,7 @@
       },
       "outputs": {}
     },
-    "templateName": null
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

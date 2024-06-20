@@ -4,7 +4,7 @@
       "shared_commondataservice": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_56a8a"
         },
         "api": {
           "name": "shared_commondataservice"
@@ -13,7 +13,7 @@
       "shared_commondataserviceforapps_1": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_54e5a"
         },
         "api": {
           "name": "shared_commondataserviceforapps"
@@ -22,16 +22,7 @@
       "shared_commondataserviceforapps_2": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
-        },
-        "api": {
-          "name": "shared_commondataserviceforapps"
-        }
-      },
-      "shared_commondataserviceforapps": {
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_54e5a"
         },
         "api": {
           "name": "shared_commondataserviceforapps"
@@ -40,7 +31,16 @@
       "shared_commondataserviceforapps_3": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_54e5a"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_54e5a"
         },
         "api": {
           "name": "shared_commondataserviceforapps"
@@ -831,9 +831,9 @@
                     "parameters": {
                       "actionName": "hs_SendTemplatedEmail",
                       "item/TemplateId": "@variables('Email Template ID')",
+                      "item/Regarding": "@variables('Email Regarding')",
                       "item/Sender": "@variables('Email Sender')",
                       "item/ToRecipient": "@outputs('ToRecipient')",
-                      "item/Regarding": "@variables('Email Regarding')",
                       "item/MailMerge": "@outputs('MailMerge')",
                       "item/UseSharedMailbox": true
                     },

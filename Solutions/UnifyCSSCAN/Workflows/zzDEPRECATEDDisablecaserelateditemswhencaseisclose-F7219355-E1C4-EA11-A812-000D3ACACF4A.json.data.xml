@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{f7219355-e1c4-ea11-a812-000d3acacf4a}" Name="Disable case related items when case is closed" Description="BUG - 17545 - HumanServiceR3MS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <JsonFileName>/Workflows/Disablecaserelateditemswhencaseisclosed-F7219355-E1C4-EA11-A812-000D3ACACF4A.json</JsonFileName>
+<Workflow WorkflowId="{f7219355-e1c4-ea11-a812-000d3acacf4a}" Name="zz DEPRECATED Disable case related items when case is closed" Description="BUG - 17545 - HumanServiceR3MS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/zzDEPRECATEDDisablecaserelateditemswhencaseisclose-F7219355-E1C4-EA11-A812-000D3ACACF4A.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>5</Category>
@@ -11,15 +11,15 @@
   <TriggerOnDelete>0</TriggerOnDelete>
   <AsyncAutodelete>0</AsyncAutodelete>
   <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
-  <StateCode>1</StateCode>
-  <StatusCode>2</StatusCode>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
   <RunAs>1</RunAs>
   <IsTransacted>1</IsTransacted>
   <IntroducedVersion>1.0</IntroducedVersion>
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>none</PrimaryEntity>
   <LocalizedNames>
-    <LocalizedName languagecode="1033" description="Disable case related items when case is closed" />
+    <LocalizedName languagecode="1033" description="zz DEPRECATED Disable case related items when case is closed" />
   </LocalizedNames>
   <Descriptions>
     <Description languagecode="1033" description="BUG - 17545 - HumanServiceR3MS" />

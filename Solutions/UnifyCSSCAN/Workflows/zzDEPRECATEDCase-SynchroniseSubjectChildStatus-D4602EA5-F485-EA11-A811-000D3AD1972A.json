@@ -4,7 +4,7 @@
       "shared_commondataservice": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_56a8a"
         },
         "api": {
           "name": "shared_commondataservice"
@@ -26,6 +26,9 @@
       },
       "triggers": {
         "When_a_record_is_updated": {
+          "metadata": {
+            "operationMetadataId": "40bacc45-3103-4a85-aaae-4ffc9374baf1"
+          },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
@@ -38,7 +41,7 @@
               "table": "incidents",
               "scope": "Organization",
               "subscriptionRequest/AttributeFilters": [
-                "hs_statusdetails"
+                "statuscode"
               ]
             },
             "authentication": "@parameters('$authentication')"
@@ -50,6 +53,9 @@
           "actions": {
             "List_records": {
               "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "9358d61d-d102-4b79-bf2e-411fccaecb2e"
+              },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
@@ -72,6 +78,9 @@
                   "actions": {
                     "Update_a_record": {
                       "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "7294d8f1-494b-4817-8f2f-af35d9a5be57"
+                      },
                       "type": "OpenApiConnection",
                       "inputs": {
                         "host": {
@@ -84,14 +93,17 @@
                           "table": "incidents",
                           "id": "@items('Apply_to_each')?['incidentid']",
                           "item/_customerid_type": "",
-                          "item/_ownerid_type": "",
-                          "item/_hs_statusdetails_value": "@triggerOutputs()?['body/_hs_statusdetails_value']"
+                          "item/statuscode": "@triggerOutputs()?['body/statuscode']",
+                          "item/_ownerid_type": ""
                         },
                         "authentication": "@parameters('$authentication')"
                       }
                     }
                   },
                   "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "58e83997-df66-4ce7-bb70-b74c2a6bc405"
+                  },
                   "type": "Foreach"
                 }
               },
@@ -104,6 +116,9 @@
                 "actions": {
                   "Terminate_2": {
                     "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "ac643bae-3d6f-4ad7-ae8f-06208cb5fde9"
+                    },
                     "type": "Terminate",
                     "inputs": {
                       "runStatus": "Cancelled"
@@ -119,6 +134,9 @@
                   ]
                 }
               },
+              "metadata": {
+                "operationMetadataId": "98597823-f77d-45a3-a10c-7fbeaa69529a"
+              },
               "type": "If"
             }
           },
@@ -127,6 +145,9 @@
             "actions": {
               "Terminate": {
                 "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "424ee886-88d7-4413-9c55-5c57791c5b53"
+                },
                 "type": "Terminate",
                 "inputs": {
                   "runStatus": "Cancelled"
@@ -140,11 +161,15 @@
               717710000
             ]
           },
+          "metadata": {
+            "operationMetadataId": "d56880bb-45f2-4a80-aba5-38bfcb10c032"
+          },
           "type": "If"
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

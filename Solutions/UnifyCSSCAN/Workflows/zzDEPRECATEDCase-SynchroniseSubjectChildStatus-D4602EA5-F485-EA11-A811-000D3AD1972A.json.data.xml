@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{2e80843e-ac94-ea11-a812-000d3acacf4a}" Name="Meeting Session - Update Team and Archive Previous Meeting Schedules" Description="User Story 14647 - HumanServicesPatchMS 1.2.2.5 - Nov 12, 2020" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <JsonFileName>/Workflows/MeetingSession-UpdateTeamandArchivePreviousMeeting-2E80843E-AC94-EA11-A812-000D3ACACF4A.json</JsonFileName>
+<Workflow WorkflowId="{d4602ea5-f485-ea11-a811-000d3ad1972a}" Name="zz DEPRECATED Case - Synchronise Subject Child Status" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/zzDEPRECATEDCase-SynchroniseSubjectChildStatus-D4602EA5-F485-EA11-A811-000D3AD1972A.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>5</Category>
@@ -19,9 +19,6 @@
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>none</PrimaryEntity>
   <LocalizedNames>
-    <LocalizedName languagecode="1033" description="Meeting Session - Update Team and Archive Previous Meeting Schedules" />
+    <LocalizedName languagecode="1033" description="zz DEPRECATED Case - Synchronise Subject Child Status" />
   </LocalizedNames>
-  <Descriptions>
-    <Description languagecode="1033" description="User Story 14647 - HumanServicesPatchMS 1.2.2.5 - Nov 12, 2020" />
-  </Descriptions>
 </Workflow>

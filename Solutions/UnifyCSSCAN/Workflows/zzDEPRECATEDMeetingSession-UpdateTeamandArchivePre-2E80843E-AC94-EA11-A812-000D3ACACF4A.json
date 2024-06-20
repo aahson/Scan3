@@ -1,20 +1,19 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataservice": {
+      "shared_commondataservice_1": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_56a8a"
         },
         "api": {
           "name": "shared_commondataservice"
         }
       },
       "shared_commondataserviceforapps": {
-        "impersonation": {},
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_54e5a"
         },
         "api": {
           "name": "shared_commondataserviceforapps"
@@ -36,6 +35,9 @@
       },
       "triggers": {
         "When_a_record_is_created,_updated_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "1c73732c-e514-4e12-9ac4-49f677c3f456"
+          },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
@@ -48,8 +50,7 @@
               "subscriptionRequest/entityname": "hs_teammeetingplan",
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "statuscode",
-              "subscriptionRequest/filterexpression": "statuscode eq 1",
-              "subscriptionRequest/name": "2e80843e-ac94-ea11-a812-000d3acacf4a"
+              "subscriptionRequest/filterexpression": "statuscode eq 1"
             },
             "authentication": "@parameters('$authentication')"
           }
@@ -62,10 +63,13 @@
               "actions": {
                 "Update_Old_Meeting_Reference_to_Next_2": {
                   "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "91477b8c-f7f8-4830-8b4a-769da933a5a8"
+                  },
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "connectionName": "shared_commondataservice",
+                      "connectionName": "shared_commondataservice_1",
                       "operationId": "PatchItem_V2",
                       "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                     },
@@ -85,10 +89,13 @@
                 "actions": {
                   "Get_Team": {
                     "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "24e9cdad-24f8-4ca8-8c7e-62b2e7f776f3"
+                    },
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
-                        "connectionName": "shared_commondataservice",
+                        "connectionName": "shared_commondataservice_1",
                         "operationId": "GetItem_V2",
                         "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                       },
@@ -106,10 +113,13 @@
                         "Succeeded"
                       ]
                     },
+                    "metadata": {
+                      "operationMetadataId": "fc250540-4830-4f9c-b2a2-c62d047145f1"
+                    },
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
-                        "connectionName": "shared_commondataservice",
+                        "connectionName": "shared_commondataservice_1",
                         "operationId": "GetItem_V2",
                         "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                       },
@@ -127,10 +137,13 @@
                         "Succeeded"
                       ]
                     },
+                    "metadata": {
+                      "operationMetadataId": "3ac77cf4-dd50-4e7f-8014-7b2a9c3fa360"
+                    },
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
-                        "connectionName": "shared_commondataservice",
+                        "connectionName": "shared_commondataservice_1",
                         "operationId": "PatchItem_V2",
                         "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                       },
@@ -154,6 +167,9 @@
                   ]
                 }
               },
+              "metadata": {
+                "operationMetadataId": "abb31e17-482b-49e0-9c7a-74b6561228d4"
+              },
               "type": "If"
             },
             "Update_Team_to_new_Schedule": {
@@ -162,10 +178,13 @@
                   "Succeeded"
                 ]
               },
+              "metadata": {
+                "operationMetadataId": "abf87c5c-23a3-4ecb-8018-2a4aed5e143e"
+              },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataservice",
+                  "connectionName": "shared_commondataservice_1",
                   "operationId": "PatchItem_V2",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                 },
@@ -184,6 +203,9 @@
             "actions": {
               "Terminate_2": {
                 "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "09e107c9-0350-4d86-b2b7-a15ba3310ec3"
+                },
                 "type": "Terminate",
                 "inputs": {
                   "runStatus": "Succeeded"
@@ -197,11 +219,15 @@
               1
             ]
           },
+          "metadata": {
+            "operationMetadataId": "8cd0279c-5568-4ae2-a00a-5c517113eaff"
+          },
           "type": "If"
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

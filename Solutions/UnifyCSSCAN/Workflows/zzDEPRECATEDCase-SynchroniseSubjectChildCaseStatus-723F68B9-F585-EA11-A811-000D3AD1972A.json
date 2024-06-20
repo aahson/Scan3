@@ -4,7 +4,7 @@
       "shared_commondataservice": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_56a8a"
         },
         "api": {
           "name": "shared_commondataservice"
@@ -26,6 +26,9 @@
       },
       "triggers": {
         "When_a_record_is_updated": {
+          "metadata": {
+            "operationMetadataId": "9d54ad45-2be5-4f65-a3d1-7c1d8916dfed"
+          },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
@@ -38,7 +41,7 @@
               "table": "incidents",
               "scope": "Organization",
               "subscriptionRequest/AttributeFilters": [
-                "statecode"
+                "hs_statusdetails"
               ]
             },
             "authentication": "@parameters('$authentication')"
@@ -50,6 +53,9 @@
           "actions": {
             "List_records": {
               "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "bcc2533a-5849-4742-b145-9b91e46b17a7"
+              },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
@@ -72,6 +78,9 @@
                   "actions": {
                     "Update_a_record": {
                       "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "20217f46-0656-45e6-a46c-d0bcbda78647"
+                      },
                       "type": "OpenApiConnection",
                       "inputs": {
                         "host": {
@@ -84,14 +93,17 @@
                           "table": "incidents",
                           "id": "@items('Apply_to_each')?['incidentid']",
                           "item/_customerid_type": "",
-                          "item/statecode": "@triggerOutputs()?['body/statecode']",
-                          "item/_ownerid_type": ""
+                          "item/_ownerid_type": "",
+                          "item/_hs_statusdetails_value": "@triggerOutputs()?['body/_hs_statusdetails_value']"
                         },
                         "authentication": "@parameters('$authentication')"
                       }
                     }
                   },
                   "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "3343d43c-1aa1-4a7a-8002-c556fc85c672"
+                  },
                   "type": "Foreach"
                 }
               },
@@ -104,6 +116,9 @@
                 "actions": {
                   "Terminate_2": {
                     "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "48ed5073-bd63-40ba-bee0-ba2474cfb7c0"
+                    },
                     "type": "Terminate",
                     "inputs": {
                       "runStatus": "Cancelled"
@@ -115,9 +130,12 @@
                 "not": {
                   "equals": [
                     "@empty(outputs('List_records')?['body'])",
-                    "@null"
+                    "@true"
                   ]
                 }
+              },
+              "metadata": {
+                "operationMetadataId": "dd8d6078-5f37-4f94-9636-263445ca9707"
               },
               "type": "If"
             }
@@ -127,6 +145,9 @@
             "actions": {
               "Terminate": {
                 "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "4f040b70-6229-4a14-b8a0-c1a47792ca18"
+                },
                 "type": "Terminate",
                 "inputs": {
                   "runStatus": "Cancelled"
@@ -140,11 +161,15 @@
               717710000
             ]
           },
+          "metadata": {
+            "operationMetadataId": "346f67db-6b7d-4f7c-b012-1be12f8f24f4"
+          },
           "type": "If"
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

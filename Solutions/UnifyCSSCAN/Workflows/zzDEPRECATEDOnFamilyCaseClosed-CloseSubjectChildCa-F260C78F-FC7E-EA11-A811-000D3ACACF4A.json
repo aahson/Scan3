@@ -4,7 +4,7 @@
       "shared_commondataservice": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_56a8a"
         },
         "api": {
           "name": "shared_commondataservice"
@@ -25,7 +25,10 @@
         }
       },
       "triggers": {
-        "When_a_record_is_updated": {
+        "When_Case_is_Updated": {
+          "metadata": {
+            "operationMetadataId": "c30d37a7-b4d7-4c1f-aec4-4b613bb89774"
+          },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
@@ -38,7 +41,7 @@
               "table": "incidents",
               "scope": "Organization",
               "subscriptionRequest/AttributeFilters": [
-                "statuscode"
+                "statecode"
               ]
             },
             "authentication": "@parameters('$authentication')"
@@ -46,10 +49,13 @@
         }
       },
       "actions": {
-        "Condition": {
+        "Family_SCAN_Case_Resolved_or_Cancelled": {
           "actions": {
-            "List_records": {
+            "Get_Subject_Cases": {
               "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "c1a00af8-f10b-4e4d-836d-21ab82426994"
+              },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
@@ -60,7 +66,7 @@
                 "parameters": {
                   "dataset": "default.cds",
                   "table": "incidents",
-                  "$filter": "_parentcaseid_value eq @{triggerOutputs()?['body/incidentid']}"
+                  "$filter": "parentcaseid eq @{triggerOutputs()?['body/incidentid']}"
                 },
                 "authentication": "@parameters('$authentication')"
               }
@@ -68,10 +74,13 @@
             "Condition_2": {
               "actions": {
                 "Apply_to_each": {
-                  "foreach": "@outputs('List_records')?['body/value']",
+                  "foreach": "@outputs('Get_Subject_Cases')?['body/value']",
                   "actions": {
-                    "Update_a_record": {
+                    "Update_Subject_Case": {
                       "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "f57d8152-132c-4541-9115-905432f40652"
+                      },
                       "type": "OpenApiConnection",
                       "inputs": {
                         "host": {
@@ -84,7 +93,36 @@
                           "table": "incidents",
                           "id": "@items('Apply_to_each')?['incidentid']",
                           "item/_customerid_type": "",
-                          "item/statuscode": "@triggerOutputs()?['body/statuscode']",
+                          "item/statecode": 1,
+                          "item/statuscode": 717710011,
+                          "item/_ownerid_type": ""
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Update_Person": {
+                      "runAfter": {
+                        "Update_Subject_Case": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "b0eee346-fd60-443b-bfda-3ac238256bba"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataservice",
+                          "operationId": "PatchItem_V2",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                        },
+                        "parameters": {
+                          "dataset": "default.cds",
+                          "table": "contacts",
+                          "id": "@outputs('Update_Subject_Case')?['body/_hs_subjectchild_value']",
+                          "item/_hs_currentactivescancase_value": "@null",
+                          "item/_hs_currentscansubjectcase_value": "@null",
+                          "item/_parentcustomerid_type": "",
                           "item/_ownerid_type": ""
                         },
                         "authentication": "@parameters('$authentication')"
@@ -92,11 +130,14 @@
                     }
                   },
                   "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "48b0aa85-bc53-4119-8e59-0ae8bba7e508"
+                  },
                   "type": "Foreach"
                 }
               },
               "runAfter": {
-                "List_records": [
+                "Get_Subject_Cases": [
                   "Succeeded"
                 ]
               },
@@ -104,9 +145,12 @@
                 "actions": {
                   "Terminate_2": {
                     "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "7d823638-8d60-48de-861d-2ea396fd5ea1"
+                    },
                     "type": "Terminate",
                     "inputs": {
-                      "runStatus": "Cancelled"
+                      "runStatus": "Succeeded"
                     }
                   }
                 }
@@ -114,10 +158,13 @@
               "expression": {
                 "not": {
                   "equals": [
-                    "@empty(outputs('List_records')?['body'])",
+                    "@empty(outputs('Get_Subject_Cases')?['body'])",
                     "@true"
                   ]
                 }
+              },
+              "metadata": {
+                "operationMetadataId": "6d256a52-ab09-45af-bdfe-ee5df4cd5476"
               },
               "type": "If"
             }
@@ -127,6 +174,9 @@
             "actions": {
               "Terminate": {
                 "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "81bcacaf-d674-416e-9acd-9a737c4c6094"
+                },
                 "type": "Terminate",
                 "inputs": {
                   "runStatus": "Cancelled"
@@ -135,16 +185,46 @@
             }
           },
           "expression": {
-            "equals": [
-              "@triggerOutputs()?['body/hs_casescope']",
-              717710000
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/hs_casescope']",
+                  717710000
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/casetypecode']",
+                  1
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "equals": [
+                      "@triggerOutputs()?['body/statecode']",
+                      1
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@triggerOutputs()?['body/statecode']",
+                      2
+                    ]
+                  }
+                ]
+              }
             ]
+          },
+          "metadata": {
+            "operationMetadataId": "dbb23812-999e-4137-9753-1ae0edaf0c0e"
           },
           "type": "If"
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

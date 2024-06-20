@@ -1,10 +1,10 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataservice_1": {
+      "shared_commondataservice_2": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+          "connectionReferenceLogicalName": "hs_sharedcommondataservice_56a8a"
         },
         "api": {
           "name": "shared_commondataservice"
@@ -32,7 +32,7 @@
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataservice_1",
+              "connectionName": "shared_commondataservice_2",
               "operationId": "SubscribeOnNewItems",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
             },
@@ -160,7 +160,7 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "connectionName": "shared_commondataservice_1",
+                      "connectionName": "shared_commondataservice_2",
                       "operationId": "PatchItem_V2",
                       "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                     },
@@ -200,7 +200,7 @@
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
-                        "connectionName": "shared_commondataservice_1",
+                        "connectionName": "shared_commondataservice_2",
                         "operationId": "GetItem_V2",
                         "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                       },
@@ -224,7 +224,7 @@
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
-                        "connectionName": "shared_commondataservice_1",
+                        "connectionName": "shared_commondataservice_2",
                         "operationId": "PatchItem_V2",
                         "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                       },
@@ -295,7 +295,7 @@
           "type": "OpenApiConnection",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataservice_1",
+              "connectionName": "shared_commondataservice_2",
               "operationId": "PatchItem_V2",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
             },
@@ -349,7 +349,7 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataservice_1",
+                  "connectionName": "shared_commondataservice_2",
                   "operationId": "GetItems_V2",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
                 },
