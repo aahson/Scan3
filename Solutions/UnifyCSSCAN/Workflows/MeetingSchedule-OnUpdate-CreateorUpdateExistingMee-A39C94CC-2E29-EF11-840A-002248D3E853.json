@@ -260,7 +260,7 @@
                 "parameters": {
                   "entityName": "teams",
                   "recordId": "@triggerOutputs()?['body/_hs_scanteam_value']",
-                  "item/hs_CurrentMeetingSchedule@odata.bind": "/hs_teammeetingplans(@{triggerOutputs()?['body/hs_teammeetingplanid']})"
+                  "item/hs_CurrentMeetingSchedule@odata.bind": "@if(empty(triggerOutputs()?['body/hs_teammeetingplanid']),null,concat('hs_teammeetingplans(',triggerOutputs()?['body/hs_teammeetingplanid'], ')'))"
                 },
                 "authentication": "@parameters('$authentication')"
               }
@@ -284,7 +284,7 @@
                 "parameters": {
                   "entityName": "hs_teammeetingplans",
                   "recordId": "@triggerOutputs()?['body/hs_teammeetingplanid']",
-                  "item/hs_DoECoreMember@odata.bind": "/contacts(@null)"
+                  "item/hs_DoECoreMember@odata.bind": "@null"
                 },
                 "authentication": "@parameters('$authentication')"
               }
@@ -590,10 +590,10 @@
                   "item/hs_enddatetime": "@addMinutes(variables('NextDate'),variables('SessionDuration'))",
                   "item/hs_LocationAddress@odata.bind": "/hs_addresses(@{if(variables('LocationID'),triggerOutputs()?['body/_hs_locationb_value'],triggerOutputs()?['body/_hs_locationa_value'])})",
                   "item/hs_meetingsessiontype": 717710000,
-                  "item/ownerid@odata.bind": "/teams(@{triggerOutputs()?['body/_hs_scanteam_value']})",
-                  "item/hs_RelatedMeetingSchedule@odata.bind": "/hs_teammeetingplans(@{triggerOutputs()?['body/hs_teammeetingplanid']})",
+                  "item/ownerid@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_scanteam_value']),null,concat('teams(',triggerOutputs()?['body/_hs_scanteam_value'], ')'))",
+                  "item/hs_RelatedMeetingSchedule@odata.bind": "@if(empty(triggerOutputs()?['body/hs_teammeetingplanid']),null,concat('hs_teammeetingplans(',triggerOutputs()?['body/hs_teammeetingplanid'], ')'))",
                   "item/hs_startdatetime": "@variables('NextDate')",
-                  "item/hs_Team@odata.bind": "/teams(@{triggerOutputs()?['body/_hs_scanteam_value']})"
+                  "item/hs_Team@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_scanteam_value']),null,concat('teams(',triggerOutputs()?['body/_hs_scanteam_value'], ')'))"
                 },
                 "authentication": "@parameters('$authentication')"
               }
@@ -872,7 +872,7 @@
                       "recordId": "@items('Apply_to_each')?['hs_meetingsessionid']",
                       "item/hs_enddatetime": "@addMinutes(variables('NextDate'),variables('SessionDuration'))",
                       "item/hs_LocationAddress@odata.bind": "/hs_addresses(@{if(variables('LocationID'),triggerOutputs()?['body/_hs_locationb_value'],triggerOutputs()?['body/_hs_locationa_value'])})",
-                      "item/hs_RelatedMeetingSchedule@odata.bind": "/hs_teammeetingplans(@{triggerOutputs()?['body/hs_teammeetingplanid']})",
+                      "item/hs_RelatedMeetingSchedule@odata.bind": "@if(empty(triggerOutputs()?['body/hs_teammeetingplanid']),null,concat('hs_teammeetingplans(',triggerOutputs()?['body/hs_teammeetingplanid'], ')'))",
                       "item/hs_startdatetime": "@variables('NextDate')"
                     },
                     "authentication": "@parameters('$authentication')"

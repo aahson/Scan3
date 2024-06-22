@@ -4,7 +4,7 @@
       "shared_commondataserviceforapps_1": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_54e5a"
         },
         "api": {
           "name": "shared_commondataserviceforapps"
@@ -13,7 +13,7 @@
       "shared_commondataserviceforapps_2": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_54e5a"
         },
         "api": {
           "name": "shared_commondataserviceforapps"
@@ -22,7 +22,7 @@
       "shared_commondataserviceforapps_3": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_54e5a"
         },
         "api": {
           "name": "shared_commondataserviceforapps"
@@ -31,7 +31,7 @@
       "shared_commondataserviceforapps": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_54e5a"
         },
         "api": {
           "name": "shared_commondataserviceforapps"
@@ -96,7 +96,7 @@
             "parameters": {
               "entityName": "hs_agendaitems",
               "recordId": "@variables('Agenda Item ID')",
-              "item/hs_Meeting@odata.bind": "/appointments(@{variables('Appointment ID')})"
+              "item/hs_Meeting@odata.bind": "@if(empty(variables('Appointment ID')),null,concat('appointments(',variables('Appointment ID'), ')'))"
             },
             "authentication": "@parameters('$authentication')"
           }
@@ -263,7 +263,7 @@
                   "entityName": "hs_attendances",
                   "recordId": "@items('Update_Attendances:_point_to_new_Appointment')?['hs_attendanceid']",
                   "item/hs_addedtoappointment": true,
-                  "item/hs_AgendaAppointment@odata.bind": "/appointments(@{variables('Appointment ID')})"
+                  "item/hs_AgendaAppointment@odata.bind": "@if(empty(variables('Appointment ID')),null,concat('appointments(',variables('Appointment ID'), ')'))"
                 },
                 "authentication": "@parameters('$authentication')"
               }
@@ -983,7 +983,7 @@
                   "item/isdraft": false,
                   "item/location": "@outputs('Get_Meeting_Session')?['body/hs_locationaddress/hs_name']",
                   "item/scheduledend": "@addminutes(triggerOutputs()?['body/hs_starttime'],triggerOutputs()?['body/hs_duration'])",
-                  "item/regardingobjectid_hs_agendaitem_appointment@odata.bind": "/hs_agendaitems(@{variables('Agenda Item ID')})",
+                  "item/regardingobjectid_hs_agendaitem_appointment@odata.bind": "@if(empty(variables('Agenda Item ID')),null,concat('hs_agendaitems(',variables('Agenda Item ID'), ')'))",
                   "item/isbilled": false,
                   "item/ismapiprivate": false,
                   "item/isworkflowcreated": false

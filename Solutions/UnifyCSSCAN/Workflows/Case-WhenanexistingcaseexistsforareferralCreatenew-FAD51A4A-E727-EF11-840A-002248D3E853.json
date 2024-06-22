@@ -64,13 +64,13 @@
                 "parameters": {
                   "entityName": "hs_informationrecords",
                   "item/hs_purpose": 717710000,
-                  "item/hs_Agency@odata.bind": "/accounts(@{triggerOutputs()?['body/_primarycontactid_value']})",
-                  "item/hs_Case@odata.bind": "/incidents(@{triggerOutputs()?['body/_hs_existingreferral_value']})",
+                  "item/hs_Agency@odata.bind": "@if(empty(triggerOutputs()?['body/_primarycontactid_value']),null,concat('accounts(',triggerOutputs()?['body/_primarycontactid_value'], ')'))",
+                  "item/hs_Case@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_existingreferral_value']),null,concat('incidents(',triggerOutputs()?['body/_hs_existingreferral_value'], ')'))",
                   "item/hs_familyname": "@triggerOutputs()?['body/hs_familyname']",
                   "item/hs_informationtoprovide": true,
                   "item/hs_keyissuesforconsideration": "@triggerOutputs()?['body/hs_keyissues']",
                   "item/hs_name": "@triggerOutputs()?['body/title']",
-                  "item/hs_OriginatingCase@odata.bind": "/incidents(@{triggerOutputs()?['body/incidentid']})",
+                  "item/hs_OriginatingCase@odata.bind": "@if(empty(triggerOutputs()?['body/incidentid']),null,concat('incidents(',triggerOutputs()?['body/incidentid'], ')'))",
                   "item/overriddencreatedon": "@triggerOutputs()?['body/createdon']",
                   "item/hs_summaryofrelevantinformation": "@triggerOutputs()?['body/description']"
                 },

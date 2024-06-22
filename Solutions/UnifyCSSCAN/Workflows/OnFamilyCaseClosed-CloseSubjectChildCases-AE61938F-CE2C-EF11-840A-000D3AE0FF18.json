@@ -63,7 +63,7 @@
                 },
                 "parameters": {
                   "entityName": "incidents",
-                  "$filter": "parentcaseid eq @{triggerOutputs()?['body/incidentid']}"
+                  "$filter": "_parentcaseid_value eq '@{triggerOutputs()?['body/incidentid']}'"
                 },
                 "authentication": "@parameters('$authentication')"
               }
@@ -113,8 +113,8 @@
                         "parameters": {
                           "entityName": "contacts",
                           "recordId": "@outputs('Update_Subject_Case')?['body/_hs_subjectchild_value']",
-                          "item/hs_CurrentActiveSCANCase@odata.bind": "/incidents(@null)",
-                          "item/hs_CurrentSCANSubjectCase@odata.bind": "/incidents(@null)"
+                          "item/hs_CurrentActiveSCANCase@odata.bind": "@null",
+                          "item/hs_CurrentSCANSubjectCase@odata.bind": "@null"
                         },
                         "authentication": "@parameters('$authentication')"
                       }

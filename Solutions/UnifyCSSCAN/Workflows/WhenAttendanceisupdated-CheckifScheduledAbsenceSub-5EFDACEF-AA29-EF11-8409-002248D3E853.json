@@ -92,7 +92,7 @@
                             "parameters": {
                               "entityName": "hs_attendances",
                               "recordId": "@triggerOutputs()?['body/hs_attendanceid']",
-                              "item/hs_ProxiedBy@odata.bind": "/contacts(@{items('Apply_to_each')?['_hs_proxiedby_value']})"
+                              "item/hs_ProxiedBy@odata.bind": "@if(empty(items('Apply_to_each')?['_hs_proxiedby_value']),null,concat('contacts(',items('Apply_to_each')?['_hs_proxiedby_value'], ')'))"
                             },
                             "authentication": "@parameters('$authentication')"
                           }
@@ -193,7 +193,7 @@
                                   "parameters": {
                                     "entityName": "hs_attendances",
                                     "recordId": "@triggerOutputs()?['body/hs_attendanceid']",
-                                    "item/hs_InternalUserProxy@odata.bind": "/systemusers(@{items('Apply_to_each_2')?['_hs_internaluserproxy_value']})"
+                                    "item/hs_InternalUserProxy@odata.bind": "@if(empty(items('Apply_to_each_2')?['_hs_internaluserproxy_value']),null,concat('systemusers(',items('Apply_to_each_2')?['_hs_internaluserproxy_value'], ')'))"
                                   },
                                   "authentication": "@parameters('$authentication')"
                                 }
