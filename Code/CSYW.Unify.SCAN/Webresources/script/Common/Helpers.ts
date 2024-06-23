@@ -25,7 +25,7 @@
     }
 
         //US 131868, 132653, 132655 - Check the Team Type value of the Team record for the logged in user
-        //Only users belongs to the Teams where "Team Type = SCAN Team" will consider as Admin/Coordicator
+        //Only users belongs to the Teams where "Team Type = SCAN" will consider as Admin/Coordicator
     export function isUserBelongsToSCANTeam() {
 
         var currentUserId = Xrm.Utility.getGlobalContext().userSettings.userId;
@@ -44,11 +44,12 @@
                 req.onreadystatechange = null;
                 if (this.status === 200) {
                     var results = JSON.parse(this.response);
-                    for (var i = 0; i < results.teammembership_association.length; i++) {
-                        var teamName = results.teammembership_association[i]["name"];
-                        var teamType = results.teammembership_association[i]["_hs_teamtype_value@OData.Community.Display.V1.FormattedValue"];
+                    var teamResults = results.teammembership_association;
+                    for (var tm of teamResults) {
+                        
+                        var teamType = tm["_hs_teamtype_value@OData.Community.Display.V1.FormattedValue"];
 
-                        if (teamType == "SCAN Team") {
+                        if (teamType == "SCAN") {
                             isScanTeam = true;
 
                         }
@@ -86,7 +87,7 @@
                     for (var tm of teamResults) {
                         var teamType = tm["_hs_teamtype_value@OData.Community.Display.V1.FormattedValue"];
 
-                        if (teamType == "SCAN Team" || teamType == "Approval Team") {
+                        if (teamType == "SCAN" || teamType == "Approval") {
                             isCoorOrSTL = true;
 
                         }
