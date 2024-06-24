@@ -18,6 +18,9 @@ namespace Unify.SCAN.Incident {
             //Bug 164081 - Locking Approval field for CSO
             formContext.data.process.addOnStageSelected(BPF.LockApprovalFieldsForCSO);
             formContext.data.process.addOnStageChange(BPF.LockApprovalFieldsForCSO);
+            //Bug 183152 - Locking Acceptance field for CSO and STL
+            formContext.data.process.addOnStageSelected(BPF.LockAcceptanceFieldsForSTL);
+            formContext.data.process.addOnStageChange(BPF.LockAcceptanceFieldsForSTL);
             //Field on change events of BPF
             let header_process_hs_caseacceptance: Xrm.Controls.OptionSetControl = formContext.getControl('header_process_hs_caseacceptance');
             if (header_process_hs_caseacceptance !== null && header_process_hs_caseacceptance !== undefined) {
