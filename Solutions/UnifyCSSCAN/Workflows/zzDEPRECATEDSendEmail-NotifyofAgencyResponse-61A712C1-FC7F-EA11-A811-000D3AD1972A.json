@@ -22,7 +22,7 @@
       "shared_commondataservice": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_5a5a0"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
         },
         "api": {
           "name": "shared_commondataservice"
@@ -421,7 +421,8 @@
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": null
   },
   "schemaVersion": "1.0.0.0"
 }

@@ -4,7 +4,7 @@
       "shared_commondataservice_1": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataservice_56a8a"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
         },
         "api": {
           "name": "shared_commondataservice"
@@ -13,7 +13,7 @@
       "shared_commondataserviceforapps": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_54e5a"
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
         },
         "api": {
           "name": "shared_commondataserviceforapps"
