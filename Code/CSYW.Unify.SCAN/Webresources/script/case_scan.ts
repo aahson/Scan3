@@ -31,6 +31,7 @@ namespace Unify.SCAN {
         /** See 37512
          * Hides Reactivate Button on Cancelled cases for all users
          * Shows Reactivate Button on Resolves Cases to System Administrator, SCAN Administrator and SCAN Coordinator
+         * 27.06.2024 - bug 183923 - refactoring - Display Reactivate Button to the SCAN Coordinators (users belongs to a team where hs_teamtype = scan)
          * @param executionContext the injected execution context
          */
         static DisplayReactivateButtonToUsers(executionContext) {
@@ -42,18 +43,10 @@ namespace Unify.SCAN {
                 return false;
             }
             else {
-                var showActivatebtn = false;
-                var roles = Xrm.Utility.getGlobalContext().userSettings.roles;
-                if (roles === null) return false;
-
-                roles.forEach(function (item) {
-                    if (item.name.toLowerCase() == "system administrator" ||
-                        item.name.toLowerCase() == "_scan - administrator" ||
-                        item.name.toLowerCase() == "_scan - coordinator") {
+                var showActivatebtn = false;                
+                if (Unify.SCAN.Common.Helpers.isUserBelongsToSCANTeam()) {
                         showActivatebtn = true;
-                    }
-                });
-
+                }
                 return showActivatebtn;
 
             }
