@@ -398,9 +398,9 @@
                     "parameters": {
                       "actionName": "hs_SendTemplatedEmail",
                       "item/TemplateId": "@variables('Email Template ID')",
+                      "item/Regarding": "@variables('Email Regarding')",
                       "item/Sender": "@variables('Email Sender')",
                       "item/ToRecipient": "@outputs('ToRecipient')",
-                      "item/Regarding": "@variables('Email Regarding')",
                       "item/MailMerge": "@outputs('MailMerge')",
                       "item/UseSharedMailbox": true
                     },
@@ -419,6 +419,47 @@
                   "type": "Compose",
                   "inputs": "@if(startsWith(outputs('ToRecipient'), 'systemusers('), outputs('Mail_Merge_for_CRM'), outputs('Mail_Merge_for_Portal'))",
                   "description": "If the To Recipient is user then use the Mail Merge for CRM else use the Mail Merge for Portal"
+                },
+                "Check_EmailId_is_empty": {
+                  "actions": {
+                    "Update_the_AssignedTo_field_to_NULL": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "a9a6a80f-3443-4120-b95a-e92015103b68"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "emails",
+                          "recordId": "@outputs('Send_email')?['body/EmailId']",
+                          "item/hs_assignedto_Email@odata.bind": "@null"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Send_email": [
+                      "Succeeded"
+                    ]
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@outputs('Send_email')?['body/EmailId']",
+                        "@null"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "773791f9-962e-4483-aae4-cec71f1dbdf3"
+                  },
+                  "type": "If"
                 }
               },
               "runAfter": {
@@ -625,47 +666,6 @@
                 "name": "Mail Merge",
                 "value": []
               }
-            },
-            "Check_EmailId_is_empty": {
-              "actions": {
-                "Update_the_AssignedTo_field_to_NULL": {
-                  "runAfter": {},
-                  "metadata": {
-                    "operationMetadataId": "a9a6a80f-3443-4120-b95a-e92015103b68"
-                  },
-                  "type": "OpenApiConnection",
-                  "inputs": {
-                    "host": {
-                      "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "UpdateRecord",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                    },
-                    "parameters": {
-                      "entityName": "emails",
-                      "recordId": "@body('Send_emails')?['EmailId']",
-                      "item/hs_assignedto_Email@odata.bind": "@null"
-                    },
-                    "authentication": "@parameters('$authentication')"
-                  }
-                }
-              },
-              "runAfter": {
-                "Send_emails": [
-                  "Succeeded"
-                ]
-              },
-              "expression": {
-                "not": {
-                  "equals": [
-                    "@empty(body('Send_emails'))",
-                    true
-                  ]
-                }
-              },
-              "metadata": {
-                "operationMetadataId": "773791f9-962e-4483-aae4-cec71f1dbdf3"
-              },
-              "type": "If"
             }
           },
           "runAfter": {

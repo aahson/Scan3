@@ -167,7 +167,7 @@
                               "parameters": {
                                 "entityName": "hs_teammeetingplans",
                                 "recordId": "@triggerOutputs()?['body/hs_teammeetingplanid']",
-                                "item/hs_NewMeetingSchedule@odata.bind": "/hs_teammeetingplans(@null)",
+                                "item/hs_NewMeetingSchedule@odata.bind": "@null",
                                 "item/hs_OldMeetingSchedule@odata.bind": "/hs_teammeetingplans(@{items('Apply_to_each_2')?['hs_teammeetingplanid']})"
                               },
                               "authentication": "@parameters('$authentication')"
