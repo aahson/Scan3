@@ -102,6 +102,7 @@
                 "parameters": {
                   "entityName": "hs_involvedpersons",
                   "recordId": "@triggerOutputs()?['body/_hs_involvedperson_value']",
+                  "item/hs_SubjectChild@odata.bind": "@null",
                   "item/hs_islinkedtosubjectchild": false,
                   "item/hs_regarding_Incident_incident@odata.bind": "@null",
                   "item/statecode": 1
@@ -131,6 +132,7 @@
                   "item/hs_comments": "@outputs('Get_an_old_Linked_Involved_Person')?['body/hs_comments']",
                   "item/hs_enddate": "@outputs('Get_an_old_Linked_Involved_Person')?['body/hs_enddate']",
                   "item/hs_startdate": "@outputs('Update_an_old_Involved_Person')?['body/hs_startdate']",
+                  "item/hs_SubjectChild@odata.bind": "@if(empty(triggerOutputs()?['body/incidentid']),null,concat('incidents(', triggerOutputs()?['body/incidentid'], ')'))",
                   "item/hs_islinkedtosubjectchild": true,
                   "item/hs_relatedparty_contact@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_subjectchild_value']),null,concat('contacts(', triggerOutputs()?['body/_hs_subjectchild_value'], ')'))",
                   "item/hs_regarding_Incident_incident@odata.bind": "@if(empty(triggerOutputs()?['body/incidentid']),null,concat('incidents(', triggerOutputs()?['body/incidentid'], ')'))",
@@ -201,6 +203,7 @@
                       "parameters": {
                         "entityName": "hs_involvedpersons",
                         "item/hs_InvolvementRole@odata.bind": "hs_involvementroles(@{first(outputs('Retrieve_Subject_Child_Role')?['body/value'])?['hs_involvementroleid']})",
+                        "item/hs_SubjectChild@odata.bind": "@if(empty(triggerOutputs()?['body/incidentid']),null,concat('incidents(', triggerOutputs()?['body/incidentid'], ')'))",
                         "item/hs_islinkedtosubjectchild": true,
                         "item/hs_relatedparty_contact@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_subjectchild_value']), null, concat('contacts(', triggerOutputs()?['body/_hs_subjectchild_value'], ')'))",
                         "item/hs_regarding_Incident_incident@odata.bind": "@if(empty(triggerOutputs()?['body/incidentid']),null,concat('incidents(', triggerOutputs()?['body/incidentid'], ')'))",
