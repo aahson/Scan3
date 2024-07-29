@@ -115,6 +115,7 @@
               "item/hs_ethnicitytext": "@body('Run_a_Child_Flow')?['ethnicity']",
               "item/hs_IndigenousStatus@odata.bind": "@body('Run_a_Child_Flow')?['indigenousstatus']",
               "item/hs_name": "@body('Run_a_Child_Flow')?['subjectchildfullname']",
+              "item/hs_personid": "@body('Run_a_Child_Flow')?['personid']",
               "item/hs_postcode": "@body('Run_a_Child_Flow')?['postcode']",
               "item/hs_PrimaryLanguage@odata.bind": "@body('Run_a_Child_Flow')?['primarylanguage']",
               "item/hs_Sex@odata.bind": "@body('Run_a_Child_Flow')?['sex']",
