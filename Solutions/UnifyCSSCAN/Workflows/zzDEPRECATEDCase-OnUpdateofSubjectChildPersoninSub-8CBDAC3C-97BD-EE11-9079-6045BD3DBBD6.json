@@ -104,7 +104,6 @@
                   "recordId": "@triggerOutputs()?['body/_hs_involvedperson_value']",
                   "item/hs_SubjectChild@odata.bind": "@null",
                   "item/hs_islinkedtosubjectchild": false,
-                  "item/hs_regarding_Incident_incident@odata.bind": "@null",
                   "item/statecode": 1
                 },
                 "authentication": "@parameters('$authentication')"
@@ -135,7 +134,6 @@
                   "item/hs_SubjectChild@odata.bind": "@if(empty(triggerOutputs()?['body/incidentid']),null,concat('incidents(', triggerOutputs()?['body/incidentid'], ')'))",
                   "item/hs_islinkedtosubjectchild": true,
                   "item/hs_relatedparty_contact@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_subjectchild_value']),null,concat('contacts(', triggerOutputs()?['body/_hs_subjectchild_value'], ')'))",
-                  "item/hs_regarding_Incident_incident@odata.bind": "@if(empty(triggerOutputs()?['body/incidentid']),null,concat('incidents(', triggerOutputs()?['body/incidentid'], ')'))",
                   "item/hs_relatedcase_Incident_incident@odata.bind": "@if(empty(outputs('Get_an_old_Linked_Involved_Person')?['body/_hs_relatedcase_value']),null,concat('incidents(', outputs('Get_an_old_Linked_Involved_Person')?['body/_hs_relatedcase_value'], ')'))",
                   "item/hs_relevantpartytype": 717710000,
                   "item/statuscode": 1
@@ -206,7 +204,6 @@
                         "item/hs_SubjectChild@odata.bind": "@if(empty(triggerOutputs()?['body/incidentid']),null,concat('incidents(', triggerOutputs()?['body/incidentid'], ')'))",
                         "item/hs_islinkedtosubjectchild": true,
                         "item/hs_relatedparty_contact@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_subjectchild_value']), null, concat('contacts(', triggerOutputs()?['body/_hs_subjectchild_value'], ')'))",
-                        "item/hs_regarding_Incident_incident@odata.bind": "@if(empty(triggerOutputs()?['body/incidentid']),null,concat('incidents(', triggerOutputs()?['body/incidentid'], ')'))",
                         "item/hs_relatedcase_Incident_incident@odata.bind": "@if(empty(triggerOutputs()?['body/_parentcaseid_value']), null, concat('incidents(', triggerOutputs()?['body/_parentcaseid_value'], ')'))",
                         "item/hs_relevantpartytype": 717710000,
                         "item/statuscode": 1

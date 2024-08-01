@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{f7d35e63-c8b9-ee11-9078-6045bd3dbbd6}" Name="On Creation of Subject Child Case and Relevant Party" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <JsonFileName>/Workflows/OnCreationofSubjectChildCaseandRelevantParty-F7D35E63-C8B9-EE11-9078-6045BD3DBBD6.json</JsonFileName>
+<Workflow WorkflowId="{8cbdac3c-97bd-ee11-9079-6045bd3dbbd6}" Name="zz DEPRECATED Case- On Update of Subject Child Person in Subject Child Case" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/zzDEPRECATEDCase-OnUpdateofSubjectChildPersoninSub-8CBDAC3C-97BD-EE11-9079-6045BD3DBBD6.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>5</Category>
@@ -11,8 +11,8 @@
   <TriggerOnDelete>0</TriggerOnDelete>
   <AsyncAutodelete>0</AsyncAutodelete>
   <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
-  <StateCode>1</StateCode>
-  <StatusCode>2</StatusCode>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
   <RunAs>1</RunAs>
   <IsTransacted>1</IsTransacted>
   <IntroducedVersion>1.0.0.42349</IntroducedVersion>
@@ -21,6 +21,6 @@
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>none</PrimaryEntity>
   <LocalizedNames>
-    <LocalizedName languagecode="1033" description="On Creation of Subject Child Case and Relevant Party" />
+    <LocalizedName languagecode="1033" description="zz DEPRECATED Case- On Update of Subject Child Person in Subject Child Case" />
   </LocalizedNames>
 </Workflow>
