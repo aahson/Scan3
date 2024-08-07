@@ -72,7 +72,12 @@
                         <labels>
                           <label description="Involvement Role" languagecode="1033" />
                         </labels>
-                        <control id="hs_involvementrole" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_involvementrole" disabled="false" />
+                        <control id="hs_involvementrole" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_involvementrole" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{79E306ED-D04F-EF11-A316-00224893A053}</DefaultViewId>
+                            <AvailableViewIds>{0552BBCB-A657-4707-9A53-1306C371D191},{AE2C3CEE-A057-4AF9-A6D1-68E5E08CA964},{FCE3CC68-279E-4934-846E-8261BD983A2E},{79E306ED-D04F-EF11-A316-00224893A053},{EACD5E68-9CEF-E911-A812-000D3A793530},{00B5492C-9CEF-E911-A812-000D3A793530}</AvailableViewIds>
+                          </parameters>
+                        </control>
                       </cell>
                     </row>
                     <row>
