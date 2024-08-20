@@ -173,7 +173,7 @@
     </DisplayRules>
     <EnableRules>
       <EnableRule Id="hs.hs_attendance.EnableRule11.HideHomeRibbonButtonsForNonAdmins">
-        <CustomRule FunctionName="Unify.SCAN.AgendaItem.isAdminOrCoordinator" Library="$webresource:hs_scan.js" />
+        <CustomRule FunctionName="Unify.SCAN.AgendaItem.isUserBelongsToSCANTeam" Library="$webresource:hs_scan.js" />
       </EnableRule>
       <EnableRule Id="hs.hs_attendance.EnableRule3.HideForNonAdmins">
         <CustomRule FunctionName="Unify.SCAN.AgendaItem.hideNewAttendanceButtonForNonAdmins" Library="$webresource:hs_scan.js">
