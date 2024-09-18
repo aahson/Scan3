@@ -54,6 +54,15 @@
         "api": {
           "name": "shared_commondataserviceforapps"
         }
+      },
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
       }
     },
     "definition": {
@@ -158,6 +167,9 @@
               "actions": {
                 "Create_Attachment_for_Case": {
                   "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "fc0d759c-41ba-4da9-880a-e506f9e1b32e"
+                  },
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
@@ -182,6 +194,9 @@
                       "Succeeded"
                     ]
                   },
+                  "metadata": {
+                    "operationMetadataId": "68597e93-8ec5-4f66-9f8d-a501ab0c5c79"
+                  },
                   "type": "SetVariable",
                   "inputs": {
                     "name": "Attachment Record Id",
@@ -195,6 +210,9 @@
               "actions": {
                 "Create_Attachment_for_Agenda_Item": {
                   "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "9e709044-5cb7-40bc-9965-d8e95e44421f"
+                  },
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
@@ -219,6 +237,9 @@
                       "Succeeded"
                     ]
                   },
+                  "metadata": {
+                    "operationMetadataId": "ee6b60d5-4149-4753-a8a5-e419b39dbc3d"
+                  },
                   "type": "SetVariable",
                   "inputs": {
                     "name": "Attachment Record Id",
@@ -232,6 +253,9 @@
               "actions": {
                 "Create_Attachment_for_Information_Record": {
                   "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "6a9cb5db-1a5d-4f76-981b-0f741b4524d4"
+                  },
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
@@ -255,6 +279,9 @@
                     "Create_Attachment_for_Information_Record": [
                       "Succeeded"
                     ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "363cd4fe-b814-4473-ae55-f737bc797f15"
                   },
                   "type": "SetVariable",
                   "inputs": {
@@ -559,10 +586,109 @@
             },
             "authentication": "@parameters('$authentication')"
           }
+        },
+        "Retrieve_Document_Location_Record": {
+          "runAfter": {
+            "Check_File_is_Word": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "289cdd05-6c23-4eda-9d1a-446c4b32654d"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps_1",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "sharepointdocumentlocations",
+              "$filter": "relativeurl eq '@{variables('Attachment Name')}_@{replace(variables('Attachment Record Id'),'-','')}'"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Verify_if_the_document_location_is_found": {
+          "actions": {
+            "Call_Parent_Site_and_Location_Details_Flow": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "0bb4c081-d690-4543-af2d-cee89a00e03d"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "ace954fe-da17-ef11-840a-6045bd40ee72"
+                }
+              }
+            },
+            "Verify_if_the_Child_Flow_Response_is_Empty": {
+              "actions": {
+                "Create_a_Document_Location_Record": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "bb04718a-288f-46fd-99f5-8c5115687082"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps_1",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "sharepointdocumentlocations",
+                      "item/name": "@body('Call_Parent_Site_and_Location_Details_Flow')?['name']",
+                      "item/servicetype": 0,
+                      "item/parentsiteorlocation_sharepointdocumentlocation@odata.bind": "sharepointdocumentlocations(@{outputs('Call_Parent_Site_and_Location_Details_Flow')?['Body']?['id']})",
+                      "item/regardingobjectid_hs_attachment@odata.bind": "@if(empty(variables('Attachment Record Id')),null,concat('hs_attachments(', variables('Attachment Record Id'), ')'))",
+                      "item/relativeurl": "@{variables('Attachment Name')}_@{replace(variables('Attachment Record Id'),'-','')}"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Call_Parent_Site_and_Location_Details_Flow": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(outputs('Call_Parent_Site_and_Location_Details_Flow')?['Body'])",
+                    true
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "6ae89e9f-2506-43c0-8b02-79b0b94e7940"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Retrieve_Document_Location_Record": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@length(outputs('Retrieve_Document_Location_Record')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "335bc8be-8e60-4dfa-bafb-10ad544ba453"
+          },
+          "type": "If"
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

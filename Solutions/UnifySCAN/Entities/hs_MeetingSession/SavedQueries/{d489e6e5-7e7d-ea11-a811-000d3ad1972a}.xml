@@ -19,19 +19,16 @@
     </layoutxml>
     <querytype>0</querytype>
     <fetchxml>
-      <fetch version="1.0" mapping="logical">
+      <fetch version="1.0" mapping="logical" distinct="true">
         <entity name="hs_meetingsession">
           <attribute name="hs_name" />
           <attribute name="hs_startdatetime" />
           <attribute name="hs_enddatetime" />
           <attribute name="hs_meetingsessiontype" />
           <order attribute="hs_startdatetime" descending="false" />
-          <filter type="and">
-            <condition attribute="statecode" operator="eq" value="0" />
-          </filter>
           <link-entity name="team" alias="ag" link-type="inner" from="teamid" to="hs_team">
-            <link-entity name="hs_teammeetingplan" alias="ah" link-type="inner" from="hs_teammeetingplanid" to="hs_currentmeetingschedule">
-              <link-entity name="hs_portalteammembership" alias="ai" link-type="inner" from="hs_teammeetingschedule" to="hs_teammeetingplanid">
+            <link-entity name="hs_teammeetingplan" alias="aa" link-type="inner" from="hs_teammeetingplanid" to="hs_currentmeetingschedule">
+              <link-entity name="hs_portalteammembership" alias="ab" link-type="inner" from="hs_teammeetingschedule" to="hs_teammeetingplanid">
                 <filter type="and">
                   <condition attribute="hs_person" operator="eq" value="{5a283201-1d64-ea11-a811-000d3acacf4a}" uiname="Portal User" uitype="contact" />
                 </filter>
