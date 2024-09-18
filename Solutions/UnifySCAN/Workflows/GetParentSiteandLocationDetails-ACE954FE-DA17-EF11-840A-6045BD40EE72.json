@@ -1,0 +1,182 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_88058"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "4f35f94c-5894-4353-bdb0-a7173545c4d2"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        }
+      },
+      "actions": {
+        "Parent_Document_Location_Details": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a7ded539-9d35-4ae7-b187-26ce8bf88e9b"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Parent Document Location Detail",
+                "type": "object",
+                "value": "@null"
+              }
+            ]
+          }
+        },
+        "Retrieve_the_default_SharePoint_site": {
+          "runAfter": {
+            "Parent_Document_Location_Details": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a3268232-fcc8-4cd9-bb78-b663d54d3f47"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "sharepointsites",
+              "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"sharepointsite\">\n    <attribute name=\"name\" />\n    <attribute name=\"isdefault\" />\n    <filter type=\"and\">\n      <condition attribute=\"isdefault\" operator=\"eq\" value=\"1\" />\n    </filter>\n  </entity>\n</fetch>"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Verify_if_the_Default_SharePoint_site_is_NULL": {
+          "actions": {
+            "Retrieve_the_Parent_Document_Locations": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "6612944d-b552-44b8-9c94-8efe97a49215"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "sharepointdocumentlocations",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"sharepointdocumentlocation\">\n    <attribute name=\"name\" />\n    <filter type=\"and\">\n      <condition attribute=\"parentsiteorlocation\" operator=\"eq\" uitype=\"sharepointsite\" value=\"@{outputs('Retrieve_the_default_SharePoint_site')?['body/value'][0]['sharepointsiteid']}\" />\n    </filter>\n  </entity>\n</fetch>"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Verify_if_the_Document_Locations_is_NULL": {
+              "actions": {
+                "Set_Parent_Document_Location_Details": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "57f316b9-8fde-4334-ae11-c702137d3863"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Parent Document Location Detail",
+                    "value": {
+                      "name": "@outputs('Retrieve_the_Parent_Document_Locations')?['body/value'][0]['name']",
+                      "id": "@outputs('Retrieve_the_Parent_Document_Locations')?['body/value'][0]['sharepointdocumentlocationid']"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Retrieve_the_Parent_Document_Locations": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "greater": [
+                  "@length(outputs('Retrieve_the_Parent_Document_Locations')?['body/value'])",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6474c06e-406f-476e-af65-d5ccfa6a7353"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Retrieve_the_default_SharePoint_site": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('Retrieve_the_default_SharePoint_site')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a2015672-f1ff-4f0a-85bc-9d419e932c47"
+          },
+          "type": "If"
+        },
+        "Response": {
+          "runAfter": {
+            "Verify_if_the_Default_SharePoint_site_is_NULL": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "57dc94e6-ea54-4d16-9167-baef8ddd3bf0"
+          },
+          "type": "Response",
+          "kind": "Http",
+          "inputs": {
+            "statusCode": 200,
+            "body": "@variables('Parent Document Location Detail')"
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}
