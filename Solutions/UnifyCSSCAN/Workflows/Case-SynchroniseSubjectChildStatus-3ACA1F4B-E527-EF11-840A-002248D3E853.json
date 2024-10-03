@@ -1,0 +1,169 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_record_is_updated": {
+          "metadata": {
+            "operationMetadataId": "c85817fb-f8b1-4b83-83c7-f039b3c04083"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statuscode"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "List_records": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "6af90128-1c70-4946-9275-7c833c9ce174"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "incidents",
+                  "$filter": "_parentcaseid_value eq @{triggerOutputs()?['body/incidentid']}"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_2": {
+              "actions": {
+                "Apply_to_each": {
+                  "foreach": "@outputs('List_records')?['body/value']",
+                  "actions": {
+                    "Update_a_record": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "30f98259-305a-4f36-b522-62e2b7cf631c"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "incidents",
+                          "recordId": "@items('Apply_to_each')?['incidentid']",
+                          "item/statuscode": "@triggerOutputs()?['body/statuscode']"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "6012da4f-e376-4138-8ca6-693afcf74e0d"
+                  },
+                  "type": "Foreach"
+                }
+              },
+              "runAfter": {
+                "List_records": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Terminate_2": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "ff30cf82-4f25-4df2-8e11-acb41bfd1d26"
+                    },
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Cancelled"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(outputs('List_records')?['body'])",
+                    "@true"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "edde142b-fedf-4f40-b4d6-45de7ab0cabc"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "a0318940-cebc-4551-97e0-2abe239afaa4"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/hs_casescope']",
+              717710000
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d38fa949-b211-4fd8-9143-c99f32056264"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

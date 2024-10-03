@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{881436ff-ecf4-ee11-a1fe-002248e23ba2}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="title" select="1" icon="1" preview="1">
+        <row name="result" id="incidentid">
+          <cell name="hs_subjectfullname" width="238" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_subjectchild" width="169" />
+          <cell name="hs_personid" width="115" />
+          <cell name="hs_birthdate" width="100" />
+          <cell name="hs_genderreference" width="100" />
+          <cell name="hs_streetaddress" width="100" />
+          <cell name="hs_suburbtown" width="100" />
+          <cell name="hs_postcodetext" width="100" />
+          <cell name="hs_childincare" width="100" />
+          <cell name="hs_indigenousstatus" width="100" />
+          <cell name="hs_ethnicity" width="100" />
+          <cell name="hs_schoolorchildcarecentre" width="100" />
+          <cell name="hs_agencyreferencenumber" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="incident">
+          <attribute name="hs_subjectfullname" />
+          <attribute name="hs_birthdate" />
+          <attribute name="hs_agencyreferencenumber" />
+          <attribute name="hs_indigenousstatus" />
+          <attribute name="hs_personid" />
+          <attribute name="hs_subjectchild" />
+          <attribute name="hs_childincare" />
+          <attribute name="hs_ethnicity" />
+          <attribute name="hs_schoolorchildcarecentre" />
+          <attribute name="hs_suburbtown" />
+          <attribute name="hs_postcodetext" />
+          <attribute name="hs_streetaddress" />
+          <attribute name="hs_genderreference" />
+          <attribute name="incidentid" />
+          <filter type="and">
+            <condition attribute="hs_subjectchild" operator="null" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team - Subject Child View Without Subject Child Person" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

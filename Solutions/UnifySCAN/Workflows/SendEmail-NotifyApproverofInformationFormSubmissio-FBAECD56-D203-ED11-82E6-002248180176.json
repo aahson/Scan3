@@ -70,49 +70,10 @@
                 "name": "Email To",
                 "value": "contacts(@{triggerOutputs()?['body/_hs_approvingexternaluser_value']})"
               }
-            },
-            "Set_Record_Url_TASK01": {
-              "runAfter": {
-                "Get_Portal_URL_from_Parameters": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "70bf826d-9f36-466e-bd13-ea3a17fc4ccc"
-              },
-              "type": "SetVariable",
-              "inputs": {
-                "name": "RecordUrl",
-                "value": "@{first(body('Get_Portal_URL_from_Parameters')?['value'])?['hs_value']}SCANTeamInformation/SCANTeamInformationFormEdit/?id=@{triggerOutputs()?['body/hs_informationrecordid']}"
-              }
-            },
-            "Get_Portal_URL_from_Parameters": {
-              "runAfter": {
-                "Add_Agency_Approver_to_email_list": [
-                  "Succeeded"
-                ]
-              },
-              "metadata": {
-                "operationMetadataId": "97f51e3d-336a-4a79-967f-23dbc0763619"
-              },
-              "type": "OpenApiConnection",
-              "inputs": {
-                "host": {
-                  "connectionName": "shared_commondataserviceforapps_2",
-                  "operationId": "ListRecords",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                },
-                "parameters": {
-                  "entityName": "hs_parameters",
-                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_parameter\">\n    <attribute name=\"hs_parameterid\" />\n    <attribute name=\"hs_value\" />\n    <attribute name=\"hs_key\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_key\" operator=\"eq\" value=\"Portal_URL\" />\n    </filter>\n  </entity>\n</fetch>",
-                  "$top": 1
-                },
-                "authentication": "@parameters('$authentication')"
-              }
             }
           },
           "runAfter": {
-            "Declare_Email_To_variable": [
+            "Declare_Mail_Merge_Variable": [
               "Succeeded"
             ]
           },
@@ -129,21 +90,6 @@
                     "inputs": {
                       "name": "Email To",
                       "value": "systemusers(@{triggerOutputs()?['body/_hs_approvinginternaluser_value']})"
-                    }
-                  },
-                  "Set_Record_Url_TASK02": {
-                    "runAfter": {
-                      "Add_DCSYW_Approver_to_UserTo_list": [
-                        "Succeeded"
-                      ]
-                    },
-                    "metadata": {
-                      "operationMetadataId": "3fb2b5f2-654c-4d44-a03f-1c95b6a632dc"
-                    },
-                    "type": "SetVariable",
-                    "inputs": {
-                      "name": "RecordUrl",
-                      "value": "https://@{uriHost(body('Get_SCAN_team''s_email_address')?['@odata.id'])}/main.aspx?appid=a38b0c49-c2cc-ec11-a7b6-002248180fcf&forceUCI=1&pagetype=entityrecord&etn=hs_informationrecord&id=@{triggerOutputs()?['body/hs_informationrecordid']}"
                     }
                   }
                 },
@@ -219,7 +165,7 @@
         },
         "Set_Email_Template_ID_variable": {
           "runAfter": {
-            "Declare_Record_Url_HTML": [
+            "Get_SCAN_team's_email_address": [
               "Succeeded"
             ]
           },
@@ -277,91 +223,255 @@
             ]
           }
         },
-        "Send_email": {
+        "Declare_Mail_Merge_Variable": {
           "runAfter": {
-            "Set_Record_url_HTML": [
+            "Declare_Email_To_variable": [
               "Succeeded"
             ]
           },
           "metadata": {
-            "operationMetadataId": "796ce388-1969-4d21-b6b7-568be451de40"
-          },
-          "type": "OpenApiConnection",
-          "inputs": {
-            "host": {
-              "connectionName": "shared_commondataserviceforapps_2",
-              "operationId": "PerformUnboundAction",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-            },
-            "parameters": {
-              "actionName": "hs_SendTemplatedEmail",
-              "item/TemplateId": "@variables('Email Template ID')",
-              "item/Sender": "@variables('Email Sender')",
-              "item/ToRecipient": "@join(variables('Email To'), ', ')",
-              "item/Regarding": "@variables('Email Regarding')",
-              "item/MailMerge": "{ \"tokens\": [\n{ \"token\": \"#InformationRecordUrl#\", \"valStr\": \"@{variables('Record Url HTML')}\" } ] }",
-              "item/UseSharedMailbox": true
-            },
-            "authentication": "@parameters('$authentication')"
-          }
-        },
-        "Declare_Record_Url": {
-          "runAfter": {
-            "Get_SCAN_team's_email_address": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "ddc4b857-8abc-4104-8c64-a6174d7a3ca5"
+            "operationMetadataId": "f1f80643-8fc6-4be0-8f2b-39e422261b56"
           },
           "type": "InitializeVariable",
           "inputs": {
             "variables": [
               {
-                "name": "RecordUrl",
-                "type": "string",
-                "value": "@{uriHost(body('Get_SCAN_team''s_email_address')?['@odata.id'])}"
+                "name": "Mail Merge",
+                "type": "array",
+                "value": []
               }
             ]
           }
         },
-        "Declare_Record_Url_HTML": {
-          "runAfter": {
-            "Declare_Record_Url": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "e4f6ce22-2aa9-4216-8837-c460d7989480"
-          },
-          "type": "InitializeVariable",
-          "inputs": {
-            "variables": [
-              {
-                "name": "Record Url HTML",
-                "type": "string"
+        "Has_Email_To_List": {
+          "actions": {
+            "Get_Information_Record_Name": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "07c82883-fc3f-4567-ac0e-c41134cff69d"
+              },
+              "type": "Compose",
+              "inputs": "@replace(triggerOutputs()?['body/hs_name'], '\"', '\\\"')",
+              "description": "replace(triggerOutputs()?['body/hs_name'], '\"', '\\\"')"
+            },
+            "Mail_Merge_for_CRM": {
+              "runAfter": {
+                "Add_Information_Record_URL_to_Mail_Merge": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "d6f30e6d-7595-4d6d-84c0-777133900e77"
+              },
+              "type": "Compose",
+              "inputs": "@concat('{ \"tokens\": [', string(join(variables('Mail Merge'), ', ')), '] }')"
+            },
+            "Add_Information_Record_URL_to_Mail_Merge": {
+              "runAfter": {
+                "Get_Information_Record_Name": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "dc510831-6603-42a2-bf0b-039ea025e0e9"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": {
+                  "token": "#InformationRecordUrl#",
+                  "type": "RecordUrlCRM",
+                  "id": "hs_informationrecords(@{triggerOutputs()?['body/hs_informationrecordid']})",
+                  "valStr": "@{outputs('Get_Information_Record_Name')}"
+                }
               }
-            ]
-          }
-        },
-        "Set_Record_url_HTML": {
+            },
+            "Mail_Merge_for_Portal": {
+              "runAfter": {
+                "Mail_Merge_for_CRM": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3eed2ae5-d2ed-42a9-a635-6a17f9f81135"
+              },
+              "type": "Compose",
+              "inputs": "@replace(outputs('Mail_Merge_for_CRM'), '\"RecordUrlCRM\"', '\"RecordUrlPortal\"')",
+              "description": "replace(outputs('Mail_Merge_for_CRM'), '\"RecordUrlCRM\"', '\"RecordUrlPortal\"')"
+            },
+            "Remove_duplicates_from_email_list": {
+              "runAfter": {
+                "Mail_Merge_for_Portal": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f341f493-5457-4aa6-97e6-1227c6cc2ca7"
+              },
+              "type": "Compose",
+              "inputs": "@union(variables('Email To'), variables('Email To'))"
+            },
+            "Get_Shared_Email_Address_List": {
+              "runAfter": {
+                "Remove_duplicates_from_email_list": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "a0b25631-7de1-4ee1-8a39-d24c18c5a774"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "b3314e11-5401-ee11-8f6d-000d3ae1e00a"
+                },
+                "body": {
+                  "text": "@string(outputs('Remove_duplicates_from_email_list'))"
+                }
+              }
+            },
+            "Check_Shared_Email_Address_list_is_empty": {
+              "actions": {
+                "Shared_Mailbox_List": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "e17d1e5a-8814-425e-b041-d048014cc2f4"
+                  },
+                  "type": "Compose",
+                  "inputs": "@split(replace(replace(replace(outputs('Get_Shared_Email_Address_List')?['Body']?['attendances'],'\"',''),'[',''),']',''),',')"
+                },
+                "Set_Shared_Email_To": {
+                  "runAfter": {
+                    "Shared_Mailbox_List": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "e10b3bd6-3cac-467d-9603-8d068313ff69"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Email To",
+                    "value": "@outputs('Shared_Mailbox_List')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Shared_Email_Address_List": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Set_Email_To": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "Email To",
+                      "value": "@outputs('Remove_duplicates_from_email_list')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(outputs('Get_Shared_Email_Address_List')?['Body'])",
+                    true
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "28366b4c-7a2c-47fe-a924-e070c5cb280b"
+              },
+              "type": "If"
+            }
+          },
           "runAfter": {
             "Has_Agency_Approver": [
               "Succeeded"
             ]
           },
-          "metadata": {
-            "operationMetadataId": "d73157ab-7016-45d2-b96d-b3818949cc2f"
+          "expression": {
+            "greater": [
+              "@length(variables('Email To'))",
+              0
+            ]
           },
-          "type": "SetVariable",
-          "inputs": {
-            "name": "Record Url HTML",
-            "value": "<a href ='@{variables('RecordUrl')}'>@{triggerOutputs()?['body/hs_name']}</a>"
-          }
+          "metadata": {
+            "operationMetadataId": "2cb01705-819f-4ce5-ae74-8875daf548db"
+          },
+          "type": "If"
+        },
+        "Send_Emails": {
+          "foreach": "@variables('Email To')",
+          "actions": {
+            "To_Recipient": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "3cee835f-87ce-4940-8e61-2255bac74fe9"
+              },
+              "type": "Compose",
+              "inputs": "@items('Send_Emails')"
+            },
+            "Mail_Merge": {
+              "runAfter": {
+                "To_Recipient": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "cdab6471-88a8-4b82-8da9-d8398b7a2acb"
+              },
+              "type": "Compose",
+              "inputs": "@If(startsWith(outputs('To_Recipient'),'systemusers('),outputs('Mail_Merge_for_CRM'),outputs('Mail_Merge_for_Portal'))"
+            },
+            "Send_Email": {
+              "runAfter": {
+                "Mail_Merge": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "796ce388-1969-4d21-b6b7-568be451de40"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps_2",
+                  "operationId": "PerformUnboundAction",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "actionName": "hs_SendTemplatedEmail",
+                  "item/TemplateId": "@variables('Email Template ID')",
+                  "item/Sender": "@variables('Email Sender')",
+                  "item/ToRecipient": "@join(variables('Email To'), ', ')",
+                  "item/Regarding": "@variables('Email Regarding')",
+                  "item/MailMerge": "@outputs('Mail_Merge')",
+                  "item/UseSharedMailbox": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Has_Email_To_List": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b38cd45f-722a-4d07-af5b-0bac0c79d419"
+          },
+          "type": "Foreach"
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

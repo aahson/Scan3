@@ -2,7 +2,8 @@
 <WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <WebResourceId>{e753cc2b-083b-ed11-9db0-00224815171d}</WebResourceId>
   <Name>hs_MeetingMinutesdescription</Name>
-  <DisplayName>MeetingMinutesdescription</DisplayName>
+  <DisplayName>hs_MeetingMinutesdescription</DisplayName>
+  <LanguageCode>0</LanguageCode>
   <WebResourceType>1</WebResourceType>
   <IntroducedVersion>1.0.0.7</IntroducedVersion>
   <IsEnabledForMobileClient>0</IsEnabledForMobileClient>

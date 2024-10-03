@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{0f3e5d7b-cc9b-ea11-a812-000d3acacf4a}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_agendaitemid">
+          <cell name="hs_name" width="100" />
+          <cell name="a_25c5070698964bcf926e87f4dd09eed9.title" width="186" />
+          <cell name="a_25c5070698964bcf926e87f4dd09eed9.hs_caseaccepteddate" width="164" />
+          <cell name="hs_team" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_agendatype" width="157" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hs_agendaitem">
+          <attribute name="hs_agendatype" />
+          <filter type="and">
+            <condition attribute="hs_meetingsession" operator="null" />
+            <condition attribute="hs_agendatype" operator="not-in">
+              <value>717710006</value>
+              <value>717710005</value>
+            </condition>
+            <condition attribute="ownerid" operator="eq-useroruserhierarchyandteams" />
+            <condition attribute="statuscode" operator="ne" value="2" />
+          </filter>
+          <link-entity alias="a_25c5070698964bcf926e87f4dd09eed9" name="incident" to="hs_case" from="incidentid" link-type="inner">
+            <attribute name="title" />
+            <attribute name="hs_caseaccepteddate" />
+            <filter type="and">
+              <condition attribute="statuscode" operator="eq" value="1" />
+            </filter>
+          </link-entity>
+          <attribute name="hs_team" />
+          <order attribute="hs_team" descending="false" />
+          <attribute name="hs_name" />
+          <attribute name="hs_agendaitemid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.28</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Agenda Items with no Meeting Date" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,276 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_record_is_updated": {
+          "metadata": {
+            "operationMetadataId": "e320601b-165f-4c2c-84e0-567acf9d81cf"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_caseacceptance"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition_Case_Scope_Family_and_Case_Rejected": {
+          "actions": {
+            "Get_Team": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "a8581509-f130-488e-84ae-233a7a0742f4"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "teams",
+                  "recordId": "@triggerOutputs()?['body/_hs_team_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "description": "Get the team using the Case team field."
+            },
+            "Get_Team_Schedule": {
+              "runAfter": {
+                "Get_Team": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "886f09cf-355c-4048-aae9-34f604a2dfef"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_teammeetingplans",
+                  "recordId": "@outputs('Get_Team')?['body/_hs_currentmeetingschedule_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "description": "Get the team meeting schedule"
+            },
+            "Condition_-_Is_there_team_schedule": {
+              "actions": {
+                "Get_Team_Memberships": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "7e4f4a48-4214-493a-859a-2615f0df6452"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "hs_portalteammemberships",
+                      "$filter": "_hs_case_value eq @{triggerOutputs()?['body/incidentid']}"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "description": "We need to extract the team memberships that are linked to the current Case in context. "
+                },
+                "Condition": {
+                  "actions": {
+                    "Terminate_2": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "09a0f340-e584-4a88-af28-8cbd7553620c"
+                      },
+                      "type": "Terminate",
+                      "inputs": {
+                        "runStatus": "Cancelled"
+                      },
+                      "description": "There are no team memberships found"
+                    }
+                  },
+                  "runAfter": {
+                    "Get_Team_Memberships": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {
+                      "Apply_to_each": {
+                        "foreach": "@outputs('Get_Team_Memberships')?['body/value']",
+                        "actions": {
+                          "Delete_a_record": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "bbe0c75b-b9d0-4210-8b4d-c1738646eeb8"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "DeleteRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "hs_portalteammemberships",
+                                "recordId": "@items('Apply_to_each')?['hs_portalteammembershipid']"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        },
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "bc8beeb2-09e1-4b96-8bc5-a93697217b7c"
+                        },
+                        "type": "Foreach",
+                        "description": "There is a list of data so go through list and delete each item on the list"
+                      },
+                      "Terminate_on_Success": {
+                        "runAfter": {
+                          "Apply_to_each": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "a17d7788-f41a-4e87-ac84-a65b050b8319"
+                        },
+                        "type": "Terminate",
+                        "inputs": {
+                          "runStatus": "Succeeded"
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "equals": [
+                      "@empty(outputs('Get_Team_Memberships')?['body/value'])",
+                      "@true"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "297d273c-022c-43d9-be27-3ada88d92157"
+                  },
+                  "type": "If",
+                  "description": "Are there any team memberships data found"
+                }
+              },
+              "runAfter": {
+                "Get_Team_Schedule": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Terminate_-_no_team_meeting_schedule": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "88629132-d875-4c6f-a471-74fdfe4957e3"
+                    },
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Cancelled"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_Team_Schedule')?['body/hs_teammeetingplanid']",
+                    "@null"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "02d53f23-df40-45ee-afa6-f44df66cd720"
+              },
+              "type": "If",
+              "description": "Is there a current team meeting schedule?"
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "6770e160-f4cc-40b6-9297-3dec4f4518db"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                },
+                "description": "Case does not match the condition so terminate Flow"
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/hs_caseacceptance']",
+                  717710001
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/hs_casescope']",
+                  717710000
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "3fc8bdef-4f52-4a8c-98be-45ed337dc20e"
+          },
+          "type": "If",
+          "description": "Case acceptance code is \"Rejected\" and Case scope is \"Family\""
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

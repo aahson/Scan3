@@ -14,7 +14,8 @@ namespace Unify.SCAN {
             this.SetPersonId(executionContext);
 
             this.ShowPopupAfterAddingChild();
-
+            //68371 SCAN - CRM - Referral - Make 'Owner' read only
+            this.setOwnerFieldVisible(formContext);
             window.onunload = this.FormOnUnload;
         }
 
@@ -30,6 +31,7 @@ namespace Unify.SCAN {
         /** See 37512
          * Hides Reactivate Button on Cancelled cases for all users
          * Shows Reactivate Button on Resolves Cases to System Administrator, SCAN Administrator and SCAN Coordinator
+         * 27.06.2024 - bug 183923 - refactoring - Display Reactivate Button to the SCAN Coordinators (users belongs to a team where hs_teamtype = scan)
          * @param executionContext the injected execution context
          */
         static DisplayReactivateButtonToUsers(executionContext) {
@@ -41,18 +43,10 @@ namespace Unify.SCAN {
                 return false;
             }
             else {
-                var showActivatebtn = false;
-                var roles = Xrm.Utility.getGlobalContext().userSettings.roles;
-                if (roles === null) return false;
-
-                roles.forEach(function (item) {
-                    if (item.name.toLowerCase() == "system administrator" ||
-                        item.name.toLowerCase() == "_scan - administrator" ||
-                        item.name.toLowerCase() == "_scan - coordinator") {
+                var showActivatebtn = false;                
+                if (Unify.SCAN.Common.Helpers.isUserBelongsToSCANTeam()) {
                         showActivatebtn = true;
-                    }
-                });
-
+                }
                 return showActivatebtn;
 
             }
@@ -170,11 +164,14 @@ namespace Unify.SCAN {
                 this.setSectionVisibility(formContext, "general", "Subject_Details", false);    // Hide "SUBJECT DETAILS" section.
                 this.setSectionVisibility(formContext, "general", "Case_Stakeholders", true);   // Show "INVITED STAKEHOLDERS" section.
                 this.setSectionVisibility(formContext, "general", "Subject_Children", true);    // Show "SUBJECT CHILDREN" section.
+                this.setSectionVisibility(formContext, "general", "Subject_Person", true);      // Show "SUBJECT PERSON" section
+                this.setSectionVisibility(formContext, "general", "SCAN_Involved_Person", true);// Show "SCAN Involved Person"
             }
             else if (form == 2) {   // Subject Scope
                 this.setSectionVisibility(formContext, "general", "Subject_Details", true);     // Show "SUBJECT DETAILS" section.
                 this.setSectionVisibility(formContext, "general", "Case_Stakeholders", false);  // Hide "INVITED STAKEHOLDERS" section.
                 this.setSectionVisibility(formContext, "general", "Subject_Children", false);   // Hide "SUBJECT CHILDREN" section.
+                this.setSectionVisibility(formContext, "general", "SCAN_Involved_Person", false); 
 
                 // See User Story #38441.
                 this.setTabVisibility(formContext, "Information_Tab", false);                   // Hide "Referral Information" tab.
@@ -187,7 +184,148 @@ namespace Unify.SCAN {
                 this.setSectionVisibility(formContext, "general", "Referral_Details", false);    // Hide "REFERRAL DETAILS" section.
                 this.setSectionVisibility(formContext, "general", "Referral_Criteria", false);   // Hide "REFERRAL CRITERIA" section.
                 this.setSectionVisibility(formContext, "general", "Involved_People", false);     // Hide "INVOLVED PERSONS" section.
+                this.setSectionVisibility(formContext, "general", "Subject_Person", false);     // Hide "SUBJECT PERSONS" section.
             }
+        }
+        static async ShowHideSubjectChildSection(executionContext) {
+            const formContext = executionContext.getFormContext();
+            var formscope = formContext.getAttribute("hs_casescope").getValue();
+
+            if (formscope == 717710000) {       //family scope
+                let count = await this.IsSubjectChildGridEmpty(executionContext);
+                if (count > 0) {
+                    this.setSectionVisibility(formContext, "general", "Subject_Children", true);      // Show "Subject_Person" section.
+                } else {
+                    this.setSectionVisibility(formContext, "general", "Subject_Children", false);      // Hide "Subject_Person" section.
+                }
+            }
+        }
+
+        static async ShowHideSCANInvolvedPersonSection(executionContext) {
+            const formContext = executionContext.getFormContext();
+            var formscope = formContext.getAttribute("hs_casescope").getValue();
+
+            if (formscope == 717710000) {       //family scope
+                let count = await this.IsSCANInvolvedPersonGridEmpty(executionContext);
+                if (count > 0) {
+                    this.setSectionVisibility(formContext, "general", "SCAN_Involved_Person", true);      // Show "Subject_Person" section.
+                } else {
+                    this.setSectionVisibility(formContext, "general", "SCAN_Involved_Person", false);      // Hide "Subject_Person" section.
+                }
+            }
+        }
+        static async ValidateSubjectChildInvolvedPersonSubGrid(executionContext) {
+            const formContext = executionContext.getFormContext();
+            var formscope = formContext.getAttribute("hs_casescope").getValue();
+            var caseaccept = formContext.getAttribute("hs_caseacceptance").getValue();
+            if (formscope == 717710000 && caseaccept === 717710000) {       //family scope
+                let subjectchildcount = await this.IsSubjectChildGridEmpty(executionContext);
+                let involvedpersoncount = await this.IsSCANInvolvedPersonGridEmpty(executionContext);
+                if (subjectchildcount > 0 || involvedpersoncount > 0) {
+                    this.displayMessage("There is an unverified Subject Child or Involved Person. Ensure no active unverified records remain on the Subject children referred on portal or Involved persons referred on portal grids.");
+                    formContext.getAttribute("hs_caseacceptance").setValue(null);
+                    return;
+                }
+            }
+        }
+        static async IsSCANInvolvedPersonGridEmpty(executionContext) {
+            const formContext = executionContext.getFormContext();
+            let caseid = formContext.data.entity.getId().replace("{", "").replace("}", "");
+            let results = null;
+
+            if (caseid != null && caseid.trim().length != 0) {
+                results = await Xrm.WebApi.retrieveMultipleRecords("hs_scan_involvedperson", "?$select=_hs_case_value,_hs_person_value&$filter=(_hs_case_value eq '" + caseid + "'and _hs_person_value eq null)");
+                if (results != null && results.entities.length > 0) {
+                    return results.entities.length;
+                }
+                else {
+                    return 0;
+                }
+            }
+        }
+        static async IsSubjectChildGridEmpty(executionContext) {
+            const formContext = executionContext.getFormContext();
+            let caseid = formContext.data.entity.getId().replace("{", "").replace("}", "");
+            let results = null;
+
+            if (caseid != null && caseid.trim().length !=0) {
+                results = await Xrm.WebApi.retrieveMultipleRecords("incident", "?$select=title,incidentid&$filter=_hs_subjectchild_value eq null and _parentcaseid_value eq '" + caseid + "' and hs_casescope eq 717710001");
+                if (results != null && results.entities.length > 0) {
+                    return results.entities.length;
+                }
+                else {
+                    return 0;
+                }
+            }
+        }
+        static async checkDuplicateInvolvedPerson(executionContext) {
+            const formContext = executionContext.getFormContext();
+            let count = await this.IsDuplicateInvolvedPerson(executionContext);
+            if (count > 0) {
+                this.displayMessage("This Involved Person is already exists.");
+                formContext.getAttribute("hs_person").setValue(null);
+            }
+        }
+        static async IsDuplicateInvolvedPerson(executionContext) {
+            const formContext = executionContext.getFormContext();
+            let caseChild = formContext.getAttribute("hs_case").getValue();
+            let results = null;
+
+            if (caseChild != null && caseChild.length > 0) {
+                let caseChildid = caseChild[0].id.replace("{", "").replace("}", "");
+                let person = formContext.getAttribute("hs_person").getValue();
+                if (person != null && person.length > 0) {
+                    let personid = person[0].id.replace("{", "").replace("}", "");
+                    results = await Xrm.WebApi.retrieveMultipleRecords("hs_scan_involvedperson", "?$select=_hs_case_value,_hs_person_value&$filter=(_hs_case_value eq '" + caseChildid + "' and _hs_person_value eq '" + personid + "')");
+                    if (results != null && results.entities.length > 0) {
+                        return results.entities.length;
+                    }
+                    else {
+                        return 0;
+                    }
+                }
+            }
+        }
+        static async checkDuplicateSubjectChild(executionContext) {
+            const formContext = executionContext.getFormContext();
+            let count = await this.IsDuplicateSubjectChild(executionContext);
+            if (count > 0) {
+                this.displayMessage("This Subject Child Person is already exists.");
+                formContext.getAttribute("hs_subjectchild").setValue(null);
+            }
+        }
+        static async IsDuplicateSubjectChild(executionContext) {
+            const formContext = executionContext.getFormContext();
+            let caseChild = formContext.getAttribute("parentcaseid").getValue();
+            let results = null;
+
+            if (caseChild != null && caseChild.length > 0) {
+                let caseChildid = caseChild[0].id.replace("{", "").replace("}", "");
+                let subjectChild = formContext.getAttribute("hs_subjectchild").getValue();
+                if (subjectChild != null && subjectChild.length > 0) {
+                    let subjectChildid = subjectChild[0].id.replace("{", "").replace("}", "");
+                    results = await Xrm.WebApi.retrieveMultipleRecords("incident", "?$select=incidentid,title&$filter=(_hs_subjectchild_value eq '" + subjectChildid + "' and _subjectid_value eq '" + caseChildid + "' and hs_casescope eq 717710001)");
+                    if (results != null && results.entities.length > 0) {
+                        return results.entities.length;
+                    }
+                    else {
+                        return 0;
+                    }
+                }
+            }
+        }
+        //68371 SCAN - CRM - Referral - Make 'Owner' read only
+        private static setOwnerFieldVisible(formContext) {
+
+            let ownerid: Xrm.Controls.LookupControl = formContext.getControl("header_ownerid")
+            if (ownerid != null) {
+                if (this.isSysAdmin()) {
+                    ownerid.setDisabled(false);
+                } else {
+                    ownerid.setDisabled(true);
+                }
+            }
+            
         }
 
         private static setTabVisibility(formContext, tabName, vis): void {
@@ -200,6 +338,43 @@ namespace Unify.SCAN {
             var sectionObj = tabObj.sections.get(sectionName);
             sectionObj.setVisible(vis);
         }
+
+        private static setfieldVisibility(formContext, fieldname, vis): void {
+            var control = formContext.ui.controls.get(fieldname);
+            if (control !== null && control !== undefined)
+                control.setDisabled(vis);
+        }
+        //68371 SCAN - CRM - Referral - Make 'Owner' read only
+        private static isSysAdmin() {
+            var roles = Xrm.Utility.getGlobalContext().userSettings.roles;
+            var response = false;
+            if (roles === null)
+                return response;
+            roles.forEach(function (item) {
+                if (item.name.toLowerCase() == "system administrator") {
+                    response = true;
+                }
+            });
+            return response;
+        }
+
+        private static displayMessage(errorMessage) {
+            var alertStrings = {
+                confirmButtonLabel: "Ok",
+                text: errorMessage,
+                title: "Warning"
+            };
+            var alertOptions = { height: 120, width: 260 };
+            Xrm.Navigation.openAlertDialog(alertStrings, alertOptions).then(
+                function (success) {
+                    console.log("Warning presented to user.");
+                },
+                function (error) {
+                    console.log(error.message);
+                }
+            );
+        }
+
     }
 
     export class PersonName {

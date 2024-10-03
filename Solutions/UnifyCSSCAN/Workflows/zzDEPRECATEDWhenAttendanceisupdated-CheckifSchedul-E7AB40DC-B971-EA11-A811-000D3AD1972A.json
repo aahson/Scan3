@@ -1,0 +1,401 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataservice": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataservice"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Attendance_is_updated_-_Attending_Internal_or_External_User": {
+          "metadata": {
+            "operationMetadataId": "1c553bc5-d126-4e15-b16a-bda7df78ab89"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataservice",
+              "operationId": "SubscribeOnUpdatedItems",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+            },
+            "parameters": {
+              "dataset": "default.cds",
+              "table": "hs_attendances",
+              "scope": "Organization",
+              "subscriptionRequest/AttributeFilters": [
+                "hs_person",
+                "hs_attendinguser",
+                "hs_agendaitem"
+              ]
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "If_Agenda_Item_Exists": {
+          "actions": {
+            "If_External_User_is_not_null,_else_Internal_User": {
+              "actions": {
+                "List_records": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "64341a30-ae16-49b8-ab78-ab01e4d5b10d"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataservice",
+                      "operationId": "GetItems_V2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                    },
+                    "parameters": {
+                      "dataset": "default.cds",
+                      "table": "hs_attendances",
+                      "$filter": "_hs_person_value eq @{triggerOutputs()?['body/_hs_person_value']} and hs_recordtype eq 717710001 and hs_scheduledend ge @{outputs('Get_record')?['body/hs_starttime']} and hs_scheduledstart le @{outputs('Get_record')?['body/hs_starttime']} and _hs_team_value eq @{outputs('Get_record')?['body/_hs_team_value']}",
+                      "$orderby": "hs_scheduledstart",
+                      "$top": 1
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Condition_2": {
+                  "actions": {
+                    "Apply_to_each": {
+                      "foreach": "@outputs('List_records')?['body/value']",
+                      "actions": {
+                        "Update_a_record": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "d6347305-d988-442d-bbea-f0c1c3303d2a"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataservice",
+                              "operationId": "PatchItem_V2",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                            },
+                            "parameters": {
+                              "dataset": "default.cds",
+                              "table": "hs_attendances",
+                              "id": "@triggerOutputs()?['body/hs_attendanceid']",
+                              "item/_hs_proxiedby_value": "@items('Apply_to_each')?['_hs_proxiedby_value']",
+                              "item/_ownerid_type": ""
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "03a7f20f-4a32-4c10-b8f5-26ebd3efa198"
+                      },
+                      "type": "Foreach"
+                    }
+                  },
+                  "runAfter": {
+                    "List_records": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {
+                      "Terminate": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "b5049452-98b2-499c-8436-7b5eab082c7b"
+                        },
+                        "type": "Terminate",
+                        "inputs": {
+                          "runStatus": "Succeeded"
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('List_records')?['body'])",
+                        "@true"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "cac94621-17c9-4a2a-9ba3-f0fca630b251"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "List_records_2": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "4b0b96e4-1157-4c94-8a70-f9810a63ed84"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataservice",
+                        "operationId": "GetItems_V2",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                      },
+                      "parameters": {
+                        "dataset": "default.cds",
+                        "table": "hs_attendances",
+                        "$filter": "_hs_attendinguser_value eq @{triggerOutputs()?['body/_hs_attendinguser_value']} and hs_recordtype eq 717710001 and hs_scheduledend ge @{outputs('Get_record')?['body/hs_starttime']} and hs_scheduledstart le @{outputs('Get_record')?['body/hs_starttime']} and _hs_team_value eq @{outputs('Get_record')?['body/_hs_team_value']}",
+                        "$orderby": "hs_scheduledstart",
+                        "$top": 1
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Condition_4": {
+                    "actions": {
+                      "Apply_to_each_3": {
+                        "foreach": "@outputs('List_records_2')?['body/value']",
+                        "actions": {},
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "e996c6d6-6413-4a0d-b43d-572889c66265"
+                        },
+                        "type": "Foreach"
+                      },
+                      "Condition": {
+                        "actions": {
+                          "Apply_to_each_2": {
+                            "foreach": "@outputs('List_records_2')?['body/value']",
+                            "actions": {
+                              "Update_a_record_2": {
+                                "runAfter": {},
+                                "metadata": {
+                                  "operationMetadataId": "03d79e2f-2e04-4013-a93e-72cc6e5fe954"
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "connectionName": "shared_commondataservice",
+                                    "operationId": "PatchItem_V2",
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                                  },
+                                  "parameters": {
+                                    "dataset": "default.cds",
+                                    "table": "hs_attendances",
+                                    "id": "@triggerOutputs()?['body/hs_attendanceid']",
+                                    "item/_hs_internaluserproxy_value": "@items('Apply_to_each_2')?['_hs_internaluserproxy_value']",
+                                    "item/_ownerid_type": ""
+                                  },
+                                  "authentication": "@parameters('$authentication')"
+                                }
+                              }
+                            },
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "ce97782a-58cd-498f-9e17-cc8d9466b071"
+                            },
+                            "type": "Foreach"
+                          }
+                        },
+                        "runAfter": {
+                          "Apply_to_each_3": [
+                            "Succeeded"
+                          ]
+                        },
+                        "else": {
+                          "actions": {
+                            "Terminate_3": {
+                              "runAfter": {},
+                              "metadata": {
+                                "operationMetadataId": "d144c408-e87c-487a-b9e2-12402e0ff10d"
+                              },
+                              "type": "Terminate",
+                              "inputs": {
+                                "runStatus": "Succeeded"
+                              }
+                            }
+                          }
+                        },
+                        "expression": {
+                          "not": {
+                            "equals": [
+                              "@empty(outputs('List_records_2')?['body'])",
+                              "@true"
+                            ]
+                          }
+                        },
+                        "metadata": {
+                          "operationMetadataId": "90ae939c-6986-484b-8fe8-ddcaf5816282"
+                        },
+                        "type": "If"
+                      }
+                    },
+                    "runAfter": {
+                      "List_records_2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "else": {
+                      "actions": {
+                        "Terminate_5": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "afc4a015-5fdf-4ede-a0b7-e8949874c57b"
+                          },
+                          "type": "Terminate",
+                          "inputs": {
+                            "runStatus": "Succeeded"
+                          }
+                        }
+                      }
+                    },
+                    "expression": {
+                      "not": {
+                        "equals": [
+                          "@triggerOutputs()?['body/_hs_attendinguser_value']",
+                          "@null"
+                        ]
+                      }
+                    },
+                    "metadata": {
+                      "operationMetadataId": "bf8c106d-45a5-4df2-b511-fc2da0b46a7f"
+                    },
+                    "type": "If"
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_hs_person_value']",
+                    "@null"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "e923b7c8-7b2b-4882-9996-60cce0042497"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Condition_3": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate_2": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "0571a729-8e55-4c70-9f74-e1f29302e755"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Succeeded"
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_record')?['body/hs_starttime']",
+                    "@null"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_record')?['body/_hs_team_value']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c652b532-7def-406b-9d40-785c847238b6"
+          },
+          "type": "If"
+        },
+        "Condition_3": {
+          "actions": {
+            "Get_record": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "cc21900b-d947-42cb-a036-c0c3361e1eba"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataservice",
+                  "operationId": "GetItem_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                },
+                "parameters": {
+                  "dataset": "default.cds",
+                  "table": "hs_agendaitems",
+                  "id": "@triggerOutputs()?['body/_hs_agendaitem_value']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Terminate_4": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "edbf2066-608e-495f-b26d-113cd2a40da3"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Succeeded"
+                }
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_agendaitem_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "5de245db-822f-4d22-87b0-11750620a61c"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -149,6 +149,42 @@
                         </control>
                       </cell>
                     </row>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{16b266e6-e044-4de7-8b96-87cc6441581e}" rowspan="7" colspan="1" labelid="{4c721304-17d4-40cb-b444-4024189cd2ae}" auto="false" ordinalvalue="10001">
+                        <labels>
+                          <label description="My Agency Information Forms" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                        <control id="Subgrid_6" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{3ed7abdd-6d37-5018-e5c6-17ee81b706d1}">
+                          <parameters>
+                            <RecordsPerPage solutionaction="Modified">8</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{05d01b40-e899-4739-b0cd-7301e36378d8}" rowspan="7" colspan="1" labelid="{87b49d71-dcb8-4cf8-b2fc-6c63b4b306ce}" auto="false" ordinalvalue="10003" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{35c33d72-20a2-44c7-9d2c-9da63e38d73b}" rowspan="4" colspan="1" auto="true" ordinalvalue="10002" solutionaction="Added">
+                        <labels>
+                          <label description="Other Agency Information Forms" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="OtherSubgrid_8" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Auto</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <TargetEntityType>hs_informationrecord</TargetEntityType>
+                            <ViewId>{8EF60551-209D-ED11-AAD1-000D3AE079DE}</ViewId>
+                            <ViewIds>{0F825350-A16E-EC11-8943-00224812EFCB},{DCD3CA84-705E-EA11-A811-000D3AD1972A},{8EF60551-209D-ED11-AAD1-000D3AE079DE}</ViewIds>
+                            <RelationshipName>hs_InformationRecord_Case_Incident</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
                   </rows>
                 </section>
               </sections>

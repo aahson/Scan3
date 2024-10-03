@@ -19,6 +19,7 @@
         <DisplayRule Id="Mscrm.AppendSelected" />
         <DisplayRule Id="Mscrm.CanWriteSelected" />
         <DisplayRule Id="hs.hs_informationrecord.HideOnCase.DisplayRule" />
+        <DisplayRule Id="hs.hs_informationrecord.HideAddExistingInAgendaItem" />
       </DisplayRules>
       <Actions>
         <JavaScriptFunction FunctionName="XrmCore.Commands.AddFromSubGrid.addExistingFromSubGridStandard" Library="$webresource:Main_system_library.js">
@@ -51,10 +52,36 @@
         </JavaScriptFunction>
       </Actions>
     </CommandDefinition>
+    <CommandDefinition Id="Mscrm.NewRecordFromGrid">
+      <EnableRules>
+        <EnableRule Id="Mscrm.IsValidForHierarchyView" />
+        <EnableRule Id="Mscrm.IsValidForHierarchyPageInUC" />
+        <EnableRule Id="Mscrm.IsEntityAvailableForUserInMocaOffline" />
+        <EnableRule Id="Mscrm.PrimaryIsNotActivityHomePageGrid" />
+        <EnableRule Id="hs.hs_informationrecord.EnableRule7.HideforNonAdmins" />
+      </EnableRules>
+      <DisplayRules>
+        <DisplayRule Id="Mscrm.CreateSelectedEntityPermission" />
+        <DisplayRule Id="Mscrm.ShowForNonRelationshipBoundGrids" />
+        <DisplayRule Id="Mscrm.HideNewForChildEntities" />
+        <DisplayRule Id="Mscrm.HideAddressEntities" />
+        <DisplayRule Id="Mscrm.SelectedEntityIsNotBPFEntity" />
+        <DisplayRule Id="Mscrm.IsNotActivityPointer" />
+      </DisplayRules>
+      <Actions>
+        <JavaScriptFunction FunctionName="XrmCore.Commands.Open.openNewRecord" Library="$webresource:Main_system_library.js">
+          <CrmParameter Value="SelectedEntityTypeName" />
+          <CrmParameter Value="SelectedControl" />
+        </JavaScriptFunction>
+      </Actions>
+    </CommandDefinition>
   </CommandDefinitions>
   <RuleDefinitions>
     <TabDisplayRules />
     <DisplayRules>
+      <DisplayRule Id="hs.hs_informationrecord.HideAddExistingInAgendaItem">
+        <EntityRule EntityName="hs_agendaitem" AppliesTo="PrimaryEntity" Context="SubGridStandard" Default="false" InvertResult="true" />
+      </DisplayRule>
       <DisplayRule Id="hs.hs_informationrecord.HideOnCase.DisplayRule">
         <FormEntityContextRule EntityName="incident" Default="true" InvertResult="true" />
       </DisplayRule>
@@ -103,6 +130,9 @@
       </DisplayRule>
     </DisplayRules>
     <EnableRules>
+      <EnableRule Id="hs.hs_informationrecord.EnableRule7.HideforNonAdmins">
+        <CustomRule FunctionName="Unify.SCAN.AgendaItem.isAdminOrCoordinator" Library="$webresource:hs_scan.js" />
+      </EnableRule>
       <EnableRule Id="Mscrm.AppendToPrimary">
         <RecordPrivilegeRule PrivilegeType="AppendTo" AppliesTo="PrimaryEntity" />
       </EnableRule>

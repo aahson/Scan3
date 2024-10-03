@@ -27,20 +27,22 @@
       },
       "triggers": {
         "When_a_record_is_created,_updated_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "de5c3db3-9b51-4563-9b65-fe1ac45150df"
+          },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
               "connectionName": "shared_commondataserviceforapps",
-              "operationId": "SubscribeWebhookTrigger"
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
             "parameters": {
               "subscriptionRequest/message": 4,
               "subscriptionRequest/entityname": "hs_agendaitem",
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "hs_meetingsession,hs_agendaduration",
-              "subscriptionRequest/runas": 3,
-              "subscriptionRequest/name": "879c8586-d31d-eb11-a813-000d3a6a3e59"
+              "subscriptionRequest/runas": 3
             },
             "authentication": "@parameters('$authentication')"
           },
@@ -50,32 +52,14 @@
       "actions": {
         "Condition": {
           "actions": {
-            "Get_AccessToken": {
-              "runAfter": {},
-              "type": "Http",
-              "inputs": {
-                "method": "POST",
-                "uri": "https://login.microsoftonline.com/95b907c2-752b-4850-88ad-86939ce522f0/oauth2/token",
-                "headers": {
-                  "Content-Type": "application/x-www-form-urlencoded",
-                  "grant_type": "client_credentials",
-                  "resource": "https://unify-dev01.crm6.dynamics.com/"
-                },
-                "body": "grant_type=client_credentials&client_id=d8534a64-41b5-4252-afd7-64a065e7d9e7&client_secret=nXOw0ZaHM[GRPXMfBdcF.hFkdR-83E8/&resource=https://unify-dev01.crm6.dynamics.com/",
-                "authentication": {
-                  "type": "ActiveDirectoryOAuth",
-                  "tenant": "95b907c2-752b-4850-88ad-86939ce522f0",
-                  "audience": "d8534a64-41b5-4252-afd7-64a065e7d9e7",
-                  "clientId": "d8534a64-41b5-4252-afd7-64a065e7d9e7",
-                  "secret": "nXOw0ZaHM[GRPXMfBdcF.hFkdR-83E8/"
-                }
-              }
-            },
             "Token": {
               "runAfter": {
                 "Get_AccessToken": [
                   "Succeeded"
                 ]
+              },
+              "metadata": {
+                "operationMetadataId": "1e434ca0-1953-4e49-b8af-973ecfe2f03c"
               },
               "type": "Compose",
               "inputs": "@concat('Bearer ', body('Get_AccessToken')?['access_token'])"
@@ -86,10 +70,13 @@
                   "Succeeded"
                 ]
               },
+              "metadata": {
+                "operationMetadataId": "2b24fcbb-beba-4b8c-aa0e-f36a2ddcecf1"
+              },
               "type": "Http",
               "inputs": {
                 "method": "GET",
-                "uri": "https://unify-dev01.crm6.dynamics.com/api/data/v9.0/CalculateRollupField(Target=@tid,FieldName=@fn)?@tid={'@odata.id':'hs_meetingsessions(@{triggerOutputs()?['body/_hs_meetingsession_value']})'}&@fn='hs_agendaitemduration'",
+                "uri": "@{variables('URL')}api/data/v9.0/CalculateRollupField(Target=@tid,FieldName=@fn)?@tid={'@odata.id':'hs_meetingsessions(@{triggerOutputs()?['body/_hs_meetingsession_value']})'}&@fn='hs_agendaitemduration'",
                 "headers": {
                   "Authorization": "@{outputs('Token')}",
                   "Accept ": "application/json"
@@ -102,12 +89,15 @@
                   "Succeeded"
                 ]
               },
+              "metadata": {
+                "operationMetadataId": "bb93c42d-0428-4549-8c5c-666bc3742915"
+              },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                   "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "GetItem"
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
                 "parameters": {
                   "entityName": "hs_meetingsessions",
@@ -120,12 +110,15 @@
               "actions": {
                 "Update_Full_Capacity": {
                   "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "012be144-8b9d-4642-8315-f7b0e31cefd8"
+                  },
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                       "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "UpdateRecord"
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                     },
                     "parameters": {
                       "entityName": "hs_meetingsessions",
@@ -148,12 +141,15 @@
                     "actions": {
                       "Update_Available_Capacity": {
                         "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "e6910ea0-be07-43aa-b0c6-79711e664f6d"
+                        },
                         "type": "OpenApiConnection",
                         "inputs": {
                           "host": {
-                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                             "connectionName": "shared_commondataserviceforapps",
-                            "operationId": "UpdateRecord"
+                            "operationId": "UpdateRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                           },
                           "parameters": {
                             "entityName": "hs_meetingsessions",
@@ -170,12 +166,15 @@
                       "actions": {
                         "Update_Overbooked": {
                           "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "7fe97907-4f76-4b92-842d-bedd19cf116f"
+                          },
                           "type": "OpenApiConnection",
                           "inputs": {
                             "host": {
-                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                               "connectionName": "shared_commondataserviceforapps",
-                              "operationId": "UpdateRecord"
+                              "operationId": "UpdateRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                             },
                             "parameters": {
                               "entityName": "hs_meetingsessions",
@@ -194,6 +193,9 @@
                         "@outputs('Get_a_record')?['body/hs_agendaitemduration']"
                       ]
                     },
+                    "metadata": {
+                      "operationMetadataId": "fb8fba9a-07cc-4c32-b95d-f335747d813c"
+                    },
                     "type": "If"
                   }
                 }
@@ -204,14 +206,206 @@
                   "@outputs('Get_a_record')?['body/hs_agendaitemduration']"
                 ]
               },
+              "metadata": {
+                "operationMetadataId": "32ea006b-e2b2-431b-92c8-8b551ba36fee"
+              },
               "type": "If"
+            },
+            "Get_AccessToken": {
+              "runAfter": {
+                "Check_URL_Client_ID_and_Client_Secret_fields_are_not_empty_": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3dfae0e7-af7b-4f8a-976f-ed91f81e2ffb"
+              },
+              "type": "Http",
+              "inputs": {
+                "method": "POST",
+                "uri": "https://login.microsoftonline.com/95b907c2-752b-4850-88ad-86939ce522f0/oauth2/token",
+                "headers": {
+                  "Content-Type": "application/x-www-form-urlencoded",
+                  "grant_type": "client_credentials",
+                  "resource": "@variables('URL')"
+                },
+                "body": "grant_type=client_credentials&client_id=@{variables('Client ID')}&client_secret=@{variables('Client Secret')}&resource=@{variables('URL')}",
+                "authentication": {
+                  "type": "ActiveDirectoryOAuth",
+                  "tenant": "95b907c2-752b-4850-88ad-86939ce522f0",
+                  "audience": "@variables('Client ID')",
+                  "clientId": "@variables('Client ID')",
+                  "secret": "@variables('Client Secret')"
+                }
+              }
+            },
+            "Get_Base_URL_Client_ID_and_Client_Secrets": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "6553e518-93d8-4e6e-a6f4-6946589a2dca"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_parameters",
+                  "fetchXml": "<fetch>\n  <entity name=\"hs_parameter\">\n    <attribute name=\"hs_name\" />\n    <attribute name=\"hs_value\" />\n    <filter type=\"or\">\n      <condition attribute=\"hs_name\" operator=\"eq\" value=\"SCAN_BASE_URL\" />\n      <condition attribute=\"hs_name\" operator=\"eq\" value=\"SCAN_ClientID\" />\n      <condition attribute=\"hs_name\" operator=\"eq\" value=\"SCAN_ClientSecret\" />\n    </filter>\n  </entity>\n</fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Check_URL_Client_ID_and_Client_Secret_fields_are_not_empty_": {
+              "actions": {
+                "Terminate_2": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "6951322a-02f2-4a97-8905-c44de19cad55"
+                  },
+                  "type": "Terminate",
+                  "inputs": {
+                    "runStatus": "Cancelled"
+                  }
+                }
+              },
+              "runAfter": {
+                "Set_Client_Secret": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "or": [
+                  {
+                    "equals": [
+                      "@length(variables('Client ID'))",
+                      0
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@length(variables('Client Secret'))",
+                      0
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@length(variables('URL'))",
+                      0
+                    ]
+                  }
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "42137913-bc75-4fd8-a884-08d81c9a8aec"
+              },
+              "type": "If"
+            },
+            "Filter_-_ClientID": {
+              "runAfter": {
+                "Get_Base_URL_Client_ID_and_Client_Secrets": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "fdc03add-6851-43db-b7f5-f90fba90b57d"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Get_Base_URL_Client_ID_and_Client_Secrets')?['body/value']",
+                "where": "@equals(item()?['hs_name'], 'SCAN_ClientID')"
+              }
+            },
+            "Set_URL": {
+              "runAfter": {
+                "Filter_-_Base_URL": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6085296e-5064-4608-8e67-4db0209d289e"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "URL",
+                "value": "@{if(equals(empty(body('Filter_-_Base_URL')), false), body('Filter_-_Base_URL')?[0]['hs_value'], '')}"
+              }
+            },
+            "Set_Client_Secret": {
+              "runAfter": {
+                "Filter_-_Client_Secret": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6a430790-b021-4d81-8bb5-cae5442ca514"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Client Secret",
+                "value": "@{if(equals(empty(body('Filter_-_Client_Secret')), false), body('Filter_-_Client_Secret')?[0]['hs_value'], '')}"
+              }
+            },
+            "Filter_-_Base_URL": {
+              "runAfter": {
+                "Set_Client_ID": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "59f0f71d-7ee5-498b-87f5-1157aec4587c"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Get_Base_URL_Client_ID_and_Client_Secrets')?['body/value']",
+                "where": "@equals(item()?['hs_name'], 'SCAN_BASE_URL')"
+              }
+            },
+            "Set_Client_ID": {
+              "runAfter": {
+                "Filter_-_ClientID": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3d876958-a323-4e81-bdbc-32ed169c0656"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Client ID",
+                "value": " @{if(equals(empty(body('Filter_-_ClientID')), false), body('Filter_-_ClientID')?[0]['hs_value'], '')}"
+              }
+            },
+            "Filter_-_Client_Secret": {
+              "runAfter": {
+                "Set_URL": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "42a138a0-85fa-4cea-9de0-1958dff2d127"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Get_Base_URL_Client_ID_and_Client_Secrets')?['body/value']",
+                "where": "@equals(item()?['hs_name'], 'SCAN_ClientSecret')"
+              }
             }
           },
-          "runAfter": {},
+          "runAfter": {
+            "Client_Secret": [
+              "Succeeded"
+            ]
+          },
           "else": {
             "actions": {
               "Terminate": {
                 "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "653f07ea-88e3-43c7-9b6d-e155560f0ce9"
+                },
                 "type": "Terminate",
                 "inputs": {
                   "runStatus": "Cancelled"
@@ -235,11 +429,68 @@
               }
             ]
           },
+          "metadata": {
+            "operationMetadataId": "8227fc7f-85b3-41c8-a5f5-3e2c884be44a"
+          },
           "type": "If"
+        },
+        "URL": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a2ca86e7-fe83-4c43-929c-1bf1bf2dfeca"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "URL",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Client_ID": {
+          "runAfter": {
+            "URL": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a172567f-e593-4f58-847c-a41cac3afdb9"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Client ID",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Client_Secret": {
+          "runAfter": {
+            "Client_ID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "47c7374a-5457-4553-9e4a-41b8a3ca0189"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Client Secret",
+                "type": "string"
+              }
+            ]
+          }
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

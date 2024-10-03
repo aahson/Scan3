@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{516b9e1c-a678-ea11-a811-000d3ad1972a}</formid>
+    <IntroducedVersion>0.0.1.18</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form maxWidth="1920" solutionaction="Modified">
+      <tabs>
+        <tab id="F931FFE2-B873-473F-8F95-9502F0AA3F5E" name="tab_1" showlabel="false" labelid="{0118d3db-fc55-44e3-b3e7-0cef1767780d}" ordinalvalue="0">
+          <columns>
+            <column width="34%" id="0">
+              <sections>
+                <section id="0C655D4E-C6E3-424E-9AF5-71E72D30D12E" name="tab_1_column_1_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{3c3f9ef4-6b33-4fae-83da-a9c474d800c6}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{2ac7a49a-cdb3-4a5e-a6cf-fe012bb6e976}" showlabel="true" locklevel="0" labelid="{486250c6-251c-4378-8214-3869dffc7ea4}" ordinalvalue="10001">
+                        <control id="hs_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_person" disabled="false" uniqueid="{5977aadb-7daa-4c3a-153a-6c84be9a45a2}">
+                          <parameters>
+                            <DisableViewPicker solutionaction="Modified">true</DisableViewPicker>
+                            <DefaultViewId solutionaction="Modified">{8496F341-806F-ED11-81AC-000D3A6AD3E8}</DefaultViewId>
+                            <AvailableViewIds solutionaction="Modified">{23F4C0BC-C271-EA11-A811-000D3AD1972A},{8496F341-806F-ED11-81AC-000D3A6AD3E8}</AvailableViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%" id="1">
+              <sections>
+                <section id="02DECBA0-3AE2-484D-A19F-C5353AF4F4F2" name="tab_1_column_2_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" visible="false" labelid="{25fc00ad-380a-45ca-9848-b29619196fff}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="266FE48D-4D04-4E9A-8C5A-7DEF9A2F059B" labelid="{e98b029b-a5cb-408e-baba-e43b2212673a}" showlabel="false" ordinalvalue="10000" solutionaction="Removed" />
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%" id="2">
+              <sections>
+                <section id="46FD66EA-B686-41D9-AAE0-C565BD78EC1F" name="tab_1_column_3_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" visible="false" labelid="{9e15354d-0ff3-494c-8055-4bdaea45f0a9}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="07C04A4E-A482-45CC-BAB7-7FCA3CD02938" labelid="{9a4b65cd-2100-466c-b44a-d139fc090d13}" showlabel="false" ordinalvalue="10000" solutionaction="Removed" />
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <formLibraries solutionaction="Added">
+        <Library name="hs_TeamMemberships" libraryUniqueId="{64d9e893-8b2a-7e16-259d-8817c8074776}" />
+        <Library name="hs_scan.js" libraryUniqueId="{4cb5cef2-7126-4330-ab4e-27e937da993d}" />
+      </formLibraries>
+      <events solutionaction="Added">
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="hideRoles" libraryName="hs_TeamMemberships" handlerUniqueId="{61d259ad-47d2-bb3a-e118-77e4922b3981}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+            <Handler functionName="Unify.SCAN.TeamMembership.QuickCreate.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{83d1bdf5-f744-42be-8feb-bd4c35e62087}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="1" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description=" Quick Create form" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

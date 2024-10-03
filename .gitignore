@@ -1,3 +1,6 @@
+# The following files are files that get produced from source code, and as such, we don't want to use the versions that get extracted from the dev environment.
+# Make sure you updated that the mapping.xml file is updated with any plugins or webresources that come from source.
+
 **/packages
 temp
 nuget.exe
@@ -11,3 +14,5 @@ node_modules
 # do not commit transcompiled JS and MAP files in Code repository, the transcompiled JS should be in the Solution\WebResources folder
 Code/**/Webresources/**/*.js
 Code/**/Webresources/**/*.map
+/.vs/slnx.sqlite
+/.vs/VSWorkspaceState.json

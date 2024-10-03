@@ -88,7 +88,7 @@
             }
           },
           "runAfter": {
-            "Declare_Email_To_variable": [
+            "Initialize_variable": [
               "Succeeded"
             ]
           },
@@ -263,20 +263,139 @@
               "type": "Compose",
               "inputs": "@union(variables('Email To'), variables('Email To'))"
             },
-            "Set_Email_To": {
+            "Get_Shared_Email_Address_List": {
               "runAfter": {
                 "Remove_duplicates_from_email_list": [
                   "Succeeded"
                 ]
               },
               "metadata": {
-                "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
+                "operationMetadataId": "a0b25631-7de1-4ee1-8a39-d24c18c5a774"
               },
-              "type": "SetVariable",
+              "type": "Workflow",
               "inputs": {
-                "name": "Email To",
-                "value": "@outputs('Remove_duplicates_from_email_list')"
+                "host": {
+                  "workflowReferenceName": "b3314e11-5401-ee11-8f6d-000d3ae1e00a"
+                },
+                "body": {
+                  "text": "@string(outputs('Remove_duplicates_from_email_list'))"
+                }
               }
+            },
+            "Check_Shared_Email_Address_list_is_empty": {
+              "actions": {
+                "Shared_Mailbox_List": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "e17d1e5a-8814-425e-b041-d048014cc2f4"
+                  },
+                  "type": "Compose",
+                  "inputs": "@split(replace(replace(replace(outputs('Get_Shared_Email_Address_List')?['Body']?['attendances'],'\"',''),'[',''),']',''),',')"
+                },
+                "Set_Shared_Email_To": {
+                  "runAfter": {
+                    "Shared_Mailbox_List": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "e10b3bd6-3cac-467d-9603-8d068313ff69"
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "Email To",
+                    "value": "@outputs('Shared_Mailbox_List')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Shared_Email_Address_List": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Set_Email_To": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "8b7aa60a-bd28-4c69-b3d8-01114a0d98b5"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "Email To",
+                      "value": "@outputs('Remove_duplicates_from_email_list')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@empty(outputs('Get_Shared_Email_Address_List')?['Body'])",
+                    true
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "7cb384d3-41c6-4ffd-be80-ab05aa823e2c"
+              },
+              "type": "If"
+            },
+            "Get_Case_Title": {
+              "runAfter": {
+                "Check_Shared_Email_Address_list_is_empty": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "30abbd6e-e8b4-4a0f-bf66-ea6adbae9b5a"
+              },
+              "type": "Compose",
+              "inputs": "@replace(triggerOutputs()?['body/title'], '\"', '\\\"')"
+            },
+            "Append_Case_Title_to_Mail_Merge": {
+              "runAfter": {
+                "Get_Case_Title": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ed357cc3-7672-4265-babe-e7eb3f63ada7"
+              },
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "Mail Merge",
+                "value": {
+                  "token": "#CaseRecordUrl#",
+                  "type": "RecordUrlCRM",
+                  "id": "incidents(@{triggerOutputs()?['body/incidentid']})",
+                  "valStr": "@{outputs('Get_Case_Title')}"
+                }
+              }
+            },
+            "Mail_Merge_for_CRM": {
+              "runAfter": {
+                "Append_Case_Title_to_Mail_Merge": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "084e3dd4-969b-4227-8375-3907791f845c"
+              },
+              "type": "Compose",
+              "inputs": "@concat('{ \"tokens\": [', string(join(variables('Mail Merge'), ', ')), '] }')"
+            },
+            "Mail_Merge_for_Portal": {
+              "runAfter": {
+                "Mail_Merge_for_CRM": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "621b5eb6-15a3-4769-bd7e-d006e4e7ae1f"
+              },
+              "type": "Compose",
+              "inputs": "@replace(outputs('Mail_Merge_for_CRM'), '\"RecordUrlCRM\"', '\"RecordUrlPortal\"')"
             }
           },
           "runAfter": {
@@ -322,7 +441,7 @@
             },
             "Send_email": {
               "runAfter": {
-                "ToRecipient": [
+                "MailMerge": [
                   "Succeeded"
                 ]
               },
@@ -342,10 +461,23 @@
                   "item/Sender": "@variables('Email Sender')",
                   "item/ToRecipient": "@outputs('ToRecipient')",
                   "item/Regarding": "@variables('Email Regarding')",
+                  "item/MailMerge": "@outputs('MailMerge')",
                   "item/UseSharedMailbox": true
                 },
                 "authentication": "@parameters('$authentication')"
               }
+            },
+            "MailMerge": {
+              "runAfter": {
+                "ToRecipient": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "78a47bb5-127e-4762-937d-feceb12cc327"
+              },
+              "type": "Compose",
+              "inputs": "@if(startsWith(outputs('ToRecipient'), 'systemusers('), outputs('Mail_Merge_for_CRM'), outputs('Mail_Merge_for_Portal'))"
             }
           },
           "runAfter": {
@@ -357,10 +489,31 @@
             "operationMetadataId": "9bf14a84-18c7-4f5c-be43-13db99b9ce07"
           },
           "type": "Foreach"
+        },
+        "Initialize_variable": {
+          "runAfter": {
+            "Declare_Email_To_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "29f8aac4-8fa3-4214-a4ed-c9ca43ab3a15"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Mail Merge",
+                "type": "array",
+                "value": []
+              }
+            ]
+          }
         }
       },
       "outputs": {}
-    }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

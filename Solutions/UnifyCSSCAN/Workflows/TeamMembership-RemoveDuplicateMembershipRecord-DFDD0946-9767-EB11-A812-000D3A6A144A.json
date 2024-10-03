@@ -1,0 +1,175 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "impersonation": {},
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_created,_updated_or_deleted": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "hs_portalteammembership",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_person,hs_agency,hs_user,hs_role,hs_team,hs_teammeetingschedule",
+              "subscriptionRequest/name": "dfdd0946-9767-eb11-a812-000d3a6a144a"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "List_rows": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "hs_portalteammemberships",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_portalteammembership\">\n    <filter type=\"and\">\n      <condition attribute=\"hs_agency\" operator=\"eq\" value=\"@{triggerOutputs()?['body/_hs_agency_value']}\" />\n      <condition attribute=\"hs_user\" operator=\"eq\" value=\"@{triggerOutputs()?['body/_hs_user_value']}\" />\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n      <condition attribute=\"hs_portalteammembershipid\" operator=\"ne\" value=\"@{triggerOutputs()?['body/hs_portalteammembershipid']}\" />\n      <condition attribute=\"hs_role\" operator=\"eq\" value=\"@{triggerOutputs()?['body/hs_role']}\" />\n      <condition attribute=\"hs_teammeetingschedule\" operator=\"eq\" value=\"@{triggerOutputs()?['body/_hs_teammeetingschedule_value']}\"/>\n    </filter>\n  </entity>\n</fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Set_variable": {
+              "runAfter": {
+                "List_rows": [
+                  "Succeeded"
+                ]
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "Record Count",
+                "value": "@length(body('List_rows')?['value'])"
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "List_rows_2": {
+                "runAfter": {},
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "ListRecords"
+                  },
+                  "parameters": {
+                    "entityName": "hs_portalteammemberships",
+                    "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_portalteammembership\">\n    <filter type=\"and\">\n      <condition attribute=\"hs_agency\" operator=\"eq\" value=\"@{triggerOutputs()?['body/_hs_agency_value']}\" />\n      <condition attribute=\"hs_person\" operator=\"eq\" value=\"@{triggerOutputs()?['body/_hs_person_value']}\" />\n      <condition attribute=\"statecode\" operator=\"eq\" value=\"0\" />\n      <condition attribute=\"hs_portalteammembershipid\" operator=\"ne\" value=\"@{triggerOutputs()?['body/hs_portalteammembershipid']}\" />\n      <condition attribute=\"hs_role\" operator=\"eq\" value=\"@{triggerOutputs()?['body/hs_role']}\" />\n      <condition attribute=\"hs_teammeetingschedule\" operator=\"eq\" value=\"@{triggerOutputs()?['body/_hs_teammeetingschedule_value']}\"/>\n    </filter>\n  </entity>\n</fetch>"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Set_variable_2": {
+                "runAfter": {
+                  "List_rows_2": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "SetVariable",
+                "inputs": {
+                  "name": "Record Count",
+                  "value": "@length(body('List_rows_2')?['value'])"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/_hs_person_value']",
+              "@null"
+            ]
+          },
+          "type": "If"
+        },
+        "Initialize_variable": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Record Count",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "Condition_2": {
+          "actions": {
+            "Delete_a_row": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "DeleteRecord"
+                },
+                "parameters": {
+                  "entityName": "hs_portalteammemberships",
+                  "recordId": "@triggerOutputs()?['body/hs_portalteammembershipid']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Condition": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@variables('Record Count')",
+              0
+            ]
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

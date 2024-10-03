@@ -50,6 +50,20 @@
       <statecode>0</statecode>
       <statuscode>1</statuscode>
     </connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedcommondataservice_30ce9">
+      <connectionreferencedisplayname>Microsoft Dataverse (legacy) UnifySCAN-30ce9</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataservice</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedcommondataservice_32b5a">
+      <connectionreferencedisplayname>Microsoft Dataverse (legacy) UnifySCAN-32b5a</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataservice</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
     <connectionreference connectionreferencelogicalname="hs_sharedcommondataservice_5a5a0">
       <connectionreferencedisplayname>Common Data Service (legacy) SCAN</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataservice</connectorid>
@@ -58,10 +72,38 @@
       <statecode>0</statecode>
       <statuscode>1</statuscode>
     </connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedcommondataservice_6601a">
+      <connectionreferencedisplayname>Microsoft Dataverse (legacy) UnifySCAN-6601a</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataservice</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedcommondataservice_9eba6">
+      <connectionreferencedisplayname>Microsoft Dataverse (legacy) UnifySCAN-9eba6</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataservice</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedcommondataservice_b69f6">
+      <connectionreferencedisplayname>Microsoft Dataverse (legacy) UnifySCAN-b69f6</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataservice</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
     <connectionreference connectionreferencelogicalname="hs_sharedcommondataserviceforapps_53ef3">
       <connectionreferencedisplayname>Common Data Service (current environment) SCAN</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
       <description>Common Data Service (current environment) SCAN</description>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedcommondataserviceforapps_88058">
+      <connectionreferencedisplayname>Microsoft Dataverse UnifySCAN-88058</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
       <iscustomizable>1</iscustomizable>
       <statecode>0</statecode>
       <statuscode>1</statuscode>
@@ -76,6 +118,13 @@
     <connectionreference connectionreferencelogicalname="hs_sharedoffice365_0d3ab">
       <connectionreferencedisplayname>Office 365 Outlook UnifySCAN-0d3ab</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="hs_sharedsharepointonline_166b5">
+      <connectionreferencedisplayname>SharePoint UnifySCAN-166b5</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_sharepointonline</connectorid>
       <iscustomizable>1</iscustomizable>
       <statecode>0</statecode>
       <statuscode>1</statuscode>

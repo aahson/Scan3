@@ -1,0 +1,132 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_AgendaItem_is_updated_-_duration,_starttime": {
+          "metadata": {
+            "operationMetadataId": "a558dc86-dfee-4e86-bd83-09d2e5bd4e79"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "hs_agendaitem",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_duration,hs_starttime"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Update_a_record_-_AgendaItem_EndDateTime": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "881afe29-dfd0-464d-87ef-47ee2b8009b4"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "hs_agendaitems",
+              "recordId": "@triggerOutputs()?['body/hs_agendaitemid']",
+              "item/hs_enddatetime": "@addMinutes(triggerOutputs()?['body/hs_starttime'],triggerOutputs()?['body/hs_duration'])"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition_-_Linked_Appointment_is_not_null": {
+          "actions": {
+            "Update_a_record__-_Appointment_(PlannedStart,_PlannedEnd)": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "5327419a-5627-4a29-a3cc-e42798702136"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "appointments",
+                  "recordId": "@triggerOutputs()?['body/_hs_meeting_value']",
+                  "item/scheduledend": "@addMinutes(triggerOutputs()?['body/hs_starttime'],triggerOutputs()?['body/hs_duration'])",
+                  "item/scheduledstart": "@triggerOutputs()?['body/hs_starttime']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Update_a_record_-_AgendaItem_EndDateTime": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "03b98239-8ddb-4c87-91ce-972a7c1c09c5"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Succeeded"
+                }
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_meeting_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "3172da74-5b5c-4b0c-819a-81fa19f0caeb"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

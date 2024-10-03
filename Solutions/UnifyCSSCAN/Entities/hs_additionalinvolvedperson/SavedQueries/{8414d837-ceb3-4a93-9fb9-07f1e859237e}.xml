@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{8414d837-ceb3-4a93-9fb9-07f1e859237e}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_additionalinvolvedpersonid">
+          <cell name="hs_name" width="300" />
+          <cell name="hs_involvementrole" width="100" />
+          <cell name="hs_dob" width="100" />
+          <cell name="hs_sexref" width="100" />
+          <cell name="hs_address" width="100" disableSorting="1" />
+          <cell name="hs_aboriginalandortorresstraitislanderidenti" width="100" />
+          <cell name="hs_ethnicity2" width="100" />
+          <cell name="hs_primarylanguage2" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hs_additionalinvolvedperson">
+          <attribute name="hs_name" />
+          <order attribute="hs_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="hs_involvementrole" />
+          <attribute name="hs_dob" />
+          <attribute name="hs_address" />
+          <attribute name="hs_aboriginalandortorresstraitislanderidenti" />
+          <attribute name="hs_sexref" />
+          <attribute name="hs_primarylanguage2" />
+          <attribute name="hs_ethnicity2" />
+          <attribute name="hs_additionalinvolvedpersonid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.0.1</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Additional Involved Persons" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

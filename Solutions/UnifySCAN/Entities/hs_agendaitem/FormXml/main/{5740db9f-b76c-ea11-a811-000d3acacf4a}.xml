@@ -140,7 +140,7 @@
             </column>
           </columns>
         </tab>
-        <tab name="meeting_minutes" id="8d843ca6-32aa-430e-8a87-1264ad3f518a" IsUserDefined="0" locklevel="0" showlabel="true" labelid="{9dd334fb-28e9-4460-b395-d6608d59c3fa}" ordinalvalue="1">
+        <tab name="meeting_minutes" id="8d843ca6-32aa-430e-8a87-1264ad3f518a" IsUserDefined="0" locklevel="0" showlabel="true" labelid="{9dd334fb-28e9-4460-b395-d6608d59c3fa}" expanded="true" ordinalvalue="1" solutionaction="Modified">
           <columns>
             <column width="100%" id="0">
               <sections>
@@ -148,15 +148,24 @@
                   <rows>
                     <row>
                       <cell showlabel="true" locklevel="0" id="{23686162-e87e-4e78-b7c3-ead1a150e18b}" rowspan="6" colspan="1" auto="false" ordinalvalue="10003">
-                        <control id="KeyIssuesGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{C9ED2126-9374-E855-DC62-70BB3E54B3CA}" solutionaction="Modified" />
+                        <control id="KeyIssuesGrid" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" indicationOfSubgrid="true" uniqueid="{C9ED2126-9374-E855-DC62-70BB3E54B3CA}" solutionaction="Modified">
+                          <parameters>
+                            <RecordsPerPage solutionaction="Modified">100</RecordsPerPage>
+                          </parameters>
+                        </control>
                       </cell>
                     </row>
                   </rows>
                 </section>
-                <section name="DiscussionSection" id="aa8dbbc1-b9f7-48e1-809b-82e0987e2158" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{558c7c3d-a951-4ef2-a115-fb006d0931f7}" height="auto" ordinalvalue="3" solutionaction="Modified">
+                <section name="DiscussionSection" id="aa8dbbc1-b9f7-48e1-809b-82e0987e2158" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{558c7c3d-a951-4ef2-a115-fb006d0931f7}" height="auto" ordinalvalue="6" solutionaction="Modified">
+                  <labels>
+                    <label description="Current risks and concerns to a child’s safety" languagecode="1033" solutionaction="Modified" />
+                  </labels>
                   <rows>
                     <row>
-                      <cell id="{4151412a-e8fd-484e-a496-f3e1b509524d}" showlabel="false" locklevel="0" labelid="{81b86263-9314-40ae-8efa-986aaf2816a8}" rowspan="10" auto="true" ordinalvalue="10001" solutionaction="Modified" />
+                      <cell id="{4151412a-e8fd-484e-a496-f3e1b509524d}" showlabel="false" locklevel="0" labelid="{81b86263-9314-40ae-8efa-986aaf2816a8}" rowspan="10" auto="true" ordinalvalue="10001" solutionaction="Modified">
+                        <control id="hs_decision" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_decision" disabled="false" uniqueid="{e5d9e578-02b2-a764-27b1-d0a5be597b07}" solutionaction="Modified" />
+                      </cell>
                     </row>
                     <row>
                       <cell id="{ce9d99c3-a6b3-43be-ee1c-886a694092b7}" showlabel="false" colspan="1" auto="false" rowspan="1" ordinalvalue="10000" solutionaction="Added">
@@ -183,9 +192,9 @@
                     </row>
                   </rows>
                 </section>
-                <section name="ConditionsSection" id="400f4a4d-0b7b-4a77-9637-a86f7e5035e0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{05935ceb-0a20-4204-b9cb-7a19523154e1}" ordinalvalue="4" solutionaction="Modified" />
+                <section name="ConditionsSection" id="400f4a4d-0b7b-4a77-9637-a86f7e5035e0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{05935ceb-0a20-4204-b9cb-7a19523154e1}" ordinalvalue="9" solutionaction="Modified" />
                 <section name="tab_2_section_9" id="0bb4f3f2-1229-47c8-aaf4-4d63bbf7787c" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{08d72896-998b-4688-a8a2-39877f004afb}" ordinalvalue="4" solutionaction="Removed" />
-                <section name="RecommendationSection" id="93526109-43dd-4a6f-9c6a-819cf38aeea0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ebcdb687-a61b-44e8-96ad-3eac8af52b44}" ordinalvalue="5">
+                <section name="RecommendationSection" id="93526109-43dd-4a6f-9c6a-819cf38aeea0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{ebcdb687-a61b-44e8-96ad-3eac8af52b44}" ordinalvalue="10" solutionaction="Modified">
                   <rows>
                     <row>
                       <cell showlabel="true" locklevel="0" id="{22e91b07-872e-429f-af68-aefdfa943f1b}" rowspan="7" colspan="1" auto="false" ordinalvalue="10000" solutionaction="Removed" />
@@ -221,8 +230,8 @@
                     </row>
                   </rows>
                 </section>
-                <section name="DepartureSection" id="1ee7d2a0-5238-4d9f-840e-56c05196b267" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{b546dd37-d5a8-45db-8451-4d208b7ffc8e}" ordinalvalue="5" solutionaction="Modified" />
-                <section name="ContactParentSection" id="c003d52e-8c05-421b-bf10-575ef46889dd" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="250" labelid="{9f5f0124-756c-4bb9-a6e8-c4bc29d03870}" ordinalvalue="6" solutionaction="Modified">
+                <section name="DepartureSection" id="1ee7d2a0-5238-4d9f-840e-56c05196b267" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{b546dd37-d5a8-45db-8451-4d208b7ffc8e}" ordinalvalue="11" solutionaction="Modified" />
+                <section name="ContactParentSection" id="c003d52e-8c05-421b-bf10-575ef46889dd" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="250" labelid="{9f5f0124-756c-4bb9-a6e8-c4bc29d03870}" ordinalvalue="12" solutionaction="Modified">
                   <rows>
                     <row>
                       <cell id="{f4ecc865-03d5-4ca8-b822-3247e29267c2}" showlabel="true" locklevel="0" labelid="{54c80700-0fdc-41dc-b5cd-490ba0398e64}" ordinalvalue="10000" solutionaction="Removed" />
@@ -275,7 +284,8 @@
                     </row>
                   </rows>
                 </section>
-                <section name="AgencyResponseSection" id="f6230021-5743-4a83-afd7-4834d407232d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{31ce3576-b4c5-454c-9ed3-942902077488}" ordinalvalue="12" solutionaction="Modified" />
+                <section name="meeting_minutes_section_13" id="40ce0b41-f784-4eaa-a856-8b5bfb1ac5f6" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="14" solutionaction="Modified" />
+                <section name="AgencyResponseSection" id="f6230021-5743-4a83-afd7-4834d407232d" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{31ce3576-b4c5-454c-9ed3-942902077488}" ordinalvalue="16" solutionaction="Modified" />
                 <section name="ActionItems" showlabel="false" showbar="false" locklevel="0" id="{6e4cc27a-b99e-84bc-30ae-db762c980a16}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="2" solutionaction="Added">
                   <labels>
                     <label description="Action Items" languagecode="1033" />
@@ -315,7 +325,150 @@
                     <row />
                   </rows>
                 </section>
-                <section name="planningdiscussion" id="3fae2852-a82a-4763-b627-d9d814471db7" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" visible="false" ordinalvalue="4" solutionaction="Added">
+                <section name="CulturalResponsivenessSection" showlabel="true" showbar="false" locklevel="0" id="{95553ee5-2130-6068-511a-07e013eee096}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="3" solutionaction="Added">
+                  <labels>
+                    <label description="Cultural Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell rowspan="2" id="{2c5ab3b7-8c95-411e-865e-bffe0aedb4a1}" showlabel="false" colspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="hs_CulturalResponsivenessdescription" languagecode="1033" />
+                        </labels>
+                        <control id="WebResource_CulturalResponsivenessdescription" classid="{9FDF5F91-88B1-47F4-AD53-C11EFC01A01D}">
+                          <parameters>
+                            <Url>hs_CulturalResponsivenessdescription</Url>
+                            <PassParameters>false</PassParameters>
+                            <Security>false</Security>
+                            <Scrolling>no</Scrolling>
+                            <Border>false</Border>
+                            <ShowOnMobileClient>false</ShowOnMobileClient>
+                            <WebResourceId>{a54c86c9-28a8-ed11-aad0-6045bd3fb1d9}</WebResourceId>
+                          </parameters>
+                        </control>
+                        <events>
+                          <event name="onload" application="false" active="false" />
+                        </events>
+                      </cell>
+                    </row>
+                    <row />
+                    <row>
+                      <cell id="{518813cc-ca3b-48d3-a85b-d225883c6bfa}" locklevel="0" colspan="1" rowspan="10" showlabel="false" auto="true" ordinalvalue="10001">
+                        <labels>
+                          <label description="Cultural Responsiveness" languagecode="1033" />
+                        </labels>
+                        <control id="hs_culturalresponsiveness" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_culturalresponsiveness" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="SafetyProtectiveFactorsSection" showlabel="true" showbar="false" locklevel="0" id="{61d0a183-c29c-e413-b5d0-9b454d33a6ae}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="4" solutionaction="Added">
+                  <labels>
+                    <label description="Factors that provide safety and protection for the child " languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell rowspan="1" id="{758645da-7ac1-4287-afa5-bda9d29e0c27}" showlabel="false" colspan="1" ordinalvalue="10000">
+                        <labels>
+                          <label description="hs_SafetyProtectiveFactorsdescription" languagecode="1033" />
+                        </labels>
+                        <control id="WebResource_SafetyProtectiveFactorsdescription" classid="{9FDF5F91-88B1-47F4-AD53-C11EFC01A01D}">
+                          <parameters>
+                            <Url>hs_SafetyProtectiveFactorsdescription</Url>
+                            <PassParameters>false</PassParameters>
+                            <Security>false</Security>
+                            <Scrolling>no</Scrolling>
+                            <Border>false</Border>
+                            <ShowOnMobileClient>false</ShowOnMobileClient>
+                            <WebResourceId>{fb70509d-28a8-ed11-aad0-6045bd3fb1d9}</WebResourceId>
+                          </parameters>
+                        </control>
+                        <events>
+                          <event name="onload" application="false" active="false" />
+                        </events>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ea28014e-c1dc-4563-b0e3-0937b40ae9fe}" locklevel="0" colspan="1" rowspan="10" showlabel="false" auto="true" ordinalvalue="10001">
+                        <labels>
+                          <label description="Safety Protective Factors" languagecode="1033" />
+                        </labels>
+                        <control id="hs_safetyprotectivefactors" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_safetyprotectivefactors" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="HistoricSection" showlabel="true" showbar="false" locklevel="0" id="{8120eee4-dd31-760b-15e9-cde80b480dd4}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="5" solutionaction="Added">
+                  <labels>
+                    <label description="Historic information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{29a77344-22e5-a4c8-749d-83389ccbee9d}" showlabel="false" colspan="1" auto="false" rowspan="2" ordinalvalue="10000">
+                        <labels>
+                          <label description="HistoricComplicatingFactorsdescription" languagecode="1033" />
+                        </labels>
+                        <control id="WebResource_HistoricComplicatingFactorsdescription" classid="{9FDF5F91-88B1-47f4-AD53-C11EFC01A01D}">
+                          <parameters>
+                            <Url>hs_HistoricComplicatingFactorsdescription</Url>
+                            <PassParameters>false</PassParameters>
+                            <Security>false</Security>
+                            <Scrolling>no</Scrolling>
+                            <Border>false</Border>
+                            <ShowOnMobileClient>false</ShowOnMobileClient>
+                            <WebResourceId>{E2FDFD98-1BA8-ED11-AAD0-6045BD3FB1D9}</WebResourceId>
+                          </parameters>
+                        </control>
+                        <events>
+                          <event name="onload" application="false">
+                            <dependencies />
+                          </event>
+                        </events>
+                      </cell>
+                    </row>
+                    <row />
+                    <row>
+                      <cell id="{975d3ceb-de54-40bf-a087-7587f6504c68}" locklevel="0" colspan="1" rowspan="10" showlabel="false" auto="true" ordinalvalue="10001">
+                        <labels>
+                          <label description="Historic Complicating Factors" languagecode="1033" />
+                        </labels>
+                        <control id="hs_historiccomplicatingfactors" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_historiccomplicatingfactors" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="OtherrelevantInformationSection" id="c7043864-d4d0-4f6a-90d3-a38b3e7430f5" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="7" solutionaction="Added">
+                  <labels>
+                    <label description="Other relevant Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{429844ff-91b9-4101-ba93-98315388248b}" locklevel="0" colspan="1" rowspan="10" showlabel="false" auto="true" ordinalvalue="10000">
+                        <labels>
+                          <label description="Other Relevant Information" languagecode="1033" />
+                        </labels>
+                        <control id="hs_otherrelevantinformation" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="hs_otherrelevantinformation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{c76ed85c-1144-4fd2-a0a7-fe2fd633459e}" ordinalvalue="10001">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="planningdiscussion" id="3fae2852-a82a-4763-b627-d9d814471db7" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" visible="true" ordinalvalue="8" solutionaction="Added">
                   <labels>
                     <label description="Please outline any relevant actions agencies will take arising from the case planning discussion" languagecode="1033" />
                   </labels>
@@ -344,7 +497,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{6befcd5b-04b3-4360-a2d7-3558371273c9}" locklevel="0" colspan="1" rowspan="10" showlabel="false" ordinalvalue="10001">
+                      <cell id="{6befcd5b-04b3-4360-a2d7-3558371273c9}" locklevel="0" colspan="1" rowspan="10" showlabel="false" auto="true" ordinalvalue="10001">
                         <labels>
                           <label description="Case planning Discussion" languagecode="1033" />
                         </labels>
@@ -380,15 +533,15 @@
           <columns>
             <column width="100%" id="0">
               <sections>
-                <section name="tab_information_forms_section_information_forms" id="ec8436e2-6b8a-4b8b-bfe9-0b9260463484" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                <section name="tab_information_forms_section_information_forms" id="ec8436e2-6b8a-4b8b-bfe9-0b9260463484" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
                   <labels>
                     <label description="Information Forms" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell showlabel="false" locklevel="0" id="{65c6743c-e06a-4fc7-a7f9-8c6221bd7437}" rowspan="1" colspan="1" labelid="{0782dbf8-f666-4a1f-a967-f98e6aac5713}" ordinalvalue="10000">
+                      <cell showlabel="true" locklevel="0" id="{65c6743c-e06a-4fc7-a7f9-8c6221bd7437}" rowspan="1" colspan="1" labelid="{0782dbf8-f666-4a1f-a967-f98e6aac5713}" ordinalvalue="10000">
                         <labels>
-                          <label description="New SG control 1583719826851" languagecode="1033" />
+                          <label description="My Agency Information Forms" languagecode="1033" />
                         </labels>
                         <control id="InformationGrid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -397,10 +550,35 @@
                             <ViewIds>{D3601620-9E69-4AEC-826A-9C342B412D0C},{DCD3CA84-705E-EA11-A811-000D3AD1972A}</ViewIds>
                             <EnableViewPicker>false</EnableViewPicker>
                             <RelationshipName>hs_hs_informationrecord_hs_AgendaItem_hs_</RelationshipName>
+                            <RecordsPerPage>8</RecordsPerPage>
                           </parameters>
                         </control>
                       </cell>
                     </row>
+                    <row>
+                      <cell locklevel="0" id="{30943f7e-3039-42f8-95ee-4f9488dc6acb}" rowspan="4" colspan="1" auto="false" ordinalvalue="10001">
+                        <labels>
+                          <label description="Other Agency Information Forms" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Information_Subgrid_1" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <TargetEntityType>hs_informationrecord</TargetEntityType>
+                            <ViewId>{8EF60551-209D-ED11-AAD1-000D3AE079DE}</ViewId>
+                            <ViewIds>{0F825350-A16E-EC11-8943-00224812EFCB},{DCD3CA84-705E-EA11-A811-000D3AD1972A},{8EF60551-209D-ED11-AAD1-000D3AE079DE}</ViewIds>
+                            <RelationshipName>hs_hs_informationrecord_hs_AgendaItem_hs_</RelationshipName>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
                   </rows>
                 </section>
               </sections>
@@ -730,7 +908,15 @@
       <events>
         <event name="onload" application="false" active="false">
           <Handlers>
+            <Handler functionName="SectionVisibility" libraryName="hs_BusinessMeetingFields" handlerUniqueId="{1daaede4-1d32-cd7e-0eb6-93701a3b1e6a}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Removed" />
+            <Handler functionName="SectionVisibility" libraryName="hs_BusinessMeetingFields" handlerUniqueId="{12c4f8ee-c7aa-43b8-ae8d-8e674312d735}" enabled="false" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Added" />
             <Handler functionName="Unify.SCAN.AgendaItem.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{c8c02d71-4155-5cec-bc4c-c090b253c940}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="2" solutionaction="Added" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="hs_agendatype">
+          <Handlers>
+            <Handler functionName="SectionVisibility" libraryName="hs_BusinessMeetingFields" handlerUniqueId="{8ca88c59-6803-92e7-839d-eea674c9d6d2}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Removed" />
+            <Handler functionName="SectionVisibility" libraryName="hs_BusinessMeetingFields" handlerUniqueId="{5fc61814-efe4-4c26-aa7f-5fea56b8a5a6}" enabled="false" parameters="" passExecutionContext="true" ordinalvalue="0" solutionaction="Added" />
           </Handlers>
         </event>
         <event name="onrecordselect" application="false" active="false" relationship="" control="InternalAttendeeGrid" solutionaction="Added">
@@ -764,6 +950,11 @@
           </Handlers>
         </event>
       </events>
+      <DisplayConditions Order="4" FallbackForm="true" solutionaction="Modified">
+        <Everyone solutionaction="Removed" />
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" solutionaction="Added" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" solutionaction="Added" />
+      </DisplayConditions>
     </form>
     <LocalizedNames>
       <LocalizedName description="SCAN Agenda Item Form" languagecode="1033" />

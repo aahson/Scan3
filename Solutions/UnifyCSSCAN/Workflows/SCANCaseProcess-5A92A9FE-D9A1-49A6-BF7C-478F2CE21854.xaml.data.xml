@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{5a92a9fe-d9a1-49a6-bf7c-478f2ce21854}" Name="SCAN Case Process" Description="This is the default process flow for working on a case." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/SCANCaseProcess-5A92A9FE-D9A1-49A6-BF7C-478F2CE21854.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>0</processorder>
+  <processroleassignment>&lt;DisplayConditions&gt;&lt;Role Id="{627090ff-40a3-4053-8790-584edc5be201}" /&gt;&lt;Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" /&gt;&lt;/DisplayConditions&gt;</processroleassignment>
+  <RunAs>1</RunAs>
+  <UniqueName>new_bpf_5a92a9fed9a149a6bf7c478f2ce21854</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <PrimaryEntity>Incident</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="SCAN Case Process" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="This is the default process flow for working on a case." />
+  </Descriptions>
+  <labels>
+    <steplabels id="{468a75b9-c851-4f03-bed1-63943e805341}">
+      <label languagecode="1033" description="New Referral" />
+    </steplabels>
+    <steplabels id="{86bf0577-81a0-4d11-aca1-79911e174b25}">
+      <label languagecode="1033" description="Approving User" />
+    </steplabels>
+    <steplabels id="{a8cb20f5-4fd8-47ef-a725-7668bd8041a5}">
+      <label languagecode="1033" description="Submit for Approval" />
+    </steplabels>
+    <steplabels id="{168b6e9d-c361-49d5-8aed-7e3cbb007ce7}">
+      <label languagecode="1033" description="Cancel Referral" />
+    </steplabels>
+    <steplabels id="{3424ffdc-f131-4aac-bb5c-76f3b349b3a9}">
+      <label languagecode="1033" description="Cancelled Referral Rationale" />
+    </steplabels>
+    <steplabels id="{f309cf45-5868-4d60-b149-729fb64becb5}">
+      <label languagecode="1033" description="Approve" />
+    </steplabels>
+    <steplabels id="{fc5da061-639e-455a-8156-a80b5121d240}">
+      <label languagecode="1033" description="Return to Submitter" />
+    </steplabels>
+    <steplabels id="{e3517acb-bdb2-496f-8aed-761c62811f80}">
+      <label languagecode="1033" description="Reason for Return" />
+    </steplabels>
+    <steplabels id="{4bfb1960-aa3d-41a2-96ed-8363e3fa2023}">
+      <label languagecode="1033" description="Approve" />
+    </steplabels>
+    <steplabels id="{6ce01639-4d0f-423f-89a8-4aa48e8c5e9f}">
+      <label languagecode="1033" description="Cancel Referral" />
+    </steplabels>
+    <steplabels id="{5ebf2e10-58cf-4d32-939c-93c4dcf6fc38}">
+      <label languagecode="1033" description="Cancelled Referral Rationale" />
+    </steplabels>
+    <steplabels id="{6b96e299-081c-43d6-bb76-cde7de1e9514}">
+      <label languagecode="1033" description="SCAN Acceptance" />
+    </steplabels>
+    <steplabels id="{f67ce9c6-8783-48d5-a9ce-09c0010deb4f}">
+      <label languagecode="1033" description="Case Acceptance" />
+    </steplabels>
+    <steplabels id="{2e7f12d7-02d6-4d63-8348-5b7efb744e2c}">
+      <label languagecode="1033" description="Reason for return" />
+    </steplabels>
+    <steplabels id="{eaf39122-550a-44fe-b5df-b9431d1352f1}">
+      <label languagecode="1033" description="SCAN Meeting" />
+    </steplabels>
+    <steplabels id="{86b850e5-50b0-4c10-81dd-1f2363d36586}">
+      <label languagecode="1033" description="Status" />
+    </steplabels>
+    <steplabels id="{ff142c9b-2706-48bc-b684-c4f179598395}">
+      <label languagecode="1033" description="Status Detail" />
+    </steplabels>
+    <steplabels id="{8908a6fe-c08c-4333-b1be-48593ac35bef}">
+      <label languagecode="1033" description="SCAN Review" />
+    </steplabels>
+    <steplabels id="{d8345759-3c78-4a9f-a768-9c81aa0e1e6a}">
+      <label languagecode="1033" description="Status" />
+    </steplabels>
+    <steplabels id="{4e1e84da-6aa6-4a50-80a7-344ef1f84795}">
+      <label languagecode="1033" description="Status Detail" />
+    </steplabels>
+    <steplabels id="{59b86f86-7c80-4797-b89e-07ff6780ac92}">
+      <label languagecode="1033" description="Not Accepted" />
+    </steplabels>
+    <steplabels id="{43965772-8cfb-4826-b75c-b84a931cb2ed}">
+      <label languagecode="1033" description="Prioritised Existing Referral" />
+    </steplabels>
+    <steplabels id="{2d48af67-7ffc-4b48-bfe4-92ec4fdae89c}">
+      <label languagecode="1033" description="Close" />
+    </steplabels>
+    <steplabels id="{e7ec2e89-7408-47b4-84aa-83bef3cf1ae8}">
+      <label languagecode="1033" description="Complete Case" />
+    </steplabels>
+    <steplabels id="{fb0f35e3-1a8b-4869-b653-7207766735f5}">
+      <label languagecode="1033" description="Outstanding Recommendation" />
+    </steplabels>
+    <steplabels id="{8a5e2f72-615c-4f68-9bc3-2e306875c9bb}">
+      <label languagecode="1033" description="Close Case" />
+    </steplabels>
+  </labels>
+</Workflow>

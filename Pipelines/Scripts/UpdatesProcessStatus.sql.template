@@ -1,0 +1,234 @@
+/*
+    A post deployment script to disable/enable D365 processes, e.g. workflows, cloudflows and business rules. 
+    
+    For more information about the Process (workflow) table see:
+        https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/reference/workflow?view=dataverse-latest
+    
+    The workflow.type field might be related to the 'Activate As' option:
+        You have an option to activate this workflow as a Process (which can work independently) or Process Template (to reuse).
+*/
+
+declare @SOLUTION_UNIQUE_NAME varchar(500) = 'UnifyPersonManagement' -- e.g. UnifyCareArrangements, UnifySCAN, UnifyRestorativeJustice, UnifyCFR, UnifyPersonManagement, UnifyCore, UnifyCorporateRecords
+--declare @PROCESSES_TO_DISABLE_BY_DEPRECATED_KEYWORD varchar(50) = 'deprecated' -- Case insensitive. Use null for disable this feature.
+
+-- Disable process step by name.
+-- Uses a case insensitive SQL LIKE match. The plugin step also has be in the solution above.
+-- It's preferrable to disable by guid instead of name. Names can change and there can processes with the same name.
+declare @PROCESS_TO_DISABLE_BY_NAME_01 varchar(200) = 'zz DEPRECATED%'
+declare @PROCESS_TO_DISABLE_BY_NAME_02 varchar(200) = null -- e.g. '%relationship%'
+declare @PROCESS_TO_DISABLE_BY_NAME_03 varchar(200) = null
+declare @PROCESS_TO_DISABLE_BY_NAME_04 varchar(200) = null
+declare @PROCESS_TO_DISABLE_BY_NAME_05 varchar(200) = null
+declare @PROCESS_TO_DISABLE_BY_NAME_06 varchar(200) = null
+declare @PROCESS_TO_DISABLE_BY_NAME_07 varchar(200) = null
+declare @PROCESS_TO_DISABLE_BY_NAME_08 varchar(200) = null
+declare @PROCESS_TO_DISABLE_BY_NAME_09 varchar(200) = null
+declare @PROCESS_TO_DISABLE_BY_NAME_10 varchar(200) = null
+
+-- Processes to disable.
+declare @PROCESS_TO_DISABLE_BY_GUID_01 uniqueidentifier = '95058e63-f48f-47e8-b2cf-14821e136969' -- Common Populate Age from Person to Involved person
+declare @PROCESS_TO_DISABLE_BY_GUID_02 uniqueidentifier = 'cc51ef6f-087e-4bbc-af88-a134eeaa4de8' -- Linked Address - Autoname
+declare @PROCESS_TO_DISABLE_BY_GUID_03 uniqueidentifier = 'e533b668-8d68-4462-93c9-f18d3c35a235' -- Linked Address - Connected to Person
+declare @PROCESS_TO_DISABLE_BY_GUID_04 uniqueidentifier = null
+declare @PROCESS_TO_DISABLE_BY_GUID_05 uniqueidentifier = null
+declare @PROCESS_TO_DISABLE_BY_GUID_06 uniqueidentifier = null
+declare @PROCESS_TO_DISABLE_BY_GUID_07 uniqueidentifier = null
+declare @PROCESS_TO_DISABLE_BY_GUID_08 uniqueidentifier = null
+declare @PROCESS_TO_DISABLE_BY_GUID_09 uniqueidentifier = null
+declare @PROCESS_TO_DISABLE_BY_GUID_10 uniqueidentifier = null
+
+-- Processes to enable. Typically used to re-enable a process that was disabled.
+declare @PROCESS_TO_ENABLE_BY_GUID_01 uniqueidentifier = '45bf5c74-59f6-ea11-a815-000d3acacf4a' -- End date mandatory
+declare @PROCESS_TO_ENABLE_BY_GUID_02 uniqueidentifier = 'e8310ef5-f911-eb11-a813-000d3a6a0b70' -- End Reason Mandatory
+declare @PROCESS_TO_ENABLE_BY_GUID_03 uniqueidentifier = '3247c459-4908-eb11-a813-000d3a6a0b70' -- Set Current value as Yes, If To date is blank or future date
+declare @PROCESS_TO_ENABLE_BY_GUID_04 uniqueidentifier = '3923cb1a-4408-eb11-a813-000d3a6a0b70' -- Show Error message if To date is greater then From Date in UI
+declare @PROCESS_TO_ENABLE_BY_GUID_05 uniqueidentifier = null
+declare @PROCESS_TO_ENABLE_BY_GUID_06 uniqueidentifier = null
+declare @PROCESS_TO_ENABLE_BY_GUID_07 uniqueidentifier = null
+declare @PROCESS_TO_ENABLE_BY_GUID_08 uniqueidentifier = null
+declare @PROCESS_TO_ENABLE_BY_GUID_09 uniqueidentifier = null
+declare @PROCESS_TO_ENABLE_BY_GUID_10 uniqueidentifier = null
+
+------------------------------------------------------------------------------------------------
+
+-- List the processes which should be disabled, if not already. 
+select '' [PRE: Process to disable]
+    , WorkflowId = wf.workflowid
+    , Name = wf.name
+    , UniqueName = wf.uniquename
+    , PrimaryEntityName = wf.primaryentityname
+    , PrimaryEntity = wf.primaryentity    
+    , Category = wf.categoryname -- e.g. Workflow, Business Rule, Modern Flow, Action, Business Process Flow
+    , Type = wf.typename -- Definition (1), Activation (2), Template (3). Would normally only enable/disable Definition ones.
+    , Solution = sln.uniquename
+    , CreatedOn = dateadd(hour, 10, wf.createdon)
+    , ModifiedBy = wf.modifiedbyname
+    , ModifiedOn = dateadd(hour, 10, wf.modifiedon)
+    , Status = convert(varchar(200), wf.statecodename) 
+    , StatusReason = convert(varchar(200), wf.statecodename)
+from workflow wf
+inner join solution as sln
+   on sln.solutionid = wf.solutionid
+where wf.workflowid in (
+          @PROCESS_TO_DISABLE_BY_GUID_01
+        , @PROCESS_TO_DISABLE_BY_GUID_02
+        , @PROCESS_TO_DISABLE_BY_GUID_03
+        , @PROCESS_TO_DISABLE_BY_GUID_03
+        , @PROCESS_TO_DISABLE_BY_GUID_04
+        , @PROCESS_TO_DISABLE_BY_GUID_05
+        , @PROCESS_TO_DISABLE_BY_GUID_06
+        , @PROCESS_TO_DISABLE_BY_GUID_07
+        , @PROCESS_TO_DISABLE_BY_GUID_08
+        , @PROCESS_TO_DISABLE_BY_GUID_09
+        , @PROCESS_TO_DISABLE_BY_GUID_10
+     )
+     or (sln.uniquename = @SOLUTION_UNIQUE_NAME 
+      or wf.workflowid in ( -- Process is the target solution.
+            select wkc.workflowid
+            from workflow wkc
+            inner join solutioncomponent as sc
+                on wkc.workflowid = sc.objectid
+            inner join solution as s
+                on sc.solutionid = s.solutionid
+                and s.uniquename = @SOLUTION_UNIQUE_NAME
+            where wkc.type = 1 -- 1 = Definition, 2 = Activation, 3 = Template 
+        )
+       )
+order by wf.name, wf.workflowid
+
+-- List the processes which should be enabled, if not already. 
+select '' [PRE: Process to enable]
+    , WorkflowId = workflowid
+    , Name = name
+    , UniqueName = uniquename
+    , PrimaryEntityName = primaryentityname
+    , PrimaryEntity = primaryentity    
+    , Category = categoryname
+    , Type = typename
+    , CreatedOn = dateadd(hour, 10, createdon)
+    , ModifiedBy = modifiedbyname
+    , ModifiedOn = dateadd(hour, 10, modifiedon)
+    , Status = convert(varchar(200), statecodename) 
+    , StatusReason = convert(varchar(200), statecodename)
+from workflow wf
+where wf.workflowid in (
+          @PROCESS_TO_ENABLE_BY_GUID_01
+        , @PROCESS_TO_ENABLE_BY_GUID_02
+        , @PROCESS_TO_ENABLE_BY_GUID_03
+        , @PROCESS_TO_ENABLE_BY_GUID_04
+        , @PROCESS_TO_ENABLE_BY_GUID_05
+        , @PROCESS_TO_ENABLE_BY_GUID_06
+        , @PROCESS_TO_ENABLE_BY_GUID_07
+        , @PROCESS_TO_ENABLE_BY_GUID_08
+        , @PROCESS_TO_ENABLE_BY_GUID_09
+        , @PROCESS_TO_ENABLE_BY_GUID_10       
+     )
+order by wf.name, wf.statecode
+
+----------------------------------------------------
+/*
+-- Disable processes, if not already.
+update workflow set
+      statecode = 0     -- 0 = Draft, 1 = Activated
+    , statuscode = 1    -- 1 = Draft, 2 = Activated
+where workflowid in (
+          @PROCESS_TO_DISABLE_BY_GUID_01
+        , @PROCESS_TO_DISABLE_BY_GUID_02
+        , @PROCESS_TO_DISABLE_BY_GUID_03
+        , @PROCESS_TO_DISABLE_BY_GUID_03
+        , @PROCESS_TO_DISABLE_BY_GUID_04
+        , @PROCESS_TO_DISABLE_BY_GUID_05
+        , @PROCESS_TO_DISABLE_BY_GUID_06
+        , @PROCESS_TO_DISABLE_BY_GUID_07
+        , @PROCESS_TO_DISABLE_BY_GUID_08
+        , @PROCESS_TO_DISABLE_BY_GUID_09
+        , @PROCESS_TO_DISABLE_BY_GUID_10
+     )
+     and statecode = 1     -- 0 = Draft, 1 = Activated
+;
+select [Processes disabled] = '', Cnt = convert(varchar(30), @@ROWCOUNT)
+
+-- Enable processes, if not already.
+update workflow set
+      statecode = 1     -- 0 = Draft, 1 = Activated
+    , statuscode = 2    -- 1 = Draft, 2 = Activated
+where workflowid in (
+          @PROCESS_TO_ENABLE_BY_GUID_01
+        , @PROCESS_TO_ENABLE_BY_GUID_02
+        , @PROCESS_TO_ENABLE_BY_GUID_03
+        , @PROCESS_TO_ENABLE_BY_GUID_03
+        , @PROCESS_TO_ENABLE_BY_GUID_04
+        , @PROCESS_TO_ENABLE_BY_GUID_05
+        , @PROCESS_TO_ENABLE_BY_GUID_06
+        , @PROCESS_TO_ENABLE_BY_GUID_07
+        , @PROCESS_TO_ENABLE_BY_GUID_08
+        , @PROCESS_TO_ENABLE_BY_GUID_09
+        , @PROCESS_TO_ENABLE_BY_GUID_10
+     )
+     and statecode = 0     -- 0 = Draft, 1 = Activated
+;
+select [Processes enabled] = '', Cnt = convert(varchar(30), @@ROWCOUNT)
+*/
+
+----------------------------------------------------
+
+-- List the processes which should have been disabled, if not already. 
+select '' [POST: Process to disable]
+    , WorkflowId = workflowid
+    , Name = name
+    , UniqueName = uniquename
+    , PrimaryEntityName = primaryentityname
+    , PrimaryEntity = primaryentity    
+    , Category = categoryname
+    , Type = typename
+    , CreatedOn = dateadd(hour, 10, createdon)
+    , ModifiedBy = modifiedbyname
+    , ModifiedOn = dateadd(hour, 10, modifiedon)
+    , Status = convert(varchar(200), statecodename) 
+    , StatusReason = convert(varchar(200), statecodename)
+    , ETLStatus = (case when wf.statecode = 0 then 'ETLSuccess' else 'ETLFailed' end) -- Check if the status is disabled. 0 = Draft, 1 = Activated     
+from workflow wf
+where wf.workflowid in (
+          @PROCESS_TO_DISABLE_BY_GUID_01
+        , @PROCESS_TO_DISABLE_BY_GUID_02
+        , @PROCESS_TO_DISABLE_BY_GUID_03
+        , @PROCESS_TO_DISABLE_BY_GUID_03
+        , @PROCESS_TO_DISABLE_BY_GUID_04
+        , @PROCESS_TO_DISABLE_BY_GUID_05
+        , @PROCESS_TO_DISABLE_BY_GUID_06
+        , @PROCESS_TO_DISABLE_BY_GUID_07
+        , @PROCESS_TO_DISABLE_BY_GUID_08
+        , @PROCESS_TO_DISABLE_BY_GUID_09
+        , @PROCESS_TO_DISABLE_BY_GUID_10
+     )
+order by wf.name, wf.workflowid
+
+-- List the processes which should have been enabled, if not already. 
+select '' [POST: Process to enable]
+    , WorkflowId = workflowid
+    , Name = name
+    , UniqueName = uniquename
+    , PrimaryEntityName = primaryentityname
+    , PrimaryEntity = primaryentity    
+    , Category = categoryname
+    , Type = typename
+    , CreatedOn = dateadd(hour, 10, createdon)
+    , ModifiedBy = modifiedbyname
+    , ModifiedOn = dateadd(hour, 10, modifiedon)
+    , Status = convert(varchar(200), statecodename) 
+    , StatusReason = convert(varchar(200), statecodename)
+    , ETLStatus = (case when wf.statecode = 1 then 'ETLSuccess' else 'ETLFailed' end) -- Check if the status is enabled. 0 = Draft, 1 = Activated    
+from workflow wf
+where wf.workflowid in (
+          @PROCESS_TO_ENABLE_BY_GUID_01
+        , @PROCESS_TO_ENABLE_BY_GUID_02
+        , @PROCESS_TO_ENABLE_BY_GUID_03
+        , @PROCESS_TO_ENABLE_BY_GUID_04
+        , @PROCESS_TO_ENABLE_BY_GUID_05
+        , @PROCESS_TO_ENABLE_BY_GUID_06
+        , @PROCESS_TO_ENABLE_BY_GUID_07
+        , @PROCESS_TO_ENABLE_BY_GUID_08
+        , @PROCESS_TO_ENABLE_BY_GUID_09
+        , @PROCESS_TO_ENABLE_BY_GUID_10       
+     )
+order by wf.name, wf.statecode

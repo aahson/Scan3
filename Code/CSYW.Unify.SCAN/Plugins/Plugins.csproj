@@ -104,6 +104,8 @@
     <Compile Include="Tables\hs_recommendationdetail\UpdateRecommendationDetailsPreCreate.cs" />
     <Compile Include="Tables\hs_recommendationdetail\RecommendationDetailBusinessLogic.cs" />
     <Compile Include="Tables\hs_recommendationdetail\SetRecommendationStatusOnUpdate.cs" />
+    <Compile Include="Tables\hs_scanportalsearch\PerformPortalPersonSearchOnCreate.cs" />
+    <Compile Include="Tables\hs_scanportalsearch\PersonSearchBusinessLogic.cs" />
     <Compile Include="Utility.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tables\hs_agendaitem\AddAttendeesToAgendaItemOnCreate.cs" />

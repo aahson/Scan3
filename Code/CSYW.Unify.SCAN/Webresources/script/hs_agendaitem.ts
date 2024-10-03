@@ -15,6 +15,9 @@
             hs_agendatype.addOnChange((e) => AgendaItem.SetVisibilities(e));
             this.SetVisibilities(executionContext);
 
+            //57630 SCAN - SIT03/UAT - Hide the "Linked Appointment" field
+            let hs_meeting: Xrm.Controls.LookupControl = formContext.getControl("hs_meeting");
+            hs_meeting.setVisible(false);
         }
 
         /**
@@ -199,79 +202,108 @@
             }
         }
 
-        /*
-         * 
-         * User story 18628: This function checks the type of Agenda item and hides Recommendations grid
-         * Bug 56983: Recommendation function has been overloaded with code for other sections so renamining this function.
-         * 
-         * 
-         */
         public static SetVisibilities(executionContext) {
-            const formContext = executionContext.getFormContext();
-            //always visible as per #56185
-            this.setSectionVisibility(formContext, "meeting_minutes", "AgencyResponseSection", true);
 
-            const PLANNINGDISCUSSION = 717710008;
+            const formContext = executionContext.getFormContext();
+
             const type = (formContext.getAttribute("hs_agendatype") != null) ?
                 formContext.getAttribute("hs_agendatype").getValue() : null;
 
 
-
-            //User Story 52768, if the agenda type is case planning discussion then show the section planningdiscussion
-            this.setSectionVisibility(formContext, "meeting_minutes", "planningdiscussion", type === PLANNINGDISCUSSION);
-
-            // User story 27029: This function checks the type of Agenda item. If it is Session Break,
-            // tabs 'Meeting Minutes', 'Attachments' and 'Information Forms'
-            // are hidden.
-            const SESSIONBREAK = 717710006;
-            var setIsVisible = type !== SESSIONBREAK;
-
-            // Show or hide these tabs based on the current value of the agenda item type.
-            // When it equals 'Session Break' then hide these tabs
-            this.setTabVisibility(formContext, "meeting_minutes", setIsVisible);
-            this.setTabVisibility(formContext, "tab_3", setIsVisible);
-            this.setTabVisibility(formContext, "tab_information_forms", setIsVisible);
-            this.setTabVisibility(formContext, "tablist-tab_related3b554255-7717-4d17-bb7f-9936fb1e75ca", setIsVisible);
-
-            // Additionally, hide all sections on the general tab apart from the 'Scheduling information' section
-            this.setSectionVisibility(formContext, "general", "CaseInformationSection", setIsVisible);
-            this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", setIsVisible);
-            this.setSectionVisibility(formContext, "general", "{24d60563-4223-4555-b73f-ab13863c3a13}_section_6", setIsVisible);
-
-            // User story 19269: This function checks the type of Agenda item. If agenda type is BUSINESS MEETING 'Information Forms' hidden.
-            // Additionally, hide  'details of discussion', recommendations' and 'transfer acceptance'sections in meeting minutes
+            const CASEPLANNINGDISCUSSION = 717710008;
             const BUSINESSMEETING = 717710005;
-            var setIsVisiblebyBusinessmeeting = type === BUSINESSMEETING;
-            this.setTabVisibility(formContext, "tab_information_forms", !setIsVisiblebyBusinessmeeting);
-            this.setSectionVisibility(formContext, "meeting_minutes", "DiscussionSection", !setIsVisiblebyBusinessmeeting);
-            //   this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", !setIsVisiblebyBusinessmeeting);
-            this.setSectionVisibility(formContext, "meeting_minutes", "meeting_minutes_section_13", !setIsVisiblebyBusinessmeeting);
+            const SESSIONBREAK = 717710006;
 
-            this.setSectionVisibility(formContext, "meeting_minutes", "ActionItems", setIsVisiblebyBusinessmeeting);
-            //# 56006SCAN - Escalation, Subject Child, and Case Information section is displayed on business meeting agenda item
-            this.setSectionVisibility(formContext, "meeting_minutes", "escalation", !setIsVisiblebyBusinessmeeting);
+            this.setTabVisibility(formContext, "tab_3", true);
+            this.setTabVisibility(formContext, "tab_information_forms", true);
+            this.setTabVisibility(formContext, "meeting_minutes", true);
+            this.setTabVisibility(formContext, "tablist-tab_related3b554255-7717-4d17-bb7f-9936fb1e75ca", true);
 
-            //# 56006 56185, SCAN - Escalation, Subject Child, and Case Information section is displayed on business meeting agenda item
-            if (type === SESSIONBREAK || type === 717710005) {
+            this.setSectionVisibility(formContext, "general", "CaseInformationSection", true);
+            this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "DiscussionSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "meeting_minutes_section_13", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "ActionItems", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "escalation", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "ConditionsSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "DepartureSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "ContactParentSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "OutcomeSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "AgencyResponseSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "DiscussionPoints", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "planningdiscussion", true);
+            this.setSectionVisibility(formContext, "general", "{24d60563-4223-4555-b73f-ab13863c3a13}_section_6", true);
+
+            /*
+           * BUG 68871
+           * SCAN | Agenda Type as 'Business Meetings' has additional meeting minutes fields which are not to be displayed for it
+           * */
+            this.setSectionVisibility(formContext, "meeting_minutes", "CulturalResponsivenessSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "SafetyProtectiveFactorsSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "HistoricSection", true);
+            this.setSectionVisibility(formContext, "meeting_minutes", "OtherrelevantInformationSection", true);
+
+            if (type === CASEPLANNINGDISCUSSION) {
+                this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", false);
+                this.setSectionVisibility(formContext, "meeting_minutes", "DiscussionPoints", false);
+                this.setSectionVisibility(formContext, "meeting_minutes", "ActionItems", false);
+            }
+            else if (type === BUSINESSMEETING) {
+
                 this.setSectionVisibility(formContext, "general", "CaseInformationSection", false);
                 this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", false);
+                this.setSectionVisibility(formContext, "meeting_minutes", "DiscussionSection", false);
+                this.setSectionVisibility(formContext, "meeting_minutes", "meeting_minutes_section_13", false);
+                //# 56006SCAN - Escalation, Subject Child, and Case Information section is displayed on business meeting agenda item
+                this.setSectionVisibility(formContext, "meeting_minutes", "escalation", false);
+
+                this.setSectionVisibility(formContext, "meeting_minutes", "ConditionsSection", false); //Conditions Section
+
+                this.setSectionVisibility(formContext, "meeting_minutes", "DepartureSection", false);
+
+                this.setSectionVisibility(formContext, "meeting_minutes", "ContactParentSection", false); //Contact Parent Section
+                this.setSectionVisibility(formContext, "meeting_minutes", "OutcomeSection", false); //Outcomes Section
+
+                /*    
+                * BUG 56983
+                * Combining logic for types Business Meeting and Case Planning discussion
+                */
+                this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", false);
+                this.setSectionVisibility(formContext, "meeting_minutes", "planningdiscussion", false);
+                this.setTabVisibility(formContext, "tab_information_forms", false);
+
+                /*
+                 * BUG 68871
+                 * SCAN | Agenda Type as 'Business Meetings' has additional meeting minutes fields which are not to be displayed for it
+                 * */
+                this.setSectionVisibility(formContext, "meeting_minutes", "CulturalResponsivenessSection", false);
+                this.setSectionVisibility(formContext, "meeting_minutes", "SafetyProtectiveFactorsSection", false);
+                this.setSectionVisibility(formContext, "meeting_minutes", "HistoricSection", false);
+                this.setSectionVisibility(formContext, "meeting_minutes", "OtherrelevantInformationSection", false);
+
+            }
+            else if (type === SESSIONBREAK) {
+                this.setTabVisibility(formContext, "tab_3", false);
+                this.setTabVisibility(formContext, "tab_information_forms", false);
+                this.setTabVisibility(formContext, "meeting_minutes", false);
+                this.setTabVisibility(formContext, "tablist-tab_related3b554255-7717-4d17-bb7f-9936fb1e75ca", false);
+                this.setSectionVisibility(formContext, "general", "CaseInformationSection", false);
+                this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", false);
+                this.setSectionVisibility(formContext, "general", "{24d60563-4223-4555-b73f-ab13863c3a13}_section_6", false);
+
             }
             else {
-                this.setSectionVisibility(formContext, "general", "CaseInformationSection", true);
-                this.setSectionVisibility(formContext, "general", "SubjectChildrenSection", true);
+
+                this.setSectionVisibility(formContext, "meeting_minutes", "DiscussionPoints", false); //Business Meeting Section
+                this.setSectionVisibility(formContext, "meeting_minutes", "planningdiscussion", false);
+                this.setSectionVisibility(formContext, "meeting_minutes", "ActionItems", false);
             }
-            /*
-             * BUG 56983
-             * Combining logic for types Business Meeting and Case Planning discussion
-             */
-
-            this.setSectionVisibility(formContext, "meeting_minutes", "RecommendationSection", !((type == PLANNINGDISCUSSION) || (type == BUSINESSMEETING)) );
-
 
             // If we have an existing CRMID and if the Agenda Item Type is Session Break, do not allow it to be changed
             // unless this person has an Administrator or a SCAN Coordinator role. They are allowed to change the agenda item type.
             const CRMID = formContext.data.entity.getId();
-            if (!!CRMID && !this.isAdminOrCoordinator()) {
+            if (!!CRMID && !this.isUserBelongsToSCANTeam()) {
                 var agendaTypeControl = formContext.getControl("hs_agendatype");
                 if (!!agendaTypeControl && agendaTypeControl.getAttribute() !== null) {
                     agendaTypeControl.setDisabled(true);
@@ -301,9 +333,86 @@
             if (!!section) section.setVisible(vis);
         }
 
-        private static setTabVisibility(formContext, tabName, vis) : void{
+        private static setTabVisibility(formContext, tabName, vis): void {
             var tabObj = formContext.ui.tabs.get(tabName);
             if (!!tabObj) tabObj.setVisible(vis);
+        }
+
+        //US37957 - Hide the +New Attendance button from sub-grid based on the entity
+        //This method is being used in the Enable Rule in Ribbon
+        private static hideNewAttendanceButtonForNonAdmins(formContext) {
+
+            var entityName = formContext.data.entity.getEntityName();
+
+            if (!this.isUserBelongsToSCANTeam() && entityName === "hs_agendaitem") {
+                return false;
+            } else if (!this.isUserBelongsToSCANTeam() && entityName === "hs_informationrecord") {
+                return true;
+            } else if (!this.isUserBelongsToSCANTeam() && entityName === "incident") {
+                let caseStatus = formContext.getAttribute("statuscode").getValue();
+                if (caseStatus === 1 || caseStatus === 717710018 || caseStatus === 717710011) {
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+
+        }
+
+        //US37957 - Hide the +New Subject Child button from sub-grid based on the entity
+        //This method is being used in the Enable Rule in Ribbon
+        private static hideAddNewSubjectChildButtonForNonAdmins(formContext) {
+            var entityName = formContext.data.entity.getEntityName();
+            //strangely formContext return incident as PrimaryControl for all the entity. This block will cater for entities other than Incident.
+            if (!this.isUserBelongsToSCANTeam() && formContext.getAttribute("statuscode") === null) {
+                return false;
+            } else if (!this.isUserBelongsToSCANTeam() && entityName === "incident") {
+                let caseStatus = formContext.getAttribute("statuscode").getValue();
+                if (caseStatus === 1 || caseStatus === 717710018 || caseStatus === 717710011) {
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+        }
+
+        //US 131868, 132653, 132655 - Check the Team Type value of the Team record for the logged in user
+        //Only users belongs to the Teams where "Team Type = SCAN" will consider as Admin/Coordicator
+        private static isUserBelongsToSCANTeam() {
+
+            var currentUserId = Xrm.Utility.getGlobalContext().userSettings.userId;
+            currentUserId = currentUserId.replace("{", "").replace("}", "");
+            var isScanTeam = false;
+
+            var req = new XMLHttpRequest();
+            req.open("GET", Xrm.Utility.getGlobalContext().getClientUrl() + "/api/data/v9.2/systemusers(" + currentUserId + ")?$expand=teammembership_association($select=name,_hs_teamtype_value)", false);
+            req.setRequestHeader("OData-MaxVersion", "4.0");
+            req.setRequestHeader("OData-Version", "4.0");
+            req.setRequestHeader("Accept", "application/json");
+            req.setRequestHeader("Content-Type", "application/json; charset=utf-8");
+            req.setRequestHeader("Prefer", "odata.include-annotations=\"*\"");
+            req.onreadystatechange = function () {
+                if (this.readyState === 4) {
+                    req.onreadystatechange = null;
+                    if (this.status === 200) {
+                        var results = JSON.parse(this.response);
+                        var teamResults = results.teammembership_association;
+                        for (var tm of teamResults) {                            
+                            var teamType = tm["_hs_teamtype_value@OData.Community.Display.V1.FormattedValue"];
+
+                            if (teamType == "SCAN") {
+                                isScanTeam = true;
+
+                            }
+
+                        }
+                        return isScanTeam;
+                    }
+                }
+
+            };
+            req.send();
+            return isScanTeam;
         }
     }
 }

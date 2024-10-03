@@ -1,0 +1,622 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "aca4583b-ab44-46a0-9763-38d2ce6f173e"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "PersonID",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter person record GUID",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "StreetAddress": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "d0c23087-c0ba-41a7-b70b-5106dc6e52cb"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "streetaddress",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "SuburbTown": {
+          "runAfter": {
+            "StreetAddress": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ca52bc50-46f2-4cec-8312-72159e047135"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "suburbtown",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "PostCode": {
+          "runAfter": {
+            "SuburbTown": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bdda4752-f11c-41d7-a08c-5d8346f67e2b"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "postcode",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Check_Primary_Address1": {
+          "actions": {
+            "Get_a_Primary_Address1": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "dacbb47d-8454-41c6-97d5-3a3f6d38c67b"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_linkedaddresses",
+                  "recordId": "@outputs('Get_a_Person_Detail')?['body/_hs_primarylinkedaddress_value']"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "StreetAddress1": {
+              "runAfter": {
+                "Get_a_Primary_Address1": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f43fe77b-3d46-4746-9b86-e32e73a9b753"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "streetaddress",
+                "value": "@{concat(outputs('Get_a_Primary_Address1')?['body/hs_unitnumber'],' ',outputs('Get_a_Primary_Address1')?['body/hs_housenumber'],' ',outputs('Get_a_Primary_Address1')?['body/hs_street'],' ',outputs('Get_a_Primary_Address1')?['body/hs_streettype'])}"
+              }
+            },
+            "Suburb1": {
+              "runAfter": {
+                "StreetAddress1": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "50b7ccc0-6ff5-4e65-803b-22d56ddc0a59"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "suburbtown",
+                "value": "@outputs('Get_a_Primary_Address1')?['body/hs_suburbs']"
+              }
+            },
+            "PostCode1": {
+              "runAfter": {
+                "Suburb1": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0de162e1-7994-4eff-8907-14b63377d54d"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "postcode",
+                "value": "@outputs('Get_a_Primary_Address1')?['body/hs_postcode']"
+              }
+            }
+          },
+          "runAfter": {
+            "Get_a_Person_Detail": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Condition": {
+                "actions": {
+                  "Get_a_Primary_Address2": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "33eff0c6-68d0-4421-9c18-3937d62f8b1b"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "hs_linkedaddresses",
+                        "recordId": "@outputs('Get_a_Person_Detail')?['body/_hs_primarylinkedaddress2_value']",
+                        "$select": "hs_unitnumber,hs_housenumber,hs_street,hs_streettype,hs_suburbs,hs_postcode"
+                      },
+                      "authentication": {
+                        "type": "Raw",
+                        "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                      }
+                    }
+                  },
+                  "StreetAddress2": {
+                    "runAfter": {
+                      "Get_a_Primary_Address2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "f930cc00-2d09-4ea7-803f-69f94b959a7f"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "streetaddress",
+                      "value": "@{concat(outputs('Get_a_Primary_Address2')?['body/hs_unitnumber'],' ',outputs('Get_a_Primary_Address2')?['body/hs_housenumber'],' ',outputs('Get_a_Primary_Address2')?['body/hs_street'],' ',outputs('Get_a_Primary_Address2')?['body/hs_streettype'])}"
+                    }
+                  },
+                  "Suburb2": {
+                    "runAfter": {
+                      "StreetAddress2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "cd29bcfa-4a5e-40d4-93e3-4129d1bb7020"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "suburbtown",
+                      "value": "@outputs('Get_a_Primary_Address2')?['body/hs_suburbs']"
+                    }
+                  },
+                  "PostCode2": {
+                    "runAfter": {
+                      "Suburb2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "23ab35a1-91e5-46fa-9327-dfb9cd77def5"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "postcode",
+                      "value": "@outputs('Get_a_Primary_Address2')?['body/hs_postcode']"
+                    }
+                  }
+                },
+                "runAfter": {},
+                "expression": {
+                  "not": {
+                    "equals": [
+                      "@outputs('Get_a_Person_Detail')?['body/_hs_primarylinkedaddress2_value']",
+                      "@null"
+                    ]
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "7f30d36a-7806-44f0-9ec4-5d80249ee086"
+                },
+                "type": "If"
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@outputs('Get_a_Person_Detail')?['body/_hs_primarylinkedaddress_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "a55b0277-8472-4457-abc8-626cd3026b01"
+          },
+          "type": "If"
+        },
+        "Check_Cultural_Identity": {
+          "actions": {
+            "Retrieve_Cultural_Identifications": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "76e24ca7-9332-4040-b8e2-58b990e78eea"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_indigenousstatusreferences",
+                  "$select": "hs_longname,hs_indigenousstatusreferenceid",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_indigenousstatusreference\">\n    <attribute name=\"hs_longname\" />\n    <attribute name=\"hs_indigenousstatusreferenceid\" />\n    <order attribute=\"hs_longname\" descending=\"false\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_longname\" operator=\"like\" value=\"@{outputs('Get_a_Person_Detail')?['body/hs_culturalbackground@OData.Community.Display.V1.FormattedValue']}\" />\n    </filter>\n  </entity>\n</fetch>"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Adding_Indigenous_Status_Property": {
+              "runAfter": {
+                "Retrieve_Cultural_Identifications": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f1747e82-708e-42b3-bfc6-3bdc59fafcbb"
+              },
+              "type": "Compose",
+              "inputs": "@addProperty(variables('PersonDetails'), 'indigenousstatus',if(empty(body('Retrieve_Cultural_Identifications')?['value']), null, concat('hs_indigenousstatusreferences(', first(body('Retrieve_Cultural_Identifications')?['value'])?['hs_indigenousstatusreferenceid'], ')')))",
+              "description": "addProperty(variables('PersonDetails'), 'indigenousstatus',if(empty(body('Retrieve_Cultural_Identifications')?['value']), null, concat('hs_indigenousstatusreferences(', first(body('Retrieve_Cultural_Identifications')?['value'])?['hs_indigenousstatusr"
+            },
+            "Set_Person_Details": {
+              "runAfter": {
+                "Adding_Indigenous_Status_Property": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7c9ca4bd-6c02-4824-8783-7d40b3dc71d0"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "PersonDetails",
+                "value": "@outputs('Adding_Indigenous_Status_Property')"
+              }
+            }
+          },
+          "runAfter": {
+            "Person_Details_JSON": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@outputs('Get_a_Person_Detail')?['body/hs_culturalbackground']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "44d36c2c-89ba-4b5f-a304-c8ee04d8ea23"
+          },
+          "type": "If"
+        },
+        "Check_Sex_Descriptor": {
+          "actions": {
+            "Retrieve_Sex_References": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "2ea87d8d-5ef0-4057-99e1-589aa0187262"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_genderreferences",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_genderreference\">\n    <attribute name=\"hs_genderreferenceid\" />\n    <attribute name=\"hs_name\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_name\" operator=\"eq\" value=\"@{outputs('Get_a_Person_Detail')?['body/hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue']}\" />\n    </filter>\n  </entity>\n</fetch>"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Adding_Sex_References_Property": {
+              "runAfter": {
+                "Retrieve_Sex_References": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7aa77193-1454-44e8-adb6-1184fc270862"
+              },
+              "type": "Compose",
+              "inputs": "@addProperty(variables('PersonDetails'), 'sex',if(empty(body('Retrieve_Sex_References')?['value']), null, concat('hs_genderreferences(', first(body('Retrieve_Sex_References')?['value'])?['hs_genderreferenceid'], ')')))",
+              "description": "addProperty(variables('PersonDetails'), 'hs_genderreferences',if(empty(body('Retrieve_Sex_References')?['value']), null, concat('hs_genderreferences(', first(body('Retrieve_Sex_References')?['value'])?['hs_genderreferenceid'], ')')))"
+            },
+            "Set__Person_Detail": {
+              "runAfter": {
+                "Adding_Sex_References_Property": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7ae6f285-d7db-44d3-80ba-9b66d7725966"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "PersonDetails",
+                "value": "@outputs('Adding_Sex_References_Property')"
+              }
+            }
+          },
+          "runAfter": {
+            "Check_Cultural_Identity": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@outputs('Get_a_Person_Detail')?['body/hs_sexassignedatbirth']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "b6c80e4f-693e-40bd-9e7a-10ee7481e7ba"
+          },
+          "type": "If"
+        },
+        "Get_a_Person_Detail": {
+          "runAfter": {
+            "PostCode": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4623ffb6-cef0-4345-8de3-4882884d2867"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "recordId": "@triggerBody()['text']"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "Person_Details_JSON": {
+          "runAfter": {
+            "Check_Primary_Address1": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "750e6bbd-2999-431f-a85f-7286fa07e4d6"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "PersonDetails",
+                "type": "object",
+                "value": {
+                  "personid": "@outputs('Get_a_Person_Detail')?['body/hs_personid']",
+                  "subjectchildfullname": "@concat(outputs('Get_a_Person_Detail')?['body/firstname'],' ',outputs('Get_a_Person_Detail')?['body/lastname'])",
+                  "firstname": "@outputs('Get_a_Person_Detail')?['body/firstname']",
+                  "lastname": "@outputs('Get_a_Person_Detail')?['body/lastname']",
+                  "dateofbirth": "@outputs('Get_a_Person_Detail')?['body/hs_birthdate']",
+                  "dateofbirthconfidence": "@if(empty(outputs('Get_a_Person_Detail')?['body/_hs_birthdateconfidence_value']), null, concat('hs_dateofbirthconfidences(', outputs('Get_a_Person_Detail')?['body/_hs_birthdateconfidence_value'], ')'))",
+                  "streetaddress": "@variables('streetaddress')",
+                  "suburb": "@variables('suburbtown')",
+                  "postcode": "@variables('postcode')",
+                  "ethnicity": "@outputs('Get_a_Person_Detail')?['body/hs_ethnicitytext']",
+                  "age": "@outputs('Get_a_Person_Detail')?['body/hs_estimatedage']"
+                }
+              }
+            ]
+          }
+        },
+        "Response": {
+          "runAfter": {
+            "Check_Primary_Language": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "93d0413b-05ed-4031-993e-8bf322d0e8af"
+          },
+          "type": "Response",
+          "kind": "Http",
+          "inputs": {
+            "statusCode": 200,
+            "body": "@variables('PersonDetails')",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "personid": {
+                  "type": "string"
+                },
+                "subjectchildfullname": {
+                  "type": "string"
+                },
+                "firstname": {
+                  "type": "string"
+                },
+                "lastname": {
+                  "type": "string"
+                },
+                "dateofbirth": {
+                  "type": "string"
+                },
+                "dateofbirthconfidence": {
+                  "type": "string"
+                },
+                "streetaddress": {
+                  "type": "string"
+                },
+                "suburb": {
+                  "type": "string"
+                },
+                "postcode": {
+                  "type": "string"
+                },
+                "ethnicity": {
+                  "type": "string"
+                },
+                "age": {
+                  "type": "string"
+                },
+                "indigenousstatus": {},
+                "sex": {
+                  "type": "string"
+                },
+                "primarylanguage": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "Check_Primary_Language": {
+          "actions": {
+            "Retrieve_Language_References": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "fbb7ed0e-a04c-4d51-bade-595123b4259b"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_languagereferences",
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"hs_languagereference\">\n    <attribute name=\"hs_languagereferenceid\" />\n    <attribute name=\"hs_name\" />\n    <filter type=\"and\">\n      <condition attribute=\"hs_name\" operator=\"like\" value=\"@{outputs('Get_a_Person_Detail')?['body/_hs_primarylanguageref_value@OData.Community.Display.V1.FormattedValue']}\" />\n    </filter>\n  </entity>\n</fetch>"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Adding_Language_References_Property": {
+              "runAfter": {
+                "Retrieve_Language_References": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "c2595251-7c8c-43c1-8b4d-b08c0bd9d9cd"
+              },
+              "type": "Compose",
+              "inputs": "@addProperty(variables('PersonDetails'), 'primarylanguage',if(empty(body('Retrieve_Language_References')?['value']), null, concat('hs_languagereferences(', first(body('Retrieve_Language_References')?['value'])?['hs_languagereferenceid'], ')')))"
+            },
+            "Set_Person_Details_Json": {
+              "runAfter": {
+                "Adding_Language_References_Property": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "9beb3fca-b810-410c-9a70-72f864b26394"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "PersonDetails",
+                "value": "@outputs('Adding_Language_References_Property')"
+              }
+            }
+          },
+          "runAfter": {
+            "Check_Sex_Descriptor": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@outputs('Get_a_Person_Detail')?['body/_hs_primarylanguageref_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "6650136c-a46a-4e4a-8090-31b5a091702b"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

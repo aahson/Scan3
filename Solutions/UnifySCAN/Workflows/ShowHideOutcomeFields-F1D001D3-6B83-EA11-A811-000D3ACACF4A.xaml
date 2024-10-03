@@ -171,12 +171,12 @@
                       <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;).Id]" Value="[InputEntities(&quot;primaryEntity&quot;).Id]" />
                       <mcwc:SetFieldRequiredLevel ControlId="hs_reviewmeeting" ControlType="standard" DisplayName="SetFieldRequiredLevelStep2" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="Required" />
                     </Sequence>
-                    <Sequence DisplayName="SetFieldRequiredLevelStep_SetFieldRequiredLevelStep2_27: Review Date not required">
+                    <Sequence DisplayName="SetFieldRequiredLevelStep27: Review Date not required">
                       <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;)]" Value="[New Entity(&quot;hs_outcome&quot;)]" />
                       <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;).Id]" Value="[InputEntities(&quot;primaryEntity&quot;).Id]" />
-                      <mcwc:SetFieldRequiredLevel ControlId="hs_reviewdate" ControlType="standard" DisplayName="SetFieldRequiredLevelStep_SetFieldRequiredLevelStep2_27" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
+                      <mcwc:SetFieldRequiredLevel ControlId="hs_reviewdate" ControlType="standard" DisplayName="SetFieldRequiredLevelStep27" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
                     </Sequence>
-                    <Sequence DisplayName="SetVisibilityStep_SetFieldRequiredLevelStep2_27_28: Hide Review Date">
+                    <Sequence DisplayName="SetVisibilityStep28: Hide Review Date">
                       <mcwc:SetVisibility ControlId="hs_reviewdate" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="False" />
                     </Sequence>
                   </sco:Collection>
@@ -258,12 +258,12 @@
                     <Sequence DisplayName="SetVisibilityStep6: Hide Review meeting">
                       <mcwc:SetVisibility ControlId="hs_reviewmeeting" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="False" />
                     </Sequence>
-                    <Sequence DisplayName="SetFieldRequiredLevelStep_SetVisibilityStep6_39: Review date not required">
+                    <Sequence DisplayName="SetFieldRequiredLevelStep39: Review date not required">
                       <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;)]" Value="[New Entity(&quot;hs_outcome&quot;)]" />
                       <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;).Id]" Value="[InputEntities(&quot;primaryEntity&quot;).Id]" />
-                      <mcwc:SetFieldRequiredLevel ControlId="hs_reviewdate" ControlType="standard" DisplayName="SetFieldRequiredLevelStep_SetVisibilityStep6_39" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
+                      <mcwc:SetFieldRequiredLevel ControlId="hs_reviewdate" ControlType="standard" DisplayName="SetFieldRequiredLevelStep39" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
                     </Sequence>
-                    <Sequence DisplayName="SetVisibilityStep_SetVisibilityStep6_39_40: Hide Review date">
+                    <Sequence DisplayName="SetVisibilityStep40: Hide Review date">
                       <mcwc:SetVisibility ControlId="hs_reviewdate" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="False" />
                     </Sequence>
                   </sco:Collection>
@@ -321,13 +321,13 @@
                 <mxswa:ActivityReference.Properties>
                   <sco:Collection x:TypeArguments="Variable" x:Key="Variables" />
                   <sco:Collection x:TypeArguments="Activity" x:Key="Activities">
-                    <Sequence DisplayName="SetFieldRequiredLevelStep14: Outcome details required">
+                    <Sequence DisplayName="SetFieldRequiredLevelStep14: Outcome details not required">
                       <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;)]" Value="[New Entity(&quot;hs_outcome&quot;)]" />
                       <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;).Id]" Value="[InputEntities(&quot;primaryEntity&quot;).Id]" />
-                      <mcwc:SetFieldRequiredLevel ControlId="hs_outcomedetails" ControlType="standard" DisplayName="SetFieldRequiredLevelStep14" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="Required" />
+                      <mcwc:SetFieldRequiredLevel ControlId="hs_outcomedetails" ControlType="standard" DisplayName="SetFieldRequiredLevelStep14" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
                     </Sequence>
-                    <Sequence DisplayName="SetVisibilityStep13: Show Outcome Details">
-                      <mcwc:SetVisibility ControlId="hs_outcomedetails" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="True" />
+                    <Sequence DisplayName="SetVisibilityStep13: Hide Outcome Details">
+                      <mcwc:SetVisibility ControlId="hs_outcomedetails" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="False" />
                     </Sequence>
                     <Sequence DisplayName="SetFieldRequiredLevelStep17: Review meeting required">
                       <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;)]" Value="[New Entity(&quot;hs_outcome&quot;)]" />
@@ -345,12 +345,12 @@
                     <Sequence DisplayName="SetVisibilityStep16: Hide Transfer to team">
                       <mcwc:SetVisibility ControlId="hs_team" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="False" />
                     </Sequence>
-                    <Sequence DisplayName="SetFieldRequiredLevelStep_SetVisibilityStep16_37: Review date not required">
+                    <Sequence DisplayName="SetFieldRequiredLevelStep37: Review date not required">
                       <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;)]" Value="[New Entity(&quot;hs_outcome&quot;)]" />
                       <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;).Id]" Value="[InputEntities(&quot;primaryEntity&quot;).Id]" />
-                      <mcwc:SetFieldRequiredLevel ControlId="hs_reviewdate" ControlType="standard" DisplayName="SetFieldRequiredLevelStep_SetVisibilityStep16_37" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
+                      <mcwc:SetFieldRequiredLevel ControlId="hs_reviewdate" ControlType="standard" DisplayName="SetFieldRequiredLevelStep37" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
                     </Sequence>
-                    <Sequence DisplayName="SetVisibilityStep_SetVisibilityStep16_37_38: Hide Review date">
+                    <Sequence DisplayName="SetVisibilityStep38: Hide Review date">
                       <mcwc:SetVisibility ControlId="hs_reviewdate" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="False" />
                     </Sequence>
                   </sco:Collection>
@@ -372,7 +372,7 @@
           <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
             <mxswa:ActivityReference.Arguments>
               <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
-              <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.Guid, "{48CDB96E-D25D-EA11-A811-000D3AD0702D}", "UniqueIdentifier" }]</InArgument>
+              <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.Guid, "48cdb96e-d25d-ea11-a811-000d3ad0702d", "UniqueIdentifier" }]</InArgument>
               <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
                 <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="s:Guid" />
               </InArgument>
@@ -411,7 +411,7 @@
           <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
             <mxswa:ActivityReference.Arguments>
               <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
-              <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.Guid, "{01910B67-8C78-EA11-A811-000D3ACACF4A}", "UniqueIdentifier" }]</InArgument>
+              <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.Guid, "01910b67-8c78-ea11-a811-000d3acacf4a", "UniqueIdentifier" }]</InArgument>
               <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
                 <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="s:Guid" />
               </InArgument>
@@ -458,7 +458,7 @@
           <mxswa:ActivityReference AssemblyQualifiedName="Microsoft.Crm.Workflow.Activities.EvaluateExpression, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" DisplayName="EvaluateExpression">
             <mxswa:ActivityReference.Arguments>
               <InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">CreateCrmType</InArgument>
-              <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.Guid, "{52CDB96E-D25D-EA11-A811-000D3AD0702D}", "UniqueIdentifier" }]</InArgument>
+              <InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() { Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.Guid, "52cdb96e-d25d-ea11-a811-000d3ad0702d", "UniqueIdentifier" }]</InArgument>
               <InArgument x:TypeArguments="s:Type" x:Key="TargetType">
                 <mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="s:Guid" />
               </InArgument>
@@ -526,13 +526,13 @@
                     <Sequence DisplayName="SetVisibilityStep27118: Hide Review meeting">
                       <mcwc:SetVisibility ControlId="hs_reviewmeeting" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="False" />
                     </Sequence>
-                    <Sequence DisplayName="SetVisibilityStep_SetVisibilityStep27118_36: Hide Review Date">
+                    <Sequence DisplayName="SetVisibilityStep36: Hide Review Date">
                       <mcwc:SetVisibility ControlId="hs_reviewdate" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="False" />
                     </Sequence>
-                    <Sequence DisplayName="SetFieldRequiredLevelStep_SetVisibilityStep27118_36_45: Review date not required">
+                    <Sequence DisplayName="SetFieldRequiredLevelStep45: Review date not required">
                       <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;)]" Value="[New Entity(&quot;hs_outcome&quot;)]" />
                       <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;).Id]" Value="[InputEntities(&quot;primaryEntity&quot;).Id]" />
-                      <mcwc:SetFieldRequiredLevel ControlId="hs_reviewdate" ControlType="standard" DisplayName="SetFieldRequiredLevelStep_SetVisibilityStep27118_36_45" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
+                      <mcwc:SetFieldRequiredLevel ControlId="hs_reviewdate" ControlType="standard" DisplayName="SetFieldRequiredLevelStep45" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
                     </Sequence>
                   </sco:Collection>
                 </mxswa:ActivityReference.Properties>
@@ -560,37 +560,37 @@
                 <mxswa:ActivityReference.Properties>
                   <sco:Collection x:TypeArguments="Variable" x:Key="Variables" />
                   <sco:Collection x:TypeArguments="Activity" x:Key="Activities">
-                    <Sequence DisplayName="SetFieldRequiredLevelStep_ConditionBranchStep4_29_30: Outcome Details not required">
+                    <Sequence DisplayName="SetFieldRequiredLevelStep30: Outcome Details not required">
                       <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;)]" Value="[New Entity(&quot;hs_outcome&quot;)]" />
                       <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;).Id]" Value="[InputEntities(&quot;primaryEntity&quot;).Id]" />
-                      <mcwc:SetFieldRequiredLevel ControlId="hs_outcomedetails" ControlType="standard" DisplayName="SetFieldRequiredLevelStep_ConditionBranchStep4_29_30" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
+                      <mcwc:SetFieldRequiredLevel ControlId="hs_outcomedetails" ControlType="standard" DisplayName="SetFieldRequiredLevelStep30" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
                     </Sequence>
-                    <Sequence DisplayName="SetVisibilityStep_ConditionBranchStep4_29_30_31: Hide Outcome Details">
+                    <Sequence DisplayName="SetVisibilityStep31: Hide Outcome Details">
                       <mcwc:SetVisibility ControlId="hs_outcomedetails" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="False" />
                     </Sequence>
-                    <Sequence DisplayName="SetFieldRequiredLevelStep_ConditionBranchStep4_29_30_31_32: Transfer to team not required">
+                    <Sequence DisplayName="SetFieldRequiredLevelStep32: Transfer to team not required">
                       <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;)]" Value="[New Entity(&quot;hs_outcome&quot;)]" />
                       <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;).Id]" Value="[InputEntities(&quot;primaryEntity&quot;).Id]" />
-                      <mcwc:SetFieldRequiredLevel ControlId="hs_team" ControlType="standard" DisplayName="SetFieldRequiredLevelStep_ConditionBranchStep4_29_30_31_32" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
+                      <mcwc:SetFieldRequiredLevel ControlId="hs_team" ControlType="standard" DisplayName="SetFieldRequiredLevelStep32" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
                     </Sequence>
-                    <Sequence DisplayName="SetVisibilityStep_ConditionBranchStep4_29_30_31_32_33: Hide Transfer to team">
+                    <Sequence DisplayName="SetVisibilityStep33: Hide Transfer to team">
                       <mcwc:SetVisibility ControlId="hs_team" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="False" />
                     </Sequence>
-                    <Sequence DisplayName="SetVisibilityStep_ConditionBranchStep4_29_30_31_32_33_34: Show Review Meeting">
+                    <Sequence DisplayName="SetVisibilityStep34: Show Review Meeting">
                       <mcwc:SetVisibility ControlId="hs_reviewmeeting" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="True" />
                     </Sequence>
-                    <Sequence DisplayName="SetFieldRequiredLevelStep_ConditionBranchStep4_29_30_31_32_33_34_35: Review Meeting Required">
+                    <Sequence DisplayName="SetFieldRequiredLevelStep35: Review Meeting Required">
                       <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;)]" Value="[New Entity(&quot;hs_outcome&quot;)]" />
                       <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;).Id]" Value="[InputEntities(&quot;primaryEntity&quot;).Id]" />
-                      <mcwc:SetFieldRequiredLevel ControlId="hs_reviewmeeting" ControlType="standard" DisplayName="SetFieldRequiredLevelStep_ConditionBranchStep4_29_30_31_32_33_34_35" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="Required" />
+                      <mcwc:SetFieldRequiredLevel ControlId="hs_reviewmeeting" ControlType="standard" DisplayName="SetFieldRequiredLevelStep35" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="Required" />
                     </Sequence>
-                    <Sequence DisplayName="SetFieldRequiredLevelStep_ConditionBranchStep4_29_30_31_32_33_34_35_43: Review Date required">
+                    <Sequence DisplayName="SetFieldRequiredLevelStep43: Review Date not required">
                       <Assign x:TypeArguments="mxs:Entity" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;)]" Value="[New Entity(&quot;hs_outcome&quot;)]" />
                       <Assign x:TypeArguments="s:Guid" To="[CreatedEntities(&quot;primaryEntity#Temp&quot;).Id]" Value="[InputEntities(&quot;primaryEntity&quot;).Id]" />
-                      <mcwc:SetFieldRequiredLevel ControlId="hs_reviewdate" ControlType="standard" DisplayName="SetFieldRequiredLevelStep_ConditionBranchStep4_29_30_31_32_33_34_35_43" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="Required" />
+                      <mcwc:SetFieldRequiredLevel ControlId="hs_reviewdate" ControlType="standard" DisplayName="SetFieldRequiredLevelStep43" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" RequiredLevel="None" />
                     </Sequence>
-                    <Sequence DisplayName="SetVisibilityStep_ConditionBranchStep4_29_30_31_32_33_34_35_43_46: Show review date">
-                      <mcwc:SetVisibility ControlId="hs_reviewdate" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="True" />
+                    <Sequence DisplayName="SetVisibilityStep46: Hide review date">
+                      <mcwc:SetVisibility ControlId="hs_reviewdate" ControlType="standard" Entity="[InputEntities(&quot;primaryEntity&quot;)]" EntityName="hs_outcome" IsVisible="False" />
                     </Sequence>
                   </sco:Collection>
                 </mxswa:ActivityReference.Properties>

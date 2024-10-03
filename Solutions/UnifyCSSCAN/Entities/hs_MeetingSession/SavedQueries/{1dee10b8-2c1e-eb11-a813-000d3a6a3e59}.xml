@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{1dee10b8-2c1e-eb11-a813-000d3a6a3e59}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" preview="1" icon="1">
+        <row name="result" id="hs_meetingsessionid">
+          <cell name="hs_name" width="300" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_agendaitemscount" width="100" />
+          <cell name="hs_startdatetime" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_enddatetime" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_locationaddress" width="300" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_meetingsessiontype" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="hs_meetingsession">
+          <attribute name="hs_name" />
+          <attribute name="hs_startdatetime" />
+          <attribute name="hs_meetingsessiontype" />
+          <attribute name="hs_locationaddress" />
+          <attribute name="hs_enddatetime" />
+          <order attribute="hs_startdatetime" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="ownerid" operator="eq-useroruserhierarchyandteams" />
+          </filter>
+          <attribute name="hs_agendaitemscount" />
+          <attribute name="hs_meetingsessionid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.2.3.5</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Meeting Sessions for my Team" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
