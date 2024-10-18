@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8a16d06d-e66f-ea11-a811-000d3acacf4a}</formid>
+    <IntroducedVersion>0.0.1.14</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form shownavigationbar="true" showImage="false" maxWidth="1920" headerdensity="HighWithControls">
+      <tabs>
+        <tab name="Profile" id="{6d745b65-431b-d959-40bb-baade6e62745}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" labelid="{7b150cc7-b407-4cb9-83ed-d4b750057f70}" visible="false" ordinalvalue="2">
+          <columns>
+            <column width="33%" id="1">
+              <sections>
+                <section name="Profile_section_7" id="796818fb-d921-410c-b3fc-5f58cf3f1a78" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{b3f43ecb-7f1c-4f0c-8f82-a293901327e6}" ordinalvalue="0">
+                  <rows />
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions FallbackForm="true" Order="30" solutionaction="Modified" />
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="zzClient Person Form" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Default Interactive experience Contact form.&#xA;&#xA;Deprecated by Guy&#xA;11 Oct 2022" languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

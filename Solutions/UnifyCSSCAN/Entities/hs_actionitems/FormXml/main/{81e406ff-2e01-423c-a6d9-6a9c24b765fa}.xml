@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{81e406ff-2e01-423c-a6d9-6a9c24b765fa}</formid>
+    <IntroducedVersion>1.0.0.7</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{975447c2-34df-408c-934e-6c2eb9060373}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{a78a10e3-d728-4594-8987-d9302a5a5cb3}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1fdada79-6243-437c-af88-fc80dbbedc7c}">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="hs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8d8d76d7-7919-73b0-e298-4e5398c68b78}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Action Item" languagecode="1033" />
+                        </labels>
+                        <control id="hs_actionitem" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_actionitem" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{01894880-b73a-b8c0-a02d-7c059e5dabb7}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="hs_duedate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="hs_duedate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8209d1bb-e8ca-0a63-e577-99e2609a12a7}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Responsible Officer" languagecode="1033" />
+                        </labels>
+                        <control id="hs_responsibleofficer" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_responsibleofficer" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{434df9de-5771-48b6-bcc0-afa3a7725081}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <Navigation>
+        <NavBar></NavBar>
+        <NavBarAreas>
+          <NavBarArea Id="Info">
+            <Titles>
+              <Title LCID="1033" Text="Common" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Sales">
+            <Titles>
+              <Title LCID="1033" Text="Sales" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Service">
+            <Titles>
+              <Title LCID="1033" Text="Service" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="Marketing">
+            <Titles>
+              <Title LCID="1033" Text="Marketing" />
+            </Titles>
+          </NavBarArea>
+          <NavBarArea Id="ProcessCenter">
+            <Titles>
+              <Title LCID="1033" Text="Process Sessions" />
+            </Titles>
+          </NavBarArea>
+        </NavBarAreas>
+      </Navigation>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

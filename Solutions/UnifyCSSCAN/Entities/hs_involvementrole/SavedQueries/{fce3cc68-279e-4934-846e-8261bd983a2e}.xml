@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{fce3cc68-279e-4934-846e-8261bd983a2e}</savedqueryid>
+    <layoutxml>
+      <grid name="hs_involvementroles" jump="hs_name" select="1" icon="1" preview="0">
+        <row name="hs_involvementrole" id="hs_involvementroleid">
+          <cell name="hs_name" width="300" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>64</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical" distinct="true">
+        <entity name="hs_involvementrole">
+          <attribute name="hs_involvementroleid" />
+          <attribute name="hs_name" />
+          <order attribute="hs_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="hs_casetyperole" alias="aa" link-type="inner" from="hs_role" to="hs_involvementroleid">
+            <filter type="and">
+              <condition attribute="hs_casetype" operator="eq" value="{d720cda6-5ee2-ed11-8847-000d3a6a9fe3}" uiname="SCAN Referral" uitype="hs_casetype" />
+            </filter>
+          </link-entity>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.0.1</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Involvement Role Lookup View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

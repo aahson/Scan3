@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery unmodified="1">
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{f880f9db-43b6-42e8-a16f-e33186bdfe1b}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_longname" select="1" icon="1" preview="1">
+        <row name="result" id="hs_indigenousstatusreferenceid">
+          <cell name="hs_longname" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hs_indigenousstatusreference">
+          <attribute name="hs_longname" />
+          <attribute name="createdon" />
+          <order attribute="hs_longname" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <attribute name="hs_indigenousstatusreferenceid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.12</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Cultural identification References" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

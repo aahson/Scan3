@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e4b9a14a-3b5f-ea11-a811-000d3acacf4a}</formid>
+    <IntroducedVersion>0.0.1.7</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" shownavigationbar="true" showImage="false" maxWidth="1920">
+      <tabs>
+        <tab name="tab_2" id="d2309626-e6a8-4e8c-9c31-f3d37523fb39" IsUserDefined="0" locklevel="0" showlabel="true" ordinalvalue="1">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="tab_2_section_1" id="fe34e13e-b7e8-4272-8583-ba8e89fec37a" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{9fb2dcbd-11da-43d6-ad32-01abbe95f97c}" rowspan="1" colspan="1" ordinalvalue="10000">
+                        <control id="Subgrid_9" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage solutionaction="Added">20</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="tab_2_section_3" id="dd9bdd8e-3465-4191-98fe-d3178e28a8cd" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="1">
+                  <rows>
+                    <row>
+                      <cell showlabel="true" locklevel="0" id="{109aca22-29e5-463f-a054-ea8e8d557116}" rowspan="7" colspan="1" auto="false" ordinalvalue="10000">
+                        <control id="Subgrid_5" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{d5d5da23-2295-55a5-2b36-590e0e565d0a}">
+                          <parameters>
+                            <RecordsPerPage solutionaction="Modified">20</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="tab_2_section_4" id="6c17249c-5f2d-473e-b7ab-4041cda22b12" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="2">
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{72cf0d5d-405b-4661-877a-e94c3e4fa8a2}" rowspan="6" colspan="1" auto="false" ordinalvalue="10000">
+                        <control id="Subgrid_6" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{5794bacd-6972-948b-cce2-a2001764ba19}">
+                          <parameters>
+                            <RecordsPerPage solutionaction="Modified">20</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="tab_2_section_5" id="069e8395-587e-473c-b390-98611e53764b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="3">
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{f105d9d7-afcd-4df6-9346-604d50372d74}" rowspan="6" colspan="1" auto="false" ordinalvalue="10000">
+                        <control id="Subgrid_7" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{6dd92d5b-dc50-431d-e722-809c6254b1d0}">
+                          <parameters>
+                            <RecordsPerPage solutionaction="Modified">20</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="tab_2_section_6" id="4d3a8eea-2639-437a-8dbb-55115f431697" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" ordinalvalue="4">
+                  <rows>
+                    <row>
+                      <cell showlabel="false" locklevel="0" id="{2c5383d2-5699-425b-a479-b79e56514d25}" rowspan="6" colspan="1" auto="false" ordinalvalue="10000">
+                        <control id="Subgrid_8" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{7248e482-aee5-c59b-577b-c42546931474}">
+                          <parameters>
+                            <RecordsPerPage solutionaction="Modified">20</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <footer id="{809ab0fc-48b9-4630-a368-62d2dd973597}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows />
+      </footer>
+      <formLibraries>
+        <Library name="hs_scan.js" libraryUniqueId="{2016c46b-6b79-6c89-d5d4-5c127e498452}" solutionaction="Added" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.TeamMeetingPlan.Main.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{451bab24-2896-eb08-9c81-eeb6c23b0821}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="6" solutionaction="Added" />
+          </Handlers>
+        </event>
+        <event name="onsave" application="false" active="false" solutionaction="Added">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.TeamMeetingPlan.Main.OnSave" libraryName="hs_scan.js" handlerUniqueId="{d57b50b0-1c62-090e-1459-54b45698e018}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team Meeting Schedule" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

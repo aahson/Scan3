@@ -1,0 +1,105 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataservice": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataservice"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_record_is_updated": {
+          "metadata": {
+            "operationMetadataId": "da777d11-c83f-4aa9-b035-8ab82f1046be"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataservice",
+              "operationId": "SubscribeOnUpdatedItems",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+            },
+            "parameters": {
+              "dataset": "default.cds",
+              "table": "incidents",
+              "scope": "Organization",
+              "subscriptionRequest/AttributeFilters": [
+                "hs_existingreferral"
+              ]
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Create_a_new_record": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "9c97b819-a4c7-4df4-aba4-bd5bf30bd167"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataservice",
+                  "operationId": "PostItem_V2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+                },
+                "parameters": {
+                  "dataset": "default.cds",
+                  "table": "hs_informationrecords",
+                  "item/hs_purpose": 717710000,
+                  "item/hs_familyname": "@triggerOutputs()?['body/hs_familyname']",
+                  "item/hs_informationtoprovide": true,
+                  "item/hs_keyissuesforconsideration": "@triggerOutputs()?['body/hs_keyissues']",
+                  "item/hs_name": "@triggerOutputs()?['body/title']",
+                  "item/overriddencreatedon": "@triggerOutputs()?['body/createdon']",
+                  "item/hs_summaryofrelevantinformation": "@triggerOutputs()?['body/description']",
+                  "item/_hs_agency_value": "@triggerOutputs()?['body/_primarycontactid_value']",
+                  "item/_hs_case_value": "@triggerOutputs()?['body/_hs_existingreferral_value']",
+                  "item/_hs_originatingcase_value": "@triggerOutputs()?['body/incidentid']",
+                  "item/_ownerid_type": ""
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_existingreferral_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "dd25745a-899a-43e1-9744-5199bf4718cd"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{f3e6cc53-868a-4bcd-a72d-ac1896646b80}</formid>
+    <IntroducedVersion>0.0.0.2</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form maxWidth="1920" solutionaction="Modified">
+      <tabs>
+        <tab id="{6f170a0f-e834-403c-98b7-2faa502ed95d}" name="tab_1" showlabel="false" locklevel="0" expanded="true" ordinalvalue="0" solutionaction="Modified">
+          <columns>
+            <column width="33%" id="0">
+              <sections>
+                <section id="{79ffe810-dbf0-45a8-8480-02fdd133e22e}" name="tab_1_column_1_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{1a6b32a4-ab35-b5c7-a865-4204036ba8d2}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <control id="hs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="hs_name" disabled="false" uniqueid="{ac6e47c0-9a58-7391-9573-010dc3d4cc98}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{acd8a3e5-deb7-e42c-6334-e010a4c7db94}" showlabel="true" locklevel="0" ordinalvalue="10001">
+                        <control id="hs_outcometype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_outcometype" disabled="false" uniqueid="{e91e30d5-e325-ed38-33c8-eb5b47a5cd9a}" solutionaction="Modified" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7aa33728-c024-42a3-b51c-45a9cede477a}" showlabel="true" locklevel="0" ordinalvalue="10006" solutionaction="Modified">
+                        <control id="hs_reviewmeeting" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_reviewmeeting" disabled="false" uniqueid="{61149081-a821-d296-e695-7113c00c6c96}" solutionaction="Modified">
+                          <parameters solutionaction="Added">
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <DisableViewPicker>true</DisableViewPicker>
+                            <DefaultViewId>{CEA6B0C4-6983-EA11-A811-000D3ACACF4A}</DefaultViewId>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{68d586a3-7455-4b28-ada0-03cd91251928}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Modified">
+                        <control id="hs_team" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_team" disabled="false" uniqueid="{3091a331-68dc-eed0-346e-157d7e7a0a05}" solutionaction="Modified">
+                          <parameters solutionaction="Added">
+                            <DefaultViewId>{C1592911-B96D-EA11-A811-000D3ACACF4A}</DefaultViewId>
+                            <AvailableViewIds>{C1592911-B96D-EA11-A811-000D3ACACF4A},{57E39843-404C-48E5-B1D9-1889098FB65C}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{98691de1-bc72-142a-26ec-59801bd14597}" showlabel="true" locklevel="0" ordinalvalue="10007" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{3dd09666-15a6-4711-b02e-7730c40dbc2c}" showlabel="true" locklevel="0" ordinalvalue="10008" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{cc84fecd-4a76-49bc-84ca-1803093bc7e5}" locklevel="0" ordinalvalue="10008" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{647a5701-b671-4d5e-b22d-d4a8da0c353d}" showlabel="true" locklevel="0" ordinalvalue="10010" solutionaction="Removed" />
+                    </row>
+                    <row>
+                      <cell id="{23d57ca4-d7ae-a891-3b1b-1559744eab36}" showlabel="true" locklevel="0" ordinalvalue="10005" solutionaction="Added">
+                        <labels>
+                          <label description="Outcome Details" languagecode="1033" />
+                        </labels>
+                        <control id="hs_outcomedetails" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="hs_outcomedetails" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%" id="1">
+              <sections>
+                <section id="{5998155e-5dcb-4d56-9618-0511201a4bbc}" name="tab_1_column_2_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" ordinalvalue="0">
+                  <rows />
+                </section>
+              </sections>
+            </column>
+            <column width="33%" id="2">
+              <sections>
+                <section id="{36a739a2-680d-4ea5-aa0c-7474638a31e1}" name="tab_1_column_3_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" ordinalvalue="0">
+                  <rows />
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <formLibraries solutionaction="Added">
+        <Library name="hs_scan.js" libraryUniqueId="{c13cc635-e441-8a83-090d-b4a19ab7200d}" />
+      </formLibraries>
+      <events solutionaction="Added">
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="Unify.SCAN.Outcome.QuickCreate.OnLoad" libraryName="hs_scan.js" handlerUniqueId="{49da9658-3441-d7c7-583b-6da745062c32}" enabled="true" parameters="" passExecutionContext="true" ordinalvalue="0" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

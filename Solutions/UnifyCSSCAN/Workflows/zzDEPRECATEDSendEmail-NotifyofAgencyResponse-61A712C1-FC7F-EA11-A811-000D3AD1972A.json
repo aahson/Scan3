@@ -1,0 +1,428 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps_1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_commondataservice": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataservice"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_record_is_created,_updated_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "f3f691e8-f728-4fe6-bdbb-0700472a24dd"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "hs_agencyresponse",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/runas": 3
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('List_records')?['body/value']",
+              "actions": {
+                "Condition_3": {
+                  "actions": {
+                    "Get_a_row_by_ID": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "22eeaf56-5fa6-4d43-90fd-19d561801a83"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps_1",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "contacts",
+                          "recordId": "@items('Apply_to_each')?['_hs_person_value']",
+                          "$select": "donotemail"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Condition_4": {
+                      "actions": {
+                        "Perform_a_bound_action": {
+                          "runAfter": {
+                            "Create_a_new_record": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "f4d6dff0-4e46-44bb-8534-bc76bcefa20a"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "PerformBoundAction",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "emails",
+                              "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                              "recordId": "@outputs('Create_a_new_record')?['body/activityid']",
+                              "item/IssueSend": true
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "Create_a_new_record": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "97f81e0d-69f0-4465-9953-08d4777540e6"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "CreateRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "parameters": {
+                              "entityName": "emails",
+                              "item/activitypointer_activity_parties": [
+                                {
+                                  "participationtypemask": 1,
+                                  "partyid@odata.bind": "queues(@{outputs('Get_Team')?['body/_queueid_value']})"
+                                },
+                                {
+                                  "participationtypemask": 2,
+                                  "partyid@odata.bind": "contacts(@{items('Apply_to_each')?['_hs_person_value']})"
+                                }
+                              ],
+                              "item/hs_createdbyflow": true,
+                              "item/description": "An agency response has been added for meeting minutes:<br>\nSCAN Team: @{outputs('Get_Team')?['body/name']}<br>\nCase Title: @{outputs('Get_Case')?['body/title']}<br>\nAgenda Item: @{outputs('Get_Agenda_Item')?['body/hs_name']}<br>\nResponding Agency: @{outputs('Get_Agency')?['body/name']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
+                              "item/deliveryattempts": 0,
+                              "item/statuscode": 1,
+                              "item/subject": "AGENCY RESPONSE – An agency response has been added to SCAN meeting minutes"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Get_a_row_by_ID": [
+                          "Succeeded"
+                        ]
+                      },
+                      "expression": {
+                        "equals": [
+                          "@outputs('Get_a_row_by_ID')?['body/donotemail']",
+                          false
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "6540169d-2757-4607-8859-eab4794efb3f"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Condition_2": {
+                        "actions": {
+                          "Create_a_new_record_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "5f9d260c-c985-42bd-8956-1a168a0949b3"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "CreateRecord",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "emails",
+                                "item/activitypointer_activity_parties": [
+                                  {
+                                    "participationtypemask": 1,
+                                    "partyid@odata.bind": "queues(@{outputs('Get_Team')?['body/_queueid_value']})"
+                                  },
+                                  {
+                                    "participationtypemask": 2,
+                                    "partyid@odata.bind": "systemusers(@{items('Apply_to_each')?['_hs_attendinguser_value']})"
+                                  }
+                                ],
+                                "item/hs_createdbyflow": true,
+                                "item/description": "An agency response has been added for meeting minutes:<br>\nSCAN Team: @{outputs('Get_Team')?['body/name']}<br>\nCase Title: @{outputs('Get_Case')?['body/title']}<br>\nAgenda Item: @{outputs('Get_Agenda_Item')?['body/hs_name']}<br>\nResponding Agency: @{outputs('Get_Agency')?['body/name']}<br>\n<br>\nDISCLAIMER: The information contained in the above e-mail message or messages (which includes any attachments) is confidential and may be legally privileged. It is intended only for the use of the person or entity to which it is addressed. If you are not the addressee any form of disclosure, copying, modification, distribution or any action taken or omitted in reliance on the information is unauthorised. Opinions contained in the message(s) do not necessarily reflect the opinions of the Queensland Government and its authorities. If you received this communication in error, please notify the sender immediately and delete it from your computer system network. ",
+                                "item/deliveryattempts": 0,
+                                "item/statuscode": 1,
+                                "item/subject": "AGENCY RESPONSE – An agency response has been added to SCAN meeting minutes"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          },
+                          "Perform_a_bound_action_2": {
+                            "runAfter": {
+                              "Create_a_new_record_2": [
+                                "Succeeded"
+                              ]
+                            },
+                            "metadata": {
+                              "operationMetadataId": "e8f55b91-3e71-4a69-9ace-40c42b4dd0a2"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "PerformBoundAction",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                              },
+                              "parameters": {
+                                "entityName": "emails",
+                                "actionName": "Microsoft.Dynamics.CRM.SendEmail",
+                                "recordId": "@outputs('Create_a_new_record_2')?['body/activityid']",
+                                "item/IssueSend": true
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        },
+                        "runAfter": {},
+                        "expression": {
+                          "not": {
+                            "equals": [
+                              "@items('Apply_to_each')?['_hs_attendinguser_value']",
+                              "@null"
+                            ]
+                          }
+                        },
+                        "metadata": {
+                          "operationMetadataId": "657f615c-a6fc-4e2a-a34c-457f16c828bf"
+                        },
+                        "type": "If"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@items('Apply_to_each')?['_hs_person_value']",
+                        "@null"
+                      ]
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "c48d6148-3cf2-4a4e-968d-619b3c6f9f6b"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "a7f6c211-beda-4085-92fc-4ecd91c542a4"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "List_records": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminate": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "b056d85d-74ce-431f-bb46-4ddf65df84c4"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "not": {
+              "equals": [
+                "@empty(outputs('List_records')?['body/value'])",
+                "@true"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "76344852-414f-47d8-8ab6-7c4f9f4d9ef9"
+          },
+          "type": "If"
+        },
+        "List_records": {
+          "runAfter": {
+            "Get_Team": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e0bb1d70-c8a4-4ced-af8c-f733beba9814"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataservice",
+              "operationId": "GetItems_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+            },
+            "parameters": {
+              "dataset": "default.cds",
+              "table": "hs_attendances",
+              "$filter": "_hs_agendaitem_value eq @{outputs('Get_Agenda_Item')?['body/hs_agendaitemid']} and (hs_attendancerole eq 717710000 or hs_attendancerole eq 717710001 )"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Get_Agenda_Item": {
+          "runAfter": {
+            "Get_Agency": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4779294c-3cd9-48e1-bc57-584d524a2424"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataservice",
+              "operationId": "GetItem_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+            },
+            "parameters": {
+              "dataset": "default.cds",
+              "table": "hs_agendaitems",
+              "id": "@triggerOutputs()?['body/_hs_agendaitem_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Get_Team": {
+          "runAfter": {
+            "Get_Case": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "79929819-cabb-49b3-825e-4642bacd4eb3"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataservice",
+              "operationId": "GetItem_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+            },
+            "parameters": {
+              "dataset": "default.cds",
+              "table": "teams",
+              "id": "@outputs('Get_Agenda_Item')?['body/_hs_team_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Get_Case": {
+          "runAfter": {
+            "Get_Agenda_Item": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "308ba979-caa9-4428-8724-66c863318a3a"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataservice",
+              "operationId": "GetItem_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+            },
+            "parameters": {
+              "dataset": "default.cds",
+              "table": "incidents",
+              "id": "@outputs('Get_Agenda_Item')?['body/_hs_case_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Get_Agency": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a01f10bc-c104-45d5-aa4d-73bb91e42ba6"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataservice",
+              "operationId": "GetItem_V2",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataservice"
+            },
+            "parameters": {
+              "dataset": "default.cds",
+              "table": "accounts",
+              "id": "@triggerOutputs()?['body/_hs_respondingagency_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

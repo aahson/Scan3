@@ -1,0 +1,101 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_record_is_updated": {
+          "metadata": {
+            "operationMetadataId": "ab5cf12a-811b-47ac-b948-2d57d9bed653"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "incident",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "hs_existingreferral"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Create_a_new_record": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "f61fe338-84db-45a5-9fd4-c8f0e1e593a0"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "hs_informationrecords",
+                  "item/hs_purpose": 717710000,
+                  "item/hs_Agency@odata.bind": "@if(empty(triggerOutputs()?['body/_primarycontactid_value']),null,concat('accounts(',triggerOutputs()?['body/_primarycontactid_value'], ')'))",
+                  "item/hs_Case@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_existingreferral_value']),null,concat('incidents(',triggerOutputs()?['body/_hs_existingreferral_value'], ')'))",
+                  "item/hs_familyname": "@triggerOutputs()?['body/hs_familyname']",
+                  "item/hs_informationtoprovide": true,
+                  "item/hs_keyissuesforconsideration": "@triggerOutputs()?['body/hs_keyissues']",
+                  "item/hs_name": "@triggerOutputs()?['body/title']",
+                  "item/hs_OriginatingCase@odata.bind": "@if(empty(triggerOutputs()?['body/incidentid']),null,concat('incidents(',triggerOutputs()?['body/incidentid'], ')'))",
+                  "item/overriddencreatedon": "@triggerOutputs()?['body/createdon']",
+                  "item/hs_summaryofrelevantinformation": "@triggerOutputs()?['body/description']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {},
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_existingreferral_value']",
+                "@null"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "70a2d74a-6cb1-4593-a721-3631df8b82e6"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

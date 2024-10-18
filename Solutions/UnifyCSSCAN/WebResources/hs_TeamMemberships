@@ -1,0 +1,9 @@
+//Hide options from 'Role' drop down on Team Membership form
+function hideRoles(executionContext)
+{
+	var formContext = executionContext.getFormContext(); // get formContext
+    var roleList = formContext.getControl("hs_role");
+    roleList.removeOption(717710006);//Invited Stakeholder
+    roleList.removeOption(717710007);//Observer
+
+}

@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{e1b46ce8-0303-ef11-9f8a-6045bd3dbc65}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_scan_involvedpersonid">
+          <cell name="hs_involvementrole" width="139" />
+          <cell name="hs_case" width="250" />
+          <cell name="hs_startdate" width="101" />
+          <cell name="hs_enddate" width="100" />
+          <cell name="createdon" width="105" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="hs_scan_involvedperson">
+          <attribute name="hs_scan_involvedpersonid" />
+          <attribute name="hs_involvementrole" />
+          <attribute name="hs_case" />
+          <attribute name="hs_startdate" />
+          <attribute name="hs_enddate" />
+          <attribute name="createdon" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Involved Person View" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Displays Involved Person Columns Relationship Type, Parent Case, From Date, To Date, Created On" languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

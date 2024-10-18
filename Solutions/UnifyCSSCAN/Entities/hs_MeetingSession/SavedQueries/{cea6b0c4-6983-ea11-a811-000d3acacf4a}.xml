@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{cea6b0c4-6983-ea11-a811-000d3acacf4a}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_meetingsessionid">
+          <cell name="hs_name" width="300" />
+          <cell name="hs_agendaitemscount" width="100" />
+          <cell name="hs_startdatetime" width="150" />
+          <cell name="hs_enddatetime" width="150" />
+          <cell name="hs_locationaddress" width="250" />
+          <cell name="hs_meetingsessiontype" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="hs_meetingsession">
+          <attribute name="hs_name" />
+          <attribute name="hs_meetingsessiontype" />
+          <attribute name="hs_startdatetime" />
+          <attribute name="hs_enddatetime" />
+          <order attribute="hs_startdatetime" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <filter type="or">
+              <condition attribute="hs_startdatetime" operator="last-x-days" value="15" />
+              <condition attribute="hs_startdatetime" operator="next-x-weeks" value="6" />
+            </filter>
+            <condition attribute="ownerid" operator="eq-useroruserhierarchyandteams" />
+          </filter>
+          <attribute name="hs_meetingsessionid" />
+          <attribute name="hs_locationaddress" />
+          <attribute name="hs_agendaitemscount" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.18</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Meeting Sessions – Past 2 Weeks + Next 6 Weeks" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Meetings Sessions from 15 days ago (obfuscated as two weeks) to the next six weeks" languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

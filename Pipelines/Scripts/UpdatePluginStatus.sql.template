@@ -1,0 +1,269 @@
+/*
+    A post deployment script to disable/enable D365 plugin steps (aka plugin actions, code activities) in Unify PM (CFR2).
+    
+    For more information about the Plugin Step (sdkmessageprocessingstep [SDK message processing step]) table see
+        https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/reference/sdkmessageprocessingstep?view=dataverse-latest
+        
+    Unlike processes (workflows etc) D365 does not include the plugin step's status in the solution export. This means it's more 
+    important to identify which ones to turn off than to turn on.
+    
+    Watch out for old EY plugin steps leaking in from old solutions like Unify?Extensions. This can happen if a new solution
+    does not override all the plugins steps from these old solutions.
+
+  PLUGIN_ASSEMBLY:
+    Plugin assemblies to search for plugin steps. Only applies to plugin name or plugin event handler name searches.
+    It's easier to find plugin steps by plugin assembly than solution due to solution layering
+    and it's easier to disable old EY plugin steps leaking in from old solutions like Unify Extensions. 
+
+  PLUGINSTEP_TO_DISABLE_BY_NAME:
+    Plugin steps to disable by name.
+    Uses a SQL case insensitive LIKE match, e.g. '%relationship%'. The plugin step has be in one of the plugin assemblies above. 
+
+  PLUGINSTEP_TO_DISABLE_BY_GUID:
+    Plugin steps to disable by guid.
+    It's preferred to disable by guid instead of name.
+
+  PLUGINSTEP_TO_DISABLE_BY_EVENT_HANDLER:
+    Plugin steps to disable by event handler (aka plugin).
+    The plugin steps are in one of the plugin assemblies above. 
+    Most of the following are stage 1 PM ones that are no required for stage 2. They have a 
+    'This PM (stage 1) plugin is deprecated in CFR (stage 2).' plugin description (plugintype.description).
+
+  PLUGINSTEP_TO_ENABLE_BY_GUID:
+    Plugin steps to enable.
+    Typically used to re-enable a plugin step that was disabled. 
+*/
+
+------------------------------------------------------------------------------------------------
+
+-- List the plugins which should be disabled, if not already.
+select '' [PRE: Plugin step to disable]
+    , [Id] = stp.sdkmessageprocessingstepid
+    , [StepName] = stp.Name                                     -- e.g. CSYW.Unify.Common.UpdateReverseRelationship: Update of hs_involvedperson
+    , [EventHandler]= stp.eventhandlername                      -- e.g. CSYW.Unify.Common.UpdateReverseRelationship
+    , [PluginAssembly] = plg.assemblyname                       -- e.g. CSYW.Unify.Common
+    , [PrimaryObjectName]  = flt.primaryobjecttypecodename      -- e.g. Relationships
+    , [PrimaryObject] = flt.primaryobjecttypecode               -- e.g. hs_involvedperson
+    , [Solution] = sln.friendlyname                             -- e.g. Unify Person Management
+    , [CreatedOn] = dateadd(hour, 10, stp.createdon)
+    , [CreatedBy] = stp.createdbyname
+    , [ModifiedOn] = dateadd(hour, 10, stp.modifiedon)
+    , [ModifiedBy] = stp.modifiedbyname
+    , [Status] = stp.statecodename                              -- e.g. Enabled. 0 = Enabled, 1 = Disabled
+    , [StatusReason] = stp.statuscodename                       -- e.g. Enabled. 1 = Enabled, 2 = Disabled
+from sdkmessageprocessingstep as stp
+left join sdkmessagefilter as flt
+    on stp.SdkMessageFilterId = flt.SdkMessageFilterId
+left join sdkmessage as sdkm
+    on sdkm.sdkmessageid = stp.sdkmessageid
+left join plugintype as plg
+    on plg.plugintypeid = stp.plugintypeid
+left join solution as sln
+    on sln.solutionid = stp.solutionid  
+where
+  ( -- Disable by name
+    plg.assemblyname in
+    (
+      <%GenerateSQL '#PLUGIN_ASSEMBLY#'      'null' ",`r`n"%>
+    )
+    and
+    (
+      <%GenerateSQL '(#PLUGINSTEP_TO_DISABLE_BY_NAME# is not null and stp.Name like #PLUGINSTEP_TO_DISABLE_BY_NAME#)'      'stp.sdkmessageprocessingstepid is null' " or `r`n"%>  
+    )
+  )
+  or
+  stp.sdkmessageprocessingstepid in -- or disable by guid
+  (
+      <%GenerateSQL '#PLUGINSTEP_TO_DISABLE_BY_GUID#'  "'00000000-0000-0000-0000-000000000000'"  ",`r`n"%>
+  )
+  or
+  ( -- or disable by plugin step's event handler
+    plg.assemblyname in
+    (
+      <%GenerateSQL '#PLUGIN_ASSEMBLY#'      'null' ",`r`n"%>
+    )
+    and stp.eventhandlername is not null 
+    and stp.eventhandlername in 
+    (
+      <%GenerateSQL '#PLUGINSTEP_TO_DISABLE_BY_EVENT_HANDLER#'      'null' ",`r`n"%>
+    )
+  )
+order by stp.Name, stp.sdkmessageprocessingstepid
+
+-- List the plugin steps which should be enabled, if not already. 
+select '' [PRE: Plugin step to enable]
+    , [Id] = stp.sdkmessageprocessingstepid
+    , [StepName] = stp.Name
+    , [EventHandler]= stp.eventhandlername
+    , [PluginAssembly] = plg.assemblyname
+    , [PrimaryObjectName]  = flt.primaryobjecttypecodename
+    , [PrimaryObject] = flt.primaryobjecttypecode
+    , [Solution] = sln.friendlyname
+    , [CreatedOn] = dateadd(hour, 10, stp.createdon)
+    , [CreatedBy] = stp.createdbyname
+    , [ModifiedOn] = dateadd(hour, 10, stp.modifiedon)
+    , [ModifiedBy] = stp.modifiedbyname
+    , [Status] = stp.statecodename                    -- e.g. Enabled. 0 = Enabled, 1 = Disabled
+    , [StatusReason] = stp.statuscodename             -- e.g. Enabled. 1 = Enabled, 2 = Disabled
+from sdkmessageprocessingstep as stp
+left join sdkmessagefilter as flt
+    on stp.SdkMessageFilterId = flt.SdkMessageFilterId
+left join sdkmessage as sdkm
+    on sdkm.sdkmessageid = stp.sdkmessageid
+left join plugintype as plg
+    on plg.plugintypeid = stp.plugintypeid
+left join solution as sln
+    on sln.solutionid = stp.solutionid
+where stp.sdkmessageprocessingstepid in
+  (
+      <%GenerateSQL '#PLUGINSTEP_TO_ENABLE_BY_GUID#'      "'00000000-0000-0000-0000-000000000000'" ",`r`n"%>
+  )
+order by stp.Name, stp.sdkmessageprocessingstepid
+
+----------------------------------------------------
+
+-- Disabled plugin steps, if not already.
+update stp set
+      statecode = 1                             -- Set to disabled. 0 = Enabled, 1 = Disabled
+    , statuscode = 2                            -- Set to disabled. 1 = Enabled, 2 = Disabled
+from sdkmessageprocessingstep stp
+left join plugintype as plg
+    on plg.plugintypeid = stp.plugintypeid
+where 1=1
+  and stp.statecode = 0                         -- Is enabled. 0 = Enabled, 1 = Disabled
+  and 
+  (
+    ( -- Disable by name
+      plg.assemblyname in
+      (
+        <%GenerateSQL '#PLUGIN_ASSEMBLY#'      'null' ",`r`n"%>
+      )
+      and
+      (
+        <%GenerateSQL '(#PLUGINSTEP_TO_DISABLE_BY_NAME# is not null and stp.Name like #PLUGINSTEP_TO_DISABLE_BY_NAME#)'      'stp.sdkmessageprocessingstepid is null' " or `r`n"%>
+      )
+    )
+    or
+    ( -- or disable by guid
+      stp.sdkmessageprocessingstepid in
+      (
+        <%GenerateSQL '#PLUGINSTEP_TO_DISABLE_BY_GUID#'      "'00000000-0000-0000-0000-000000000000'" ",`r`n"%>
+      )
+    )
+    or
+    ( -- or disable by plugin step's event handler
+      plg.assemblyname in
+      (
+        <%GenerateSQL '#PLUGIN_ASSEMBLY#'      'null' ",`r`n"%>
+      )
+      and stp.eventhandlername is not null
+      and stp.eventhandlername in
+      (
+        <%GenerateSQL '#PLUGINSTEP_TO_DISABLE_BY_EVENT_HANDLER#'      'null' ",`r`n"%>
+      )
+    )
+  )
+select [Plugin steps disabled] = '', Cnt = convert(varchar(30), @@ROWCOUNT)
+
+-- Enable plugin steps, if not already.
+update stp set
+      statecode = 0                             -- Set to enabled. 0 = Enabled, 1 = Disabled
+    , statuscode = 1                            -- Set to enabled. 1 = Enabled, 2 = Disabled
+from sdkmessageprocessingstep stp
+left join plugintype as plg
+    on plg.plugintypeid = stp.plugintypeid
+where 1=1
+  and stp.statecode = 1                         -- Is disabled. 0 = Enabled, 1 = Disabled
+  and stp.sdkmessageprocessingstepid in
+  (
+      <%GenerateSQL '#PLUGINSTEP_TO_ENABLE_BY_GUID#'  "'00000000-0000-0000-0000-000000000000'" ",`r`n"%>
+  )
+select [Plugin steps enabled] = '', Cnt = convert(varchar(30), @@ROWCOUNT)
+
+----------------------------------------------------
+
+-- List the plugins which should have been disabled.
+select '' [POST: Plugin step to disable]
+    , [Id] = stp.sdkmessageprocessingstepid
+    , [StepName] = stp.Name                                     -- e.g. CSYW.Unify.Common.UpdateReverseRelationship: Update of hs_involvedperson
+    , [EventHandler]= stp.eventhandlername                      -- e.g. CSYW.Unify.Common.UpdateReverseRelationship
+    , [PluginAssembly] = plg.assemblyname                       -- e.g. CSYW.Unify.Common
+    , [PrimaryObjectName]  = flt.primaryobjecttypecodename      -- e.g. Relationships
+    , [PrimaryObject] = flt.primaryobjecttypecode               -- e.g. hs_involvedperson
+    , [Solution] = sln.friendlyname                             -- e.g. Unify Person Management
+    , [CreatedOn] = dateadd(hour, 10, stp.createdon)
+    , [CreatedBy] = stp.createdbyname
+    , [ModifiedOn] = dateadd(hour, 10, stp.modifiedon)
+    , [ModifiedBy] = stp.modifiedbyname
+    , [Status] = stp.statecodename                              -- e.g. Enabled. 0 = Enabled, 1 = Disabled
+    , [StatusReason] = stp.statuscodename                       -- e.g. Enabled. 1 = Enabled, 2 = Disabled
+    , [ETLStatus] = (case when stp.statecode = 1 then 'ETLSuccess' else 'ETLFailed' end) -- Check if the status is disabled.
+from sdkmessageprocessingstep as stp
+left join sdkmessagefilter as flt
+    on stp.SdkMessageFilterId = flt.SdkMessageFilterId
+left join sdkmessage as sdkm
+    on sdkm.sdkmessageid = stp.sdkmessageid
+left join plugintype as plg
+    on plg.plugintypeid = stp.plugintypeid
+left join solution as sln
+    on sln.solutionid = stp.solutionid
+where
+  ( -- Disable by name
+    plg.assemblyname in
+    (
+      <%GenerateSQL '#PLUGIN_ASSEMBLY#'      'null' ",`r`n"%>
+    )
+    and
+    (
+      <%GenerateSQL '(#PLUGINSTEP_TO_DISABLE_BY_NAME# is not null and stp.Name like #PLUGINSTEP_TO_DISABLE_BY_NAME#)'      'stp.sdkmessageprocessingstepid is null' " or `r`n"%>  
+    )
+  )
+  or
+  stp.sdkmessageprocessingstepid in -- or disable by guid
+  (
+      <%GenerateSQL '#PLUGINSTEP_TO_DISABLE_BY_GUID#'      "'00000000-0000-0000-0000-000000000000'" ",`r`n"%>
+  )
+  or
+  ( -- or disable by plugin step's event handler
+    plg.assemblyname in
+    (
+      <%GenerateSQL '#PLUGIN_ASSEMBLY#'      'null' ",`r`n"%>
+    )
+    and stp.eventhandlername is not null 
+    and stp.eventhandlername in 
+    (
+      <%GenerateSQL '#PLUGINSTEP_TO_DISABLE_BY_EVENT_HANDLER#'      'null' ",`r`n"%>
+    )
+  )
+order by stp.Name, stp.sdkmessageprocessingstepid
+  
+-- List the plugin steps which should have been enabled.
+select '' [POST: Plugin step to enable]
+    , [Id] = stp.sdkmessageprocessingstepid
+    , [StepName] = stp.Name
+    , [EventHandler]= stp.eventhandlername
+    , [PluginAssembly] = plg.assemblyname
+    , [PrimaryObjectName]  = flt.primaryobjecttypecodename
+    , [PrimaryObject] = flt.primaryobjecttypecode
+    , [Solution] = sln.friendlyname
+    , [CreatedOn] = dateadd(hour, 10, stp.createdon)
+    , [CreatedBy] = stp.createdbyname
+    , [ModifiedOn] = dateadd(hour, 10, stp.modifiedon)
+    , [ModifiedBy] = stp.modifiedbyname
+    , [Status] = stp.statecodename                    -- e.g. Enabled. 0 = Enabled, 1 = Disabled
+    , [StatusReason] = stp.statuscodename             -- e.g. Enabled. 1 = Enabled, 2 = Disabled   
+    , [ETLStatus] = (case when stp.statecode = 0 then 'ETLSuccess' else 'ETLFailed' end) -- Check if the status is enabled.
+from sdkmessageprocessingstep as stp
+left join sdkmessagefilter as flt
+    on stp.SdkMessageFilterId = flt.SdkMessageFilterId
+left join sdkmessage as sdkm
+    on sdkm.sdkmessageid = stp.sdkmessageid
+left join plugintype as plg
+    on plg.plugintypeid = stp.plugintypeid
+left join solution as sln
+    on sln.solutionid = stp.solutionid
+where stp.sdkmessageprocessingstepid in
+  (
+      <%GenerateSQL '#PLUGINSTEP_TO_ENABLE_BY_GUID#'      "'00000000-0000-0000-0000-000000000000'" ",`r`n"%>
+  )
+order by stp.Name, stp.sdkmessageprocessingstepid

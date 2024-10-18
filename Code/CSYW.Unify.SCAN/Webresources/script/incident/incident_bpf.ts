@@ -15,6 +15,12 @@ namespace Unify.SCAN.Incident {
             formContext.data.process.addOnStageSelected(BPF.StageSelectedEvent);
             formContext.data.process.addOnPreStageChange(BPF.PreStageChangeEvent);
             formContext.data.process.addOnStageChange(BPF.OnStageChangeEvent);
+            //Bug 164081 - Locking Approval field for CSO
+            formContext.data.process.addOnStageSelected(BPF.LockApprovalFieldsForCSO);
+            formContext.data.process.addOnStageChange(BPF.LockApprovalFieldsForCSO);
+            //Bug 183152 - Locking Acceptance field for CSO and STL
+            formContext.data.process.addOnStageSelected(BPF.LockAcceptanceFieldsForSTL);
+            formContext.data.process.addOnStageChange(BPF.LockAcceptanceFieldsForSTL);
             //Field on change events of BPF
             let header_process_hs_caseacceptance: Xrm.Controls.OptionSetControl = formContext.getControl('header_process_hs_caseacceptance');
             if (header_process_hs_caseacceptance !== null && header_process_hs_caseacceptance !== undefined) {
@@ -380,9 +386,7 @@ namespace Unify.SCAN.Incident {
             let approveControl = formContext.getControl("hs_approve");
             debugger;
             // #55806 SCAN - CSO should not be able to approve a referral (INC200514857)
-            if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Administrator") ||
-                Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Coordinator") ||
-                Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Team Leader")) {
+            if (Unify.SCAN.Common.Helpers.isUserSCANCoordinatorOrSTL()) {
 
                 if (headerControl !== null) {
                     headerControl.setDisabled(false);
@@ -406,7 +410,7 @@ namespace Unify.SCAN.Incident {
             let headerControl = formContext.getControl("header_process_hs_caseacceptance");
             let acceptanceControl = formContext.getControl("hs_caseacceptance");
             // 55808 SCAN - STL should not be able to Acceptance a referral (INC200514857)
-            if (Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Administrator") || Unify.SCAN.Common.Helpers.CurrentUserHasRole("_SCAN - Coordinator")) {
+            if (Unify.SCAN.Common.Helpers.isUserBelongsToSCANTeam()) {
                 if (headerControl !== null) {
                     headerControl.setDisabled(false);
                 }

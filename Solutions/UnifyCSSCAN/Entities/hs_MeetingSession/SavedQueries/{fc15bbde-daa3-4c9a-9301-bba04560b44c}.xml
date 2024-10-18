@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{fc15bbde-daa3-4c9a-9301-bba04560b44c}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_meetingsessionid">
+          <cell name="hs_name" width="300" />
+          <cell name="hs_agendaitemscount" width="100" />
+          <cell name="hs_startdatetime" width="148" />
+          <cell name="hs_enddatetime" width="163" />
+          <cell name="hs_locationaddress" width="300" />
+          <cell name="hs_meetingsessiontype" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="hs_meetingsession">
+          <attribute name="hs_name" />
+          <attribute name="hs_startdatetime" />
+          <attribute name="hs_enddatetime" />
+          <attribute name="hs_meetingsessiontype" />
+          <order attribute="hs_startdatetime" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="hs_locationaddress" />
+          <attribute name="hs_agendaitemscount" />
+          <attribute name="hs_meetingsessionid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.1.1</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Meeting Sessions for all Teams" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

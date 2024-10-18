@@ -8,7 +8,7 @@
   <Description>CSYW.Unify.SCAN.Plugins.Tables.incident.CreateSubjectChildToReferralOnCreate: Create of incident</Description>
   <FilteringAttributes></FilteringAttributes>
   <InvocationSource>1</InvocationSource>
-  <Mode>0</Mode>
+  <Mode>1</Mode>
   <Rank>1</Rank>
   <EventHandlerTypeCode>4602</EventHandlerTypeCode>
   <Stage>40</Stage>

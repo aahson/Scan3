@@ -1,0 +1,217 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_record_is_created,_updated_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "285385b0-18af-4c1c-8259-3e82d137be63"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "hs_teammeetingplan",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "statuscode",
+              "subscriptionRequest/filterexpression": "statuscode eq 1"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "If_Status_=_Active": {
+          "actions": {
+            "Condition_3": {
+              "actions": {
+                "Update_Old_Meeting_Reference_to_Next_2": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "3eb4bf6f-320c-4987-a84d-d39e07478363"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "hs_teammeetingplans",
+                      "recordId": "@triggerOutputs()?['body/_hs_oldmeetingschedule_value']",
+                      "item/hs_NewMeetingSchedule@odata.bind": "@if(empty(triggerOutputs()?['body/hs_teammeetingplanid']),null,concat('hs_teammeetingplans(',triggerOutputs()?['body/hs_teammeetingplanid'], ')'))"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Get_Team": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "5c3667b0-dcd2-4441-bf19-b060730f4480"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "teams",
+                        "recordId": "@triggerOutputs()?['body/_hs_scanteam_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Get_Current_Schedule": {
+                    "runAfter": {
+                      "Get_Team": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "3cd732ef-93c5-4853-a4c4-36e0a00a2001"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "GetItem",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "hs_teammeetingplans",
+                        "recordId": "@outputs('Get_Team')?['body/_hs_currentmeetingschedule_value']"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Update_Old_Meeting_Reference_to_Next": {
+                    "runAfter": {
+                      "Get_Current_Schedule": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "beb1f86e-01b7-4831-a273-13405e744fe3"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "hs_teammeetingplans",
+                        "recordId": "@outputs('Get_Current_Schedule')?['body/hs_teammeetingplanid']",
+                        "item/hs_NewMeetingSchedule@odata.bind": "@if(empty(triggerOutputs()?['body/hs_teammeetingplanid']),null,concat('hs_teammeetingplans(',triggerOutputs()?['body/hs_teammeetingplanid'], ')'))"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_hs_oldmeetingschedule_value']",
+                    "@null"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "29fac6aa-f588-43da-8e81-8cb6d3d4043e"
+              },
+              "type": "If"
+            },
+            "Update_Team_to_new_Schedule": {
+              "runAfter": {
+                "Condition_3": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3b6047a7-87c2-49f2-9232-f03b8f8aecae"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "teams",
+                  "recordId": "@triggerOutputs()?['body/_hs_scanteam_value']",
+                  "item/hs_CurrentMeetingSchedule@odata.bind": "@if(empty(triggerOutputs()?['body/hs_teammeetingplanid']),null,concat('hs_teammeetingplans(',triggerOutputs()?['body/hs_teammeetingplanid'], ')'))"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Terminate_2": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "aefbdbea-cf5a-4190-a1df-183d96b56756"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Succeeded"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/statuscode']",
+              1
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8eba58db-96a1-4546-8b29-0b48d944b0e4"
+          },
+          "type": "If"
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

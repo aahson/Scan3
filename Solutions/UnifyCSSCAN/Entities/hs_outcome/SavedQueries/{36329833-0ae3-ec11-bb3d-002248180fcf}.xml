@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{36329833-0ae3-ec11-bb3d-002248180fcf}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" preview="1" icon="1">
+        <row name="result" id="hs_outcomeid">
+          <cell name="hs_name" width="200" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="a_8a076f6cc0ccec11a7b6002248180fcf.title" width="100" disableSorting="1" />
+          <cell name="hs_team" width="150" imageproviderfunctionname="" imageproviderwebresource="$webresource:" />
+          <cell name="hs_agendaitem" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="hs_outcome">
+          <attribute name="hs_team" />
+          <order attribute="hs_team" descending="false" />
+          <attribute name="hs_agendaitem" />
+          <filter type="and">
+            <condition attribute="hs_outcometype" operator="eq" value="{4ECDB96E-D25D-EA11-A811-000D3AD0702D}" uiname="Case to be transferred" uitype="hs_outcometype" />
+            <condition attribute="hs_transferaccepted" operator="eq" value="0" />
+          </filter>
+          <link-entity name="team" alias="ac" link-type="inner" from="teamid" to="hs_scanteam">
+            <link-entity name="teammembership" intersect="true" visible="false" from="teamid" to="teamid">
+              <link-entity name="systemuser" alias="ad" from="systemuserid" to="systemuserid">
+                <filter type="and">
+                  <condition attribute="systemuserid" operator="eq-userid" />
+                </filter>
+              </link-entity>
+            </link-entity>
+          </link-entity>
+          <attribute name="hs_name" />
+          <link-entity alias="a_8a076f6cc0ccec11a7b6002248180fcf" name="incident" from="incidentid" to="hs_case" link-type="outer" visible="false">
+            <attribute name="title" />
+          </link-entity>
+          <attribute name="hs_outcomeid" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.4</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Outgoing cases awaiting transfer acceptance" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

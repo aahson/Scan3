@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{29ae6ffb-7c72-ea11-a811-000d3acacf4a}</formid>
+    <IntroducedVersion>0.0.1.15</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{1da83a5e-16b9-49b6-9d6c-915cd79b42e6}" IsUserDefined="1" name="{1da83a5e-16b9-49b6-9d6c-915cd79b42e6}" locklevel="0" expanded="true" showlabel="false" labelid="{7df3c8e0-6828-4142-b89e-1e242c660663}" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{36367769-ae88-488e-8539-feed80861b64}" name="{36367769-ae88-488e-8539-feed80861b64}" columns="1" locklevel="0" labelwidth="130" celllabelalignment="Left" celllabelposition="Left" labelid="{71810f24-56f1-4565-9569-32f9f966c770}" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{6534d4f8-3326-4c50-ad8e-92badde2d611}" showlabel="true" locklevel="0" ordinalvalue="10008">
+                        <labels>
+                          <label description="Aboriginal and/or Torres Straight Islander Cultural Identity" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                        <control id="hs_indigenousstatus" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="hs_indigenousstatus" disabled="false" uniqueid="{198b2779-e234-364e-4297-3990d91887b0}" solutionaction="Modified">
+                          <parameters solutionaction="Added">
+                            <AutoResolve>true</AutoResolve>
+                            <DisableMru>false</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                            <DisableViewPicker>false</DisableViewPicker>
+                            <DefaultViewId>{46D6F486-D15B-40D0-94FA-097247619BEA}</DefaultViewId>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2bf0e507-0691-4533-bbb4-b0af7e882596}" showlabel="true" locklevel="0" visible="false" ordinalvalue="10010" solutionaction="Modified" />
+                    </row>
+                    <row>
+                      <cell id="{623b121c-268d-4c02-a22a-0004ef085b05}" showlabel="true" locklevel="0" labelid="{d9b3ae24-a140-4157-baa1-264012ad572a}" visible="false" ordinalvalue="10012" solutionaction="Modified" />
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{c80553fc-4d29-47a2-b697-6a21ab40d3e0}" columns="111">
+        <rows>
+          <row>
+            <cell id="{3b2aa774-1ec8-4073-8999-b0e22f3faeda}" labelid="{982f5e65-1e6b-4246-90df-c28f4b931163}" showlabel="false" ordinalvalue="10000" solutionaction="Modified" />
+          </row>
+        </rows>
+      </header>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Referral Involved Person Form - Portal" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

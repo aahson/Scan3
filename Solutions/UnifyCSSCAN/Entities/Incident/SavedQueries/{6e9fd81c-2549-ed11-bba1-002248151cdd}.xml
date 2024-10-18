@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{6e9fd81c-2549-ed11-bba1-002248151cdd}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="title" select="1" icon="1" preview="1">
+        <row name="result" id="incidentid">
+          <cell name="parentcaseid" width="300" />
+          <cell name="hs_team" width="100" />
+          <cell name="hs_referringagency" width="200" />
+          <cell name="statuscode" width="150" />
+          <cell name="hs_statusdetails" width="100" />
+          <cell name="ticketnumber" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="incident">
+          <attribute name="ticketnumber" />
+          <attribute name="statuscode" />
+          <attribute name="hs_team" />
+          <attribute name="hs_statusdetails" />
+          <attribute name="incidentid" />
+          <attribute name="parentcaseid" />
+          <order attribute="parentcaseid" descending="true" />
+          <link-entity name="incident" alias="aa" link-type="inner" from="incidentid" to="parentcaseid">
+            <filter type="and">
+              <condition attribute="hs_casescope" operator="eq" value="717710000" />
+              <condition attribute="statuscode" operator="in">
+                <value>1</value>
+                <value>717710018</value>
+                <value>717710011</value>
+              </condition>
+            </filter>
+          </link-entity>
+          <attribute name="hs_referringagency" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.7</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="SCAN Team - Case History (Portal)" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Unify Case History for Portal showing Family Cases." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

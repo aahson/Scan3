@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{30e9522a-3f37-ea11-a813-000d3a795fc7}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="hs_name" select="1" icon="1" preview="1">
+        <row name="result" id="hs_meetingsessionid">
+          <cell name="hs_name" width="300" />
+          <cell name="hs_agendaitemscount" width="100" />
+          <cell name="hs_startdatetime" width="150" />
+          <cell name="hs_enddatetime" width="150" />
+          <cell name="hs_locationaddress" width="250" />
+          <cell name="hs_meetingsessiontype" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical" distinct="true">
+        <entity name="hs_meetingsession">
+          <attribute name="hs_name" />
+          <attribute name="hs_meetingsessiontype" />
+          <attribute name="hs_startdatetime" />
+          <attribute name="hs_enddatetime" />
+          <order attribute="hs_startdatetime" descending="false" />
+          <filter type="and">
+            <filter type="or">
+              <condition attribute="hs_startdatetime" operator="today" />
+              <condition attribute="hs_startdatetime" operator="next-x-months" value="6" />
+            </filter>
+          </filter>
+          <link-entity name="team" alias="aj" link-type="inner" from="teamid" to="hs_team">
+            <link-entity name="hs_teammeetingplan" alias="aa" link-type="inner" from="hs_teammeetingplanid" to="hs_currentmeetingschedule">
+              <link-entity name="hs_portalteammembership" alias="ab" link-type="inner" from="hs_teammeetingschedule" to="hs_teammeetingplanid">
+                <filter type="and">
+                  <condition attribute="hs_person" operator="eq" value="{5a283201-1d64-ea11-a811-000d3acacf4a}" uiname="Portal User" uitype="contact" />
+                </filter>
+              </link-entity>
+            </link-entity>
+          </link-entity>
+          <attribute name="hs_agendaitemscount" />
+          <attribute name="hs_meetingsessionid" />
+          <attribute name="hs_locationaddress" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>0.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Upcoming Meeting Sessions - Portal" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
