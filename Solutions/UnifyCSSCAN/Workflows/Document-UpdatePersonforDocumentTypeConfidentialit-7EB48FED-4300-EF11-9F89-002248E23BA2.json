@@ -78,26 +78,41 @@
           },
           "else": {
             "actions": {
-              "Update_a_row": {
-                "runAfter": {},
-                "metadata": {
-                  "operationMetadataId": "a56c7b2d-906f-497d-897c-7713268e2653"
+              "Condition_2": {
+                "actions": {
+                  "Update_existing_Person_Record_if_not__SCAN_related_Document_Type": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "a56c7b2d-906f-497d-897c-7713268e2653"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "contacts",
+                        "recordId": "@triggerOutputs()?['body/_hs_regardingid_value']",
+                        "item/hs_informationprivacydeedcompleted": false,
+                        "item/hs_informationprivacydeedexpiry": "@null"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
                 },
-                "type": "OpenApiConnection",
-                "inputs": {
-                  "host": {
-                    "connectionName": "shared_commondataserviceforapps",
-                    "operationId": "UpdateRecord",
-                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                  },
-                  "parameters": {
-                    "entityName": "contacts",
-                    "recordId": "@triggerOutputs()?['body/_hs_regardingid_value']",
-                    "item/hs_informationprivacydeedcompleted": false,
-                    "item/hs_informationprivacydeedexpiry": "@null"
-                  },
-                  "authentication": "@parameters('$authentication')"
-                }
+                "runAfter": {},
+                "expression": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_hs_regardingid_type']",
+                    "contacts"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "70bcd808-996b-47f2-809b-d2755af8831f"
+                },
+                "type": "If"
               }
             }
           },
