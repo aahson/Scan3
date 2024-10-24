@@ -10,15 +10,6 @@
           "name": "shared_commondataserviceforapps"
         }
       },
-      "shared_commondataserviceforapps_1": {
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "hs_sharedcommondataserviceforapps_53ef3"
-        },
-        "api": {
-          "name": "shared_commondataserviceforapps"
-        }
-      },
       "shared_commondataserviceforapps_2": {
         "runtimeSource": "embedded",
         "connection": {
@@ -90,63 +81,40 @@
           "runAfter": {},
           "else": {
             "actions": {
-              "Condition_2": {
-                "actions": {
-                  "Update_a_record_2": {
-                    "runAfter": {},
-                    "metadata": {
-                      "operationMetadataId": "4a3f81bf-f59a-448d-986e-2be637d5ec84"
-                    },
-                    "type": "OpenApiConnection",
-                    "inputs": {
-                      "host": {
-                        "connectionName": "shared_commondataserviceforapps_1",
-                        "operationId": "UpdateRecord",
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                      },
-                      "parameters": {
-                        "entityName": "annotations",
-                        "recordId": "@triggerOutputs()?['body/annotationid']",
-                        "item/notetext": "*WEB*"
-                      },
-                      "authentication": "@parameters('$authentication')"
-                    }
-                  }
-                },
+              "Terminate": {
                 "runAfter": {},
-                "else": {
-                  "actions": {
-                    "Terminate": {
-                      "runAfter": {},
-                      "metadata": {
-                        "operationMetadataId": "10361a37-e4bb-48e1-ba6f-33517c54a0f3"
-                      },
-                      "type": "Terminate",
-                      "inputs": {
-                        "runStatus": "Cancelled"
-                      }
-                    }
-                  }
-                },
-                "expression": {
-                  "not": {
-                    "startsWith": [
-                      "@triggerOutputs()?['body/subject']",
-                      "Confidentiality Acknowledgement"
-                    ]
-                  }
-                },
                 "metadata": {
-                  "operationMetadataId": "8c4c65ad-0432-44a4-b276-99f92953e0d4"
+                  "operationMetadataId": "9cefcc72-15ef-422a-b8e5-d1cd49267f2b"
                 },
-                "type": "If"
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
               }
             }
           },
           "expression": {
-            "equals": [
-              "@triggerOutputs()?['body/subject']",
-              "@null"
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/subject']",
+                  "@null"
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/filename']",
+                    "@null"
+                  ]
+                }
+              },
+              {
+                "contains": [
+                  "@triggerOutputs()?['body/filename']",
+                  "@'SCAN'"
+                ]
+              }
             ]
           },
           "metadata": {
