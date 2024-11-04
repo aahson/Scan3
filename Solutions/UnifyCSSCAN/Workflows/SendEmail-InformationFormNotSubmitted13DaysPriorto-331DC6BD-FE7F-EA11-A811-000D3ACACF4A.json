@@ -203,7 +203,7 @@
               "type": "SetVariable",
               "inputs": {
                 "name": "Email Sender",
-                "value": "@{items('Get_email_list_from_attendences_in_each_Agenda_Item')?['hs_team_queueid']}"
+                "value": "queues(@{items('Get_email_list_from_attendences_in_each_Agenda_Item')?['hs_team_queueid']})"
               }
             },
             "Get_email_fields": {

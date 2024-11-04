@@ -327,6 +327,7 @@ namespace CSYW.Unify.SCAN.Plugins.Tables.hs_scanportalsearch
                 referralCondition5.Values.Add("1");//In-Progress
                 referralCondition5.Values.Add("717710012");//Approved
                 referralCondition5.Values.Add("717710018");//Completed
+                referralCondition5.Values.Add("717710011");//Closed  - Bug 189148
 
                 //Case is not a Family case
                 ConditionExpression referralCondition6 = new ConditionExpression();
