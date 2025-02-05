@@ -102,6 +102,40 @@
             "operationMetadataId": "966dc587-e1b5-4a2c-b76b-a812ca0252f4"
           },
           "type": "Foreach"
+        },
+        "Condition": {
+          "actions": {
+            "Call_Validate_Whether_a_Family_Case_Contains_Subject_Cases": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "05773064-bdcb-42e7-9686-693d4f14816b"
+              },
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "104d8040-49e1-ef11-be20-00224818c6db"
+                },
+                "body": {
+                  "text": "@triggerOutputs()?['body/_hs_relatedcase_value']"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Iterate_each_Subject_Child_Record": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@length(outputs('Retrieve_the_Linked_subject_child_record')?['body/value'])",
+              0
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b97565b8-95f4-4c15-a732-7025e54ddcec"
+          },
+          "type": "If"
         }
       },
       "outputs": {}
