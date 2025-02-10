@@ -139,19 +139,9 @@
             }
           },
           "expression": {
-            "and": [
-              {
-                "lessOrEquals": [
-                  "@length(outputs('Retrieve_the_Subject_Child_Record_for_the_Parent_Case')?['body/value'])",
-                  0
-                ]
-              },
-              {
-                "equals": [
-                  "",
-                  ""
-                ]
-              }
+            "lessOrEquals": [
+              "@length(outputs('Retrieve_the_Subject_Child_Record_for_the_Parent_Case')?['body/value'])",
+              0
             ]
           },
           "metadata": {
