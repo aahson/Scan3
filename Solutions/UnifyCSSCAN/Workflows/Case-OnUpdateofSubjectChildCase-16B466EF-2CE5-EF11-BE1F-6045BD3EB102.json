@@ -127,10 +127,12 @@
             ]
           },
           "expression": {
-            "greater": [
-              "@length(outputs('Retrieve_the_Linked_subject_child_record')?['body/value'])",
-              0
-            ]
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_hs_relatedcase_value']",
+                "@null"
+              ]
+            }
           },
           "metadata": {
             "operationMetadataId": "b97565b8-95f4-4c15-a732-7025e54ddcec"
