@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{b6f03eea-8ebd-ee11-9079-6045bd3db7d1}" Name="Case - On Update of Subject Child Case " xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <JsonFileName>/Workflows/Case-OnUpdateofSubjectChildCase-B6F03EEA-8EBD-EE11-9079-6045BD3DB7D1.json</JsonFileName>
+<Workflow WorkflowId="{b6f03eea-8ebd-ee11-9079-6045bd3db7d1}" Name="zz DEPRECATED - Case - On Update of Subject Child Case " xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/zzDEPRECATED-Case-OnUpdateofSubjectChildCase-B6F03EEA-8EBD-EE11-9079-6045BD3DB7D1.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>5</Category>
@@ -21,6 +21,6 @@
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
   <PrimaryEntity>none</PrimaryEntity>
   <LocalizedNames>
-    <LocalizedName languagecode="1033" description="Case - On Update of Subject Child Case " />
+    <LocalizedName languagecode="1033" description="zz DEPRECATED - Case - On Update of Subject Child Case " />
   </LocalizedNames>
 </Workflow>
