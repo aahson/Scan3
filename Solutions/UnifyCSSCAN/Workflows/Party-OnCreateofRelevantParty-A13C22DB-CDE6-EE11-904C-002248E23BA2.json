@@ -68,6 +68,7 @@
               "item/hs_InvolvementRole@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_involvementrole_value']),null,concat('hs_involvementroles(', triggerOutputs()?['body/_hs_involvementrole_value'], ')'))",
               "item/hs_enddate": "@triggerOutputs()?['body/hs_enddate']",
               "item/hs_startdate": "@triggerOutputs()?['body/hs_startdate']",
+              "item/ownerid@odata.bind": "teams(9f03aa1f-df1c-ef11-840a-0022480ffb9d)",
               "item/hs_relatedparty_contact@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_person_value']),null,concat('contacts(', triggerOutputs()?['body/_hs_person_value'], ')'))",
               "item/hs_relatedcase_Incident_incident@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_case_value']),null,concat('incidents(', triggerOutputs()?['body/_hs_case_value'], ')'))",
               "item/hs_relevantpartytype": 717710000,
