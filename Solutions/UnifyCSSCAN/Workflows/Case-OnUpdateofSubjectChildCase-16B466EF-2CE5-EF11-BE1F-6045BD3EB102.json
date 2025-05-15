@@ -48,94 +48,129 @@
         }
       },
       "actions": {
-        "Retrieve_the_Linked_subject_child_record": {
+        "Case_Type": {
           "runAfter": {},
           "metadata": {
-            "operationMetadataId": "d20bc8bf-87d1-43bd-819b-7b7afcb08bad"
+            "operationMetadataId": "53159c12-5e5d-4de2-ab3f-0297efa94481"
           },
-          "type": "OpenApiConnection",
+          "type": "InitializeVariable",
           "inputs": {
-            "host": {
-              "connectionName": "shared_commondataserviceforapps",
-              "operationId": "ListRecords",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-            },
-            "parameters": {
-              "entityName": "incidents",
-              "fetchXml": "<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>\n  <entity name='incident'>\n    <attribute name='incidentid' />\n    <filter type='and'>\n      <condition attribute='hs_involvedperson' operator='eq' uitype='hs_involvedperson' value='@{triggerOutputs()?['body/hs_involvedpersonid']}' />\n    </filter>\n  </entity>\n</fetch>"
-            },
-            "authentication": "@parameters('$authentication')"
+            "variables": [
+              {
+                "name": "SCAN Referral",
+                "type": "string",
+                "value": "d720cda6-5ee2-ed11-8847-000d3a6a9fe3"
+              }
+            ]
           }
         },
-        "Iterate_each_Subject_Child_Record": {
-          "foreach": "@outputs('Retrieve_the_Linked_subject_child_record')?['body/value']",
+        "Check_Case_Type_is_equal_to_SCAN_Referral": {
           "actions": {
-            "Update_a_Subject_Child": {
+            "Retrieve_the_Linked_subject_child_record": {
               "runAfter": {},
               "metadata": {
-                "operationMetadataId": "97f553eb-1c98-4124-92f0-da65afff319f"
+                "operationMetadataId": "d20bc8bf-87d1-43bd-819b-7b7afcb08bad"
               },
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
                   "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "UpdateRecord",
+                  "operationId": "ListRecords",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
                 "parameters": {
                   "entityName": "incidents",
-                  "recordId": "@items('Iterate_each_Subject_Child_Record')?['incidentid']",
-                  "item/parentcaseid@odata.bind": "@null",
-                  "item/statuscode": 6,
-                  "item/statecode": 2
+                  "fetchXml": "<fetch version='1.0' output-format='xml-platform' mapping='logical' distinct='false'>\n  <entity name='incident'>\n    <attribute name='incidentid' />\n    <filter type='and'>\n      <condition attribute='hs_involvedperson' operator='eq' uitype='hs_involvedperson' value='@{triggerOutputs()?['body/hs_involvedpersonid']}' />\n    </filter>\n  </entity>\n</fetch>"
                 },
                 "authentication": "@parameters('$authentication')"
               }
-            }
-          },
-          "runAfter": {
-            "Retrieve_the_Linked_subject_child_record": [
-              "Succeeded"
-            ]
-          },
-          "metadata": {
-            "operationMetadataId": "966dc587-e1b5-4a2c-b76b-a812ca0252f4"
-          },
-          "type": "Foreach"
-        },
-        "Condition": {
-          "actions": {
-            "Call_Validate_Whether_a_Family_Case_Contains_Subject_Cases": {
-              "runAfter": {},
-              "metadata": {
-                "operationMetadataId": "05773064-bdcb-42e7-9686-693d4f14816b"
-              },
-              "type": "Workflow",
-              "inputs": {
-                "host": {
-                  "workflowReferenceName": "104d8040-49e1-ef11-be20-00224818c6db"
-                },
-                "body": {
-                  "text": "@triggerOutputs()?['body/_hs_relatedcase_value']"
+            },
+            "Iterate_each_Subject_Child_Record": {
+              "foreach": "@outputs('Retrieve_the_Linked_subject_child_record')?['body/value']",
+              "actions": {
+                "Update_a_Subject_Child": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "97f553eb-1c98-4124-92f0-da65afff319f"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "incidents",
+                      "recordId": "@items('Iterate_each_Subject_Child_Record')?['incidentid']",
+                      "item/parentcaseid@odata.bind": "@null",
+                      "item/statuscode": 6,
+                      "item/statecode": 2
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
                 }
-              }
+              },
+              "runAfter": {
+                "Retrieve_the_Linked_subject_child_record": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "966dc587-e1b5-4a2c-b76b-a812ca0252f4"
+              },
+              "type": "Foreach"
+            },
+            "Condition": {
+              "actions": {
+                "Call_Validate_Whether_a_Family_Case_Contains_Subject_Cases": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "05773064-bdcb-42e7-9686-693d4f14816b"
+                  },
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "104d8040-49e1-ef11-be20-00224818c6db"
+                    },
+                    "body": {
+                      "text": "@triggerOutputs()?['body/_hs_relatedcase_value']"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Iterate_each_Subject_Child_Record": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_hs_relatedcase_value']",
+                    "@null"
+                  ]
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "b97565b8-95f4-4c15-a732-7025e54ddcec"
+              },
+              "type": "If"
             }
           },
           "runAfter": {
-            "Iterate_each_Subject_Child_Record": [
+            "Case_Type": [
               "Succeeded"
             ]
           },
           "expression": {
-            "not": {
-              "equals": [
-                "@triggerOutputs()?['body/_hs_relatedcase_value']",
-                "@null"
-              ]
-            }
+            "equals": [
+              "@triggerOutputs()?['body/_hs_casetyperef_value']",
+              "@variables('SCAN Referral')"
+            ]
           },
           "metadata": {
-            "operationMetadataId": "b97565b8-95f4-4c15-a732-7025e54ddcec"
+            "operationMetadataId": "b08e3daa-3cf0-421f-8425-cc021c28edeb"
           },
           "type": "If"
         }

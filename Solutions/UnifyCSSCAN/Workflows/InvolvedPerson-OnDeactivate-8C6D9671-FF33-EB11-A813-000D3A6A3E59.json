@@ -129,7 +129,7 @@
             }
           },
           "runAfter": {
-            "Involvement_Role": [
+            "Case_Type": [
               "Succeeded"
             ]
           },
@@ -148,6 +148,12 @@
                     "@variables('Subject Child Young Person')"
                   ]
                 }
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/_hs_casetyperef_value']",
+                  "@variables('SCAN Referral')"
+                ]
               }
             ]
           },
@@ -168,6 +174,26 @@
                 "name": "Subject Child Young Person",
                 "type": "string",
                 "value": "b86569de-f3b6-ed11-a37f-00224892f893"
+              }
+            ]
+          }
+        },
+        "Case_Type": {
+          "runAfter": {
+            "Involvement_Role": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "42303d9e-8215-4554-8c09-d2414e9188fe"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "SCAN Referral",
+                "type": "string",
+                "value": "d720cda6-5ee2-ed11-8847-000d3a6a9fe3"
               }
             ]
           }
