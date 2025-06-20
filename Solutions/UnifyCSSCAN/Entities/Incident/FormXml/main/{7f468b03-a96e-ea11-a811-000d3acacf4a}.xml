@@ -4,7 +4,7 @@
     <formid>{7f468b03-a96e-ea11-a811-000d3acacf4a}</formid>
     <IntroducedVersion>0.0.1.12</IntroducedVersion>
     <FormPresentation>1</FormPresentation>
-    <FormActivationState>1</FormActivationState>
+    <FormActivationState>0</FormActivationState>
     <form enablerelatedinformation="false" shownavigationbar="true" hasmargin="false" headerdensity="HighWithControls" relatedInformationCollapsed="false" showImage="false" maxWidth="1920">
       <tabs showlabels="true">
         <tab name="general" verticallayout="true" id="{564b9a08-4626-46f5-8bd8-3d31e17a8873}" IsUserDefined="0" labelid="{97b4a085-cc18-4cbe-a93f-aa81ff617cfc}" locklevel="0" expanded="true" showlabel="true" ordinalvalue="0" solutionaction="Modified">
@@ -470,7 +470,7 @@
       </formLibraries>
     </form>
     <LocalizedNames>
-      <LocalizedName description="SCAN Team Referral Form - Unify" languagecode="1033" />
+      <LocalizedName description="zz SCAN Team Referral Form - Unify" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
       <Description description="SCAN Case Form for Unify" languagecode="1033" />
