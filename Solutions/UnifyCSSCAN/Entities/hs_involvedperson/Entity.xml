@@ -56,13 +56,13 @@
               <Description description="" languagecode="1033" />
             </Descriptions>
             <options>
-              <option value="1" ExternalValue="">
-                <labels>
+				<option value="1" ExternalValue="">
+					<labels>
                   <label description="true" languagecode="1033" />
                 </labels>
               </option>
-              <option value="0" ExternalValue="">
-                <labels>
+				<option value="0" ExternalValue="">
+					<labels>
                   <label description="false" languagecode="1033" />
                 </labels>
               </option>
@@ -149,9 +149,9 @@
       <MobileOfflineFilters></MobileOfflineFilters>
       <IsMapiGridEnabled>1</IsMapiGridEnabled>
       <IsReadingPaneEnabled>0</IsReadingPaneEnabled>
-      <IsQuickCreateEnabled>1</IsQuickCreateEnabled>
-      <SyncToExternalSearchIndex>0</SyncToExternalSearchIndex>
-      <IntroducedVersion>0.0.0.1</IntroducedVersion>
+		<IsQuickCreateEnabled>1</IsQuickCreateEnabled>
+		<SyncToExternalSearchIndex>0</SyncToExternalSearchIndex>
+		<IntroducedVersion>0.0.0.1</IntroducedVersion>
       <EnforceStateTransitions>0</EnforceStateTransitions>
       <EntityHelpUrlEnabled>0</EntityHelpUrlEnabled>
       <EntityHelpUrl></EntityHelpUrl>
@@ -161,5 +161,6 @@
     </entity>
   </EntityInfo>
   <FormXml />
+  <SavedQueries />
   <RibbonDiffXml />
 </Entity>
