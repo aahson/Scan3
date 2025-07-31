@@ -129,10 +129,10 @@
                   "entityName": "hs_involvedpersons",
                   "item/hs_InvolvementRole@odata.bind": "@if(empty(outputs('Get_an_old_Linked_Involved_Person')?['body/_hs_involvementrole_value']),null,concat('hs_involvementroles(', outputs('Get_an_old_Linked_Involved_Person')?['body/_hs_involvementrole_value'], ')'))",
                   "item/hs_comments": "@outputs('Get_an_old_Linked_Involved_Person')?['body/hs_comments']",
-                  "item/hs_enddate": "@outputs('Get_an_old_Linked_Involved_Person')?['body/hs_enddate']",
-                  "item/hs_startdate": "@outputs('Update_an_old_Involved_Person')?['body/hs_startdate']",
+                  "item/hs_startdate": "@triggerOutputs()?['body/createdon']",
                   "item/hs_SubjectChild@odata.bind": "@if(empty(triggerOutputs()?['body/incidentid']),null,concat('incidents(', triggerOutputs()?['body/incidentid'], ')'))",
                   "item/hs_islinkedtosubjectchild": true,
+                  "item/ownerid@odata.bind": "teams(9f03aa1f-df1c-ef11-840a-0022480ffb9d)",
                   "item/hs_relatedparty_contact@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_subjectchild_value']),null,concat('contacts(', triggerOutputs()?['body/_hs_subjectchild_value'], ')'))",
                   "item/hs_relatedcase_Incident_incident@odata.bind": "@if(empty(outputs('Get_an_old_Linked_Involved_Person')?['body/_hs_relatedcase_value']),null,concat('incidents(', outputs('Get_an_old_Linked_Involved_Person')?['body/_hs_relatedcase_value'], ')'))",
                   "item/hs_relevantpartytype": 717710000,
@@ -153,7 +153,7 @@
               "type": "SetVariable",
               "inputs": {
                 "name": "Involved Person ID",
-                "value": "@{outputs('Create_a_new_Involved_Person_for_the_Associated_Person')?['body/hs_involvedpersonid']}"
+                "value": "@outputs('Create_a_new_Involved_Person_for_the_Associated_Person')?['body/hs_involvedpersonid']"
               }
             }
           },
@@ -201,8 +201,10 @@
                       "parameters": {
                         "entityName": "hs_involvedpersons",
                         "item/hs_InvolvementRole@odata.bind": "hs_involvementroles(@{first(outputs('Retrieve_Subject_Child_Role')?['body/value'])?['hs_involvementroleid']})",
+                        "item/hs_startdate": "@triggerOutputs()?['body/createdon']",
                         "item/hs_SubjectChild@odata.bind": "@if(empty(triggerOutputs()?['body/incidentid']),null,concat('incidents(', triggerOutputs()?['body/incidentid'], ')'))",
                         "item/hs_islinkedtosubjectchild": true,
+                        "item/ownerid@odata.bind": "teams(9f03aa1f-df1c-ef11-840a-0022480ffb9d)",
                         "item/hs_relatedparty_contact@odata.bind": "@if(empty(triggerOutputs()?['body/_hs_subjectchild_value']), null, concat('contacts(', triggerOutputs()?['body/_hs_subjectchild_value'], ')'))",
                         "item/hs_relatedcase_Incident_incident@odata.bind": "@if(empty(triggerOutputs()?['body/_parentcaseid_value']), null, concat('incidents(', triggerOutputs()?['body/_parentcaseid_value'], ')'))",
                         "item/hs_relevantpartytype": 717710000,
@@ -223,7 +225,7 @@
                     "type": "SetVariable",
                     "inputs": {
                       "name": "Involved Person ID",
-                      "value": "@outputs('Create_a_new_Involved_Person')?['body/_hs_relationshipid_value']"
+                      "value": "@outputs('Create_a_new_Involved_Person')?['body/hs_involvedpersonid']"
                     }
                   }
                 },
@@ -248,12 +250,22 @@
             }
           },
           "expression": {
-            "not": {
-              "equals": [
-                "@triggerOutputs()?['body/_hs_involvedperson_value']",
-                "@null"
-              ]
-            }
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_hs_involvedperson_value']",
+                    "@null"
+                  ]
+                }
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/hs_casescope']",
+                  717710001
+                ]
+              }
+            ]
           },
           "metadata": {
             "operationMetadataId": "d0f0395e-a705-45e4-979f-3fc930386499"

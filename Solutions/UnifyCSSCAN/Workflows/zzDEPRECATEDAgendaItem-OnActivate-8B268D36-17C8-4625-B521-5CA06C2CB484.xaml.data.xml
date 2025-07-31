@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{c84df8cd-2733-40a4-8fae-6b0dc1cd417f}" Name="Information Record - On Activate" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <XamlFileName>/Workflows/InformationRecord-OnActivate-C84DF8CD-2733-40A4-8FAE-6B0DC1CD417F.xaml</XamlFileName>
+<Workflow WorkflowId="{8b268d36-17c8-4625-b521-5ca06c2cb484}" Name="zz DEPRECATED Agenda Item - On Activate" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/zzDEPRECATEDAgendaItem-OnActivate-8B268D36-17C8-4625-B521-5CA06C2CB484.xaml</XamlFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
   <Category>0</Category>
@@ -12,21 +12,21 @@
   <TriggerOnDelete>0</TriggerOnDelete>
   <AsyncAutodelete>0</AsyncAutodelete>
   <SyncWorkflowLogOnFailure>1</SyncWorkflowLogOnFailure>
-  <StateCode>1</StateCode>
-  <StatusCode>2</StatusCode>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
   <CreateStage>40</CreateStage>
   <UpdateStage>40</UpdateStage>
   <RunAs>1</RunAs>
   <IsTransacted>1</IsTransacted>
   <IntroducedVersion>1.3.2.0</IntroducedVersion>
   <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
-  <PrimaryEntity>hs_InformationRecord</PrimaryEntity>
+  <PrimaryEntity>hs_agendaitem</PrimaryEntity>
   <LocalizedNames>
-    <LocalizedName languagecode="1033" description="Information Record - On Activate" />
+    <LocalizedName languagecode="1033" description="zz DEPRECATED Agenda Item - On Activate" />
   </LocalizedNames>
   <labels>
-    <steplabels id="{e277f590-5c9a-49a4-8454-494511a68f75}">
-      <label languagecode="1033" description="You don't have permission to Re-Activate the record." />
+    <steplabels id="{8f034697-34b6-4f2e-9652-7d39da4d5349}">
+      <label languagecode="1033" description="You don't have permission to Re-activate the record." />
     </steplabels>
   </labels>
 </Workflow>

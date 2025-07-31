@@ -75,7 +75,8 @@
             "parameters": {
               "subscriptionRequest/message": 1,
               "subscriptionRequest/entityname": "annotation",
-              "subscriptionRequest/scope": 4
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filterexpression": "contains(filename,'SCAN')"
             },
             "authentication": "@parameters('$authentication')"
           }
@@ -269,7 +270,18 @@
             }
           },
           "default": {
-            "actions": {}
+            "actions": {
+              "Cancel_non-SCAN_type_entities": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "c07579fe-446b-4ca4-8970-133a73b028ff"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
           },
           "expression": "@variables('Regarding Table')",
           "metadata": {

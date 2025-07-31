@@ -164,7 +164,7 @@ namespace Unify.SCAN {
                 this.setSectionVisibility(formContext, "general", "Subject_Details", false);    // Hide "SUBJECT DETAILS" section.
                 this.setSectionVisibility(formContext, "general", "Case_Stakeholders", true);   // Show "INVITED STAKEHOLDERS" section.
                 this.setSectionVisibility(formContext, "general", "Subject_Children", true);    // Show "SUBJECT CHILDREN" section.
-                this.setSectionVisibility(formContext, "general", "Subject_Person", true);      // Show "SUBJECT PERSON" section
+                this.setSectionVisibility(formContext, "general", "Subject_Person", false);      // Show "SUBJECT PERSON" section
                 this.setSectionVisibility(formContext, "general", "SCAN_Involved_Person", true);// Show "SCAN Involved Person"
             }
             else if (form == 2) {   // Subject Scope

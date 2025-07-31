@@ -18,6 +18,67 @@
             //57630 SCAN - SIT03/UAT - Hide the "Linked Appointment" field
             let hs_meeting: Xrm.Controls.LookupControl = formContext.getControl("hs_meeting");
             hs_meeting.setVisible(false);
+
+            /*Bug  49777: This function checks whether the case referral criteria is "CCR Consult" 
+            and removes "Case Planning Discussion" from the Agenda Type options.*/
+            let isccrsel = this.isCCRConsult(executionContext);
+            if (isccrsel == true) {
+                this.hideAgendaTypeOptionIfCCRCosult(executionContext)
+            }
+        }
+
+        /**
+        * Bug  49777: This function checks whether the case referral criteria is equal to "CCR Consult".
+        * @param executionContext
+        */
+        public static isCCRConsult(executionContext) {
+            let formContext = executionContext.getFormContext();
+            let casereferral = formContext.getAttribute("hs_case");
+            let isCCRConsult = false;
+
+            if (casereferral != null && casereferral.getValue() != null) {
+
+                let casereferralId = casereferral.getValue()[0].id.replace("{", "").replace("}", "");
+                var req = new XMLHttpRequest();
+                var url = Xrm.Utility.getGlobalContext().getClientUrl() + "/api/data/v9.2/incidents(" + casereferralId + ")?$select=hs_referralcriteria";
+                req.open("GET", url, false);
+                req.setRequestHeader("OData-MaxVersion", "4.0");
+                req.setRequestHeader("OData-Version", "4.0");
+                req.setRequestHeader("Accept", "application/json");
+                req.setRequestHeader("Content-Type", "application/json; charset=utf-8");
+                req.setRequestHeader("Prefer", "odata.include-annotations=*");
+
+                req.onreadystatechange = function () {
+
+                    if (this.readyState === 4) {
+                        req.onreadystatechange = null;
+                        if (this.status === 200) {
+                            var results = JSON.parse(this.response);
+                            if (results != null) {
+                                if (results.hs_referralcriteria == 717710003) {
+                                    return isCCRConsult = true;
+                                }
+                            }
+                        }
+                    }
+                };
+                req.send();
+                return isCCRConsult;
+            }
+        }
+
+        /**
+         * Bug  49777: This function removes the "Case Planning Discussion" option from the Agenda Type field 
+         * when the case referral criteria is set to "CCR Consult"
+         * @param executionContext
+         */
+        public static hideAgendaTypeOptionIfCCRCosult(executionContext) {
+
+            let formContext = executionContext.getFormContext();
+            let agendatype = formContext.getControl("hs_agendatype");
+            if (agendatype) {
+                agendatype.removeOption(717710008);
+            }
         }
 
         /**
