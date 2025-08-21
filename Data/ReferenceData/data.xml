@@ -60,7 +60,7 @@
     </records>
     <m2mrelationships />
   </entity>
-  <entity name="hs_parameter" displayname="Parameter">
+  <!--<entity name="hs_parameter" displayname="Parameter">
     <records>
 	 <record id="db99f211-7ef3-ed11-8849-000d3ae1e0bd">
 	      <field name="hs_key" value="SCAN_BASE_URL" />
@@ -127,7 +127,7 @@
       </record>
     </records>
     <m2mrelationships />
-  </entity>
+  </entity>-->
   <entity name="hs_addressedconditiontype" displayname="Addressed Condition Type">
     <records>
       <record id="70cb5203-cdec-ea11-a815-000d3acb4083">
