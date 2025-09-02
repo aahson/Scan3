@@ -17,7 +17,7 @@ parameters:
 
 
 variables:
-  solutionName: 'UnifyCSSCAN'
+  solutionName: 'UnifyCSSCANStage2HotfixPatch8'
   solutionPath: 'Solutions'
   dataPath: 'Data'
   pipelinesPath: 'Pipelines'
