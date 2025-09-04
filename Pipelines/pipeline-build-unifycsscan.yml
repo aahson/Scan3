@@ -17,14 +17,14 @@ parameters:
 
 
 variables:
-  solutionName: 'UnifyCSSCAN'
+  solutionName: 'UnifyCSSCANStage2HotfixPatch8'
   solutionPath: 'Solutions'
   dataPath: 'Data'
   pipelinesPath: 'Pipelines'
   configFilesPath: 'Pipelines'
   packagesDir: '$(System.DefaultWorkingDirectory)/$(pipelinesPath)/packages'
   coreToolsPath: '$(packagesDir)/Microsoft.CrmSdk.CoreTools.$(Microsoft.CrmSdk.CoreTools)/content/bin/coretools'
-  settingsXmlFile: 'Tools/settings.xml'
+  settingsXmlFile: 'Tools/settings-hotfixpatch.xml'
   solutionVersion: '1.0.0.$(Build.BuildId)'
   buildNumber: '$(solutionName)-$(solutionVersion)-$(Build.BuildNumber)'
   mappingFilePath: 'Mapping/$(solutionName)_mapping.xml'
