@@ -79,6 +79,11 @@
         </Address>
       </Addresses>
     </Publisher>
+    <RootComponents>
+      <RootComponent type="29" id="{54d67c57-cf15-ef11-840a-6045bd3eafaf}" behavior="0" />
+      <RootComponent type="29" id="{b6f03eea-8ebd-ee11-9079-6045bd3db7d1}" behavior="0" />
+      <RootComponent type="29" id="{f7d35e63-c8b9-ee11-9078-6045bd3dbbd6}" behavior="0" />
+    </RootComponents>
     <MissingDependencies>
     </MissingDependencies>
   </SolutionManifest>
