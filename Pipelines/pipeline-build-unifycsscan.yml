@@ -17,7 +17,7 @@ parameters:
 
 
 variables:
-  solutionName: 'UnifyCSSCANStage2HotfixPatch8'
+  solutionName: '$(UnifySolutionName)'
   solutionPath: 'Solutions'
   dataPath: 'Data'
   pipelinesPath: 'Pipelines'
@@ -25,7 +25,7 @@ variables:
   packagesDir: '$(System.DefaultWorkingDirectory)/$(pipelinesPath)/packages'
   coreToolsPath: '$(packagesDir)/Microsoft.CrmSdk.CoreTools.$(Microsoft.CrmSdk.CoreTools)/content/bin/coretools'
   settingsXmlFile: 'Tools/settings-hotfixpatch.xml'
-  solutionVersion: '1.0.0.$(Build.BuildId)'
+  solutionVersion: '2.2.0.$(Build.BuildId)'
   buildNumber: '$(solutionName)-$(solutionVersion)-$(Build.BuildNumber)'
   mappingFilePath: 'Mapping/$(solutionName)_mapping.xml'
 
@@ -35,13 +35,9 @@ resources:
       type: git
       name: unify/unify-devops-tools
       ref: ${{ parameters['DevopsToolRefName'] }}
-trigger:
-  branches:
-    include:
-      - Stage2/Refactoring
 
 pool:
-  vmImage: 'windows-2019'
+  vmImage: 'windows-latest'
 
 stages:
   - stage: Build
