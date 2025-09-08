@@ -83,7 +83,7 @@
                 },
                 "parameters": {
                   "entityName": "sharepointdocumentlocations",
-                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n  <entity name=\"sharepointdocumentlocation\">\n    <attribute name=\"name\" />\n    <filter type=\"and\">\n      <condition attribute=\"parentsiteorlocation\" operator=\"eq\" uitype=\"sharepointsite\" value=\"@{outputs('Retrieve_the_default_SharePoint_site')?['body/value'][0]['sharepointsiteid']}\" />\n    </filter>\n  </entity>\n</fetch>"
+                  "fetchXml": "<fetch version=\"1.0\" output-format=\"xml-platform\" mapping=\"logical\" distinct=\"false\">\n<entity name=\"sharepointdocumentlocation\">\n<attribute name=\"name\" />\n<filter type=\"and\">\n<condition attribute=\"parentsiteorlocation\" operator=\"eq\" uitype=\"sharepointsite\" value=\"@{outputs('Retrieve_the_default_SharePoint_site')?['body/value'][0]['sharepointsiteid']}\" />\n<condition attribute=\"name\" operator=\"eq\" value=\"hs_attachment\" />\n</filter>\n</entity>\n</fetch>"
                 },
                 "authentication": {
                   "type": "Raw",
